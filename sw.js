@@ -1,4 +1,4 @@
-const V='fernweh-v1.3.8';
+const V='fernweh-v1.3.9';
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png","fonts/fredoka-500.woff2","fonts/fredoka-600.woff2","fonts/fredoka-700.woff2","sfx/bell.wav","sfx/boom.wav","sfx/clear.wav","sfx/click.wav","sfx/close.wav","sfx/coins.wav","sfx/crit1.wav","sfx/crit2.wav","sfx/dash.wav","sfx/door.wav","sfx/freeze.wav","sfx/gem.wav","sfx/hit1.wav","sfx/hit2.wav","sfx/hit3.wav","sfx/hurt.wav","sfx/kill1.wav","sfx/kill2.wav","sfx/levelup.wav","sfx/open.wav","sfx/over.wav","sfx/pick.wav","sfx/shatter.wav","sfx/shot0.wav","sfx/shot1.wav","sfx/shot2.wav","sfx/shot3.wav"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
