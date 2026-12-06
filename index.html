@@ -271,7 +271,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.3.5</div>
+<div id="ver">v1.3.6</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -446,7 +446,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.3.5';
+const $=id=>document.getElementById(id), VER='v1.3.6';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -2911,7 +2911,7 @@ const AMODS=[{k:'gold',n:'Kristallregen',d:'Doppelte Kristalle'},{k:'tough',n:'Z
 function beatenCh(){ const L=[]; for(let i=0;i<CHAPTERS.length;i++) if(chBest(i).wins) L.push(i); return L; }
 const hasG=d=>(Array.isArray(d)?d:d.rows).join('').includes('G'), hasE=d=>(Array.isArray(d)?d:d.rows).join('').includes('E');
 function modeRoom(i){ G.gmul=1; G.mmod=null;
-  if(G.mode==='week'){ const q=G.wk.rooms[i]; CH_I=q.ci; G.mdef=chap().rooms[q.k]; G.sr=q.k; G.mx=G.wr==='fever'?1.4:1; G.gmul=G.wr==='fever'?3:1; C=chap().pal; return; }
+  if(G.mode==='week'){ const q=G.wk.rooms[i]; CH_I=q.ci; G.mdef=chap().rooms[q.k]; G.sr=q.k; G.mx=G.wr==='fever'?1.4:1; G.gmul=G.wr==='fever'?1.8:.6; C=chap().pal; return; }
   if(G.mode==='rush'){ CH_I=G.beat[i]; const R=CHAPTERS[CH_I].rooms; G.mdef=R[R.length-1]; G.sr=R.length-1; G.mx=1; C=chap().pal; return; }
   const B=G.beat, top=Math.min(B.length-1,Math.floor(i/4)), midR=i>0&&i%5===4;
   let ci=Math.random()<.65?B[top]:B[(Math.random()*(top+1))|0], k=-1;

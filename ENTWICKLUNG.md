@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 6. Dezember 2026 · Version **v1.3.5** (Beta 1.3)
+Stand: 6. Dezember 2026 · Version **v1.3.6** (Beta 1.3)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -126,7 +126,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 
 ---
 
-## 6. Stand (v1.3.5)
+## 6. Stand (v1.3.6)
 
 - 6 Kapitel: Moosgrund (Boss Knorzbart) · Glutwüste (Zwischenboss Goldskarabäus, Boss Dünenwächter) · Frostgrat (Frostkoloss, Hrimgar) · Aschenschlund (Magmabrecher, Ignar) · Sturmzinnen (Donnerkoloss, Vael) · Nebelmoor (Expedition, Moorvater).
 - Alle Gegner haben kapitelspezifische Skins. Inseln im Abenteuer-Reiter aufwendig gezeichnet und animiert, Enthüllung beim ersten Freischalten.
@@ -150,6 +150,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **Hüterprobe:** Hüter dort mit 75 % Leben; nach jedem Hüter +50 % Heilung und 3 Fähigkeiten; Start mit 5 Fähigkeiten. Grund: Man kommt mit viel weniger Skills zum Boss als im Kapitel.
 - **Heilherzen:** Chance pro Kill = (1 % + 8 % × fehlendes Leben), erst ab 10 % fehlendem Leben, max. 1 pro Raum, nie von Bossen/Zwischenbossen, nie solange ein Boss lebt, nicht in der Hüterprobe, im Schwer-Modus ×0,6. Heilt 10 % max. Leben (mind. 10). Erwartung: ~4–5 Herzen pro 20-Raum-Kapitel. Lukas fand die Logik gut.
 - **Truhen (seit v1.3.1, nur Kapitel):** Elite-Raum = garantiert Holztruhe; Zwischenboss = garantiert (50 % Gold, 50 % Holz); Boss nach Erstsieg ab K2 50 % Gold; Champion-Gegner 12 % Holz. Dazu Erstsieg-Truhen, Fundbeutel am Run-Ende, Meilenstein-Truhen. Proben unverändert (Elite 30 %).
+- **Wochenprobe-Kristalle (v1.3.6):** Kristalle aus Gegnern ×0,6 (Kristallfieber ×1,8 statt ×3). Grund: Lukas bekam ~2100 Kristalle in 4 Min. (10/12), etwa doppelt so viel pro Minute wie ein K3-Sieg (2239 in 8:47), und die Probe ist beliebig wiederholbar. Lukas: „war für die Zeit sehr viel“. Siegbonus (300 + Goldtruhe, einmal pro Woche) unverändert.
 - **Kapitel-Schwierigkeit:** Ein starker Freund schaffte K2 und K4 jeweils beim ersten Versuch (K4 mit 28 % Leben, Build „übermächtig“). Lukas will erst selbst testen → **vorerst nicht ändern.** Vorschlag lag auf dem Tisch: K4/K5 normale Gegner +15 % Leben, +10 % Schaden, Bosse +10 %.
 - **Abpraller-Builds** (rico, wall, front/diag, echo) evtl. zu stark → im Blick behalten, **vorerst nicht ändern.**
 
@@ -177,7 +178,6 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
 - Hüterprobe mit mehreren Bossen nach der Erleichterung: schaffbar? Belohnung passend?
 - Belohnungen der Wellenprobe im Vergleich zu Kapiteln.
-- Wochenprobe: ~2100 Kristalle in 4 Min. ist etwa doppelt so viel pro Minute wie ein K3-Sieg (2239 in 8:47) und beliebig wiederholbar → beobachten, ob sie zur Farm-Methode wird (nicht geändert).
 - Wochenregeln spannend genug? („Kristallfieber“ thematisch das schwächste.)
 - Goldskarabäus mit Graben fair?
 - Eigene Einschätzung von K4.
@@ -208,4 +208,4 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **1.0** Beta-Start: Splash, Intro, Erststart-Hinweis, UI-Polish. 1.0.1: K2 R8 entschärft.
 - **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
-- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon.
+- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe.
