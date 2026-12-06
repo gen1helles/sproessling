@@ -53,7 +53,7 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - `index.html` – das ganze Spiel in einer Datei (HTML + CSS + JS in einem `{ 'use strict'; … }`-Block), ca. 525 KB.
 - `sw.js` – Service Worker, Cache-Name `V='fernweh-vX.Y.Z'` (bei jeder Version hochzählen!).
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `thumb.png`, `fonts/` (Fredoka), `sfx/` (Kenney-Sounds, CC0).
-- `dev/` – Werkzeuge (siehe Abschnitt 5). `ENTWICKLUNG.md` – diese Datei.
+- `dev/` – Werkzeuge (siehe Abschnitt 5). `ENTWICKLUNG.md` – diese Datei. `CLAUDE.md` – Kurzregeln, die Claude-Threads automatisch laden.
 
 ### Abschnitte in index.html (Kommentar-Marker `/* ---------- … ---------- */`)
 Speicher · Audio · Musik · Räume · Fähigkeiten · Spielzustand · Eingabe · Effekte · Kampf · Gegnerverhalten · Update · Fortschritt (Ausrüstung, Truhen, Talente) · Bildschirme · Zeichnen · HUD · Symbole · Schleife
@@ -112,8 +112,10 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 4. Bei größeren Updates: neuen Eintrag vorne in `NOTES` (5–6 kurze Punkte).
 
 ### Veröffentlichen (nur nach Freigabe durch Lukas)
-1. `bash dev/deploy.sh "vX.Y.Z: kurze Beschreibung"` → GitHub Pages (braucht Push-Zugriff aufs Repo; in Claude-Chats per „Repo hinzufügen“ mit Schreibrecht).
-2. Claude-App-Artifact aktualisieren: `publish_files` mit Slug oben, `index.html` und `sw.js` (die übrigen Dateien – fonts, sfx, Icons, Manifest – bleiben im Artifact erhalten). Vorher `list_files`/`get_artifact` für die aktuelle `base_version`.
+`main` ist live: GitHub Pages baut automatisch aus `main`.
+1. **Im Claude-Projekt (Threads):** Änderungen auf einem eigenen Branch, Pull Request öffnen, Lukas Screenshots/Zusammenfassung zeigen. Nach seinem OK den PR mergen → nach 1–2 Minuten live.
+   **Direkt im Repo arbeiten (ohne PR):** `bash dev/deploy.sh "vX.Y.Z: kurze Beschreibung"` (commit + push auf `main`).
+2. Optional, nur wenn das Artifact-Werkzeug verfügbar ist: Claude-App-Artifact aktualisieren: `publish_files` mit Slug oben, `index.html` und `sw.js` (die übrigen Dateien – fonts, sfx, Icons, Manifest – bleiben im Artifact erhalten). Vorher `list_files`/`get_artifact` für die aktuelle `base_version`.
 3. Hinweis an Lukas: ggf. App einmal schließen und neu öffnen (Service-Worker-Cache).
 
 ---
