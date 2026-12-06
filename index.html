@@ -272,7 +272,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.3.7</div>
+<div id="ver">v1.3.8</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -448,7 +448,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.3.7';
+const $=id=>document.getElementById(id), VER='v1.3.8';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -2324,21 +2324,23 @@ function tabIcon(kind){
 /* Lobby */
 let tab='home';
 function toMenu(){ state='menu'; MS=metaStats(); P.gear=gearLook(); show('lobby'); showHud(false); lobbyTab(tab); $('ewRain').innerHTML=''; if(META.news&&META.news.length){ const n=META.news.splice(0); saveMeta(); newsQ=n.filter(x=>typeof x==='object'); n.filter(x=>typeof x==='string').forEach((t,i)=>setTimeout(()=>toast(t),3800+i*3200)); if(newsQ.length) setTimeout(newsNext,450); } catchUp(); }
-let newsQ=[], newsGo=null;
+let newsQ=[], newsGo=null, newsOk=null;
 // Großes Info-Fenster zum Wegklicken: {tag, title, imgs:[[canvas,label]], text, go:[label,fn]}
 function info(o){ newsQ.push(o); if($('sNews').hidden) newsNext(); }
 function newsNext(){ if(state==='play'){ newsQ=[]; return; } if(!$('sNotes').hidden||!$('sIntro').hidden||($('sSplash')&&$('sSplash').offsetParent)){ setTimeout(newsNext,600); return; } let n=newsQ.shift(); if(!n){ $('sNews').hidden=true; return; }
   if(n.t==='wpn'){ const w=WPN[WT(n.it.k)]; n={tag:'Neue Waffe!',title:w.n,imgs:[[itemCanvas(n.it,120),ITEMS[n.it.k].n]],ok:'Super!',text:w.d+' Du findest sie in der Ausrüstung.',go:['Zur Ausrüstung',()=>{ newsQ=[]; if(state==='menu') lobbyTab('gear'); }]}; }
   else if(n.t==='sk'){ const L=n.ids.filter(id=>SKM[id]); n={tag:'Neu im Kodex!',title:L.length>1?'Neue Fähigkeiten':'Neue Fähigkeit',imgs:L.map(id=>[iconCanvas(id,SKM[id].cat,84),SKM[id].n]),ok:'Super!',text:L.length===1?skD(SKM[L[0]],1):'Sie können ab jetzt in Runs auftauchen.'}; }
   const im=$('nwImg'); im.innerHTML=''; for(const [c,l] of (n.imgs||[])){ const d=document.createElement('div'); d.append(c); if(l) d.append(document.createTextNode(l)); im.append(d); } im.hidden=!im.children.length;
-  $('nwTag').textContent=n.tag||'Info'; $('nwT').textContent=n.title||''; $('nwD').textContent=n.text||''; newsGo=n.go||null; $('bNwGo').hidden=!newsGo; if(newsGo) $('bNwGo').textContent=newsGo[0]; $('bNwOk').textContent=n.ok||'Verstanden';
+  $('nwTag').textContent=n.tag||'Info'; $('nwT').textContent=n.title||''; $('nwD').textContent=n.text||''; newsGo=n.go||null; $('bNwGo').hidden=!newsGo; if(newsGo) $('bNwGo').textContent=newsGo[0]; $('bNwOk').textContent=n.ok||'Verstanden'; newsOk=n.okFn||null;
   $('sNews').hidden=false; sfx('bell',{vol:.6,rate:1.2}); vibe(30); }
-$('bNwOk').onclick=()=>{ sfx('click'); $('sNews').hidden=true; setTimeout(newsNext,200); };
+$('bNwOk').onclick=()=>{ sfx('click'); $('sNews').hidden=true; const f=newsOk; newsOk=null; if(f) f(); setTimeout(newsNext,200); };
 $('bNwGo').onclick=()=>{ sfx('click'); $('sNews').hidden=true; const f=newsGo&&newsGo[1]; if(f) f(); setTimeout(newsNext,200); };
 // Einmalig nach v1.3.7: Erklärungen für bereits Freigeschaltetes nachholen
-function catchUp(){ META.seen=META.seen||{}; if(META.seen.cu1) return; META.seen.cu1=1; const q=[];
+function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ META.seen.cu1=1;
   for(const w of (META.wpns||[])){ if(w==='bow'||META.seen['w_'+w]) continue; META.seen['w_'+w]=1; const own=(META.items||[]).find(it=>ITEMS[it.k]&&WT(it.k)===w), k=own?own.k:Object.keys(ITEMS).find(x=>ITEMS[x].slot==='bow'&&WT(x)===w); if(k) q.push({t:'wpn',it:own||{k,r:1}}); }
-  if(beatenCh().length&&!META.seen.hard){ META.seen.hard=1; q.push({tag:'Gut zu wissen',title:'Albtraum-Modus',text:'Geschaffte Kapitel kannst du im Abenteuer-Reiter auf „Albtraum“ stellen. Gegner haben dann 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Jederzeit wieder abschaltbar.',ok:'Verstanden'}); }
+  if(beatenCh().length&&!META.seen.hard){ META.seen.hard=1; q.push({tag:'Gut zu wissen',title:'Albtraum-Modus',text:'Geschaffte Kapitel kannst du im Abenteuer-Reiter auf „Albtraum“ stellen. Gegner haben dann 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Jederzeit wieder abschaltbar.',ok:'Verstanden'}); } }
+  if(beatenCh().length&&!META.seen.fgift){ META.seen.fgift=1; const sl=pick(['cloak','mask','charm','ring']), k=pick(Object.keys(ITEMS).filter(x=>ITEMS[x].slot===sl)); const L=[0,1,2].map(()=>{ const it=newItem(1,sl); it.k=k; return it; });
+    q.push({tag:'Geschenk!',title:'Verschmelzen',imgs:[[itemCanvas(L[0],70),'3 ×'],[itemCanvas({k,r:2},96),'→ '+RAR[2].n]],text:'Aus 3 gleichen Gegenständen derselben Seltenheit wird einer der nächsten Stufe – mit besseren Werten. Damit du es ausprobieren kannst, bekommst du 3 × '+ITEMS[k].n+' ('+RAR[1].n+') geschenkt.',ok:'Jetzt verschmelzen',okFn:()=>{ newsQ=[]; META.fuseHint=0; saveMeta(); if(state==='menu') lobbyTab('gear'); },go:['Später',()=>{}]}); }
   saveMeta(); if(!q.length) return; newsQ.push(...q); setTimeout(()=>{ if($('sNews').hidden) newsNext(); },900); }
 function infoOnce(k,o){ META.seen=META.seen||{}; if(META.seen[k]) return false; META.seen[k]=1; saveMeta(); info(o); return true; }
 function lobbyHead(){ $('lHero').textContent=CHARS[META.char||'sprout'].n; $('lLv').textContent='Stufe '+META.wl; $('xpF').style.width=Math.min(100,META.xp/xpNeed(META.wl)*100)+'%'; }
