@@ -152,6 +152,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **Truhen (seit v1.3.1, nur Kapitel):** Elite-Raum = garantiert Holztruhe; Zwischenboss = garantiert (50 % Gold, 50 % Holz); Boss nach Erstsieg ab K2 50 % Gold; Champion-Gegner 12 % Holz. Dazu Erstsieg-Truhen, Fundbeutel am Run-Ende, Meilenstein-Truhen. Proben unverändert (Elite 30 %).
 - **Wochenprobe-Kristalle (v1.3.6):** Kristalle aus Gegnern ×0,6 (Kristallfieber ×1,8 statt ×3). Grund: Lukas bekam ~2100 Kristalle in 4 Min. (10/12), etwa doppelt so viel pro Minute wie ein K3-Sieg (2239 in 8:47), und die Probe ist beliebig wiederholbar. Lukas: „war für die Zeit sehr viel“. Siegbonus (300 + Goldtruhe, einmal pro Woche) unverändert.
 - **Kapitel-Schwierigkeit:** Ein starker Freund schaffte K2 und K4 jeweils beim ersten Versuch (K4 mit 28 % Leben, Build „übermächtig“). Lukas will erst selbst testen → **vorerst nicht ändern.** Vorschlag lag auf dem Tisch: K4/K5 normale Gegner +15 % Leben, +10 % Schaden, Bosse +10 %.
+- **Stab** (Lukas, 6.12.): mit mehr Projektilen durch die Zielsuche „echt krass stark“ → Kandidat für eine Anpassung (z. B. nur die Hauptkugel sucht voll, Zusatzkugeln schwächer). Noch nicht geändert.
 - **Abpraller-Builds** (rico, wall, front/diag, echo) evtl. zu stark → im Blick behalten, **vorerst nicht ändern.**
 
 ---
@@ -193,6 +194,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - K3 ab Raum 15 nach v1.3.4 flüssiger? Hrimgar jetzt ohne Freeze? (Lags im Headless-Test nicht messbar; Ursache auf dem Handy nur vermutet: Sound-Flut, Neuaufbau des Glyphen-Caches.)
 
 ### Ideen / später (nicht ohne Absprache bauen)
+- Gegnertyp „Schleuderer“ für künftige Kapitel (Lukas, 6.12.): wirft Geschosse, die wie normale aussehen, aber leicht anders (z. B. Steine/Klumpen). Sie fliegen nur eine feste Strecke und verschwinden dann. Wie in Archero. Kein Bogenwurf wie die Knallknolle.
 - Weitere Performance-Ideen, falls K3 noch ruckelt: Glyphen-Atlas statt vieler Einzel-Canvas, Gegner-Skins als vorgerenderte Sprites.
 - Kapitel 7 als normales Raum-Kapitel (25 Räume); nächstes Sonderformat frühestens Kapitel 8/9.
 - Performance-Pass für Firefox mobil (Lukas, 6.12.: ganz nach hinten).
