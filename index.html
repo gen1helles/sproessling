@@ -139,7 +139,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 #charList{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;width:100%}.chc{display:grid;grid-template-columns:100px 1fr;gap:8px;align-items:center;border:3px solid var(--ink);border-radius:14px;background:#fffaf0;color:var(--ink);padding:6px;text-align:left}.chc.on{background:#fff4c2}.chc canvas{width:100px;height:100px}.chc b{font-size:18px}.chc p{margin:2px 0;font-size:13px;font-weight:600}.chc .cbt{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}.chc .cbt button{border:3px solid var(--ink);border-radius:10px;background:#ffd23f;color:var(--ink);font:700 13px Fredoka,sans-serif;padding:4px 8px;box-shadow:0 3px 0 var(--ink);cursor:pointer}.chc .cbt button.alt{background:#fffaf0}.chc .cbt button:disabled{opacity:.5}.chc.lock canvas{filter:brightness(.25)}
 .wrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.wb{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:600 12px Fredoka,sans-serif;padding:4px 2px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.wb canvas{width:38px;height:38px}.wb.on{background:#ffd23f}.wb.lock{opacity:.45}.wdesc{margin:0;font-size:13px;font-weight:600;text-align:center;opacity:.9}
 .scol{display:flex;flex-direction:column;gap:10px}.slot.pet{border-color:#c98cff;background:#2a1f3a}
-#heroStage{display:flex;flex-direction:column;align-items:center}.herob{margin-top:-14px;border:3px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:700 14px Fredoka,sans-serif;padding:3px 12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+#heroStage{display:flex;flex-direction:column;align-items:center}.gvis{margin-top:7px;border:2px solid rgba(0,0,0,.45);border-radius:999px;background:rgba(255,250,240,.14);color:#fffaf0;font:700 12.5px Fredoka,sans-serif;padding:2px 11px;cursor:pointer}.gvis.off{color:#d9d2c0}.herob{margin-top:-14px;border:3px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:700 14px Fredoka,sans-serif;padding:3px 12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 #heroStage canvas{width:100%;max-width:220px;display:block;margin:0 auto}
 .slot,.tile{position:relative;aspect-ratio:1;border:4px solid #55606b;border-radius:14px;background:#1d252c;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 4px 0 var(--ink);color:#8a96a3;font:600 12px Fredoka,ui-rounded,sans-serif}
 .slot canvas,.tile canvas{width:100%;height:100%;display:block}
@@ -2465,7 +2465,8 @@ $('bCharClose').onclick=()=>{ sfx('close',{vol:.4}); $('sChar').hidden=true; };
 function renderGear(){
   MS=metaStats(); P.gear=gearLook();
   if(!META.fuseHint){ const f=META.items.find(canFuse); if(f){ META.fuseHint=1; saveMeta(); setTimeout(()=>{ const R2=$('fhIc'); R2.innerHTML=''; for(let q=0;q<3;q++){ R2.append(itemCanvas(f,104)); if(q<2) R2.append('+'); } R2.append('→'); const up=itemCanvas({k:f.k,r:f.r+1},132); up.className='big'; R2.append(up); $('sFuseHint').hidden=false; sfx('bell',{vol:.5,rate:1.3}); },400); } }
-  { const hb=document.createElement('button'); hb.className='herob'; hb.textContent=CHARS[META.char||'sprout'].n+' · Helden ›'; hb.onclick=()=>{ sfx('click'); openChars(); }; $('heroStage').replaceChildren(heroCanvas(360,420,5.2),hb); }
+  { const hb=document.createElement('button'); hb.className='herob'; hb.textContent=CHARS[META.char||'sprout'].n+' · Helden ›'; hb.onclick=()=>{ sfx('click'); openChars(); }; const gv=document.createElement('button'), on=META.gearVis!==false; gv.className='gvis'+(on?'':' off'); gv.textContent=(on?'👁 Ausrüstung sichtbar: an':'👁 Ausrüstung sichtbar: aus'); gv.onclick=()=>{ sfx('click'); META.gearVis=!on; saveMeta(); P.gear=gearLook(); renderGear(); }; $('heroStage').replaceChildren(heroCanvas(360,420,5.2),hb,gv);
+    infoOnce('gearvis',{tag:'Neu!',title:'Ausrüstung am Helden',imgs:[[heroCanvas(150,170,2.2),'']],text:'Umhang, Maske und Talisman sind jetzt an deinem Helden zu sehen. Gefällt dir das nicht, schalte es unter deinem Helden mit „Ausrüstung sichtbar“ aus. Die Werte bleiben gleich.',ok:'Super!'}); }
   for(const s of SLOTS){ const it=eqItem(s.id), b=$('sl_'+s.id); b.innerHTML='';
     if(it){ b.style.borderColor=RAR[it.r].c; b.append(itemCanvas(it,128)); const l=document.createElement('em'); l.textContent='St. '+it.l; b.append(l); b.classList.toggle('fuse',canFuse(it)); b.onclick=()=>openItem(it); }
     else { b.classList.remove('fuse'); b.style.borderColor=''; const e=document.createElement('span'); e.textContent=s.n; b.append(e); b.onclick=()=>toast('Noch kein '+s.n+' angelegt'); } }
@@ -3255,10 +3256,10 @@ function eyes(x,y,sp,lx,ly,s,fl){
 
 function gearLook(){
   const L={cloak:'#35505f',dark:'#243844',scarf:((META.cos&&COS.find(c=>c.id===META.cos.scarf))||{c:'#c8463d'}).c,eyes:'#ffcf5a',mask:null,fur:false,runes:false,thorns:false,wisps:false,bow:{r:13,col:'#7a4a2c',k:null},charm:null};
-  const c=eqItem('cloak'); if(c){ const m={ranger:['#4a7d45','#2f5a2e'],shadow:['#2b2440','#1a1528'],rune:['#2c4f96','#1d3468'],bramble:['#7a5230','#553820']}[c.k]; L.cloak=m[0]; L.dark=m[1]; L.ck=c.k; if(c.k==='shadow'&&!eqItem('mask')) L.eyes='#c9a0ff'; L.fur=c.k==='ranger'; L.runes=c.k==='rune'; L.thorns=c.k==='bramble'; L.wisps=c.k==='shadow'; if(c.k==='ranger') L.scarf='#8a5a3a'; }
-  const k=eqItem('mask'); if(k){ L.mask=k.k; if(k.k==='horn') L.eyes='#ff6a4a'; if(k.k==='visor') L.eyes='#7fe8ff'; }
+  const vis=META.gearVis!==false; const c=vis&&eqItem('cloak'); if(c){ const m={ranger:['#4a7d45','#2f5a2e'],shadow:['#2b2440','#1a1528'],rune:['#2c4f96','#1d3468'],bramble:['#7a5230','#553820']}[c.k]; L.cloak=m[0]; L.dark=m[1]; L.ck=c.k; if(c.k==='shadow'&&!eqItem('mask')) L.eyes='#c9a0ff'; L.fur=c.k==='ranger'; L.runes=c.k==='rune'; L.thorns=c.k==='bramble'; L.wisps=c.k==='shadow'; if(c.k==='ranger') L.scarf='#8a5a3a'; }
+  const k=vis&&eqItem('mask'); if(k){ L.mask=k.k; if(k.k==='horn') L.eyes='#ff6a4a'; if(k.k==='visor') L.eyes='#7fe8ff'; }
   const b=eqItem('bow'); if(b) L.bow={r:b.k==='long'?16:13,col:ITEMS[b.k].col,k:b.k};
-  const ch=eqItem('charm'); if(ch) L.charm=ITEMS[ch.k].col;
+  const ch=vis&&eqItem('charm'); if(ch) L.charm=ITEMS[ch.k].col;
   return L;
 }
 function glowEye(x,y,col,rx,ry){ cx.globalAlpha*=.3; ell(x,y,rx*1.55,ry*1.7,col,0); cx.globalAlpha/=.3; ell(x,y,rx,ry,col,0); }
