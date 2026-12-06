@@ -167,6 +167,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .sphint{margin:0;font:500 14px Fredoka,sans-serif;opacity:.7}
 #sNotes{z-index:45}.notes ul{margin:0;padding:0 4px 0 22px;text-align:left;display:flex;flex-direction:column;gap:7px;font-size:16px;font-weight:600;line-height:1.3}.notes li::marker{color:#5fbf4f}
 #pickOwn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:min(92vw,400px);margin-top:4px}#pickOwn[hidden]{display:none}#pickOwn p{flex-basis:100%;margin:0 0 2px;font-size:13px;font-weight:600;opacity:.75;text-align:center}#pickOwn span{position:relative;cursor:pointer}#pickOwn canvas{width:36px;height:36px;border-radius:9px;border:2.5px solid var(--ink);display:block}#pickOwn span.pk canvas{border-color:#b06cff}#pickOwn em{position:absolute;right:-5px;bottom:-5px;font:700 11px Fredoka,sans-serif;font-style:normal;background:var(--ink);color:#fff;border-radius:6px;padding:0 4px;line-height:15px}
+#sInst{z-index:45}.mset>#bInstSet{width:100%;font-size:15px;min-height:42px}.inst #instIc{width:72px;height:72px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}.inst p{margin:0;font-size:15px;font-weight:600;line-height:1.4}.inst p b{color:#2f74d0}.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}.chk input{width:20px;height:20px;accent-color:#5fbf4f}
 #sIntro{background:radial-gradient(ellipse at 50% 35%,#1d3348,#0b1018 75%);z-index:40}.intro{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(94vw,440px)}
 #inC{width:100%;border-radius:22px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink),0 0 40px rgba(255,220,120,.12);transition:opacity .35s}
 #inT{margin:0;min-height:5.2em;font-size:19px;font-weight:600;line-height:1.4;text-align:center;color:#fff6e0;paint-order:stroke;-webkit-text-stroke:4px rgba(0,0,0,.45);transition:opacity .35s}
@@ -238,7 +239,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.2.1</div>
+<div id="ver">v1.2.2</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -380,11 +381,11 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 </section>
 <section class="modal" id="sSet" hidden>
   <div class="mbox mset"><h3>Einstellungen</h3>
-    <div class="sgrp"><h4>Spiel</h4><div class="sgrid"><button class="btn alt" id="bSnd1">Ton: an</button><button class="btn alt" id="bJoy1">Joystick: unten</button><button class="btn alt" id="bPerfS">Leistung: Auto</button><button class="btn alt" id="bFpsS">FPS: aus</button></div>
+    <div class="sgrp"><h4>Spiel</h4><div class="sgrid"><button class="btn alt" id="bSnd1">Ton: an</button><button class="btn alt" id="bJoy1">Joystick: unten</button><button class="btn alt" id="bPerfS">Leistung: Auto</button><button class="btn alt" id="bFpsS">FPS: aus</button><button class="btn alt wide" id="bInstSet">Als App installieren</button></div>
     <p class="note2">Ziehen zum Laufen, loslassen = automatisch schießen. PC: WASD/Pfeiltasten, P = Pause.</p></div>
     <div class="sgrp"><h4>Spielstand</h4><div class="sgrid"><button class="btn alt" id="bSaveOut">Sichern</button><button class="btn alt" id="bSaveIn">Laden</button><button class="btn alt" id="bCode">Code eingeben</button><button class="btn alt" id="bIntro">Intro ansehen</button></div><p class="note2">Der Spielstand liegt nur in diesem Browser. Mit „Sichern“ bekommst du einen Code, mit dem du ihn auf ein anderes Gerät mitnimmst.</p></div>
     <div class="sgrp"><h4>Rückmeldung</h4><button class="btn alt wide" id="bFb">Feedback kopieren</button><p class="note2" id="fbInfo"></p></div>
-    <p class="note2 tipi">Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ – dann läuft Sprössling wie eine App im Vollbild.</p><p class="note2" id="verSet"></p>
+    <p class="note2" id="verSet"></p>
     <button class="btn" id="bSetClose">Fertig</button>
   </div>
 </section>
@@ -394,12 +395,13 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <section class="modal" id="sIntro" hidden><div class="intro"><canvas id="inC" width="640" height="420"></canvas><p id="inT"></p><div class="indots" id="inD"></div><div class="row"><button class="btn alt" id="bInSkip">Überspringen</button><button class="btn" id="bInNext">Weiter</button></div></div></section>
 <section class="modal" id="sNotes" hidden><div class="mbox notes"><h3 id="nsT">Neu</h3><ul id="nsL"></ul><button class="btn" id="bNotes">Los geht’s</button></div></section>
 <div id="ghint" hidden><b>Ziehen</b> = laufen &amp; ausweichen<br><b>Loslassen</b> = automatisch schießen</div>
+<section class="modal" id="sInst" hidden><div class="mbox inst"><canvas id="instIc" width="128" height="128"></canvas><h3>Als App installieren</h3><p id="instTx"></p><button class="btn" id="bInstGo" hidden>Jetzt installieren</button><label class="chk"><input type="checkbox" id="instNo"> Nicht mehr anzeigen</label><button class="btn alt" id="bInstOk">Verstanden</button></div></section>
 <div id="toast" hidden></div>
 
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.2.1';
+const $=id=>document.getElementById(id), VER='v1.2.2';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1901,6 +1903,15 @@ function islandCanvas(w,h,ci,noHero){
 }
 // ---- animierte Effekte über der Insel
 let islFx=null;
+let instEv=null; window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instEv=e; });
+const isApp=()=>{ try{ return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true; }catch(_){ return false; } };
+function installTip(force){ if(!force&&(isApp()||META.instNo)) return; const n=(META.st||{}).runs||0; if(!force&&!(n===1||(n>1&&n%4===0))) return;
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), ff=/Firefox|FxiOS/.test(ua), sam=/SamsungBrowser/.test(ua);
+  $('instTx').innerHTML='Sprössling läuft dann im <b>Vollbild</b> ohne Browser-Leisten und startet direkt vom Startbildschirm.'+(ios?' Achtung: Auf dem iPhone hat die App einen eigenen Spielstand – nimm ihn vorher mit „Sichern“ und „Laden“ in den Einstellungen mit.':' Dein Spielstand bleibt erhalten.')+'<br><br>'+(instEv?'Tippe einfach auf „Jetzt installieren“.':ios?'In Safari: <b>Teilen-Symbol</b> → <b>„Zum Home-Bildschirm“</b>.':ff?'Im Firefox-Menü <b>⋮</b> → <b>„Installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.':sam?'Im Menü <b>≡</b> → <b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>.':'Im Browser-Menü <b>⋮</b> → <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>.');
+  $('bInstGo').hidden=!instEv; $('instNo').checked=false; { const c=$('instIc').getContext('2d'); c.clearRect(0,0,128,128); c.drawImage(appIcon(128),0,0,128,128); } $('sInst').hidden=false; sfx('open',{vol:.4}); }
+$('bInstGo').onclick=async()=>{ if(!instEv) return; sfx('click'); instEv.prompt(); try{ const r=await instEv.userChoice; if(r&&r.outcome==='accepted'){ META.instNo=1; saveMeta(); } }catch(_){} instEv=null; $('sInst').hidden=true; };
+$('bInstSet').onclick=()=>{ $('sSet').hidden=true; installTip(true); };
+$('bInstOk').onclick=()=>{ sfx('click'); if($('instNo').checked){ META.instNo=1; saveMeta(); } $('sInst').hidden=true; };
 function islReveal(name){ const h=$('island'); h.classList.remove('reveal'); void h.offsetWidth; h.classList.add('reveal'); setTimeout(()=>h.classList.remove('reveal'),1900); const r=document.createElement('div'); r.className='irays'; h.prepend(r); setTimeout(()=>r.remove(),3200);
   setTimeout(()=>{ sfx('bell',{vol:.6,rate:.8}); },250); setTimeout(()=>{ sfx('levelup',{vol:.6}); toast('Neue Insel entdeckt: '+name); },1100); vibe([20,40,30]); }
 function islFxStart(ci,locked){ const host=$('island'); let f=$('islFx'); if(!f){ f=document.createElement('canvas'); f.id='islFx'; } host.append(f);
@@ -2567,7 +2578,7 @@ function endRun(win){
   if(win&&!G.mode) selCh=-1;
   META.tw=META.tw||{}; if(G.mode){} else if(win) META.tw[CH_I]=0; else if(!bb.wins&&!G.hard) META.tw[CH_I]=(META.tw[CH_I]||0)+1;
   if(win){ bb.wins=(bb.wins||0)+1; if(!bb.time||G.run<bb.time){ bb.time=G.run; rec=true; } }
-  if(G.kills>(best.kills||0)) best.kills=G.kills; META.st=META.st||{}; META.st.kills=(META.st.kills||0)+G.kills;
+  if(G.kills>(best.kills||0)) best.kills=G.kills; META.st=META.st||{}; META.st.runs=(META.st.runs||0)+1; META.st.kills=(META.st.kills||0)+G.kills;
   if(G.gems>(best.gems||0)) best.gems=G.gems;
   store.set('best',best); saveMeta();
   $('endT').textContent=win?'Gewonnen!':'Besiegt';
@@ -2601,7 +2612,7 @@ const BOOT_T=performance.now();
 $('bPlay').onclick=()=>{ if(performance.now()-BOOT_T<700||$('sSplash')) return; audioInit(); sfx('click'); const r=store.get('run',null); if(r&&$('bPlay').dataset.ok!=='1'){ $('bPlay').dataset.ok='1'; $('bPlay').textContent='Run verwerfen?'; return; } $('bPlay').dataset.ok=''; store.set('run',null); newRun(selCh); };
 $('bCont').onclick=()=>{ audioInit(); sfx('click'); resumeRun(); };
 $('bAgain').onclick=()=>{ sfx('click'); if(G.mode) newRun(0,G.mode); else newRun(CH_I); };
-$('bMenu').onclick=()=>{ sfx('click'); toMenu(); };
+$('bMenu').onclick=()=>{ sfx('click'); toMenu(); installTip(); };
 $('bEndChest').onclick=()=>openChests(META.chests,()=>{ $('bEndChest').hidden=true; });
 $('bResume').onclick=resume;
 $('bReroll').onclick=()=>{ if(state!=='pick'||!(G.rerolls>0)) return; G.rerolls--; sfx('pick',{vol:.5,rate:.8}); openPick(pickFirst); };
