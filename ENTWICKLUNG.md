@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 6. Dezember 2026 · Version **v1.3.1** (Beta 1.3)
+Stand: 6. Dezember 2026 · Version **v1.3.3** (Beta 1.3) · v1.3.2 = Sternenfall (eigener PR, noch nicht live)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -69,7 +69,8 @@ Speicher · Audio · Musik · Räume · Fähigkeiten · Spielzustand · Eingabe 
 - Speicher: `localStorage` mit Präfix `spr_` (`spr_meta`, `spr_best`, `spr_run`, …).
 - Debug-Hook: `window.__spr` (u. a. `G, META, P, S, state, mkEnemy, kill, newRun, loadRoom, openPick, choose, itemCanvas, chestCanvas, CHAPTERS, mus`).
 - URL-Parameter `?ns` überspringt Splash und Intro (für Tests).
-- Test-Codes in den Einstellungen: `DEV1`–`DEV6` = Profil mit Kapitel 1…n−1 geschafft und passender Ausrüstung (echter Spielstand wird gesichert). `NORMAL` stellt den echten Stand wieder her.
+- Test-Codes in den Einstellungen: `DEV1`–`DEV6` = Profil mit Kapitel 1…n−1 geschafft, passender Ausrüstung und **festen** Kristallen (4000 + 1500 je geschafftem Kapitel, nie addiert). Beim ersten DEV-Code wird der echte Stand (`spr_meta`, `spr_best`, `spr_run`) nach `spr_bak_*` gesichert; weitere DEV-Codes überschreiben die Sicherung nicht. `NORMAL` stellt exakt diesen Stand wieder her (inkl. unterbrochenem Run) und tut ohne aktives Test-Profil nichts.
+- Sichern/Laden (`#sSave`, `realSave`, `saveParse`): Code `SPR1:` + Base64-JSON aller `spr_`-Schlüssel. Sichern exportiert **immer den echten Stand** (im Test-Profil die `spr_bak_*`-Daten), nie `spr_bak_*` selbst. Laden über eigenes Textfeld (kein `prompt`), zeigt vorab eine Zusammenfassung, toleriert Leerzeichen/Zeilenumbrüche und lädt bei alten Codes aus einem Test-Profil automatisch den echten Stand. `saveLock` verhindert Schreiben zwischen Übernehmen und Neuladen.
 
 ### Systeme (Kurzüberblick)
 - **Kapitel 1–5:** Räume (K1: 10, K2–K5: 20) mit Zwischenboss und Boss, Rastplätze, Glücksrad (Kristallkäfer), Pakte. **Kapitel 6 (Nebelmoor):** Expeditions-Format (`exp:true`, offene Karte mit Kamera).
@@ -107,7 +108,7 @@ bash dev/srv.sh          # Server auf Port 8765 (stirbt zwischen Antworten → v
 
 ### Testen (`dev/tests/`, Playwright, Screenshots landen im aktuellen Ordner)
 Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
-`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
+`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
 Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
 
 ### Version erhöhen (alle drei Stellen!)
@@ -132,6 +133,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Splash, Mini-Intro (3 Bilder), Steuerungshinweis im ersten Raum, Installations-Tipp nach Runs, Patch-Notes-Fenster.
 - Pausenmenü mit Run-Unterbrechung (Hauptmenü speichert den Run).
 - Siegesbildschirm feiert pompös (Insel, Konfetti, Fanfare), Werte nur ausklappbar.
+- Spielstand-Übertragung (v1.3.3): eigenes Fenster für Sichern/Laden mit Vorschau, Test-Codes ändern den echten Stand nie.
 
 ---
 
@@ -153,6 +155,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Freund 1: v1.2.0 K2 Sieg 8:01, 62 % Leben (multi side crit hp rush2 vamp giant dodge syn_blood), Pakt abgelehnt. Mochte das Glücksrad. Fragte „Wann Switch-Port?“.
 - Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
 - Freund 2: v1.2.6 K4 Sieg first try 12:11, 28 % Leben (front diag2 rico wall2 fire2 orbs speed2 rush vamp echo), Pakte abgelehnt, Build „übermächtig“. Spielt am PC → PC-Modus gebaut.
+- Lukas (6.12.): Übertragung Edge → Chrome per Sichern/Laden meldete Erfolg, Chrome zeigte danach aber weiter 4 Kapitel und mehr Kristalle. Nachgestellt: Passiert genau dann, wenn beim Sichern ein Test-Profil (DEV-Code) aktiv war – der Code enthielt dann das Test-Profil statt des echten Stands. Behoben in v1.3.3. Wunsch: Codes setzen Kristalle fest, NORMAL = vorheriger eigener Stand (umgesetzt).
 - Freunde mögen Knorzbart als Boss sehr. Ein Freund wünschte sich eine Übersicht der eigenen Skills bei der Wahl (gebaut).
 - Lukas: Holztruhe sehr gut; Goldtruhe nach Überarbeitung „besser“; Achievements in dieser Form super; Musik dezent angenehm (in K2), bei leisem Handy kaum hörbar, aber nicht wichtig; Hüterprobe-Belohnung für 1 Boss war gut.
 - Frühere Optik-Rückmeldungen (alle umgesetzt): Ringe, Amulette und Waffen gut; Mäntel, Masken, Klingen und Sichel wurden überarbeitet (Klingen/Sichel größer); Holz- und Goldtruhe waren zu ähnlich; Sturmzinnen und Nebelmoor wirkten karg; seltene Funde durften nicht zu bombastisch sein; Siegesbildschirm soll feiern statt Werte zeigen.
@@ -170,6 +173,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Eigene Einschätzung von K4.
 
 ### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
+- Spielstand-Übertragung Edge → Chrome mit v1.3.3 geklappt? Zeigte Edge beim Sichern „DEV K…“ neben der Version?
 - Truhen: die feine Linie kurz vor dem Öffnen war vermutlich der Lichtspalt (jetzt an der Fuge, weich) – bestätigen lassen.
 - Siegesfanfare (neu und lauter) – gehört?
 - Bossmusik „knallt“ genug?
@@ -190,4 +194,4 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **1.0** Beta-Start: Splash, Intro, Erststart-Hinweis, UI-Polish. 1.0.1: K2 R8 entschärft.
 - **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
-- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen.
+- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher (eigener PR). 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her.
