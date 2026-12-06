@@ -215,7 +215,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v0.26.2</div>
+<div id="ver">v0.26.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -362,7 +362,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v0.26.2';
+const $=id=>document.getElementById(id), VER='v0.26.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -2042,8 +2042,8 @@ function devProfile(ch){ const w=ch-1, b={room:10,wins:w>=1?1:0,time:220,gems:0,
   return {M,b}; }
 $('bCode').onclick=()=>{ const c=(prompt('Code eingeben:')||'').trim().toUpperCase(); if(!c) return; const m=c.match(/^DEV([1-9])$/);
   if(m){ const ch=Math.min(CHAPTERS.length,+m[1]); if(!localStorage.getItem('spr_bak_meta')&&!META.dev){ localStorage.setItem('spr_bak_meta',localStorage.getItem('spr_meta')||''); localStorage.setItem('spr_bak_best',localStorage.getItem('spr_best')||''); }
-    const {M,b}=devProfile(ch); localStorage.setItem('spr_meta',JSON.stringify(M)); localStorage.setItem('spr_best',JSON.stringify(b)); localStorage.removeItem('spr_run'); location.reload(); return; }
-  if(c==='NORMAL'){ const bm=localStorage.getItem('spr_bak_meta'); if(!bm){ toast('Kein gesicherter Spielstand vorhanden.'); return; } localStorage.setItem('spr_meta',bm); localStorage.setItem('spr_best',localStorage.getItem('spr_bak_best')||'{}'); localStorage.removeItem('spr_bak_meta'); localStorage.removeItem('spr_bak_best'); localStorage.removeItem('spr_run'); location.reload(); return; }
+    const {M,b}=devProfile(ch); localStorage.setItem('spr_meta',JSON.stringify(M)); localStorage.setItem('spr_best',JSON.stringify(b)); localStorage.removeItem('spr_run'); $('sSet')&&($('sSet').hidden=true); toast('Code übernommen – lädt neu …'); setTimeout(()=>location.reload(),500); return; }
+  if(c==='NORMAL'){ const bm=localStorage.getItem('spr_bak_meta'); if(!bm){ toast('Kein gesicherter Spielstand vorhanden.'); return; } localStorage.setItem('spr_meta',bm); localStorage.setItem('spr_best',localStorage.getItem('spr_bak_best')||'{}'); localStorage.removeItem('spr_bak_meta'); localStorage.removeItem('spr_bak_best'); localStorage.removeItem('spr_run'); $('sSet')&&($('sSet').hidden=true); toast('Code übernommen – lädt neu …'); setTimeout(()=>location.reload(),500); return; }
   toast('Unbekannter Code.'); };
 if(META.dev) $('ver').textContent=VER+' · DEV K'+META.dev;
 $('bSetClose').onclick=()=>{ sfx('close',{vol:.4}); $('sSet').hidden=true; };
@@ -2229,7 +2229,8 @@ function endRun(win){
   $('rec').hidden=!rec; show('sEnd'); showHud(false); if(win) sfx('coins',{vol:.7});
 }
 function menuBest(){}
-$('bPlay').onclick=()=>{ audioInit(); sfx('click'); const r=store.get('run',null); if(r&&$('bPlay').dataset.ok!=='1'){ $('bPlay').dataset.ok='1'; $('bPlay').textContent='Run verwerfen?'; return; } $('bPlay').dataset.ok=''; store.set('run',null); newRun(selCh); };
+const BOOT_T=performance.now();
+$('bPlay').onclick=()=>{ if(performance.now()-BOOT_T<1200) return; audioInit(); sfx('click'); const r=store.get('run',null); if(r&&$('bPlay').dataset.ok!=='1'){ $('bPlay').dataset.ok='1'; $('bPlay').textContent='Run verwerfen?'; return; } $('bPlay').dataset.ok=''; store.set('run',null); newRun(selCh); };
 $('bCont').onclick=()=>{ audioInit(); sfx('click'); resumeRun(); };
 $('bAgain').onclick=()=>{ sfx('click'); newRun(CH_I); };
 $('bMenu').onclick=()=>{ sfx('click'); toMenu(); };
