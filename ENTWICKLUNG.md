@@ -32,6 +32,9 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - Kleine Versionsnummer immer sichtbar.
 - **Polish vor neuem Content.** Erst mal keine weiteren Extra-Features („sonst wird es zu überladen“), außer Lukas wünscht sie.
 - Musik ist nett, aber nicht wichtig. Wichtiger ist der Kampf-Sound.
+- Themen für neue Kapitel: nichts Kindliches. Früher vorgeschlagen und **abgelehnt**: Roboter, Tiefsee, Astronaut, Naschland.
+- Langfristiger Wunsch: Ausrüstung soll teilweise auch optisch am Helden sichtbar sein (nicht jedes Teil).
+- Vorbild-Gefühl aus Archero: flüssige Steuerung, Feedback bei jedem Schuss, Dopamin beim perfekten Build, Gegner-Abwechslung je Kapitel, indirekter Wettstreit mit Freunden.
 
 ---
 
@@ -43,6 +46,8 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - Antworten auf Deutsch, knapp, direkt, ohne Floskeln. Bei unsicheren Aussagen eine Sicherheits-Einschätzung in % angeben.
 - Bei Änderungen Screenshots zeigen, wenn es um Optik geht.
 - Lukas regelmäßig an offenes Feedback erinnern (siehe Abschnitt 9), bis er es gegeben hat.
+- Claude steuert den Entwicklungsprozess mit: vor größeren Schritten sagen, welches Feedback noch fehlt, und selbst sinnvolle nächste Polish-Schritte vorschlagen (aber nicht ungefragt bauen).
+- Bei mehreren Wünschen in einer Nachricht nacheinander abarbeiten; Lukas schickt oft Zusatzwünsche, während gearbeitet wird.
 - Feedback von Freunden kommt als Text aus „Einstellungen → Feedback kopieren“ (alle Runs seit dem letzten Kopieren).
 
 ---
@@ -149,7 +154,8 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
 - Freund 2: v1.2.6 K4 Sieg first try 12:11, 28 % Leben (front diag2 rico wall2 fire2 orbs speed2 rush vamp echo), Pakte abgelehnt, Build „übermächtig“. Spielt am PC → PC-Modus gebaut.
 - Freunde mögen Knorzbart als Boss sehr. Ein Freund wünschte sich eine Übersicht der eigenen Skills bei der Wahl (gebaut).
-- Lukas: Holztruhe sehr gut; Achievements in dieser Form super; Musik dezent angenehm (in K2), aber nicht wichtig.
+- Lukas: Holztruhe sehr gut; Goldtruhe nach Überarbeitung „besser“; Achievements in dieser Form super; Musik dezent angenehm (in K2), bei leisem Handy kaum hörbar, aber nicht wichtig; Hüterprobe-Belohnung für 1 Boss war gut.
+- Frühere Optik-Rückmeldungen (alle umgesetzt): Ringe, Amulette und Waffen gut; Mäntel, Masken, Klingen und Sichel wurden überarbeitet (Klingen/Sichel größer); Holz- und Goldtruhe waren zu ähnlich; Sturmzinnen und Nebelmoor wirkten karg; seltene Funde durften nicht zu bombastisch sein; Siegesbildschirm soll feiern statt Werte zeigen.
 
 ---
 
@@ -162,6 +168,12 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Goldskarabäus mit Graben fair?
 - Heilherzen zu selten/häufig? Truhenmenge passend?
 - Eigene Einschätzung von K4.
+
+### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
+- Truhen: die feine Linie kurz vor dem Öffnen war vermutlich der Lichtspalt (jetzt an der Fuge, weich) – bestätigen lassen.
+- Siegesfanfare (neu und lauter) – gehört?
+- Bossmusik „knallt“ genug?
+- PC-Darstellung (mittige Spalte) – passt sie dem Freund, der am PC spielt?
 
 ### Ideen / später (nicht ohne Absprache bauen)
 - Kapitel 7 als normales Raum-Kapitel (25 Räume); nächstes Sonderformat frühestens Kapitel 8/9.
