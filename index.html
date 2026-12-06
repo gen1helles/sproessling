@@ -248,6 +248,11 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 #ewRain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}#ewRain i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:ewfall linear forwards}@keyframes ewfall{to{transform:translateY(115vh) rotate(720deg)}}
 #sEnd.win #endRew{animation:ewIn .6s 1s both;box-shadow:0 6px 0 var(--ink),0 0 26px rgba(255,210,90,.45)}
 #endRew{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}#endRew canvas{width:56px;height:56px}
+body.pc #lobby,body.pc .scr,body.pc .modal{zoom:var(--uiz,1)}body.pc #hud,body.pc #boss{zoom:var(--uiz,1)}
+body.pc #lobby>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto}body.pc #lobby::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:520px;margin-left:-260px;background:rgba(0,0,0,.13);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 60px rgba(0,0,0,.25);pointer-events:none}
+body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-increment:k}body.pc #cards>.card::after{content:counter(k);position:absolute;right:8px;top:6px;min-width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;font:700 13px/20px Fredoka,sans-serif;text-align:center;opacity:.8}
+.pconly{display:none}body.pc .pconly{display:block}body.pc .pcno{display:none}
+@media (hover:hover) and (pointer:fine){button:not(:disabled),.card,.tile,.slot,.pg,.kd,.tcard,.chbtn{cursor:pointer}.btn:not(:disabled):hover,.ibtn:hover,.card:hover,.tile:hover,.slot:hover,.pg:hover,.tcard:hover,.chbtn:hover,.offer:hover{filter:brightness(1.07) saturate(1.05)}.card:hover{box-shadow:0 6px 0 var(--ink),0 0 0 3px #ffd23f}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -260,7 +265,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.2.5</div>
+<div id="ver">v1.2.6</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -407,8 +412,8 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 </section>
 <section class="modal" id="sSet" hidden>
   <div class="mbox mset"><h3>Einstellungen</h3>
-    <div class="sgrp"><h4>Spiel</h4><div class="sgrid"><button class="btn alt" id="bSnd1">Ton: an</button><button class="btn alt" id="bMus1">Musik: an</button><button class="btn alt" id="bJoy1">Joystick: unten</button><button class="btn alt" id="bPerfS">Leistung: Auto</button><button class="btn alt wide" id="bFpsS">FPS: aus</button><button class="btn alt wide" id="bInstSet">Als App installieren</button></div>
-    <p class="note2">Ziehen zum Laufen, loslassen = automatisch schießen. PC: WASD/Pfeiltasten, P = Pause.</p></div>
+    <div class="sgrp"><h4>Spiel</h4><div class="sgrid"><button class="btn alt" id="bSnd1">Ton: an</button><button class="btn alt" id="bMus1">Musik: an</button><button class="btn alt" id="bJoy1">Joystick: unten</button><button class="btn alt" id="bPerfS">Leistung: Auto</button><button class="btn alt wide" id="bFpsS">FPS: aus</button><button class="btn alt wide" id="bInstSet">Als App installieren</button><button class="btn alt wide pconly" id="bFull">Vollbild</button><p class="note2 pconly wide" id="keysNote">Tastatur: WASD/Pfeile laufen, stehen bleiben = schießen · Esc/P Pause · 1–3 Fähigkeit wählen · Enter/Leertaste weiter · F Vollbild</p></div>
+    <p class="note2 pcno">Ziehen zum Laufen, loslassen = automatisch schießen.</p></div>
     <div class="sgrp"><h4>Spielstand</h4><div class="sgrid"><button class="btn alt" id="bSaveOut">Sichern</button><button class="btn alt" id="bSaveIn">Laden</button><button class="btn alt" id="bCode">Code eingeben</button><button class="btn alt" id="bIntro">Intro ansehen</button></div><p class="note2">Der Spielstand liegt nur in diesem Browser. Mit „Sichern“ bekommst du einen Code, mit dem du ihn auf ein anderes Gerät mitnimmst.</p></div>
     <div class="sgrp"><h4>Rückmeldung</h4><button class="btn alt wide" id="bFb">Feedback kopieren</button><p class="note2" id="fbInfo"></p></div>
     <p class="note2" id="verSet"></p>
@@ -420,7 +425,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 </section>
 <section class="modal" id="sIntro" hidden><div class="intro"><canvas id="inC" width="640" height="420"></canvas><p id="inT"></p><div class="indots" id="inD"></div><div class="row"><button class="btn alt" id="bInSkip">Überspringen</button><button class="btn" id="bInNext">Weiter</button></div></div></section>
 <section class="modal" id="sNotes" hidden><div class="mbox notes"><h3 id="nsT">Neu</h3><ul id="nsL"></ul><button class="btn" id="bNotes">Los geht’s</button></div></section>
-<div id="ghint" hidden><b>Ziehen</b> = laufen &amp; ausweichen<br><b>Loslassen</b> = automatisch schießen</div>
+<div id="ghint" hidden><span class="pcno"><b>Ziehen</b> = laufen &amp; ausweichen<br><b>Loslassen</b> = automatisch schießen</span><span class="pconly"><b>WASD / Pfeiltasten</b> = laufen &amp; ausweichen<br><b>Stehen bleiben</b> = automatisch schießen · <b>Esc</b> = Pause</span></div>
 <section class="modal" id="sInst" hidden><div class="mbox inst"><canvas id="instIc" width="128" height="128"></canvas><h3>Als App installieren</h3><p id="instTx"></p><button class="btn" id="bInstGo" hidden>Jetzt installieren</button><label class="chk"><input type="checkbox" id="instNo"> Nicht mehr anzeigen</label><button class="btn alt" id="bInstOk">Verstanden</button></div></section>
 <section class="modal" id="sFuseHint" hidden><div class="mbox"><div id="fhIc" class="fhrow"></div><h3>Verschmelzen!</h3><p class="note2" style="opacity:1;font-weight:600">Du hast <b>3 gleiche Gegenstände</b> derselben Seltenheit. Tippe auf einen <b>leuchtenden</b> Gegenstand und dann auf <b>„Verschmelzen“</b> – aus drei wird einer der nächsthöheren Seltenheit, mit stärkeren Werten.</p><button class="btn" id="bFhOk">Alles klar</button></div></section>
 <div id="toast" hidden></div>
@@ -428,7 +433,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.2.5';
+const $=id=>document.getElementById(id), VER='v1.2.6';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -482,7 +487,8 @@ const MTH=[
  {bpm:80, root:60, lead:'sine', bass:'sine', cut:2400, dens:.38, del:.4, ch:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]], sc:[0,2,4,7,9], drum:'none', bell:true}];
 let musOn=store.get('music',1), mus=null, musDel=null, musTh=-1, musInt=0, musNext=0, musStep=0, musPat=null, musTimer=null;
 const mf=m=>440*Math.pow(2,(m-69)/12);
-function musBuild(ti){ const th=MTH[ti], R=mulberry(1000+ti*77), pat=[]; let cur=th.root+12+th.sc[2];
+const BCH=[[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2]], BSC=[0,2,3,5,7,8,10]; let musPatB=null;
+function musBuild(ti,boss){ const th0=MTH[ti], th=boss?Object.assign({},th0,{ch:th0.bch||BCH,sc:BSC,dens:.78}):th0, R=mulberry(1000+ti*77+(boss?500:0)), pat=[]; let cur=th.root+12+th.sc[2];
   for(let bar=0;bar<8;bar++){ const chd=th.ch[bar%4]; for(let st=0;st<8;st++){ const strong=st%4===0;
       if(R()<(strong?th.dens+.25:th.dens*.8)){ let n;
         if(strong){ const c=chd[(R()*3)|0]; n=th.root+12+c; while(n<th.root+9) n+=12; while(n>th.root+26) n-=12; }
@@ -496,8 +502,8 @@ function musVol(){ return musOn===0?0:musOn===2?.28:.6; }
 let musKey='', musSw=0;
 function musGain(v,d){ const t=ac.currentTime; mus.gain.cancelScheduledValues(t); mus.gain.setValueAtTime(mus.gain.value,t); mus.gain.linearRampToValueAtTime(v,t+d); }
 function musSet(ti,I,duck){ if(!ac) return; const k=ti+'|'+I+'|'+(duck?1:0)+'|'+musOn; if(k===musKey) return; musKey=k; musInit(); musInt=I;
-  const vol=ti<0?0:musVol()*(duck?.35:1);
-  if(ti!==musTh){ clearTimeout(musSw); musGain(0,musTh<0?.05:.6); musSw=setTimeout(()=>{ musTh=ti; musPat=ti>=0?musBuild(ti):null; musStep=0; musNext=ac.currentTime+.08; if(ti>=0) musGain(musVol()*(duck?.35:1),1.4); },musTh<0?60:620); }
+  const mI=I>=2?1.6:I===1?1.3:1, vol=ti<0?0:musVol()*mI*(duck?.35:1);
+  if(ti!==musTh){ clearTimeout(musSw); musGain(0,musTh<0?.05:.6); musSw=setTimeout(()=>{ musTh=ti; musPat=ti>=0?musBuild(ti):null; musPatB=ti>=0?musBuild(ti,true):null; musStep=0; musNext=ac.currentTime+.08; if(ti>=0) musGain(vol,1.4); },musTh<0?60:620); }
   else musGain(vol,.4); }
 function musWatch(){ if(!ac) return; let ti=6, I=0, duck=false;
   if(state==='end') ti=-1;
@@ -508,9 +514,10 @@ function mNote(t,f,d,type,v,cut,att,toDel){ const o=ac.createOscillator(), g=ac.
 function mNoise(t,d,v,fc,type){ const s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain(); s.buffer=noiseBuf; f.type=type; f.frequency.value=fc; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0006,t+d); s.connect(f); f.connect(g); g.connect(mus); s.start(t,Math.random()*.3); s.stop(t+d+.03); }
 function mKick(t,v){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(42,t+.16); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0006,t+.22); o.connect(g); g.connect(mus); o.start(t); o.stop(t+.25); }
 function musTick(){ if(!ac||!mus||musTh<0||!musPat||musOn===0||muted) { if(ac&&musTh>=0) musNext=Math.max(musNext,ac.currentTime); return; }
-  const th=MTH[musTh], sd=60/th.bpm/2;
+  const th=MTH[musTh], sd=60/(musInt>=2?Math.max(128,th.bpm*1.2):th.bpm)/2;
   if(musNext<ac.currentTime-.2) musNext=ac.currentTime+.05;
   while(musNext<ac.currentTime+.35){ const t=musNext, bar=Math.floor(musStep/8)%8, st=musStep%8, chd=th.ch[bar%4], I=musInt;
+    if(I>=2){ musBoss(t,th,bar,st,sd); musNext+=sd; musStep++; continue; }
     // Pad
     if(st===0) for(const c of chd) mNote(t,mf(th.root+c),sd*8.2,th.bell?'sine':'triangle',.022,900,sd*2,false);
     // Bass
@@ -526,6 +533,21 @@ function musTick(){ if(!ac||!mus||musTh<0||!musPat||musOn===0||muted) { if(ac&&m
       if(D==='heavy'){ if(st%4===0) mKick(t,.2); if(st===4) mNoise(t,.12,.06,1800,'bandpass'); if(st%2===1) mNoise(t,.04,.03,7000,'highpass'); }
       if(I>=2&&st%2===0&&D!=='heavy') mKick(t,.14); }
     musNext+=sd; musStep++; } }
+function mSnare(t,v){ mNoise(t,.16,v,1900,'bandpass'); mNoise(t,.08,v*.6,5000,'highpass'); const o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(210,t); o.frequency.exponentialRampToValueAtTime(120,t+.08); g.gain.setValueAtTime(v*1.4,t); g.gain.exponentialRampToValueAtTime(.0006,t+.12); o.connect(g); g.connect(mus); o.start(t); o.stop(t+.14); }
+function mTom(t,f,v){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.55,t+.2); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0006,t+.25); o.connect(g); g.connect(mus); o.start(t); o.stop(t+.27); }
+function musBoss(t,th,bar,st,sd){ const chd=(th.bch||BCH)[bar%4], r=th.root, fill=bar%4===3&&st>=6;
+  // Akkord-Stöße (synkopiert) + Fläche
+  if(st===0||st===3||(st===6&&!fill)) for(const c of chd) mNote(t,mf(r+c),.2,'sawtooth',.03,2400,.004,false);
+  if(st===0) for(const c of chd) mNote(t,mf(r+c+12),sd*7.5,'sawtooth',.012,1100,sd,false);
+  // Treibender Bass in Achteln
+  mNote(t,mf(r-12+chd[0]+(st%2?12:0)),sd*.85,'sawtooth',.1,520,.004,false);
+  // Melodie
+  for(const p of musPatB) if(p.bar===bar&&p.st===st) mNote(t,mf(p.n),sd*1.5*p.len,'square',.045,3200,.005,true);
+  // Schlagzeug
+  if(fill){ mTom(t,st===6?190:140,.22); mTom(t+sd/2,st===6?165:120,.2); }
+  else { if(st%2===0) mKick(t,.28); if(st===2||st===6) mSnare(t,.11); }
+  mNoise(t,.035,st%2?.04:.025,8500,'highpass');
+  if(st===0&&bar%4===0) mNoise(t,.9,.05,4500,'highpass'); }
 function setMusic(v){ musOn=v; store.set('music',v); const L=['aus','an','leise']; for(const id of ['bMus1','bMus2']) if($(id)) $(id).textContent='Musik: '+L[v]; musKey=''; }
 function vibe(ms){ try{ navigator.vibrate&&navigator.vibrate(ms); }catch(e){} }
 
@@ -914,6 +936,7 @@ function mkEnemy(type,x,y,k){
   if(G.exp&&!d.boss) e.sleep=true;
   if(type==='gbeetle'){ e.hp=e.maxHp=d.hp*Math.sqrt(hm)*1.4; e.life=7.5; e.t=0; e.st='run'; }
   if(type==='whirl') e.t=rand(1,1.8);
+  if(G.mode==='rush'&&e.boss){ e.hp*=.75; e.maxHp=e.hp; }
   return e;
 }
 
@@ -921,9 +944,27 @@ function mkEnemy(type,x,y,k){
 const inp={id:null,ox:0,oy:0,x:0,y:0,active:false}, JR=64, JK=27;
 const keys={};
 addEventListener('pointerdown',()=>audioInit(),true);
+let isPC=false, uiZ=1, kbMode=store.get('kb',false);
+function pcApply(){ isPC=matchMedia('(pointer:fine)').matches&&innerWidth>innerHeight*1.05&&innerWidth>=800; document.body.classList.toggle('pc',isPC); uiZ=isPC?clamp(innerHeight/830,1,1.45):1; document.documentElement.style.setProperty('--uiz',uiZ.toFixed(3)); }
+function setKb(v){ if(kbMode===v) return; kbMode=v; store.set('kb',v); if(isPC) resize(); }
+function topLayer(){ const L=[...document.querySelectorAll('.modal,.scr')].filter(e=>e.id!=='lobby'&&!e.hidden&&getComputedStyle(e).display!=='none'); if(!L.length) return null; L.sort((a,b)=>((+getComputedStyle(a).zIndex||0)-(+getComputedStyle(b).zIndex||0))||(a.compareDocumentPosition(b)&4?-1:1)); return L[L.length-1]; }
+const vis=e=>e&&!e.hidden&&e.offsetParent!==null&&!e.disabled;
+function keyUI(e){ const k=e.key, top=topLayer();
+  if(k==='f'||k==='F'){ if(state==='play'&&!top) return false; if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); return true; }
+  if(!top){ if(state==='menu'&&!$('p_home').hidden){ if(k==='ArrowLeft'&&vis($('chPrev'))){ $('chPrev').click(); return true; } if(k==='ArrowRight'&&vis($('chNext'))){ $('chNext').click(); return true; } if(k==='Enter'){ const b=vis($('bCont'))?$('bCont'):$('bPlay'); if(vis(b)){ b.click(); return true; } } } return false; }
+  if(top.id==='sPick'&&/^[1-4]$/.test(k)){ const c=$('cards').children[+k-1]; if(c){ c.click(); return true; } return false; }
+  if(k==='Escape'){ if(top.id==='sPause') return false; const x=[...top.querySelectorAll('button')].find(b=>vis(b)&&(/(Close|X)$/.test(b.id)||/^(Schließen|✕|×)$/.test(b.textContent.trim()))); if(x){ x.click(); return true; } return false; }
+  if(k==='Enter'||k===' '){ if(top.id==='sPick') return false;
+    if(top.id==='sChest'&&!vis($('bChNext'))){ $('chStage').click(); return true; }
+    const b=[...top.querySelectorAll('.btn')].find(b=>vis(b)&&!b.classList.contains('alt')); if(b){ b.click(); return true; } }
+  return false; }
+addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; if(inp.id!==null){ inp.id=null; inp.active=false; } if(state==='play'&&G&&!G.trans) pause(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ for(const k in keys) keys[k]=false; if(state==='play'&&G) pause(); } });
+cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
   audioInit();
   if(state!=='play'||inp.id!==null) return;
+  if(e.pointerType==='mouse') setKb(false);
   inp.id=e.pointerId; inp.x=e.clientX; inp.y=e.clientY; inp.active=true;
   if(joyMode==='fixed'){ inp.ox=joyX; inp.oy=joyY; } else { inp.ox=inp.x; inp.oy=inp.y; }
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -937,9 +978,12 @@ cv.addEventListener('pointermove',e=>{
 const endPtr=e=>{ if(e.pointerId===inp.id){ inp.id=null; inp.active=false; } };
 cv.addEventListener('pointerup',endPtr); cv.addEventListener('pointercancel',endPtr); cv.addEventListener('lostpointercapture',endPtr);
 addEventListener('keydown',e=>{
-  audioInit(); keys[e.key.toLowerCase()]=true;
+  audioInit(); if(e.repeat&&!/^(w|a|s|d|arrow)/i.test(e.key)) return;
+  if(state!=='play'&&keyUI(e)){ e.preventDefault(); return; }
+  keys[e.key.toLowerCase()]=true;
+  if(state==='play'&&/^(w|a|s|d|arrowup|arrowdown|arrowleft|arrowright)$/i.test(e.key)) setKb(true);
   if((e.key==='p'||e.key==='P'||e.key==='Escape')){ if(state==='play') pause(); else if(state==='pause') resume(); }
-  if(e.key.startsWith('Arrow')) e.preventDefault();
+  if(e.key.startsWith('Arrow')||e.key===' ') e.preventDefault();
 });
 addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 function readInput(){
@@ -2777,7 +2821,7 @@ function modeBanner(boss,mid){
 }
 function modeClear(){
   if(G.mode==='week') return;
-  if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.4); G.xtraPick=1; banner('Hüter besiegt!','+'+b+' Kristalle · +40 % Leben · 2 Fähigkeiten'); return; }
+  if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.5); G.xtraPick=2; banner('Hüter besiegt!','+'+b+' Kristalle · +50 % Leben · 3 Fähigkeiten'); return; }
   const n=G.room+1, b=Math.round(10*chap().gem*(1+.05*G.room)); G.gems+=b;
   if(n%10===0){ G.chests.push(n>=20?1:0); banner('Runde '+n+' geschafft!',(n>=20?'Goldtruhe':'Holztruhe')+' erhalten · +'+b+' Kristalle'); sfx('bell',{vol:.6,rate:1.3}); }
   else banner('Runde '+n+' geschafft!','+'+b+' Kristalle');
@@ -2914,6 +2958,7 @@ $('pauseBtn').onclick=e=>{ e.stopPropagation(); audioInit(); pause(); };
 $('bJoy1').onclick=$('bJoy2').onclick=()=>{ sfx('click'); setJoy(joyMode==='anchor'?'fixed':joyMode==='fixed'?'float':'anchor'); };
 $('bSnd1').onclick=$('bSnd2').onclick=()=>{ audioInit(); setMuted(!muted); sfx('click'); };
 { const bw=document.querySelector('#sChest .bwrap'), bn=$('bChNext'); let bwT=0; new MutationObserver(()=>{ clearTimeout(bwT); if(bn.hidden){ bw.classList.remove('scr'); bw.scrollTop=0; } else bwT=setTimeout(()=>bw.classList.toggle('scr',bw.scrollHeight>bw.clientHeight+2),450); }).observe(bn,{attributes:true,attributeFilter:['hidden']}); }
+$('bFull').onclick=()=>{ sfx('click'); if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); };
 $('bMus1').onclick=$('bMus2').onclick=()=>{ audioInit(); setMusic(musOn===1?2:musOn===2?0:1); sfx('click'); };
 setMusic(musOn);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); });
@@ -2923,13 +2968,14 @@ let W=0,H=0,DPR=1,scale=1,ox=0,oy=0,terr=null,terrDirty=true,RS=Math.min(2,windo
 function setPerf(m){ perfMode=m; store.set('perf',m); lite=m==='fast'; RS=m==='fast'?1.15:Math.min(2,window.devicePixelRatio||1); for(const id of ['bPerf','bPerfS']) $(id).textContent='Leistung: '+(m==='fast'?'schnell':'Auto'); resize(); }
 function camTarget(){ if(!G||!G.exp) return {x:0,y:0}; return {x:clamp(P.x-VW/2,0,RW-VW),y:clamp(P.y-VH*.55,0,RH-VH)}; }
 function resize(){
-  DPR=RS; W=innerWidth; H=innerHeight;
+  pcApply(); DPR=RS; W=innerWidth; H=innerHeight;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); cv.style.width=W+'px'; cv.style.height=H+'px';
   const top=($('hud').hidden?60:$('hud').getBoundingClientRect().bottom)+6;
-  const sTop=Math.max(top,54), bot=190;
+  const sTop=Math.max(top,54), bot=isPC&&kbMode?46:190;
   scale=Math.min((W-6)/(VW+B*2),(H-sTop-bot)/(VH+B*2+FACE));
   ox=(W-VW*scale)/2;
   oy=sTop+(B+FACE)*scale+2; const rb=oy+(VH+B)*scale; joyX=W/2; joyY=Math.min(H-JR-18,rb+(H-rb)/2);
+  if(isPC){ const z=uiZ, hw=VW*scale; $('hud').style.left=Math.max(0,(ox-8)/z)+'px'; $('hud').style.right=Math.max(0,(W-ox-hw-8)/z)+'px'; } else { $('hud').style.left=$('hud').style.right=''; }
   glyphC.clear(); glyphK=Math.min(3.2,scale*DPR*1.5); prewarm();
   terrDirty=true;
 }
@@ -3778,7 +3824,7 @@ function render(){
   if(state==='play'&&!G.trans){
     let bx=joyX, by=joyY, kx=joyX, ky=joyY, al=.4;
     if(inp.active){ bx=inp.ox; by=inp.oy; const dx=inp.x-inp.ox, dy=inp.y-inp.oy, d=Math.hypot(dx,dy), k=d>JR?JR/d:1; kx=bx+dx*k; ky=by+dy*k; al=.9; }
-    if(inp.active||joyMode!=='float'){ cx.globalAlpha=al; cx.fillStyle='rgba(255,255,255,.14)'; cx.strokeStyle='rgba(255,255,255,.55)'; cx.lineWidth=3; cx.beginPath(); cx.arc(bx,by,JR,0,TAU); cx.fill(); cx.stroke();
+    if(inp.active||(joyMode!=='float'&&!(isPC&&kbMode))){ cx.globalAlpha=al; cx.fillStyle='rgba(255,255,255,.14)'; cx.strokeStyle='rgba(255,255,255,.55)'; cx.lineWidth=3; cx.beginPath(); cx.arc(bx,by,JR,0,TAU); cx.fill(); cx.stroke();
       cx.fillStyle='rgba(255,255,255,.78)'; cx.strokeStyle=OUT; cx.beginPath(); cx.arc(kx,ky,JK,0,TAU); cx.fill(); cx.stroke(); cx.globalAlpha=1; } }
   if(G.trans){ const q=clamp(G.trans.t/.32,0,1), R=Math.hypot(W,H), r=G.trans.out?lerp(R,0,q*q):lerp(0,R,q*(2-q));
     const px=ox+(P.x-G.cam.x)*scale, py=oy+(P.y-G.cam.y)*scale; cx.fillStyle='#1d2233'; cx.beginPath(); cx.rect(0,0,W,H); cx.arc(px,py,Math.max(0,r),0,TAU,true); cx.fill(); }
@@ -3991,7 +4037,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
