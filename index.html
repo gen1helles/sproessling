@@ -34,6 +34,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);touch-action
 #room{flex:0 0 auto;font-size:17px}
 .rt{flex:1 1 0;display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .gem{width:14px;height:14px;background:#62f0ff;border:3px solid var(--ink);transform:rotate(45deg);border-radius:3px}
+#chs{display:flex;align-items:center;gap:1px;margin-right:2px}#chs[hidden]{display:none}#chsI{width:26px;height:26px;transition:opacity .2s}#chs.e #chsI{opacity:0}#chn{font-size:14px;min-width:0}#chs.pop #chsI{animation:chpop .35s ease-out}
+@keyframes chpop{40%{transform:scale(1.45) rotate(-8deg)}to{transform:none}}
 #pauseBtn{pointer-events:auto;width:44px;height:44px;border-radius:14px;background:#fffaf0;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 #pauseBtn::before{content:"";width:12px;height:14px;border-left:5px solid var(--ink);border-right:5px solid var(--ink)}
 #ver{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom) + 4px);font:600 13px Fredoka,ui-rounded,sans-serif;color:#fff;opacity:.85;paint-order:stroke;-webkit-text-stroke:3px rgba(0,0,0,.55);pointer-events:none;z-index:5}
@@ -270,9 +272,9 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <div id="hud" hidden>
   <div class="hp"><div class="bar"><i id="hpf"></i></div><span class="num" id="hpt">100</span></div>
   <div id="room" class="num">Raum 1/10</div>
-  <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
+  <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.4.0</div>
+<div id="ver">v1.4.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -448,7 +450,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.4.0';
+const $=id=>document.getElementById(id), VER='v1.4.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -933,8 +935,8 @@ let hitstop=0, hsCd=0, hsTot=0, trauma=0, shx=0, shy=0, timeScale=1;
 
 function twBonus(ci){ if(chBest(ci).wins||((META.hard||{})[ci])) return 0; const f=((META.tw||{})[ci])||0; return f>=3?Math.min(.16,.04*(f-2)):0; }
 function newRun(ci,mode){
-  CH_I=ci||0; C=chap().pal; MS=metaStats(); resetSkills(); for(const k of MS.start) S[k]=Math.max(S[k],1); eid=0;
-  G={room:0,time:0,run:0,kills:0,gems:0,phase:'pre',pt:0,en:[],ar:[],bl:[],mk:[],ln:[],st:[],gm:[],fx:[],tx:[],bo:[],sched:[],spawns:[],orbA:0,doorT:0,banner:null,trans:null,hurtFx:0,gemCombo:0,gemLast:0,boss:null,chests:[],rerolls:tl('reroll'),tot:0,pact:false,tw:twBonus(ci||0),mn:{},pb:{},pk:[],char:META.char||'sprout',hard:!!((META.hard||{})[ci||0]&&chBest(ci||0).wins),wpn:eqWpn()};
+  CH_I=ci||0; delete hudC.chT; C=chap().pal; MS=metaStats(); resetSkills(); for(const k of MS.start) S[k]=Math.max(S[k],1); eid=0;
+  G={room:0,time:0,run:0,kills:0,gems:0,phase:'pre',pt:0,en:[],ar:[],bl:[],mk:[],ln:[],st:[],gm:[],fx:[],tx:[],bo:[],sched:[],spawns:[],orbA:0,doorT:0,banner:null,trans:null,hurtFx:0,gemCombo:0,gemLast:0,boss:null,chests:[],cfly:[],rerolls:tl('reroll'),tot:0,pact:false,tw:twBonus(ci||0),mn:{},pb:{},pk:[],char:META.char||'sprout',hard:!!((META.hard||{})[ci||0]&&chBest(ci||0).wins),wpn:eqWpn()};
   if(mode){ G.mode=mode; G.hard=false; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.wid=weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } }
   resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=META.pet&&(META.pets||{})[META.pet]?{id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}:null;
   showHud(true); openPick(true);
@@ -1077,6 +1079,19 @@ function num(x,y,v,o={}){
   if(G.tx.length>(lite?28:45)) G.tx.shift();
   G.tx.push({x:x+rand(-7,7),y:y-12,vy:o.crit?-95:-75,t:0,life:o.crit?.85:.6,s:o.s||String(Math.max(1,Math.round(v))),col:o.col||'#fff',size:o.size||(o.crit?31:20),crit:!!o.crit});
 }
+/* Truhen-Flug: Truhe hüpft aus dem Gegner und fliegt zum HUD */
+const chImg={};
+function gotChest(t,e){ G.chests.push(t); if(!G.cfly) G.cfly=[]; G.cfly.push({t,x:e.x,y:e.y-10,a:0}); sfx('pick',{vol:.4,rate:1.25}); }
+function chestHud(){ const r=$('chsI').getBoundingClientRect(), c=cv.getBoundingClientRect(); return {x:r.left-c.left+r.width/2,y:r.top-c.top+r.height/2}; }
+function chestIcon(t){ hudC.chT=t; const g=$('chsI').getContext('2d'); g.clearRect(0,0,52,52); g.drawImage(chImg[t]||(chImg[t]=chestCanvas(t,64)),0,0,52,52); }
+function chestLand(f){ chestIcon(f.t);
+  const el=$('chs'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); sfx('coins',{vol:.3,rate:1.4}); }
+function drawChestFly(){ const L=G.cfly; if(!L||!L.length) return; let hp=null;
+  for(const f of L){ const im=chImg[f.t]||(chImg[f.t]=chestCanvas(f.t,64)), ex=ox+(f.x-G.cam.x)*scale, ey=oy+(f.y-G.cam.y)*scale, a=f.a; let x,y,sz,rot=0;
+    const PA=.55, PB=.6;
+    if(a<PA){ const q=a/PA, k=1-(1-q)*(1-q); x=ex+k*14; y=ey-k*46+Math.sin(q*Math.PI)*-10; sz=34*(q<.35?lerp(.3,1.18,q/.35):lerp(1.18,1,(q-.35)/.65)); rot=Math.sin(q*12)*.18*(1-q); }
+    else { hp=hp||chestHud(); const q=Math.min(1,(a-PA)/PB), k=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2, sx=ex+14, sy=ey-46; x=lerp(sx,hp.x,k); y=lerp(sy,hp.y,k)-Math.sin(q*Math.PI)*40; sz=lerp(34,26,k); rot=Math.sin(q*Math.PI)*.35; }
+    cx.save(); cx.translate(x,y); cx.globalAlpha=.35; cx.fillStyle='#ffe27a'; cx.beginPath(); cx.arc(0,0,sz*.62,0,TAU); cx.fill(); cx.globalAlpha=1; cx.rotate(rot); cx.drawImage(im,-sz/2,-sz/2,sz,sz); cx.restore(); } }
 function banner(text,sub){ G.banner={text,sub,t:0,life:1.9}; }
 
 /* ---------- Kampf ---------- */
@@ -1208,9 +1223,9 @@ function kill(e){
   const isMid=e.type===chap().mid;
   if(e.type==='elite'||isMid) G.pact=true;
   if(e.type==='golem'&&G.phase!=='victory'){ for(const sg of [-1,1]){ const f=freeNear(e.x+sg*16,e.y); const m=mkEnemy('shard',f.x,f.y,0); m.spawnT=.12; m.kvx=sg*240; m.kvy=rand(-80,80); G.en.push(m); } sfx('shatter',{vol:.45}); }
-  if(e.type==='elite'&&(G.mode?Math.random()<.3:!G.eliteC)){ G.eliteC=true; G.chests.push(0); banner('Holztruhe!',G.mode?'Glück gehabt – gibt es am Ende des Runs':'Beute für den Elite-Sieg – gibt es am Ende des Runs'); }
-  else if(e.champ&&!G.mode&&Math.random()<.12){ G.chests.push(0); banner('Holztruhe!','Glück gehabt – gibt es am Ende des Runs'); }
-  if(isMid){ const r=Math.random(), t=G.mode?(r<.35?1:r<.7?0:-1):(r<.5?1:0); if(t>=0){ G.chests.push(t); banner(CHESTS[t].n+'!','Gibt es am Ende des Runs'); } }
+  if(e.type==='elite'&&(G.mode?Math.random()<.3:!G.eliteC)){ G.eliteC=true; gotChest(0,e); }
+  else if(e.champ&&!G.mode&&Math.random()<.12){ gotChest(0,e); }
+  if(isMid){ const r=Math.random(), t=G.mode?(r<.35?1:r<.7?0:-1):(r<.5?1:0); if(t>=0) gotChest(t,e); }
   if(e.boss){ const fk='bossC'+CH_I; if(CH_I===0&&!META.boss1){ META.boss1=true; G.chests.push(1); } else if(CH_I>0&&!META[fk]){ META[fk]=true; G.chests.push(3); } else G.chests.push(CH_I>0&&Math.random()<.5?1:0); }
   if(S.rush&&!e.boss){ if(P.rushT<=0) ring(P.x,P.y,8,40,'#ff8a3d',.3,4); P.rushT=S.rush>=2?3:2; }
   if(S.split&&!e.boss){ const k=2+2*S.split, a0=rand(0,TAU); for(let i=0;i<k;i++) mkArrow(e.x,e.y,a0+i*TAU/k,arrowDmg()*.55,{split:true}); }
@@ -1796,6 +1811,7 @@ function phaseLogic(rdt){
   if(G.intro){ G.intro.t+=rdt; if(G.intro.t>2.9) G.intro=null; }
   if(G.trans){ G.trans.t+=rdt; if(G.trans.out&&G.trans.t>=.32){ if(anteNext()) loadRoom(G.room,false,true); else loadRoom(G.room+1); G.trans={t:0,out:false}; } else if(!G.trans.out&&G.trans.t>=.32) G.trans=null; }
   if(G.banner){ G.banner.t+=rdt; if(G.banner.t>G.banner.life) G.banner=null; }
+  if(G.cfly&&G.cfly.length){ for(let i=G.cfly.length-1;i>=0;i--){ const f=G.cfly[i]; f.a+=rdt; if(f.a>=1.15){ G.cfly.splice(i,1); chestLand(f); } } }
   if(G.hurtFx>0) G.hurtFx=Math.max(0,G.hurtFx-rdt*2.2);
 }
 
@@ -2952,7 +2968,7 @@ function wheelWin(i){ const sg=WSEG[i]; drawWheel(i); let txt=sg.n.replace('\n',
   $('whRes').textContent=txt; $('whRes').className='wres go'; sfx(big?'bell':'levelup',{vol:.7,rate:big?1.3:1}); sfx('coins',{vol:.5}); vibe(big?[30,40,60]:25);
   $('bSpin').textContent='Weiter'; $('bSpin').disabled=false; $('bSpin').onclick=()=>{ sfx('click'); const n=whNext; whNext=null; if(n) n(); else { show(null); state='play'; } }; }
 function openPick(first){
-  state='pick'; pickFirst=first; if(G) G.banner=null; fillOwn();
+  state='pick'; pickFirst=first; if(G){ G.banner=null; if(G.cfly&&G.cfly.length){ for(const f of G.cfly) chestLand(f); G.cfly=[]; } } fillOwn();
   if(!first&&G.wheel){ G.wheel=false; openWheel(()=>openPick(false)); return; }
   if(first==='pact'){ pickFirst=false; const sk=pactSkills();
     if(sk.length===2){ G.banner=null; $('pickT').textContent='Schattenpakt'; $('pickSub').textContent='Nimm eine Macht – sie kostet Leben'; const el=$('cards'); el.innerHTML='';
@@ -3083,7 +3099,7 @@ function modeClear(){
   if(G.mode==='week') return;
   if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.5); G.xtraPick=2; banner('Hüter besiegt!','+'+b+' Kristalle · +50 % Leben · 3 Fähigkeiten'); return; }
   const n=G.room+1, b=Math.round(10*chap().gem*(1+.05*G.room)); G.gems+=b;
-  if(n%10===0){ G.chests.push(n>=20?1:0); banner('Runde '+n+' geschafft!',(n>=20?'Goldtruhe':'Holztruhe')+' erhalten · +'+b+' Kristalle'); sfx('bell',{vol:.6,rate:1.3}); }
+  if(n%10===0){ gotChest(n>=20?1:0,P); banner('Runde '+n+' geschafft!','+'+b+' Kristalle'); sfx('bell',{vol:.6,rate:1.3}); }
   else banner('Runde '+n+' geschafft!','+'+b+' Kristalle');
 }
 function modeEnd(win){ META.mb=META.mb||{}; const mb=META.mb; G.mrec=false; G.mwin=!!win;
@@ -4240,6 +4256,7 @@ function render(){
     if(b.sub){ cx.font='600 19px Fredoka, ui-rounded, sans-serif'; cx.lineWidth=6; cx.strokeText(b.sub,0,36); cx.fillStyle='#ffd23f'; cx.fillText(b.sub,0,36); }
     cx.restore(); cx.globalAlpha=1; }
   if(G.intro){ const t=G.intro.t, k=t<.4?t/.4:t>2.4?Math.max(0,1-(t-2.4)/.5):1, e=k*k*(3-2*k), h=VH*scale*.055*e; cx.fillStyle='#0b0710'; cx.fillRect(0,oy-2,W,h+2); cx.fillRect(0,oy+VH*scale-h,W,h+2); }
+  drawChestFly();
   if(G.cb&&state==='play'){ const c=G.cb, q=c.t/1.3, sc=q<.1?lerp(1.6,1,q/.1):1, al=q>.7?1-(q-.7)/.3:1, n=c.n, lab=n>=10?'Wahnsinn!':n>=5?'Super-Combo':'Combo';
     cx.globalAlpha=al; cx.save(); cx.translate(W/2,oy+VH*scale*.12); cx.scale(sc,sc); cx.rotate(-.04); cx.textAlign='center'; cx.textBaseline='middle'; cx.lineJoin='round';
     cx.font='700 '+Math.min(36,22+n*1.4)+'px Fredoka, ui-rounded, sans-serif'; cx.lineWidth=8; cx.strokeStyle=OUT; const tx=lab+' ×'+n; cx.strokeText(tx,0,0); cx.fillStyle=n>=10?'#ff7ad9':n>=5?'#ffd23f':'#fff'; cx.fillText(tx,0,0); cx.restore(); cx.globalAlpha=1; }
@@ -4289,6 +4306,8 @@ function updHud(){
   if(!G||$('hud').hidden) return;
   setTxt('hpt',String(Math.ceil(P.hp))); setW('hpf',P.hp/P.maxHp);
   setTxt('room',G.mode==='arena'?'Runde '+(G.room+1):G.mode==='rush'?'Hüter '+(G.room+1)+'/'+G.mlen:G.room===NR()-1?'Boss':(G.exp?'Gebiet ':'Raum ')+(G.room+1)+'/'+NR()); setTxt('gemt',String(G.gems));
+  const nc=G.chests.length, na=nc-(G.cfly?G.cfly.length:0); if($('chs').hidden!==(nc===0)) $('chs').hidden=nc===0; $('chs').classList.toggle('e',na<=0); setTxt('chn',na>1?String(na):'');
+  if(na>0&&hudC.chT===undefined){ const t=G.chests[G.chests.length-1]; chestIcon(t); }
   const b=G.boss&&!G.boss.dead&&G.boss.spawnT<=0; if($('boss').hidden===!!b) $('boss').hidden=!b; if(b) setW('bossf',Math.max(0,G.boss.hp/G.boss.maxHp));
 }
 
