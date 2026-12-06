@@ -111,7 +111,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .locked{filter:grayscale(.9) brightness(.6)}
 .ptext{margin:0;font-weight:600;font-size:16px;paint-order:stroke;-webkit-text-stroke:4px var(--ink)}.ptext.dim{opacity:.85;font-size:14px}
 .btn.play{font-size:30px;min-width:min(80vw,300px);min-height:72px;border-radius:22px;box-shadow:0 7px 0 var(--ink);margin-top:6px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#16232f;border-top:3px solid var(--ink);padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#16232f;border-top:3px solid var(--ink);padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 8px;border:0;background:none;color:#cfd8de;font:600 12px Fredoka,ui-rounded,sans-serif;cursor:pointer;border-right:2px solid rgba(0,0,0,.3)}
 .tabs button canvas{width:40px;height:40px;transition:transform .15s}
 .tabs button.on{background:linear-gradient(#2f5068,#1d3446);color:#fff}.tabs button.on canvas{transform:scale(1.22) translateY(-4px)}
@@ -215,7 +215,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v0.26.0</div>
+<div id="ver">v0.26.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -362,7 +362,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v0.26.0';
+const $=id=>document.getElementById(id), VER='v0.26.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
