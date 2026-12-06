@@ -270,7 +270,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.3.2</div>
+<div id="ver">v1.3.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -444,7 +444,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.3.2';
+const $=id=>document.getElementById(id), VER='v1.3.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -468,19 +468,22 @@ function audioInit(){
   noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
   for(const n of SFX) fetch('sfx/'+n+'.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{bufs[n]=buf}).catch(()=>{});
 }
+// Stimmen-Begrenzung: verhindert, dass viele Treffer gleichzeitig hunderte Audio-Knoten erzeugen (Ruckler auf dem Handy)
+const auW={s:{t:-1,n:0},y:{t:-1,n:0}}, auL={};
+function auOk(key,min,cap){ const now=performance.now()/1000, w=key?auW.y:auW.s; if(now-w.t>.1){ w.t=now; w.n=0; } if(w.n>=cap) return false; if(key){ if(auL[key]!=null&&now-auL[key]<min) return false; auL[key]=now; } w.n++; return true; }
 function sfx(name,o={}){
   if(!ac||muted) return; const b=bufs[name]; if(!b) return;
-  const now=ac.currentTime, min=o.min??.03; if(lastP[name]&&now-lastP[name]<min) return; lastP[name]=now;
+  const now=ac.currentTime, min=o.min??.03; if(lastP[name]&&now-lastP[name]<min) return; if(!auOk(null,0,12)) return; lastP[name]=now;
   const s=ac.createBufferSource(); s.buffer=b; const v=o.vary??.08; s.playbackRate.value=(o.rate||1)*(1+(Math.random()*2-1)*v);
   const g=ac.createGain(); g.gain.value=o.vol??1; s.connect(g); g.connect(master); s.start();
 }
 function tone(f,d,type,v,f2){
-  if(!ac||muted) return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+  if(!ac||muted) return; const t=ac.currentTime; if(!auOk('t'+f+(type||''),.05,10)) return; const o=ac.createOscillator(), g=ac.createGain();
   o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(v||.1,t); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(master); o.start(t); o.stop(t+d+.03);
 }
 function noise(d,v,fc,type){
-  if(!ac||muted) return; const t=ac.currentTime, s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
+  if(!ac||muted) return; const t=ac.currentTime; if(!auOk('n'+(fc||0)+(type||''),.05,10)) return; const s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
   s.buffer=noiseBuf; f.type=type||'bandpass'; f.frequency.value=fc||1500; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0008,t+d);
   s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+d+.03);
 }
@@ -1019,7 +1022,7 @@ function burst(x,y,col,n,spd,o={}){
 }
 function ring(x,y,r,R,col,life,lw){ part({x,y,r,R,col,life:life||.3,k:'ring',lw:lw||4}); }
 function num(x,y,v,o={}){
-  if(G.tx.length>45) G.tx.shift();
+  if(G.tx.length>(lite?28:45)) G.tx.shift();
   G.tx.push({x:x+rand(-7,7),y:y-12,vy:o.crit?-95:-75,t:0,life:o.crit?.85:.6,s:o.s||String(Math.max(1,Math.round(v))),col:o.col||'#fff',size:o.size||(o.crit?31:20),crit:!!o.crit});
 }
 function banner(text,sub){ G.banner={text,sub,t:0,life:1.9}; }
@@ -1380,7 +1383,7 @@ const BH={
         if(d>210){ const p=pathDir(e); e.vx=p.x*spd; e.vy=p.y*spd; } else if(d<140){ const a=Math.atan2(e.y-P.y,e.x-P.x)+Math.sin(G.time)*.6; e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { const a=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/2; e.vx=Math.cos(a)*spd*.6; e.vy=Math.sin(a)*spd*.6; }
         if(e.t<=0){ if(!e.seq.length) e.seq=(p2?['icicles','nova','shards','blink','icicles','summon']:['icicles','nova','shards','blink']).sort(()=>Math.random()-.5);
           const a=e.seq.shift(); e.vx=e.vy=0;
-          if(a==='icicles'){ e.st='cast'; e.t=1.35; const c0=clamp(Math.floor(P.x/T),0,COLS-1), cols=[c0]; while(cols.length<(p2?5:4)){ const c=(Math.random()*COLS)|0; if(!cols.some(q=>Math.abs(q-c)<2)) cols.push(c); }
+          if(a==='icicles'){ e.st='cast'; e.t=1.35; const c0=clamp(Math.floor(P.x/T),0,COLS-1), cols=[c0]; while(cols.length<(p2?5:4)){ const free=[]; for(let c=0;c<COLS;c++) if(!cols.some(q=>Math.abs(q-c)<2)) free.push(c); if(!free.length) break; cols.push(free[(Math.random()*free.length)|0]); }
             cols.forEach((c,k)=>G.ln.push({x:c*T+T/2,w:T,t:-k*.12,dur:.85,dmg:e.dmg*.8}));
             if(p2){ const r0=clamp(Math.floor(P.y/T),1,ROWS-2); G.ln.push({o:'h',y:r0*T+T/2,w:T,t:-.5,dur:.95,dmg:e.dmg*.8}); }
             tone(880,.4,'triangle',.05,1300); }
@@ -3047,7 +3050,7 @@ function resize(){
   ox=(W-VW*scale)/2;
   oy=sTop+(B+FACE)*scale+2; const rb=oy+(VH+B)*scale; joyX=W/2; joyY=Math.min(H-JR-18,rb+(H-rb)/2);
   if(isPC){ const z=uiZ, hw=VW*scale; $('hud').style.left=Math.max(0,(ox-8)/z)+'px'; $('hud').style.right=Math.max(0,(W-ox-hw-8)/z)+'px'; } else { $('hud').style.left=$('hud').style.right=''; }
-  glyphC.clear(); glyphK=Math.min(3.2,scale*DPR*1.5); prewarm();
+  { const k=Math.min(3.2,scale*DPR*1.5); if(k!==glyphK||!glyphC.size){ glyphC.clear(); glyphK=k; if(state!=='play') prewarm(); } }
   terrDirty=true;
 }
 addEventListener('resize',resize);
