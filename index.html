@@ -215,7 +215,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v0.26.1</div>
+<div id="ver">v0.26.2</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -362,7 +362,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v0.26.1';
+const $=id=>document.getElementById(id), VER='v0.26.2';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -2846,7 +2846,7 @@ function glyph(ch,col,size,stroke){
 }
 function prewarm(){ for(const [c,sz] of [['#fff',20],['#ffd23f',31],['#ffa043',15],['#fff27a',16],['#ff5a5a',24],['#8ef07a',15],['#8ef07a',22],['#e6dcc8',16]]) for(const ch of '0123456789!-+'){ glyph(ch,c,sz,true); glyph(ch,c,sz,false); } }
 function drawTexts(){
-  const S0=scale*DPR, bx=(ox+shx)*DPR, by=(oy+shy)*DPR;
+  const S0=scale*DPR, bx=(ox+shx-(G.cam?G.cam.x:0)*scale)*DPR, by=(oy+shy-(G.cam?G.cam.y:0)*scale)*DPR;
   for(const t of G.tx){ const q=t.t/t.life; let sc=1;
     if(t.crit) sc=q<.12?lerp(2,1,q/.12):1; else sc=q<.1?lerp(1.45,1,q/.1):1;
     cx.globalAlpha=q>.65?1-(q-.65)/.35:1;
@@ -2926,7 +2926,7 @@ function render(){
     for(const [w,c] of [[6,'#ffe94a'],[2.2,'#fff']]){ cx.strokeStyle=c; cx.lineWidth=w; cx.beginPath(); cx.moveTo(b.pts[0][0],b.pts[0][1]);
       for(let i=1;i<b.pts.length;i++){ const [x0,y0]=b.pts[i-1],[x1,y1]=b.pts[i]; for(let k=1;k<=4;k++){ const q=k/4; cx.lineTo(lerp(x0,x1,q)+(k<4?rand(-8,8):0),lerp(y0,y1,q)+(k<4?rand(-8,8):0)); } } cx.stroke(); }
     cx.globalAlpha=1; }
-  drawTexts(); if(G.exp) drawFog();
+  if(G.exp) drawFog(); drawTexts();
   cx.restore();
   // Bildschirmebene
   cx.setTransform(DPR,0,0,DPR,0,0); if(G.exp) drawMinimap();
