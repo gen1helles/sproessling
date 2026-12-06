@@ -163,6 +163,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Lukas (6.12., K3): ab Raum 15/16 spürbare Lags (Edge mobil, auch bei Leistung „schnell“), Schwierigkeit dort „knackig gut“. Zweimal Freeze im Bosskampf gegen Hrimgar kurz vor dessen Tod (v1.3.0 und v1.3.1) → Endlosschleife gefunden und behoben (v1.3.4). Idee: ruhiger Vorraum mit Gang vor jedem Endboss, damit der Bosskampf nicht so abrupt startet.
 - Lukas (6.12., K3-Run v1.3.3): Sieg Raum 20, 8:47, 100 % Leben, Bogen, Sprössling (multi front diag rico2 wall2 fire ice2 speed2 crit rush vamp2 meteor2 syn_blood syn_comet), Pakt Abpraller/Mehrfachschuss/Schattenauge, Boss „Gut“. Hrimgar lief in Chrome sauber durch. Fragte, ob ungeöffnete Truhen später noch gehen (ja, sie bleiben im Spielstand). Wunsch: Truhe per Tipp irgendwo öffnen (v1.3.5). Chrome-Startbildschirm-Icon wirkte verkleinert, Edge randlos → eigenes maskierbares Icon (v1.3.5).
 - Lukas (6.12.): Spielstand-Übertragung Edge → Chrome mit v1.3.3 bestätigt.
+- Lukas (6.12., Wochenprobe v1.3.3): gestorben in 10/12 nach 4:01, Stab, Sprössling (multi front diag side split crit hp rush2), Pakt Frontpfeil, Schwierigkeit „genau richtig“. Stab mit vielen Projektilen + Zielsuche fühlte sich erst sehr stark an. ~2100 Kristalle findet er ok. Truhenmenge passt, Heilherzen ohne Beschwerden. K4 läuft, er muss noch stärker werden.
 - Lukas (6.12., während K3): Firefox-Performance ganz nach hinten. Sternenfall zu blass, kaum wahrnehmbar, obwohl mächtig → deutlicher machen, ohne die Sicht zu verdecken (v1.3.2).
 - Lukas (6.12.): Übertragung Edge → Chrome per Sichern/Laden meldete Erfolg, Chrome zeigte danach aber weiter 4 Kapitel und mehr Kristalle. Nachgestellt: Passiert genau dann, wenn beim Sichern ein Test-Profil (DEV-Code) aktiv war – der Code enthielt dann das Test-Profil statt des echten Stands. Behoben in v1.3.3. Wunsch: Codes setzen Kristalle fest, NORMAL = vorheriger eigener Stand (umgesetzt).
 - Freunde mögen Knorzbart als Boss sehr. Ein Freund wünschte sich eine Übersicht der eigenen Skills bei der Wahl (gebaut).
@@ -176,9 +177,9 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
 - Hüterprobe mit mehreren Bossen nach der Erleichterung: schaffbar? Belohnung passend?
 - Belohnungen der Wellenprobe im Vergleich zu Kapiteln.
+- Wochenprobe: ~2100 Kristalle in 4 Min. ist etwa doppelt so viel pro Minute wie ein K3-Sieg (2239 in 8:47) und beliebig wiederholbar → beobachten, ob sie zur Farm-Methode wird (nicht geändert).
 - Wochenregeln spannend genug? („Kristallfieber“ thematisch das schwächste.)
 - Goldskarabäus mit Graben fair?
-- Heilherzen zu selten/häufig? Truhenmenge passend?
 - Eigene Einschätzung von K4.
 
 ### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
