@@ -191,6 +191,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - Lukas (6.12., v1.3.8): K5 zweimal in Raum 4 gestorben (Wanderer, Stab bzw. Bogen, Build „schwach“, Spaß „okay“). Wochenprobe 11/12 gestorben (Stab, Sprössling, multi diag2 split2 speed2 rush dodge2, Pakt Splitterpfeile), Schwierigkeit „genau richtig“, 1493 Kristalle. Wünscht Schalter für sichtbare Ausrüstung (v1.3.9).
 - Lukas (6.12.): Spiegelwelt „klingt etwas crazy, mal sehen“. Erster Entwurf der sichtbaren Ausrüstung nicht gelungen (Mantel kaum sichtbar, Amulett komisch) → überarbeitet.
 - Lukas (6.12.): Goldskarabäus gräbt sich jetzt wirklich ein, wenn man ihn festhält – „sehr gut“.
+- Lukas (6.12., K5, Stufe 12): 3 Runs gestorben in R8, R9, R11 (vorher R4) – Bogen/Stab, Pakt meist Frontpfeil; Stab-Build „schwach“, Spaß „okay“. Fragte nach effektivstem Weg stärker zu werden (Antwort: Heldenstufe > Schnelligkeit > Waffe/Kraft; Shop-Truhen kaum lohnend).
 - Lukas (6.12.): Feuerschnecken-Spuren in K5 bleiben liegen → behoben (v1.4.1). Hinweis-Punkt am Ausrüstungsreiter, wenn Verschmelzen möglich (v1.4.1).
 - Lukas (6.12.): Text „Holztruhe!“ nach Elite zu schnell weg und störend → kurze Animation ohne Text, Truhe fliegt zum HUD (v1.4.1).
 - Freund (6.12.): ist in K5 und findet es „hart“ (nichts geändert).
