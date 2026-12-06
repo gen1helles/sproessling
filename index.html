@@ -231,7 +231,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.0.0</div>
+<div id="ver">v1.0.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -381,7 +381,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.0.0';
+const $=id=>document.getElementById(id), VER='v1.0.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -448,7 +448,7 @@ const ROOMS2=[
  ["","","","","...o...o...","","","","...o...o..."],
  ["",".j.......j.","","~~~~...~~~~","","..s..w..s..","","...o...o...","","","","","..#.....#"],
  ["","..m.....m..",".#.......#.",".#...h...#.","","~~..c.c..~~","~~.......~~","","","","","..o.....o"],
- ["",".s.......s.","....w.w....","..##...##..","","..j..h..j..","","...o...o...","","",".#.......#",".#.......#"],
+ ["",".s.......s.","....w.c....","..##...##..","","..j..h..j..","","...o...o...","","",".#.......#",".#.......#"],
  ["",".m...w...m.","","...#####...","","h.........h","..s.....s..","~~.......~~","~~...j...~~","","","","...o...o"],
  ["","","","..o.....o..","",".....G.....","","","..o.....o.."],
  ["","w.........w","...s...s...","","..##...##..","","..c.c.c.c..","","","","","o.........o","","...o...o"],
