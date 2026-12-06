@@ -1,0 +1,25 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
+        errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
+        await pg.evaluate("()=>{window.prompt=()=>'dev6'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1500)
+        await pg.goto("http://localhost:8765/index.html"); await pg.wait_for_timeout(900)
+        print('tag', await pg.evaluate("document.getElementById('spTag')&&document.getElementById('spTag').textContent"))
+        await pg.wait_for_timeout(2600)
+        print('notes', await pg.evaluate("!document.getElementById('sNotes').hidden"))
+        await pg.screenshot(path="n_notes.png")
+        await pg.click("#bNotes"); await pg.wait_for_timeout(300)
+        print('dot', await pg.evaluate("document.getElementById('t_modes').classList.contains('dot')"))
+        await pg.evaluate("document.getElementById('t_modes').click()"); await pg.wait_for_timeout(500)
+        await pg.screenshot(path="n_tab.png", full_page=False)
+        await pg.evaluate("document.getElementById('achList').scrollIntoView()"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path="n_ach.png")
+        await pg.evaluate("document.querySelector('.ach.can .btn').click()"); await pg.wait_for_timeout(400)
+        print(await pg.evaluate("JSON.stringify(window.__spr.META.ach)"))
+        await pg.reload(); await pg.wait_for_timeout(3500)
+        print('notes again', await pg.evaluate("!document.getElementById('sNotes').hidden"))
+        print(errs[:3]); await b.close()
+asyncio.run(main())

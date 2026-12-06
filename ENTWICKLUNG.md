@@ -1,0 +1,179 @@
+# Sprössling – Entwicklungsnotizen
+
+Stand: 6. Dezember 2026 · Version **v1.3.1** (Beta 1.3)
+
+Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
+
+---
+
+## 1. Links und Orte
+
+| Was | Wo |
+|---|---|
+| Spiel (für Freunde) | https://gen1helles.github.io/sproessling/ |
+| Repo (öffentlich, GitHub Pages) | `gen1helles/sproessling`, Branch `main` |
+| Claude-App-Artifact | Slug `f3812173-00b7-4a75-93ab-3bccc5d50826` (https://claude.ai/artifact/X4zzbyPA2iCXzzCPYaRbd7) |
+| Frühere Adresse (tot, Netlify-Kontingent aufgebraucht) | teal-salamander-3a36ef.netlify.app |
+
+Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonten Repo.
+
+---
+
+## 2. Spielidee und Leitlinien (von Lukas festgelegt)
+
+- Eigenes Archero-artiges Action-Roguelite, Browser-Canvas, **Hochformat, Handy zuerst**, als PWA installierbar. Deutsch.
+- Zielgruppe: Lukas und Freunde, die früher zusammen Archero gespielt haben (Wettstreit, wer zuerst weiter ist).
+- **Kein Pay-to-Win, keine Energie, kein Daily Grind.** Fortschritt nur durchs Spielen. Das Tagesangebot im Laden ist ein freiwilliger Bonus ohne Serien/Verpassen-Druck.
+- Glücksmomente (Truhen, Booster-Öffnen, zufällige Fähigkeiten) sind ausdrücklich erwünscht, aber fair. Seltene Funde nicht zu bombastisch inszenieren, damit epische/legendäre Funde wirken.
+- Nicht kindlich. Stil-Referenz: Mini-Shoot Adventures (süß, hochwertig, stimmig) und Archero.
+- Jedes Kapitel ein eigenes Biom.
+- Story nur als Mini-Intro beim ersten Start, nicht zwischendurch.
+- **Keine aktiven Helden-Fähigkeiten** per Extra-Taste (man soll mit Ausweichen beschäftigt sein). Stattdessen pro Held 1–2 passive Helden-Skills, die zufällig im Run auftauchen.
+- Kleine Versionsnummer immer sichtbar.
+- **Polish vor neuem Content.** Erst mal keine weiteren Extra-Features („sonst wird es zu überladen“), außer Lukas wünscht sie.
+- Musik ist nett, aber nicht wichtig. Wichtiger ist der Kampf-Sound.
+
+---
+
+## 3. Zusammenarbeit mit Lukas
+
+- **Veröffentlichen nur in Absprache.** Verbesserungen und Fixes erst im Chat sammeln, dann fragen.
+- **Versionsschema:** Bugfix/kleiner Polish hebt die hintere Stelle (1.3.0 → 1.3.1). Nur größerer neuer Content hebt die mittlere (Beta 1.3 → 1.4).
+- **Patch-Notes** (`NOTES` im Code) nur bei größeren Updates, sehr kompakt, keine Technik, keine Zahlen.
+- Antworten auf Deutsch, knapp, direkt, ohne Floskeln. Bei unsicheren Aussagen eine Sicherheits-Einschätzung in % angeben.
+- Bei Änderungen Screenshots zeigen, wenn es um Optik geht.
+- Lukas regelmäßig an offenes Feedback erinnern (siehe Abschnitt 9), bis er es gegeben hat.
+- Feedback von Freunden kommt als Text aus „Einstellungen → Feedback kopieren“ (alle Runs seit dem letzten Kopieren).
+
+---
+
+## 4. Technik
+
+### Dateien
+- `index.html` – das ganze Spiel in einer Datei (HTML + CSS + JS in einem `{ 'use strict'; … }`-Block), ca. 525 KB.
+- `sw.js` – Service Worker, Cache-Name `V='fernweh-vX.Y.Z'` (bei jeder Version hochzählen!).
+- `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `thumb.png`, `fonts/` (Fredoka), `sfx/` (Kenney-Sounds, CC0).
+- `dev/` – Werkzeuge (siehe Abschnitt 5). `ENTWICKLUNG.md` – diese Datei.
+
+### Abschnitte in index.html (Kommentar-Marker `/* ---------- … ---------- */`)
+Speicher · Audio · Musik · Räume · Fähigkeiten · Spielzustand · Eingabe · Effekte · Kampf · Gegnerverhalten · Update · Fortschritt (Ausrüstung, Truhen, Talente) · Bildschirme · Zeichnen · HUD · Symbole · Schleife
+
+### Wichtige Globals
+- `G` Run-Zustand (Raum, Gegner `G.en`, Kristalle/Herzen `G.gm`, `G.boss`, `G.mode`, `G.chests` …), `P` Spieler, `S` Skill-Stufen im Run, `META` dauerhafter Spielstand, `CH_I` aktuelles Kapitel, `state` (`menu|play|pick|pause|end`).
+- Daten: `CHAPTERS` (Werte, Skins, Bosse), `ROOMS…ROOMS6`, `ED` (Gegnerwerte), `BH` (Gegnerverhalten), `DR` (Gegner zeichnen), `SK` (Fähigkeiten), `ITEMS`, `RAR`, `CHESTS`, `TAL`, `PETS`, `CHARS` (Helden), `WPN` (Waffenarten), `ACH` (17 Erfolge), `MODES`, `AMODS`, `WRULES`, `MTH` (Musik-Themen), `ISL` (Inselpaletten), `NOTES` (Patch-Notes, neueste zuerst).
+- Speicher: `localStorage` mit Präfix `spr_` (`spr_meta`, `spr_best`, `spr_run`, …).
+- Debug-Hook: `window.__spr` (u. a. `G, META, P, S, state, mkEnemy, kill, newRun, loadRoom, openPick, choose, itemCanvas, chestCanvas, CHAPTERS, mus`).
+- URL-Parameter `?ns` überspringt Splash und Intro (für Tests).
+- Test-Codes in den Einstellungen: `DEV1`–`DEV6` = Profil mit Kapitel 1…n−1 geschafft und passender Ausrüstung (echter Spielstand wird gesichert). `NORMAL` stellt den echten Stand wieder her.
+
+### Systeme (Kurzüberblick)
+- **Kapitel 1–5:** Räume (K1: 10, K2–K5: 20) mit Zwischenboss und Boss, Rastplätze, Glücksrad (Kristallkäfer), Pakte. **Kapitel 6 (Nebelmoor):** Expeditions-Format (`exp:true`, offene Karte mit Kamera).
+- **Proben-Reiter:** Wochenprobe (`week`, 12 Räume, wöchentlich gleiche Regel für alle), Wellenprobe (`arena`, endlos), Hüterprobe (`rush`, alle geschlagenen Bosse am Stück). Erfolge ebenfalls dort.
+- **Helden:** Sprössling (Start), Wanderer (2500), Steinling (4000), je mit passivem Helden-Skill und eigenen Run-Skills.
+- **Waffen:** Bogen, Sichel, Stab, Klingen (über Kapitelsiege freigeschaltet).
+- **Ausrüstung:** 5 Plätze, 5 Seltenheiten, Verschmelzen (3 gleiche → nächste Stufe), Sets, Joker-Splitter.
+- **Laden:** Tagesangebot, Kristall-/Königstruhe (mit Pity), Schmiedetruhe, Wöchentlicher Händler, Begleiter-Ruf, Schals, Verbrauchsgüter. Item-Bilder antippen = Vorschau.
+- **Musik:** prozedural per WebAudio (`MTH`, `musSet`, `musWatch`, `musBoss`), eigenes Thema je Kapitel + Lobby, eigener Boss-Track. Schalter „Musik: an/leise/aus“.
+- **PC-Modus** (`body.pc`, nur Querformat + Maus): Menüs als mittige, vergrößerte Spalte (`--uiz`), HUD über dem Spielfeld, Tastatur (WASD/Pfeile, Esc, 1–3, Enter/Leertaste, F), größeres Feld bei Tastatursteuerung.
+- **Teilen:** `shareCard()` erzeugt ein Bild (1080×1350) mit Held, Ausrüstung, Inseln, Rekorden; `doShare()`/`shareGo()`.
+- **Feedback-Log:** `fbLog()` speichert bis 80 Runs in `META.fb`, `fbText()` exportiert alles seit `META.fbSent`.
+
+---
+
+## 5. Arbeitsablauf
+
+### Einrichten (neuer Chat)
+```bash
+git clone https://github.com/gen1helles/sproessling && cd sproessling
+pip install playwright --break-system-packages && python3 -m playwright install chromium   # falls nötig
+bash dev/srv.sh          # Server auf Port 8765 (stirbt zwischen Antworten → vor Tests neu starten)
+```
+
+### Ändern
+- Änderungen am liebsten als kleines Python-Skript mit Ersetzungs-Funktion, die die Trefferzahl prüft:
+  ```python
+  s=open('index.html').read()
+  def R(a,b,n=1):
+      global s; c=s.count(a); assert c==n,(a[:60],c); s=s.replace(a,b)
+  R("alter Text","neuer Text")
+  open('index.html','w').write(s)
+  ```
+- Vor größeren Umbauten eine Kopie von `index.html` außerhalb des Repos sichern.
+
+### Testen (`dev/tests/`, Playwright, Screenshots landen im aktuellen Ordner)
+Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
+`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
+Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
+
+### Version erhöhen (alle drei Stellen!)
+1. `VER='vX.Y.Z'` in index.html
+2. `<div id="ver">vX.Y.Z</div>` in index.html
+3. `V='fernweh-vX.Y.Z'` in sw.js
+4. Bei größeren Updates: neuen Eintrag vorne in `NOTES` (5–6 kurze Punkte).
+
+### Veröffentlichen (nur nach Freigabe durch Lukas)
+1. `bash dev/deploy.sh "vX.Y.Z: kurze Beschreibung"` → GitHub Pages (braucht Push-Zugriff aufs Repo; in Claude-Chats per „Repo hinzufügen“ mit Schreibrecht).
+2. Claude-App-Artifact aktualisieren: `publish_files` mit Slug oben, `index.html` und `sw.js` (die übrigen Dateien – fonts, sfx, Icons, Manifest – bleiben im Artifact erhalten). Vorher `list_files`/`get_artifact` für die aktuelle `base_version`.
+3. Hinweis an Lukas: ggf. App einmal schließen und neu öffnen (Service-Worker-Cache).
+
+---
+
+## 6. Stand (v1.3.1)
+
+- 6 Kapitel: Moosgrund (Boss Knorzbart) · Glutwüste (Zwischenboss Goldskarabäus, Boss Dünenwächter) · Frostgrat (Frostkoloss, Hrimgar) · Aschenschlund (Magmabrecher, Ignar) · Sturmzinnen (Donnerkoloss, Vael) · Nebelmoor (Expedition, Moorvater).
+- Alle Gegner haben kapitelspezifische Skins. Inseln im Abenteuer-Reiter aufwendig gezeichnet und animiert, Enthüllung beim ersten Freischalten.
+- Splash, Mini-Intro (3 Bilder), Steuerungshinweis im ersten Raum, Installations-Tipp nach Runs, Patch-Notes-Fenster.
+- Pausenmenü mit Run-Unterbrechung (Hauptmenü speichert den Run).
+- Siegesbildschirm feiert pompös (Insel, Konfetti, Fanfare), Werte nur ausklappbar.
+
+---
+
+## 7. Balancing-Entscheidungen (mit Begründung)
+
+- **K2 Raum 8** wurde in v1.0.1 entschärft (war für so früh zu hart).
+- **Dünenwächter:** Strahlen mit 4 Armen, langsamer, Pause beim Richtungswechsel; Wandlücken breiter und nahe der vorigen; weniger Ring-Kugeln.
+- **Goldskarabäus:** gräbt sich ein, wenn er den Spieler ~1,4 s nicht sieht oder alle ~9 s, taucht am Spieler auf (markierte Stelle, Schaden + Kugelring). Grund: ließ sich um Pfeiler herum austricksen.
+- **Hüterprobe:** Hüter dort mit 75 % Leben; nach jedem Hüter +50 % Heilung und 3 Fähigkeiten; Start mit 5 Fähigkeiten. Grund: Man kommt mit viel weniger Skills zum Boss als im Kapitel.
+- **Heilherzen:** Chance pro Kill = (1 % + 8 % × fehlendes Leben), erst ab 10 % fehlendem Leben, max. 1 pro Raum, nie von Bossen/Zwischenbossen, nie solange ein Boss lebt, nicht in der Hüterprobe, im Schwer-Modus ×0,6. Heilt 10 % max. Leben (mind. 10). Erwartung: ~4–5 Herzen pro 20-Raum-Kapitel. Lukas fand die Logik gut.
+- **Truhen (seit v1.3.1, nur Kapitel):** Elite-Raum = garantiert Holztruhe; Zwischenboss = garantiert (50 % Gold, 50 % Holz); Boss nach Erstsieg ab K2 50 % Gold; Champion-Gegner 12 % Holz. Dazu Erstsieg-Truhen, Fundbeutel am Run-Ende, Meilenstein-Truhen. Proben unverändert (Elite 30 %).
+- **Kapitel-Schwierigkeit:** Ein starker Freund schaffte K2 und K4 jeweils beim ersten Versuch (K4 mit 28 % Leben, Build „übermächtig“). Lukas will erst selbst testen → **vorerst nicht ändern.** Vorschlag lag auf dem Tisch: K4/K5 normale Gegner +15 % Leben, +10 % Schaden, Bosse +10 %.
+- **Abpraller-Builds** (rico, wall, front/diag, echo) evtl. zu stark → im Blick behalten, **vorerst nicht ändern.**
+
+---
+
+## 8. Feedback-Verlauf
+
+- Freund 1: v1.2.0 K2 Sieg 8:01, 62 % Leben (multi side crit hp rush2 vamp giant dodge syn_blood), Pakt abgelehnt. Mochte das Glücksrad. Fragte „Wann Switch-Port?“.
+- Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
+- Freund 2: v1.2.6 K4 Sieg first try 12:11, 28 % Leben (front diag2 rico wall2 fire2 orbs speed2 rush vamp echo), Pakte abgelehnt, Build „übermächtig“. Spielt am PC → PC-Modus gebaut.
+- Freunde mögen Knorzbart als Boss sehr. Ein Freund wünschte sich eine Übersicht der eigenen Skills bei der Wahl (gebaut).
+- Lukas: Holztruhe sehr gut; Achievements in dieser Form super; Musik dezent angenehm (in K2), aber nicht wichtig.
+
+---
+
+## 9. Offen
+
+### Noch ausstehendes Feedback (Lukas daran erinnern)
+- Hüterprobe mit mehreren Bossen nach der Erleichterung: schaffbar? Belohnung passend?
+- Belohnungen der Wellenprobe im Vergleich zu Kapiteln.
+- Wochenregeln spannend genug? („Kristallfieber“ thematisch das schwächste.)
+- Goldskarabäus mit Graben fair?
+- Heilherzen zu selten/häufig? Truhenmenge passend?
+- Eigene Einschätzung von K4.
+
+### Ideen / später (nicht ohne Absprache bauen)
+- Kapitel 7 als normales Raum-Kapitel (25 Räume); nächstes Sonderformat frühestens Kapitel 8/9.
+- Performance-Pass für Firefox mobil.
+- Echtes Breitbild-Layout am PC (Menüs nebeneinander) – aktuell bewusst nicht.
+- Letzten Treffer normaler Gegner im Feedback erfassen.
+- Wochenregel „Kristallfieber“ ggf. ersetzen.
+- Teilen-Bild kann in der Claude-App am PC nicht gespeichert werden (Artifact erlaubt keine Downloads); auf GitHub Pages und am Handy geht es.
+
+---
+
+## 10. Versionen (Kurzfassung)
+
+- **1.0** Beta-Start: Splash, Intro, Erststart-Hinweis, UI-Polish. 1.0.1: K2 R8 entschärft.
+- **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
+- **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
+- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen.
