@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 6. Dezember 2026 · Version **v1.3.6** (Beta 1.3)
+Stand: 6. Dezember 2026 · Version **v1.4.0** (Beta 1.4)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -65,15 +65,15 @@ Speicher · Audio · Musik · Räume · Fähigkeiten · Spielzustand · Eingabe 
 
 ### Wichtige Globals
 - `G` Run-Zustand (Raum, Gegner `G.en`, Kristalle/Herzen `G.gm`, `G.boss`, `G.mode`, `G.chests` …), `P` Spieler, `S` Skill-Stufen im Run, `META` dauerhafter Spielstand, `CH_I` aktuelles Kapitel, `state` (`menu|play|pick|pause|end`).
-- Daten: `CHAPTERS` (Werte, Skins, Bosse), `ROOMS…ROOMS6`, `ED` (Gegnerwerte), `BH` (Gegnerverhalten), `DR` (Gegner zeichnen), `SK` (Fähigkeiten), `ITEMS`, `RAR`, `CHESTS`, `TAL`, `PETS`, `CHARS` (Helden), `WPN` (Waffenarten), `ACH` (17 Erfolge), `MODES`, `AMODS`, `WRULES`, `MTH` (Musik-Themen), `ISL` (Inselpaletten), `NOTES` (Patch-Notes, neueste zuerst).
+- Daten: `CHAPTERS` (Werte, Skins, Bosse), `ROOMS…ROOMS7`, `ED` (Gegnerwerte), `BH` (Gegnerverhalten), `DR` (Gegner zeichnen), `SK` (Fähigkeiten), `ITEMS`, `RAR`, `CHESTS`, `TAL`, `PETS`, `CHARS` (Helden), `WPN` (Waffenarten), `ACH` (17 Erfolge), `MODES`, `AMODS`, `WRULES`, `MTH` (Musik-Themen), `ISL` (Inselpaletten), `NOTES` (Patch-Notes, neueste zuerst).
 - Speicher: `localStorage` mit Präfix `spr_` (`spr_meta`, `spr_best`, `spr_run`, …).
 - Debug-Hook: `window.__spr` (u. a. `G, META, P, S, state, mkEnemy, kill, newRun, loadRoom, openPick, choose, itemCanvas, chestCanvas, CHAPTERS, mus`).
 - URL-Parameter `?ns` überspringt Splash und Intro (für Tests).
-- Test-Codes in den Einstellungen: `DEV1`–`DEV6` = Profil mit Kapitel 1…n−1 geschafft, passender Ausrüstung und **festen** Kristallen (4000 + 1500 je geschafftem Kapitel, nie addiert). Beim ersten DEV-Code wird der echte Stand (`spr_meta`, `spr_best`, `spr_run`) nach `spr_bak_*` gesichert; weitere DEV-Codes überschreiben die Sicherung nicht. `NORMAL` stellt exakt diesen Stand wieder her (inkl. unterbrochenem Run) und tut ohne aktives Test-Profil nichts.
+- Test-Codes in den Einstellungen: `DEV1`–`DEV7` = Profil mit Kapitel 1…n−1 geschafft, passender Ausrüstung und **festen** Kristallen (4000 + 1500 je geschafftem Kapitel, nie addiert). Beim ersten DEV-Code wird der echte Stand (`spr_meta`, `spr_best`, `spr_run`) nach `spr_bak_*` gesichert; weitere DEV-Codes überschreiben die Sicherung nicht. `NORMAL` stellt exakt diesen Stand wieder her (inkl. unterbrochenem Run) und tut ohne aktives Test-Profil nichts.
 - Sichern/Laden (`#sSave`, `realSave`, `saveParse`): Code `SPR1:` + Base64-JSON aller `spr_`-Schlüssel. Sichern exportiert **immer den echten Stand** (im Test-Profil die `spr_bak_*`-Daten), nie `spr_bak_*` selbst. Laden über eigenes Textfeld (kein `prompt`), zeigt vorab eine Zusammenfassung, toleriert Leerzeichen/Zeilenumbrüche und lädt bei alten Codes aus einem Test-Profil automatisch den echten Stand. `saveLock` verhindert Schreiben zwischen Übernehmen und Neuladen.
 
 ### Systeme (Kurzüberblick)
-- **Kapitel 1–5:** Räume (K1: 10, K2–K5: 20) mit Zwischenboss und Boss, Rastplätze, Glücksrad (Kristallkäfer), Pakte. **Kapitel 6 (Nebelmoor):** Expeditions-Format (`exp:true`, offene Karte mit Kamera).
+- **Kapitel 1–5 und 7:** Räume (K1: 10, K2–K5: 20, K7: 25) mit Zwischenboss und Boss, Rastplätze, Glücksrad (Kristallkäfer), Pakte. **Kapitel 6 (Nebelmoor):** Expeditions-Format (`exp:true`, offene Karte mit Kamera).
 - **Proben-Reiter:** Wochenprobe (`week`, 12 Räume, wöchentlich gleiche Regel für alle), Wellenprobe (`arena`, endlos), Hüterprobe (`rush`, alle geschlagenen Bosse am Stück). Erfolge ebenfalls dort.
 - **Helden:** Sprössling (Start), Wanderer (2500), Steinling (4000), je mit passivem Helden-Skill und eigenen Run-Skills.
 - **Waffen:** Bogen, Sichel, Stab, Klingen (über Kapitelsiege freigeschaltet).
@@ -108,7 +108,7 @@ bash dev/srv.sh          # Server auf Port 8765 (stirbt zwischen Antworten → v
 
 ### Testen (`dev/tests/`, Playwright, Screenshots landen im aktuellen Ordner)
 Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
-`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `meteor_t.py [präfix]` (Sternenfall-Optik in K1–K3) · `hrim_t.py` (Hrimgar Phase 2 friert nicht ein) · `ante_t.py [kapitel]` (Boss-Vorraum + Intro, Screenshots) · `chtap_t.py` (Truhe per Tipp irgendwo) · `news_t.py` (Freischalt-Pop-up) · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
+`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `meteor_t.py [präfix]` (Sternenfall-Optik in K1–K3) · `hrim_t.py` (Hrimgar Phase 2 friert nicht ein) · `ante_t.py [kapitel]` · `k7_t.py [räume]` (Kapitel 7: alle Räume, Zwischenboss, Boss beide Phasen) (Boss-Vorraum + Intro, Screenshots) · `chtap_t.py` (Truhe per Tipp irgendwo) · `news_t.py` (Freischalt-Pop-up) · `info_t.py` (Albtraum-Info) · `cu_t.py` (Nachhol-Pop-ups) · `knorz_t.py` (Knorzbart hinter Felsen) · `fgift_t.py` (Verschmelz-Geschenk) · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
 Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
 
 ### Version erhöhen (alle drei Stellen!)
@@ -126,9 +126,16 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 
 ---
 
-## 6. Stand (v1.3.6)
+## 6. Stand (v1.4.0)
 
-- 6 Kapitel: Moosgrund (Boss Knorzbart) · Glutwüste (Zwischenboss Goldskarabäus, Boss Dünenwächter) · Frostgrat (Frostkoloss, Hrimgar) · Aschenschlund (Magmabrecher, Ignar) · Sturmzinnen (Donnerkoloss, Vael) · Nebelmoor (Expedition, Moorvater).
+- 7 Kapitel: Moosgrund (Boss Knorzbart) · Glutwüste (Zwischenboss Goldskarabäus, Boss Dünenwächter) · Frostgrat (Frostkoloss, Hrimgar) · Aschenschlund (Magmabrecher, Ignar) · Sturmzinnen (Donnerkoloss, Vael) · Nebelmoor (Expedition, Moorvater) · Kristallgrotten (Drusenhüter, Prismara).
+- **Kapitel 7 Kristallgrotten (v1.4.0):** 25 Räume, Rastplätze Raum 9 und 19, Zwischenboss Raum 13, Boss-Vorraum wie überall. Türkiser Höhlenboden, leuchtende Teiche (`~`), Kristallgruppen statt Felsen, Glitzer und leichte Vignette (`PAL_K`, `C.crystal`). Eigene Musik (`MTH[7]`), eigene Insel (Grottenmund, Kristallnadeln, Teich).
+  - Neue Mechanik **Kristallscheiben** (`disc()`, `discStep()`, `discLen()`, Flag `b.disc` in `G.bl`): flach über den Boden geschleudert, bremsen ab und zerspringen an einem festen Endpunkt (Raute am Boden; beim Ausholen gestrichelte Linie + rotes Kreuz). Stoppen vor Wänden. Optional `spl` (zerspringt in Kugeln) und `ret` (Bumerang).
+  - Neue Gegner: **Schleuderer** `l`/`slinger` (hält Abstand, Scheiben mit fester Reichweite 270; ab Raum 8 drei, ab Raum 18 zwei Würfe hintereinander), **Druse** `d`/`geode` (Schale `e.shell` nimmt nur 30 % Schaden, öffnet sich alle ~2,5 s, feuert einen Kugelring und ist 1,5 s verwundbar), **Splitterling** `x`/`mite` (flink, zerspringt beim Tod in 4 kurze Scheiben). Bodenfallen `v` sind hier **Kristallsporne** (Logik wie K4-Schlote, eigene Optik über `G.cs`).
+  - **Drusenhüter** (`warden`): Scheibenfächer, rollt eingerollt (mit Schale) samt Wandabprallern und Kugelringen, Sporn-Linien; danach betäubt und verwundbar. Ab 50 % schneller und mehr.
+  - **Prismara** (`boss7`): schwebender Kristall mit Auge und kreisenden Splittern. Scheiben-Salven, Kristallkäfig (Spornring mit Lücke, danach die Mitte), Splitterregen, Zerspringen (Scheibenring). Phase 2: Bumerang-Scheiben, mehr Splitter, ruft Schleuderer/Splitterlinge.
+  - Einmaliges Info-Fenster beim ersten Anwählen von K7 (`k7Info`, `META.seen.k7`, wartet bis andere Fenster zu sind). Raum-Banner geben Kurzhinweise.
+  - Teilen-Bild zeigt ab 7 Kapiteln 4 Inseln pro Reihe. Erfolg „Der Baum erwacht“ heißt jetzt „Befreie 6 Kapitel“.
 - Alle Gegner haben kapitelspezifische Skins. Inseln im Abenteuer-Reiter aufwendig gezeichnet und animiert, Enthüllung beim ersten Freischalten.
 - Splash, Mini-Intro (3 Bilder), Steuerungshinweis im ersten Raum, Installations-Tipp nach Runs, Patch-Notes-Fenster.
 - Pausenmenü mit Run-Unterbrechung (Hauptmenü speichert den Run).
@@ -137,6 +144,8 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Stabilität/Performance (v1.3.4): Hrimgar-Freeze behoben (Eiszapfen-Spalten in Phase 2 konnten in eine Endlosschleife laufen, ~10 % pro Wurf). Sound-Begrenzung (`auOk`): `tone`/`noise` pro Klang höchstens alle 50 ms und max. 10 pro 100 ms, `sfx` max. 12 pro 100 ms → bei Kettenblitz-Builds ca. 70 % weniger Audio-Knoten. Glyphen-Cache wird beim Auflösungswechsel nur noch geleert, wenn sich die Schärfe ändert, und im Kampf nicht mehr komplett vorgerendert. Bei Leistung „schnell“ max. 28 statt 45 Schadenszahlen gleichzeitig. Schwierigkeit unverändert.
 - Boss-Vorraum (v1.3.5, nur Kapitel, nicht in Proben): Nach dem vorletzten Raum folgt ein leerer Gang (`ANTE`, `G.ante`, `loadRoom(i,defer,true)`) mit Halle, Feuerschalen, abgedunkelter Sicht und leiserer Musik. Man läuft dort normales Tempo statt Tür-Tempo. Das Boss-Tor öffnet sich erst, wenn man die obere Hälfte erreicht. Der Vorraum zählt nicht als Raum und wird nicht gespeichert. Im Bossraum danach Intro (`G.intro`, 2,9 s): Kinobalken, Boss erscheint verzögert (2,1 s) mit Erschütterung.
 - Freischaltungen (neue Waffe, neue Fähigkeiten) nach dem Run als mittiges Pop-up mit Bild (`META.news` enthält Objekte `{t:'wpn',it}`/`{t:'sk',ids}`, `newsNext()`, `#sNews`). Alte Text-News werden weiter als Toast gezeigt (v1.3.6).
+- Große Info-Fenster statt kurzer Einblendungen (v1.3.7, Lukas: „die schnellen Einblendungen unten kann man nie lesen“): `info({tag,title,imgs,text,ok,go})` und `infoOnce(key,…)` (merkt sich `META.seen[key]`) nutzen `#sNews`. Einmalig: Albtraum beim ersten Einschalten, Rückenwind beim ersten Auftauchen, erster Joker-Splitter. Immer: Erfolge am Run-Ende, Pakt-Symbol antippen, Rückenwind antippen, neuer Held, durch Siege freigeschaltete Fähigkeiten. Einmalige Nachhol-Runde nach dem Update (`catchUp()`, `META.seen.cu1`): Erklärung jeder schon freigeschalteten Waffe und, falls ein Kapitel geschafft ist, des Albtraum-Modus. Verschmelz-Geschenk (v1.3.8, `META.seen.fgift`): Sobald ein Kapitel geschafft ist (auch rückwirkend), gibt es einmalig 3 gleiche Gegenstände (Gut, Mantel/Maske/Talisman/Ring) mit Erklär-Fenster. „Jetzt verschmelzen“ öffnet die Ausrüstung samt Verschmelz-Hinweis. Grund: Lukas hatte bis K5 nie etwas zum Verschmelzen.
+Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor „verschluckt“ den Spieler, oberhalb der Wand wird er beim Durchgehen nicht mehr gezeichnet (gilt für alle Türen). Kurze Bestätigungen bleiben Toasts, die jetzt größer sind, gelb umrandet und je nach Textlänge länger stehen bleiben (mind. 2 s).
 - Truhen und Eier öffnen per Tipp irgendwo auf den Bildschirm (v1.3.5).
 - Eigenes maskierbares App-Icon (`icon-maskable-*.png`, Motiv mit Rand für die Safe Zone), damit Chrome/Android das Icon randlos zeigt.
 - Spielstand-Übertragung (v1.3.3): eigenes Fenster für Sichern/Laden mit Vorschau, Test-Codes ändern den echten Stand nie.
@@ -152,8 +161,11 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **Heilherzen:** Chance pro Kill = (1 % + 8 % × fehlendes Leben), erst ab 10 % fehlendem Leben, max. 1 pro Raum, nie von Bossen/Zwischenbossen, nie solange ein Boss lebt, nicht in der Hüterprobe, im Schwer-Modus ×0,6. Heilt 10 % max. Leben (mind. 10). Erwartung: ~4–5 Herzen pro 20-Raum-Kapitel. Lukas fand die Logik gut.
 - **Truhen (seit v1.3.1, nur Kapitel):** Elite-Raum = garantiert Holztruhe; Zwischenboss = garantiert (50 % Gold, 50 % Holz); Boss nach Erstsieg ab K2 50 % Gold; Champion-Gegner 12 % Holz. Dazu Erstsieg-Truhen, Fundbeutel am Run-Ende, Meilenstein-Truhen. Proben unverändert (Elite 30 %).
 - **Wochenprobe-Kristalle (v1.3.6):** Kristalle aus Gegnern ×0,6 (Kristallfieber ×1,8 statt ×3). Grund: Lukas bekam ~2100 Kristalle in 4 Min. (10/12), etwa doppelt so viel pro Minute wie ein K3-Sieg (2239 in 8:47), und die Probe ist beliebig wiederholbar. Lukas: „war für die Zeit sehr viel“. Siegbonus (300 + Goldtruhe, einmal pro Woche) unverändert.
+- **Kapitel 7** (v1.4.0): Leben ×4 (+7 % pro Raum), Schaden ×3,3 (+2,6 % pro Raum), Kristalle ×4,8. Letzter Raum damit ca. 25 % zäher als das K5-Ende, Start etwa auf K6-Niveau. Prismara 62 000 Leben (Moorvater 56 000). Werte geschätzt, nicht von Hand durchgespielt → nach erstem Feedback nachjustieren.
 - **Kapitel-Schwierigkeit:** Ein starker Freund schaffte K2 und K4 jeweils beim ersten Versuch (K4 mit 28 % Leben, Build „übermächtig“). Lukas will erst selbst testen → **vorerst nicht ändern.** Vorschlag lag auf dem Tisch: K4/K5 normale Gegner +15 % Leben, +10 % Schaden, Bosse +10 %.
 - **Stab** (v1.3.6): Mit mehr Projektilen war er durch die Zielsuche „echt krass stark“ (Lukas). Jetzt lenken nur die Kugeln nach vorn voll. Schräg-, Seiten- und Hagelkugeln lenken mit 35 % Drehrate und nur bei kleinem Winkel (<0,6 rad statt 0,95).
+- **Knorzbart** (v1.3.7): ließ sich in der Hüterprobe hinter einem Felsen ausbuggen. Sieht er den Spieler 1,2 s nicht, springt er ihn als Nächstes an (65 %) oder lässt Samen regnen.
+- **Ignar** (v1.3.7): war zweimal „relativ leicht“, auch nach der Stab-Anpassung. Jetzt +25 % Leben (34000 → 42500), Pause nach Angriffen 0,55 s statt 0,6 s, in Phase 2 0,25 s statt 0,4 s, und Zauber in Phase 2 ca. 23 % kürzer.
 - **Abpraller-Builds** (rico, wall, front/diag, echo) evtl. zu stark → im Blick behalten, **vorerst nicht ändern.**
 
 ---
@@ -166,6 +178,9 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Lukas (6.12., K3): ab Raum 15/16 spürbare Lags (Edge mobil, auch bei Leistung „schnell“), Schwierigkeit dort „knackig gut“. Zweimal Freeze im Bosskampf gegen Hrimgar kurz vor dessen Tod (v1.3.0 und v1.3.1) → Endlosschleife gefunden und behoben (v1.3.4). Idee: ruhiger Vorraum mit Gang vor jedem Endboss, damit der Bosskampf nicht so abrupt startet.
 - Lukas (6.12., K3-Run v1.3.3): Sieg Raum 20, 8:47, 100 % Leben, Bogen, Sprössling (multi front diag rico2 wall2 fire ice2 speed2 crit rush vamp2 meteor2 syn_blood syn_comet), Pakt Abpraller/Mehrfachschuss/Schattenauge, Boss „Gut“. Hrimgar lief in Chrome sauber durch. Fragte, ob ungeöffnete Truhen später noch gehen (ja, sie bleiben im Spielstand). Wunsch: Truhe per Tipp irgendwo öffnen (v1.3.5). Chrome-Startbildschirm-Icon wirkte verkleinert, Edge randlos → eigenes maskierbares Icon (v1.3.5).
 - Lukas (6.12., K4 v1.3.5): erster Versuch Sieg inkl. Boss, 9:33, 100 % Leben, Stab, Sprössling (multi2 front diag2 orbs2 atk2 rush vamp meteor dodge2 breath st_chain), Pakt Funkenregen/Mehrfachschuss/Schattenauge, Waffe „Super“. Boss Ignar „wirklich keine Herausforderung“, evtl. wegen Build/Stab. Freischaltungen nach Kapitelsieg (z. B. neue Waffe) waren nur ein kleiner weißer Hinweis unten → jetzt mittiges Pop-up mit Bild zum Wegklicken (v1.3.6). Wunsch: künftig Gegner mit Wurfgeschossen begrenzter Reichweite (siehe Ideen).
+- Lukas (6.12., Hüterprobe v1.3.6): 4/4 Sieg in 2:25, 100 % Leben, Stab (front diag split fire ice atk speed3 move poison syn_thermo), 1139 Kristalle. Knorzbart ließ sich hinter einem Stein ausbuggen (behoben v1.3.7), Ignar wieder relativ leicht.
+- Lukas (6.12.): Hüterprobe-Belohnung für sein Level fast etwas viel, aber Upgrades sind teuer → so lassen. Wellenprobe noch nicht gespielt. Kristallfieber schwach (bestätigt). Knorzbart blieb hinter einem Stein hängen, solange er sich passend bewegte. Boss-Vorraum gut, nur der Gang durchs Tor sah grafisch nicht gut aus (überarbeitet v1.3.7). Freund wusste nicht, dass es verschiedene Waffen gibt → Nachhol-Pop-ups.
+- Lukas (6.12.): In K5 noch nie etwas verschmelzen können → früher erklären bzw. einmal erzwingen (v1.3.8).
 - Freund (6.12.): ist in K5 und findet es „hart“ (nichts geändert).
 - Lukas (6.12.): Spielstand-Übertragung Edge → Chrome mit v1.3.3 bestätigt.
 - Lukas (6.12., Wochenprobe v1.3.3): gestorben in 10/12 nach 4:01, Stab, Sprössling (multi front diag side split crit hp rush2), Pakt Frontpfeil, Schwierigkeit „genau richtig“. Stab mit vielen Projektilen + Zielsuche fühlte sich erst sehr stark an. ~2100 Kristalle findet er ok. Truhenmenge passt, Heilherzen ohne Beschwerden. K4 läuft, er muss noch stärker werden.
@@ -180,11 +195,10 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 ## 9. Offen
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
-- Hüterprobe mit mehreren Bossen nach der Erleichterung: schaffbar? Belohnung passend?
 - Belohnungen der Wellenprobe im Vergleich zu Kapiteln.
-- Wochenregeln spannend genug? („Kristallfieber“ thematisch das schwächste.)
 - Goldskarabäus mit Graben fair?
 - K4-Boss Ignar nach Stab-Anpassung noch zu leicht?
+- Kapitel 7 (Kristallgrotten): Schwierigkeit, Scheiben lesbar und fair, Drusen gut oder nervig, Drusenhüter und Prismara.
 
 ### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
 - Truhen: die feine Linie kurz vor dem Öffnen war vermutlich der Lichtspalt (jetzt an der Fuge, weich) – bestätigen lassen.
@@ -192,18 +206,18 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - Bossmusik „knallt“ genug?
 - PC-Darstellung (mittige Spalte) – passt sie dem Freund, der am PC spielt?
 - Sternenfall jetzt gut sichtbar, aber nicht störend? (v1.3.2)
-- Boss-Vorraum: zu lang/kurz, stimmungsvoll genug? Kinobalken beim Boss-Intro passend? (v1.3.5)
+- Durchgang durchs Boss-Tor nach Überarbeitung ok? (v1.3.7)
 - Chrome-Icon nach Neuinstallation („App installieren“, nicht „Verknüpfung“) randlos?
 - K3 ab Raum 15 nach v1.3.4 flüssiger? Hrimgar jetzt ohne Freeze? (Lags im Headless-Test nicht messbar; Ursache auf dem Handy nur vermutet: Sound-Flut, Neuaufbau des Glyphen-Caches.)
 
 ### Ideen / später (nicht ohne Absprache bauen)
 - Gegnertyp „Schleuderer“ für künftige Kapitel (Lukas, 6.12.): wirft Geschosse, die wie normale aussehen, aber leicht anders (z. B. Steine/Klumpen). Sie fliegen nur eine feste Strecke und verschwinden dann. Wie in Archero. Kein Bogenwurf wie die Knallknolle.
 - Weitere Performance-Ideen, falls K3 noch ruckelt: Glyphen-Atlas statt vieler Einzel-Canvas, Gegner-Skins als vorgerenderte Sprites.
-- Kapitel 7 als normales Raum-Kapitel (25 Räume); nächstes Sonderformat frühestens Kapitel 8/9.
+- Nächstes Sonderformat frühestens Kapitel 8/9.
 - Performance-Pass für Firefox mobil (Lukas, 6.12.: ganz nach hinten).
 - Echtes Breitbild-Layout am PC (Menüs nebeneinander) – aktuell bewusst nicht.
 - Letzten Treffer normaler Gegner im Feedback erfassen.
-- Wochenregel „Kristallfieber“ ggf. ersetzen.
+- Wochenregel „Kristallfieber“ ersetzen (Lukas bestätigt: schwach).
 - Teilen-Bild kann in der Claude-App am PC nicht gespeichert werden (Artifact erlaubt keine Downloads); auf GitHub Pages und am Handy geht es.
 
 ---
@@ -213,4 +227,5 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **1.0** Beta-Start: Splash, Intro, Erststart-Hinweis, UI-Polish. 1.0.1: K2 R8 entschärft.
 - **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
-- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe, Stab-Zusatzkugeln lenken schwächer, Freischalt-Pop-up.
+- **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe, Stab-Zusatzkugeln lenken schwächer, Freischalt-Pop-up. 1.3.7: große Info-Fenster (Albtraum, Rückenwind, Erfolge, Pakte, Helden), lesbarere Einblendungen, Nachhol-Pop-ups für alle, Knorzbart nicht mehr ausbuggbar, Ignar stärker, schönerer Durchgang durchs Boss-Tor. 1.3.8: Verschmelz-Geschenk mit Erklärung.
+- **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel.
