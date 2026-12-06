@@ -1,0 +1,23 @@
+# Nachhol-Pop-ups nach dem Update: Spieler mit Siegen bekommt einmalig Waffen- und Albtraum-Erklärung, danach nie wieder.
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
+        errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
+        await pg.evaluate("()=>{window.prompt=()=>'dev3'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
+        await pg.evaluate("()=>{ const m=JSON.parse(localStorage.getItem('spr_meta')); delete m.seen; localStorage.setItem('spr_meta',JSON.stringify(m)); }")
+        await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(1800)
+        seen=[]
+        for i in range(5):
+            if await pg.evaluate("document.getElementById('sNews').hidden"):
+                if not await pg.evaluate("document.getElementById('sNotes').hidden"): await pg.click('#bNotes'); await pg.wait_for_timeout(1000); continue
+                break
+            seen.append(await pg.evaluate("document.getElementById('nwT').textContent"))
+            if i==0: await pg.screenshot(path="cu_1.png")
+            await pg.click('#bNwOk'); await pg.wait_for_timeout(500)
+        await pg.reload(); await pg.wait_for_timeout(1800)
+        again=await pg.evaluate("document.getElementById('sNews').hidden")
+        print("OK" if 'Albtraum-Modus' in seen and len(seen)>=2 and again and not errs else "FEHLER", seen, again, errs[:3]); await b.close()
+asyncio.run(main())

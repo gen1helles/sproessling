@@ -7,7 +7,7 @@ async def main():
         errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev3'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
-        await pg.wait_for_timeout(800)
+        await pg.evaluate("()=>{ const m=JSON.parse(localStorage.getItem('spr_meta')); m.seen={cu1:1}; localStorage.setItem('spr_meta',JSON.stringify(m)); }"); await pg.reload(); await pg.wait_for_timeout(1500)
         await pg.evaluate("()=>{ for(const id of ['sNews','sNotes','sInst']) document.getElementById(id).hidden=true; for(let i=0;i<6&&!document.querySelector('.hardt');i++) document.getElementById('chPrev').click(); document.querySelector('.hardt').click(); }"); await pg.wait_for_timeout(700)
         v1=await pg.evaluate("[!document.getElementById('sNews').hidden, document.getElementById('nwT').textContent]"); await pg.screenshot(path="info_hard.png")
         await pg.click("#bNwOk"); await pg.wait_for_timeout(300)

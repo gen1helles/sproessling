@@ -1442,6 +1442,7 @@ const BH={
       case 'idle':{
         const d=dist(e,P); if(d>150){ const p=pathDir(e); e.vx=p.x*ED.boss.spd*(p2?1.3:1); e.vy=p.y*ED.boss.spd*(p2?1.3:1);} else { e.vx=e.vy=0; }
         e.face=P.x<e.x?-1:1;
+        if(e.type==='boss'){ e.blind=los(e.x,e.y,P.x,P.y,shotSolidT)?0:(e.blind||0)+dt; if(e.blind>1.2){ e.blind=0; if(e.seq[0]!=='slam'&&e.seq[0]!=='rain') e.seq.unshift(Math.random()<.65?'slam':'rain'); e.t=Math.min(e.t,.35); } }
         if(e.t<=0){ if(!e.seq.length){ e.seq=(e.type==='boss2'?(p2?['burrow','beams','wall','rain']:['burrow','beams','wall']):['spiral','charge','slam','rain']).sort(()=>Math.random()-.5); if(p2) e.seq.splice(2,0,'summon'); }
           const a=e.seq.shift(); e.vx=e.vy=0;
           if(a==='burrow'){ e.st='dig'; e.t=.55; e.left=p2?2:1; e.inv=.6; tone(140,.5,'sawtooth',.06,60); noise(.5,.08,500,'lowpass'); }
@@ -2322,11 +2323,11 @@ function tabIcon(kind){
 
 /* Lobby */
 let tab='home';
-function toMenu(){ state='menu'; MS=metaStats(); P.gear=gearLook(); show('lobby'); showHud(false); lobbyTab(tab); $('ewRain').innerHTML=''; if(META.news&&META.news.length){ const n=META.news.splice(0); saveMeta(); newsQ=n.filter(x=>typeof x==='object'); n.filter(x=>typeof x==='string').forEach((t,i)=>setTimeout(()=>toast(t),3800+i*3200)); if(newsQ.length) setTimeout(newsNext,450); } }
+function toMenu(){ state='menu'; MS=metaStats(); P.gear=gearLook(); show('lobby'); showHud(false); lobbyTab(tab); $('ewRain').innerHTML=''; if(META.news&&META.news.length){ const n=META.news.splice(0); saveMeta(); newsQ=n.filter(x=>typeof x==='object'); n.filter(x=>typeof x==='string').forEach((t,i)=>setTimeout(()=>toast(t),3800+i*3200)); if(newsQ.length) setTimeout(newsNext,450); } catchUp(); }
 let newsQ=[], newsGo=null;
 // Großes Info-Fenster zum Wegklicken: {tag, title, imgs:[[canvas,label]], text, go:[label,fn]}
 function info(o){ newsQ.push(o); if($('sNews').hidden) newsNext(); }
-function newsNext(){ if(state==='play'){ newsQ=[]; return; } if(!$('sNotes').hidden){ setTimeout(newsNext,600); return; } let n=newsQ.shift(); if(!n){ $('sNews').hidden=true; return; }
+function newsNext(){ if(state==='play'){ newsQ=[]; return; } if(!$('sNotes').hidden||!$('sIntro').hidden||($('sSplash')&&$('sSplash').offsetParent)){ setTimeout(newsNext,600); return; } let n=newsQ.shift(); if(!n){ $('sNews').hidden=true; return; }
   if(n.t==='wpn'){ const w=WPN[WT(n.it.k)]; n={tag:'Neue Waffe!',title:w.n,imgs:[[itemCanvas(n.it,120),ITEMS[n.it.k].n]],ok:'Super!',text:w.d+' Du findest sie in der Ausrüstung.',go:['Zur Ausrüstung',()=>{ newsQ=[]; if(state==='menu') lobbyTab('gear'); }]}; }
   else if(n.t==='sk'){ const L=n.ids.filter(id=>SKM[id]); n={tag:'Neu im Kodex!',title:L.length>1?'Neue Fähigkeiten':'Neue Fähigkeit',imgs:L.map(id=>[iconCanvas(id,SKM[id].cat,84),SKM[id].n]),ok:'Super!',text:L.length===1?skD(SKM[L[0]],1):'Sie können ab jetzt in Runs auftauchen.'}; }
   const im=$('nwImg'); im.innerHTML=''; for(const [c,l] of (n.imgs||[])){ const d=document.createElement('div'); d.append(c); if(l) d.append(document.createTextNode(l)); im.append(d); } im.hidden=!im.children.length;
@@ -2334,6 +2335,11 @@ function newsNext(){ if(state==='play'){ newsQ=[]; return; } if(!$('sNotes').hid
   $('sNews').hidden=false; sfx('bell',{vol:.6,rate:1.2}); vibe(30); }
 $('bNwOk').onclick=()=>{ sfx('click'); $('sNews').hidden=true; setTimeout(newsNext,200); };
 $('bNwGo').onclick=()=>{ sfx('click'); $('sNews').hidden=true; const f=newsGo&&newsGo[1]; if(f) f(); setTimeout(newsNext,200); };
+// Einmalig nach v1.3.7: Erklärungen für bereits Freigeschaltetes nachholen
+function catchUp(){ META.seen=META.seen||{}; if(META.seen.cu1) return; META.seen.cu1=1; const q=[];
+  for(const w of (META.wpns||[])){ if(w==='bow'||META.seen['w_'+w]) continue; META.seen['w_'+w]=1; const own=(META.items||[]).find(it=>ITEMS[it.k]&&WT(it.k)===w), k=own?own.k:Object.keys(ITEMS).find(x=>ITEMS[x].slot==='bow'&&WT(x)===w); if(k) q.push({t:'wpn',it:own||{k,r:1}}); }
+  if(beatenCh().length&&!META.seen.hard){ META.seen.hard=1; q.push({tag:'Gut zu wissen',title:'Albtraum-Modus',text:'Geschaffte Kapitel kannst du im Abenteuer-Reiter auf „Albtraum“ stellen. Gegner haben dann 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Jederzeit wieder abschaltbar.',ok:'Verstanden'}); }
+  saveMeta(); if(!q.length) return; newsQ.push(...q); setTimeout(()=>{ if($('sNews').hidden) newsNext(); },900); }
 function infoOnce(k,o){ META.seen=META.seen||{}; if(META.seen[k]) return false; META.seen[k]=1; saveMeta(); info(o); return true; }
 function lobbyHead(){ $('lHero').textContent=CHARS[META.char||'sprout'].n; $('lLv').textContent='Stufe '+META.wl; $('xpF').style.width=Math.min(100,META.xp/xpNeed(META.wl)*100)+'%'; }
 function lobbyTab(t){ tab=t; if(t!=='home') $('lobby').style.background=''; if(META.skRetro){ const n=META.skRetro; META.skRetro=0; saveMeta(); setTimeout(()=>info({tag:'Neu im Kodex!',title:n+' neue Fähigkeiten',text:'Durch deine bisherigen Siege sind '+n+' Fähigkeiten freigeschaltet. Sie können ab jetzt in Runs auftauchen.'}),900); } if(META.retro){ const ups=grantXp(META.retro); META.retro=0; saveMeta(); if(ups.length) setTimeout(()=>toast('Abenteuerstufe '+META.wl+' – Belohnungen gutgeschrieben'),400); } lobbyHead(); for(const p of ['home','shop','gear','tal','modes']){ $('p_'+p).hidden=p!==t; $('t_'+p).classList.toggle('on',p===t); }
@@ -3044,7 +3050,7 @@ function endRun(win){
   const rw=$('endRew'); rw.innerHTML=''; const gl=document.createElement('b'); gl.textContent='Beute: '; rw.append(gl,gemTag('+'+earned));
   for(const t of G.chests) rw.append(chestCanvas(t,112,false));
   if(!G.chests.length){ const n=document.createElement('span'); n.className='dim'; n.textContent='· keine Truhe diesmal'; rw.append(n); }
-  META.news=META.news||[]; if(newW) META.news.push({t:'wpn',it:Object.assign({},newW)});
+  META.news=META.news||[]; if(newW){ META.news.push({t:'wpn',it:Object.assign({},newW)}); META.seen=META.seen||{}; META.seen['w_'+WT(newW.k)]=1; }
   if(newU.length) META.news.push({t:'sk',ids:newU}); saveMeta();
   $('endLv').textContent='Abenteuerstufe '+lv0; const xf=$('endXp'); xf.style.transition='none'; xf.style.width=Math.min(100,xp0/xpNeed(lv0)*100)+'%';
   setTimeout(()=>{ xf.style.transition='width .9s cubic-bezier(.3,.8,.3,1)'; xf.style.width=ups.length?'100%':Math.min(100,META.xp/xpNeed(META.wl)*100)+'%'; },350);
