@@ -202,6 +202,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 8. Feedback-Verlauf
 
+- Freund (bis 7.12., 22 Runs, Bogen, Stufe 14→23): K5 viele Tode in **Raum 4 (4×) und Raum 9 (5×)**, später R11–R18, Sieg im 14. Versuch (v1.4.1, „Spaß viel“). K6: 3× Raum 3, 3× Moorvater, Sieg mit 2 % Leben. **K7 im ersten Versuch geschafft** (27 % Leben). Pakte meist abgelehnt. Folgerung: K5 R4/R9 sind Spitzen (Lukas starb auch 2× in R4); K7 eher leicht für Spieler, die K6 geschafft haben.
 - Freund 1: v1.2.0 K2 Sieg 8:01, 62 % Leben (multi side crit hp rush2 vamp giant dodge syn_blood), Pakt abgelehnt. Mochte das Glücksrad. Fragte „Wann Switch-Port?“.
 - Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
 - Freund 2: v1.2.6 K4 Sieg first try 12:11, 28 % Leben (front diag2 rico wall2 fire2 orbs speed2 rush vamp echo), Pakte abgelehnt, Build „übermächtig“. Spielt am PC → PC-Modus gebaut.
