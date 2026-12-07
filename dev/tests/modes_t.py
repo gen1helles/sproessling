@@ -9,7 +9,7 @@ async def main():
         await pg.evaluate("()=>{window.prompt=()=>'dev6'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
         await pg.evaluate("document.getElementById('t_modes').click()"); await pg.wait_for_timeout(500)
         await pg.screenshot(path=f"m_tab.png")
-        await pg.evaluate(f"()=>{{ [...document.querySelectorAll('#modeList .btn')][{ {'week':0,'arena':1,'rush':2}[MODE] }].click() }}"); await pg.wait_for_timeout(900)
+        await pg.evaluate(f"()=>{{ [...document.querySelectorAll('#modeList .btn')][{ {'week':0,'arena':3,'rush':4}[MODE] }].click() }}"); await pg.wait_for_timeout(900)
         await pg.screenshot(path=f"m_{MODE}_pick.png")
         log=[]
         for r in range(ROUNDS):
