@@ -131,6 +131,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 - **Erreichbare Spawns (v1.4.2):** `reachFix(e)` in `mkEnemy` setzt Gegner (außer Bossen und Türmen/pylon), die auf einem vom Spieler nicht erreichbaren Feld entstehen, auf das nächste erreichbare Feld (Flussfeld). Feste Spawns aller 7 Kapitel bleiben unverändert (geprüft).
 - **Wellenprobe (v1.4.2):** Dämon (Pakt) höchstens alle 10 Runden (`G.pactR`). Späte Skalierung quadratisch: `G.mx=1+.1·x+.006·x²` mit x = Runden nach 4·(Inseln−1)+3 (vorher linear 0,07·x). Zusätzlich nur Leben ×1,03^(Runde−20) (`G.mh`). Bei 7 Inseln: R30 ≈ 1,7× Leben, R40 ≈ 6× Leben/2,4× Schaden (vorher 1,9×/1,5×), R50 ≈ 16× Leben/4,3× Schaden (vorher 2,6×/2×).
 - **Mehrfachschuss/Frontpfeil (v1.4.2):** Schaden je Pfeil ×0,77 pro Mehrfachschuss-Stufe (vorher 0,8) und ×0,67 pro Frontpfeil-Stufe (vorher 0,7). Max-Kombi (3/3) gesamt etwa −21 %, je 1 Stufe etwa −8 %.
+- **„EPISCH!“-Stempel (v1.4.2):** Verschmelzen und Begleiter-Ruf nutzen den Truhen-Bildschirm, haben aber Stempel/Lichtsäule der letzten Truhe nicht geleert → `chReset()`.
 - **Wurzeln schlagen (v1.4.2):** heilt nur noch, solange mindestens ein wacher Gegner lebt (kein Goldskarabäus). Vorher konnte man sich in Expeditionsräumen (K6) zwischen Kämpfen vollheilen.
 
 - **Truhen-Flug (v1.4.1):** Statt Text-Banner hüpft bei Elite, Champion, Zwischenboss und Arena-Runde eine kleine Truhe aus dem Gegner, fliegt in ~1,2 s zum HUD oben rechts und bleibt dort als Icon neben den Kristallen (Zahl ab 2). `gotChest(t,e)`, `G.cfly`, `drawChestFly()`, `#chs`. Bei Raumwahl landen fliegende Truhen sofort.
@@ -197,6 +198,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - Lukas (6.12., v1.3.8): K5 zweimal in Raum 4 gestorben (Wanderer, Stab bzw. Bogen, Build „schwach“, Spaß „okay“). Wochenprobe 11/12 gestorben (Stab, Sprössling, multi diag2 split2 speed2 rush dodge2, Pakt Splitterpfeile), Schwierigkeit „genau richtig“, 1493 Kristalle. Wünscht Schalter für sichtbare Ausrüstung (v1.3.9).
 - Lukas (6.12.): Spiegelwelt „klingt etwas crazy, mal sehen“. Erster Entwurf der sichtbaren Ausrüstung nicht gelungen (Mantel kaum sichtbar, Amulett komisch) → überarbeitet.
 - Lukas (6.12.): Goldskarabäus gräbt sich jetzt wirklich ein, wenn man ihn festhält – „sehr gut“.
+- Lukas (7.12.): „EPISCH!“ erschien grundlos bei Verschmelzen, Eiern und Truhen → Rest der vorigen Truhe, behoben (v1.4.2).
 - Lukas (7.12., Wellenprobe R50 mit v1.4.1, 13 Pakte, Riesen-Build): bis R50 alles one-shot → zusätzlicher Lebens-Faktor ab R20 (v1.4.2). K6: R3 und R4 (Moorvater) gestorben, Spaß „viel“. Wochenprobe 12/12 Sieg, Waffe „super“.
 - Lukas (7.12., Wellenprobe R40, Bogen mit max. Wandabprallern): one-shottet fast jeden Raum, muss später viel schwerer werden; Dämon kommt viel zu oft; Kristalle passen; Mehrfach-/Frontpfeil evtl. stärker bestrafen → alles in v1.4.2.
 - Lukas (7.12., K6): Gegner in Felsnische gespawnt; Verwurzeln heilt auch, wenn gerade kein Kampf ist → beides behoben (v1.4.2).

@@ -2692,7 +2692,7 @@ function rollPet(){ META.ppity=(META.ppity||0)+1; META.lpity=(META.lpity||0)+1; 
 function openPets(n){ const cost=n>=10?900:100; if(META.gems<cost) return; META.gems-=cost; petQ=[]; for(let i=0;i<n;i++) petQ.push(rollPet()); saveMeta(); petMode=true; chestBack=()=>{ petMode=false; lobbyTab('shop'); }; nextPet(); }
 function nextPet(){ if(!petQ.length){ $('sChest').hidden=true; petMode=false; if(chestBack) chestBack(); return; }
   $('chStage').dataset.k='egg'; $('chStage').style.setProperty('--lk','46%');
-  $('chName').textContent='Begleiter-Ruf'+(petQ.length>1?' ('+petQ.length+')':''); $('chImg').replaceChildren(eggCanvas(240)); const st=$('chStage'); st.className='stage idle'; st.style.setProperty('--rc','#ffffff55'); $('chFlash').className=''; $('chRays').className='rays';
+  chReset(); $('chName').textContent='Begleiter-Ruf'+(petQ.length>1?' ('+petQ.length+')':''); $('chImg').replaceChildren(eggCanvas(240)); const st=$('chStage'); st.className='stage idle'; st.style.setProperty('--rc','#ffffff55'); $('chFlash').className=''; $('chRays').className='rays';
   $('chCard').hidden=true; $('chCard').className='card2'; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chConf').innerHTML=''; $('chHint').hidden=false; $('chSet').textContent=''; $('sChest').hidden=false; chestBusy=false; sfx('open',{vol:.5}); }
 async function petOpen(){ if(chestBusy||!petQ.length||!$('chCard').hidden) return; chestBusy=true; $('chHint').hidden=true; const q=petQ.shift(), p=petD(q.id), rr=PETR[q.r];
   const st=$('chStage'); st.className='stage shake1'; tone(220,.25,'triangle',.06,330); await wait(600);
@@ -2745,6 +2745,7 @@ function doFuse(){ const it=fuseMain; if(!it||fuseSel.length<2) return; const re
 $('bFuseGo').onclick=doFuse; $('bFuseX').onclick=()=>{ sfx('click'); $('sFuse').hidden=true; if(fuseMain) openItem(fuseMain); };
 
 /* Truhen im Booster-Stil */
+function chReset(){ $('chStamp').textContent=''; $('chStamp').className=''; $('chRain').innerHTML=''; $('chShock').innerHTML=''; $('chPillar').className=''; $('chConf').innerHTML=''; }
 let chestQ=[], chestBack=null, chestShop=false, chestBusy=false, chSkip=false;
 function openChests(list,back,shop){ chestQ=list.slice(); chestBack=back; chestShop=!!shop; nextChest(); }
 function nextChest(){
@@ -2800,7 +2801,7 @@ function eqBtn(it){ const b=$('bChEq'), sl=ITEMS[it.k].slot; b.disabled=false;
   if(META.eq[sl]===it.id){ b.hidden=true; return; } b.hidden=false; b.textContent=eqItem(sl)?'Tauschen':'Anlegen';
   b.onclick=()=>{ META.eq[sl]=it.id; saveMeta(); MS=metaStats(); sfx('pick',{vol:.6}); b.textContent='Angelegt ✓'; b.disabled=true; $('chCmp').hidden=true; }; }
 async function fuseReveal(it,oldR,back){
-  chestQ=[]; chestBack=back; chestShop=false; chestBusy=true; $('chName').textContent='Verschmelzen';
+  chestQ=[]; chestBack=back; chestShop=false; chestBusy=true; chReset(); $('chName').textContent='Verschmelzen';
   const st=$('chStage'); st.style.setProperty('--rc',RAR[oldR].c); $('chFlash').className=''; $('chRays').className='rays';
   $('chImg').replaceChildren(itemCanvas(Object.assign({},it,{r:oldR}),240)); $('chCard').hidden=true; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chHint').hidden=true; $('chConf').innerHTML='';
   st.className='stage shake1'; $('sChest').hidden=false; sfx('open',{vol:.5}); tone(220,.3,'triangle',.06,330);
