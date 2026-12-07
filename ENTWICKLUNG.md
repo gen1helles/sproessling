@@ -182,6 +182,8 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **Leitlinie (Lukas, 7.12.):** Einzelne Kapitel dürfen deutlich schwerer sein als andere („Bist du auch ewig bei K6 gehangen?“ schafft gemeinsame Geschichten). Grenze: Es darf nicht unfair wirken und man darf nicht das Gefühl haben, nur durch Glück weitergekommen zu sein. Deshalb gezielt einzelne Spitzen-Räume glätten statt ganze Kapitel abschwächen.
+
 - **K5 Raum 4 und 9 entschärft (v1.5.1):** R4 ohne Ansturm-Gegner (h) und mit 1 statt 2 Funken, R9 ohne Irrlicht (g) und mit 1 statt 2 Fledermäusen. Grund: Freund starb 4× in R4 und 5× in R9, Lukas 2× in R4; die übrigen Räume blieben gleich.
 
 - **K2 Raum 8** wurde in v1.0.1 entschärft (war für so früh zu hart).
