@@ -2996,7 +2996,7 @@ function openPick(first){
     opts.forEach((m,i)=>{ const b=document.createElement('button'); b.className='card rB minor'; b.style.animationDelay=(i*.06)+'s'; b.append(iconCanvas(m.ic,m.cat,128));
       const t=document.createElement('div'); t.innerHTML='<b></b><span></span>'; t.children[0].textContent=m.n; t.children[1].textContent=m.id==='m_gem'?'Sofort +'+gemBonus()+' Kristalle.':m.d; b.append(t); b.onclick=()=>choose(m,b); el.append(b); });
     $('bReroll').hidden=true; show('sPick'); sfx('pick',{vol:.5}); pickLock=performance.now()+350; return; }
-  $('pickT').textContent=first?(G.mode?MODES[G.mode].n:chap().n):G.altPick?'Altar gereinigt!':G.camp?'Noch ein Geschenk':'Raum '+(G.room+1)+' geschafft!';
+  $('pickT').textContent=first?(G.mode?MODES[G.mode].n:chap().n):G.altPick?'Altar gereinigt!':G.camp?'Noch ein Geschenk':(G.mode==='arena'?'Runde ':'Raum ')+(G.room+1)+' geschafft!';
   const el=$('cards'); el.innerHTML='';
   const picks=rollPick(first); discId=null;
   if(!first&&!G.disc){ const L=lockedFor(CH_I).filter(id=>okW(SKM[id])); G.discP=(G.discP||0)+1; if(L.length&&picks.length&&Math.random()<Math.min(.6,.1+.07*G.discP)){ discId=L[(Math.random()*L.length)|0]; picks[picks.length-1]=SKM[discId]; } }
