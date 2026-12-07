@@ -274,7 +274,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.4.1</div>
+<div id="ver">v1.4.2</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -450,7 +450,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.4.1';
+const $=id=>document.getElementById(id), VER='v1.4.2';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -799,6 +799,11 @@ function freeNear(x,y){
   for(let k=1;k<5;k++) for(let dr=-k;dr<=k;dr++) for(let dc=-k;dc<=k;dc++) if(!moveSolid(c+dc,r+dr)) return {x:(c+dc)*T+T/2,y:(r+dr)*T+T/2};
   return {x,y};
 }
+/* Gegner nie in abgeschlossenen Felsnischen: auf nächstes erreichbares Feld setzen */
+function reachFix(e){ if(e.boss||e.type==='pylon') return; const c0=clamp(Math.floor(e.x/T),0,COLS-1), r0=clamp(Math.floor(e.y/T),0,ROWS-1); if(flow[c0+r0*COLS]>=0) return; if(!flow.some(v=>v>=0)) return;
+  const seen=new Uint8Array(COLS*ROWS), q=[c0+r0*COLS]; seen[q[0]]=1; let h=0;
+  while(h<q.length){ const i=q[h++], c=i%COLS, r=(i/COLS)|0; if(flow[i]>=0&&!moveSolid(c,r)){ e.x=c*T+T/2; e.y=r*T+T/2; return; }
+    for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nc=c+dc, nr=r+dr; if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue; const j=nc+nr*COLS; if(!seen[j]){ seen[j]=1; q.push(j); } } } }
 /* Flussfeld für Wegfindung */
 let flow=new Int16Array(COLS*ROWS); let flowT=0;
 function calcFlow(){ if(flow.length!==COLS*ROWS) flow=new Int16Array(COLS*ROWS);
@@ -999,6 +1004,7 @@ function mkEnemy(type,x,y,k){
   if(type==='wraith'){ e.t=rand(.8,1.8); e.alpha=1; }
   if(!e.boss&&!e.mid&&!['elite','gbeetle','shard','wraith','pylon','geode'].includes(type)&&(CH_I>0||G.hard)&&G.room>=2&&Math.random()<(CH_I===1?.06:.1)*(G.hard?2:1)){ e.champ=pick(['armor','fast','burst']); e.hp*=1.8; e.maxHp=e.hp; e.r=Math.round(e.r*1.2); e.dmg*=1.15; }
   if(G.exp&&!d.boss) e.sleep=true;
+  reachFix(e);
   if(type==='gbeetle'){ e.hp=e.maxHp=d.hp*Math.sqrt(hm)*1.4; e.life=7.5; e.t=0; e.st='run'; }
   if(type==='whirl') e.t=rand(1,1.8);
   if(type==='geode'){ e.shell=true; e.op=0; e.t=rand(1.2,2.6); }
@@ -1646,7 +1652,7 @@ function updatePlayer(dt){
   P.moving=iv.m>0;
   if(P.shT>0) P.shT-=dt;
   if(G.char==='golem'&&G.phase==='fight'&&!P.dead){ if(!(P.shield>0)){ P.gsT=(P.gsT||0)+dt; if(P.gsT>=golemCd()*(S.h_granite?.6:1)){ P.gsT=0; P.shield=1; ring(P.x,P.y-4,10,26,'#c9b48a',.35,5); sfx('shatter',{vol:.25,rate:.7}); } } else P.gsT=0; }
-  if(G.char==='sprout'&&!P.moving&&G.phase==='fight'&&!P.dead){ P.stillT=(P.stillT||0)+dt; if(P.stillT>(S.h_roots?.4:1)&&P.hp<P.maxHp){ heal(P.maxHp*(.5+.03*(chLv('sprout')-1))/100*dt*(S.h_roots?2:1),true); if(Math.random()<dt*3) part({x:P.x+rand(-10,10),y:P.y+8,vx:rand(-8,8),vy:-30,r:rand(2,3.5),col:'#8ef07a',life:.6,drag:2}); } } else P.stillT=0;
+  if(G.char==='sprout'&&!P.moving&&G.phase==='fight'&&!P.dead&&G.en.some(e=>!e.dead&&!e.sleep&&e.type!=='gbeetle')){ P.stillT=(P.stillT||0)+dt; if(P.stillT>(S.h_roots?.4:1)&&P.hp<P.maxHp){ heal(P.maxHp*(.5+.03*(chLv('sprout')-1))/100*dt*(S.h_roots?2:1),true); if(Math.random()<dt*3) part({x:P.x+rand(-10,10),y:P.y+8,vx:rand(-8,8),vy:-30,r:rand(2,3.5),col:'#8ef07a',life:.6,drag:2}); } } else P.stillT=0;
   if(P.moving){ P.look=Math.atan2(iv.y,iv.x); P.walkT+=dt*iv.m;
     if(Math.random()<dt*9) part({x:P.x+rand(-5,5),y:P.y+P.r*.8,vx:-P.vx*.1,vy:-12,r:rand(3,5),R:1.5,col:'#eef6dc',life:.35,k:'smoke',drag:3}); }
   { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving&&!(G.wpn==='blades'&&P.bReach)?1.35:1)); }
@@ -4517,7 +4523,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
