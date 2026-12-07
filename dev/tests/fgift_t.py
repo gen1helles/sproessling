@@ -12,5 +12,5 @@ async def main():
         t=await pg.evaluate("document.getElementById('nwT').textContent"); await pg.screenshot(path="fgift_1.png")
         await pg.click('#bNwOk'); await pg.wait_for_timeout(1200)
         fh=await pg.evaluate("!document.getElementById('sFuseHint').hidden"); await pg.screenshot(path="fgift_2.png")
-        print("OK" if t=='Verschmelzen' and fh and not errs else "FEHLER", t, fh, errs[:3]); await b.close()
+        print("OK" if t=='Fusion' and fh and not errs else "FEHLER", t, fh, errs[:3]); await b.close()
 asyncio.run(main())
