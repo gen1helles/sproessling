@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 7. Dezember 2026 · Version **v1.5.0** (Beta 1.5)
+Stand: 7. Dezember 2026 · Version **v1.5.1** (Beta 1.5)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -182,6 +182,8 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **K5 Raum 4 und 9 entschärft (v1.5.1):** R4 ohne Ansturm-Gegner (h) und mit 1 statt 2 Funken, R9 ohne Irrlicht (g) und mit 1 statt 2 Fledermäusen. Grund: Freund starb 4× in R4 und 5× in R9, Lukas 2× in R4; die übrigen Räume blieben gleich.
+
 - **K2 Raum 8** wurde in v1.0.1 entschärft (war für so früh zu hart).
 - **Dünenwächter:** Strahlen mit 4 Armen, langsamer, Pause beim Richtungswechsel; Wandlücken breiter und nahe der vorigen; weniger Ring-Kugeln.
 - **Goldskarabäus:** gräbt sich ein, wenn er den Spieler ~1,4 s nicht sieht oder alle ~9 s, taucht am Spieler auf (markierte Stelle, Schaden + Kugelring). Grund: ließ sich um Pfeiler herum austricksen.
@@ -202,7 +204,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 8. Feedback-Verlauf
 
-- Freund (bis 7.12., 22 Runs, Bogen, Stufe 14→23): K5 viele Tode in **Raum 4 (4×) und Raum 9 (5×)**, später R11–R18, Sieg im 14. Versuch (v1.4.1, „Spaß viel“). K6: 3× Raum 3, 3× Moorvater, Sieg mit 2 % Leben. **K7 im ersten Versuch geschafft** (27 % Leben). Pakte meist abgelehnt. Folgerung: K5 R4/R9 sind Spitzen (Lukas starb auch 2× in R4); K7 eher leicht für Spieler, die K6 geschafft haben.
+- Freund (bis 7.12., 22 Runs, Bogen, Stufe 14→23): K5 viele Tode in **Raum 4 (4×) und Raum 9 (5×)**, später R11–R18, Sieg im 14. Versuch (v1.4.1, „Spaß viel“). K6: 3× Raum 3, 3× Moorvater, Sieg mit 2 % Leben. **K7 im ersten Versuch geschafft** (27 % Leben). Pakte meist abgelehnt. Folgerung: K5 R4/R9 sind Spitzen (Lukas starb auch 2× in R4) → entschärft (v1.5.1); K7 eher leicht, Lukas will erst selbst spielen.
 - Freund 1: v1.2.0 K2 Sieg 8:01, 62 % Leben (multi side crit hp rush2 vamp giant dodge syn_blood), Pakt abgelehnt. Mochte das Glücksrad. Fragte „Wann Switch-Port?“.
 - Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
 - Freund 2: v1.2.6 K4 Sieg first try 12:11, 28 % Leben (front diag2 rico wall2 fire2 orbs speed2 rush vamp echo), Pakte abgelehnt, Build „übermächtig“. Spielt am PC → PC-Modus gebaut.
@@ -289,4 +291,4 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
 - **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe, Stab-Zusatzkugeln lenken schwächer, Freischalt-Pop-up. 1.3.7: große Info-Fenster (Albtraum, Rückenwind, Erfolge, Pakte, Helden), lesbarere Einblendungen, Nachhol-Pop-ups für alle, Knorzbart nicht mehr ausbuggbar, Ignar stärker, schönerer Durchgang durchs Boss-Tor. 1.3.8: Verschmelz-Geschenk mit Erklärung. 1.3.9: sichtbare Ausrüstung am Sprössling, Wochenregel Spiegelwelt statt Kristallfieber, Abpraller schwächer pro Sprung.
 - **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel. 1.4.1: Truhen fliegen ohne Text zum HUD und bleiben dort als Icon; Schneckenspuren verschwinden wieder; Verschmelz-Punkt am Ausrüstungsreiter; Vael (K5-Boss) stärker. 1.4.2: keine Gegner mehr in Felsnischen, Wurzeln heilen nur im Kampf; Wellenprobe späte Runden härter, Dämon seltener; Mehrfach-/Frontpfeil schwächer. 1.4.3: Fusion (neue Animation, neuer Name), Umschmieden, Meister-Talente, Herausforderung.
-- **1.5** Kapitel 8 Sonnentempel: Lichtstrahlen, Sonnenaugen, Priester mit Schilden, Jadeschlangen, Pfeilplatten, Zwischenboss Jadeschlange, Boss Aurion, eigene Musik und Insel.
+- **1.5** Kapitel 8 Sonnentempel: Lichtstrahlen, Sonnenaugen, Priester mit Schilden, Jadeschlangen, Pfeilplatten, Zwischenboss Jadeschlange, Boss Aurion, eigene Musik und Insel. 1.5.1: K5 Raum 4 und 9 entschärft.
