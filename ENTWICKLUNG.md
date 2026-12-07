@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 6. Dezember 2026 · Version **v1.4.2** (Beta 1.4)
+Stand: 6. Dezember 2026 · Version **v1.4.3** (Beta 1.4)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -108,7 +108,7 @@ bash dev/srv.sh          # Server auf Port 8765 (stirbt zwischen Antworten → v
 
 ### Testen (`dev/tests/`, Playwright, Screenshots landen im aktuellen Ordner)
 Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
-`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `meteor_t.py [präfix]` (Sternenfall-Optik in K1–K3) · `hrim_t.py` (Hrimgar Phase 2 friert nicht ein) · `ante_t.py [kapitel]` · `k7_t.py [räume]` (Kapitel 7: alle Räume, Zwischenboss, Boss beide Phasen) (Boss-Vorraum + Intro, Screenshots) · `chtap_t.py` (Truhe per Tipp irgendwo) · `news_t.py` (Freischalt-Pop-up) · `info_t.py` (Albtraum-Info) · `cu_t.py` (Nachhol-Pop-ups) · `knorz_t.py` (Knorzbart hinter Felsen) · `fgift_t.py` (Verschmelz-Geschenk) · `look_t.py` (sichtbare Ausrüstung, Bilder) · `gvis_t.py` (Schalter sichtbare Ausrüstung) · `chfly_t.py` (Truhen-Flug zum HUD, Screenshots) · `pz_t.py` (Schneckenspuren verschwinden) · `fdot_t.py` (Verschmelz-Punkt) · `vael_t.py` (K5-Boss beide Phasen) · `reach_t.py` (Spawn in Felsnische, Wurzeln nur im Kampf) · `pact_t.py` (Dämon in der Wellenprobe) · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
+`ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `meteor_t.py [präfix]` (Sternenfall-Optik in K1–K3) · `hrim_t.py` (Hrimgar Phase 2 friert nicht ein) · `ante_t.py [kapitel]` · `k7_t.py [räume]` (Kapitel 7: alle Räume, Zwischenboss, Boss beide Phasen) (Boss-Vorraum + Intro, Screenshots) · `chtap_t.py` (Truhe per Tipp irgendwo) · `news_t.py` (Freischalt-Pop-up) · `info_t.py` (Albtraum-Info) · `cu_t.py` (Nachhol-Pop-ups) · `knorz_t.py` (Knorzbart hinter Felsen) · `fgift_t.py` (Verschmelz-Geschenk) · `look_t.py` (sichtbare Ausrüstung, Bilder) · `gvis_t.py` (Schalter sichtbare Ausrüstung) · `chfly_t.py` (Truhen-Flug zum HUD, Screenshots) · `pz_t.py` (Schneckenspuren verschwinden) · `fdot_t.py` (Verschmelz-Punkt) · `vael_t.py` (K5-Boss beide Phasen) · `reach_t.py` (Spawn in Felsnische, Wurzeln nur im Kampf) · `pact_t.py` (Dämon in der Wellenprobe) · `fzanim_t.py` (Fusions-Animation, Screenshots) · `meta2_t.py` (Umschmieden, Hinweis, Meister-Talente, Herausforderung) · `news2_t.py` (Update-Pop-ups). Hinweis: Proben-Buttons in Reihenfolge Woche 0, Herausforderung 1–2, Welle 3, Hüter 4. · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
 Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
 
 ### Version erhöhen (alle drei Stellen!)
@@ -126,7 +126,15 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 
 ---
 
-## 6. Stand (v1.4.2)
+## 6. Stand (v1.4.3)
+
+- **Fusion (v1.4.3):** „Verschmelzen“ heißt im Spiel jetzt überall „Fusion/Fusionieren“ (Code-Namen `fuse*` bleiben).
+- **Umschmieden (v1.4.3):** Im Item-Fenster jeder Waffe (ab 2 freigeschalteten Waffenarten). Wandelt die Waffe in eine Waffe einer anderen Waffenart um; Seltenheit, Stufe, Faktor `m` und Zusatzwerte bleiben, Spezial richtet sich nach der neuen Waffe. Erstes Mal je Ziel-Waffenart gratis (`META.rf`), danach 60 × (Seltenheit+1) Kristalle. `openRf`, `#sRf`.
+- **Aufwerten-Hinweis (v1.4.3):** dezente Zeile „Stufen bleiben bei der Fusion erhalten“ im Item-Fenster (ab St. 2, nicht bei Legendär/Max).
+- **Meister-Talente (v1.4.3):** Bosstöter (+4 % Schaden gg. Elite/Boss je Stufe), Wucht (+6 % Krit-Schaden), Zähes Holz (+2 % Leben); je 10 Stufen, Kosten-Basis 200 (St. 10 ≈ 4 500). Frei ab 5 normalen Talenten auf MAX (`mstOpen`), einmaliges Pop-up. DEV-Profile setzen sie nicht.
+- **Herausforderung (v1.4.3):** Proben-Eintrag mit „Neu“ (zufälliger 5-Zeichen-Code) und „Code“ (Eingabe). Läuft als Wochenprobe-Format mit `G.chal`, `G.wid=100000+chalNum(code)` → gleiche 12 Räume, Regel und Fähigkeits-Angebote für alle mit dem Code. Keine Wochen-Belohnung/-Rekorde; Teilen-Knopf am Ende kopiert/teilt das Ergebnis mit Code.
+- **Pop-ups nach dem Update:** einmalig „Umschmieden“ (bei ≥ 2 Waffenarten) und „Herausforderung“ (ab 1 befreiter Insel), `META.seen.rf/chal`.
+- **Verschmelz-Animation (v1.4.3):** 3 Kopien des Gegenstands erscheinen im Dreieck, kreisen zusammen (Bildschirm dunkelt ab, steigende Töne), dann Blitz, Wackeln, Lichtsäule, Schockringe und Stempel mit neuer Seltenheit, danach die Karte. `fuseReveal`, `#fzTrio`.
 
 - **Erreichbare Spawns (v1.4.2):** `reachFix(e)` in `mkEnemy` setzt Gegner (außer Bossen und Türmen/pylon), die auf einem vom Spieler nicht erreichbaren Feld entstehen, auf das nächste erreichbare Feld (Flussfeld). Feste Spawns aller 7 Kapitel bleiben unverändert (geprüft).
 - **Wellenprobe (v1.4.2):** Dämon (Pakt) höchstens alle 10 Runden (`G.pactR`). Späte Skalierung quadratisch: `G.mx=1+.1·x+.006·x²` mit x = Runden nach 4·(Inseln−1)+3 (vorher linear 0,07·x). Zusätzlich nur Leben ×1,03^(Runde−20) (`G.mh`). Bei 7 Inseln: R30 ≈ 1,7× Leben, R40 ≈ 6× Leben/2,4× Schaden (vorher 1,9×/1,5×), R50 ≈ 16× Leben/4,3× Schaden (vorher 2,6×/2×).
@@ -198,6 +206,8 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - Lukas (6.12., v1.3.8): K5 zweimal in Raum 4 gestorben (Wanderer, Stab bzw. Bogen, Build „schwach“, Spaß „okay“). Wochenprobe 11/12 gestorben (Stab, Sprössling, multi diag2 split2 speed2 rush dodge2, Pakt Splitterpfeile), Schwierigkeit „genau richtig“, 1493 Kristalle. Wünscht Schalter für sichtbare Ausrüstung (v1.3.9).
 - Lukas (6.12.): Spiegelwelt „klingt etwas crazy, mal sehen“. Erster Entwurf der sichtbaren Ausrüstung nicht gelungen (Mantel kaum sichtbar, Amulett komisch) → überarbeitet.
 - Lukas (6.12.): Goldskarabäus gräbt sich jetzt wirklich ein, wenn man ihn festhält – „sehr gut“.
+- Lukas (7.12.): Vorschläge 1–4 (Umschmieden, Aufwerten-Hinweis, Meister-Talente, Herausforderungs-Code) angenommen, 5 (Startvorteil kaufen) nicht. „Verschmelzen“ → „Fusion“. Neue Funktionen mit Pop-up beim nächsten Start erklären. Alles umgesetzt (v1.4.3).
+- Lukas (7.12.): Freund jetzt auch in K6, das andere Format wird gefeiert. Noch niemand hat ein legendäres Teil. Verschmelz-Animation wirkt unpoliert → überarbeitet (v1.4.3). Fast alle Talente maxed (außer Kraft, Zähigkeit, eins mehr) → mehr Talente/Stufen denkbar. Wunsch: kreativere Kristall-Ausgaben mit spürbarem Stärke-Gefühl. Hemmung, Ausrüstung hochzuziehen (erst 2 lila Teile) und andere Waffenarten zu probieren, weil man dafür ein lila Exemplar bräuchte. Keine neuen Items nötig. Direkte Freunde-Competition wäre interessant, technisch schwer.
 - Lukas (7.12.): „EPISCH!“ erschien grundlos bei Verschmelzen, Eiern und Truhen → Rest der vorigen Truhe, behoben (v1.4.2).
 - Lukas (7.12., Wellenprobe R50 mit v1.4.1, 13 Pakte, Riesen-Build): bis R50 alles one-shot → zusätzlicher Lebens-Faktor ab R20 (v1.4.2). K6: R3 und R4 (Moorvater) gestorben, Spaß „viel“. Wochenprobe 12/12 Sieg, Waffe „super“.
 - Lukas (7.12., Wellenprobe R40, Bogen mit max. Wandabprallern): one-shottet fast jeden Raum, muss später viel schwerer werden; Dämon kommt viel zu oft; Kristalle passen; Mehrfach-/Frontpfeil evtl. stärker bestrafen → alles in v1.4.2.
@@ -225,6 +235,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - Kapitel 7 (Kristallgrotten): Schwierigkeit, Scheiben lesbar und fair, Drusen gut oder nervig, Drusenhüter und Prismara.
 
 ### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
+- Umschmieden, Meister-Talente, Herausforderung: genutzt, verständlich, Kosten passend? (v1.4.3)
 - Wellenprobe ab ~R30 jetzt fordernd? Mehrfach-/Frontpfeil-Abzug spürbar, K5–K7 noch schaffbar? (v1.4.2)
 - Vael nach Verstärkung jetzt fordernd, aber fair? (v1.4.1)
 - Truhen-Flug zum HUD: dezent genug, Icon gut erkennbar? (v1.4.1)
@@ -241,7 +252,19 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 ### Ideen / später (nicht ohne Absprache bauen)
 - Gegnertyp „Schleuderer“ für künftige Kapitel (Lukas, 6.12.): wirft Geschosse, die wie normale aussehen, aber leicht anders (z. B. Steine/Klumpen). Sie fliegen nur eine feste Strecke und verschwinden dann. Wie in Archero. Kein Bogenwurf wie die Knallknolle.
 - Weitere Performance-Ideen, falls K3 noch ruckelt: Glyphen-Atlas statt vieler Einzel-Canvas, Gegner-Skins als vorgerenderte Sprites.
-- Nächstes Sonderformat frühestens Kapitel 8/9.
+- **Sonderkapitel-Plan (Lukas, 7.12.):** K8 normales Kapitel (Sonnentempel, eigener Thread), K9 nächstes Spezial-Kapitel, danach jedes 3. Kapitel (K12, K15 …). Ältere Planung aus Lukas' früherem Chat (K8 Weggabelung, K10, K12) ist damit überholt; die Formate gelten als Ideen-Pool. Vor dem Bau mit Lukas abstimmen.
+- **Ideen-Pool Spezial-Kapitel** (aus Lukas' altem Chat, 7.12. übernommen). Maßstab: Erkunden plus Kampf, skill-fordernd, kein Füllstoff.
+  - Expedition (vorhanden, K6): offene Karte frei erkunden, Ziele finden.
+  - **Weggabelung:** Nach jedem Raum zwischen 2–3 Pfaden wählen: Elite (mehr Beute), Schatz, Rast, Händler, Fluch-Raum mit Belohnung. Kartenwahl wie in Slay the Spire, Kampf wie gehabt. Passung sehr hoch (echte Run-Entscheidungen), Aufwand mittel.
+  - **Flucht:** Wand (Lava/Nebel/Sturm) rückt nach, Karte scrollt; vorwärts und dabei kämpfen; zu langes Stehen wird bestraft. Passung hoch (bricht „stehen = schießen“), polarisiert evtl. Aufwand mittel.
+  - **Dunkelheit:** Nur Lichtkreis um den Helden; Laternen anschießen erhellt Bereiche; Gegner verraten sich durch leuchtende Augen und Geräusche. Passung hoch (Atmosphäre), Aufwand gering–mittel.
+  - **Brechender Boden:** Plattformen über dem Abgrund zerbröseln, Brücken bauen sich auf und ab; Position zählt mehr. Passung hoch (skill-lastig), Aufwand mittel.
+  - **Titan:** Riesiger Boss größer als der Bildschirm, man arbeitet sich an ihm entlang und zerstört Schwachstellen; das Kapitel ist der Bosskampf. Passung sehr hoch als Finale, Aufwand hoch.
+  - **Schützen:** Keim/Laterne in der Raummitte gegen Wellen aus allen Richtungen verteidigen (Bezug Weltenbaum-Intro). Passung mittel (kann passiv wirken), Aufwand mittel.
+  - **Raum-Mutationen:** Normales Raumformat, jeder Raum mit Sonderregel (Eisboden, Spiegelgegner, Schwerkraftzug, wandernder Gift-Nebel). Passung mittel–hoch, Aufwand gering; auch als Würze für normale Kapitel.
+  - **Abstieg:** Senkrechter Schacht, Kamera folgt, Ebenen mit Fallen und Gegnern, unten der Boss. Passung mittel, Aufwand mittel.
+  - Claude-Favoriten: Weggabelung (nutzt vorhandene Räume), danach Flucht oder Brechender Boden, Titan als großes Finale.
+- Neuer Held (langfristig, Lukas): macht mehr Schaden, je weniger Leben er hat. Erst später.
 - Performance-Pass für Firefox mobil (Lukas, 6.12.: ganz nach hinten).
 - Echtes Breitbild-Layout am PC (Menüs nebeneinander) – aktuell bewusst nicht.
 - Letzten Treffer normaler Gegner im Feedback erfassen.
@@ -255,4 +278,4 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
 - **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe, Stab-Zusatzkugeln lenken schwächer, Freischalt-Pop-up. 1.3.7: große Info-Fenster (Albtraum, Rückenwind, Erfolge, Pakte, Helden), lesbarere Einblendungen, Nachhol-Pop-ups für alle, Knorzbart nicht mehr ausbuggbar, Ignar stärker, schönerer Durchgang durchs Boss-Tor. 1.3.8: Verschmelz-Geschenk mit Erklärung. 1.3.9: sichtbare Ausrüstung am Sprössling, Wochenregel Spiegelwelt statt Kristallfieber, Abpraller schwächer pro Sprung.
-- **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel. 1.4.1: Truhen fliegen ohne Text zum HUD und bleiben dort als Icon; Schneckenspuren verschwinden wieder; Verschmelz-Punkt am Ausrüstungsreiter; Vael (K5-Boss) stärker. 1.4.2: keine Gegner mehr in Felsnischen, Wurzeln heilen nur im Kampf; Wellenprobe späte Runden härter, Dämon seltener; Mehrfach-/Frontpfeil schwächer.
+- **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel. 1.4.1: Truhen fliegen ohne Text zum HUD und bleiben dort als Icon; Schneckenspuren verschwinden wieder; Verschmelz-Punkt am Ausrüstungsreiter; Vael (K5-Boss) stärker. 1.4.2: keine Gegner mehr in Felsnischen, Wurzeln heilen nur im Kampf; Wellenprobe späte Runden härter, Dämon seltener; Mehrfach-/Frontpfeil schwächer. 1.4.3: Fusion (neue Animation, neuer Name), Umschmieden, Meister-Talente, Herausforderung.
