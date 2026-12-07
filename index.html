@@ -222,6 +222,11 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .stage .leak{position:absolute;left:24%;right:24%;top:var(--lk,48%);height:0;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 22%,#fff 78%,rgba(255,255,255,0));box-shadow:0 0 16px 6px var(--rc);opacity:0;transition:all .25s;z-index:2;pointer-events:none}
 .stage.lv1 .leak{opacity:.55;height:3px}.stage[data-k="5"] .leak{left:41%!important;right:41%!important;border-radius:50%;background:#fff}.stage.lv2 .leak{opacity:.8;height:4px;left:19%;right:19%}.stage.lv3 .leak{opacity:1;height:6px;left:14%;right:14%;box-shadow:0 0 26px 10px var(--rc)}.stage.lv4 .leak{opacity:1;height:9px;left:9%;right:9%;box-shadow:0 0 36px 14px var(--rc)}
 .stage.lv1 #chImg{filter:drop-shadow(0 0 6px var(--rc))}.stage.lv2 #chImg{filter:drop-shadow(0 0 12px var(--rc))}.stage.lv3 #chImg{filter:drop-shadow(0 0 20px var(--rc)) brightness(1.08)}.stage.lv4 #chImg{filter:drop-shadow(0 0 30px var(--rc)) brightness(1.18)}
+#fzTrio{position:absolute;inset:0;pointer-events:none;transition:transform 1.1s cubic-bezier(.55,0,.8,.2)}#fzTrio.go{transform:rotate(540deg)}
+#fzTrio span{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;transition:transform 1.1s cubic-bezier(.55,0,.8,.2)}
+#fzTrio canvas{width:100%;height:100%;filter:drop-shadow(0 0 10px var(--oc));animation:fzIn .45s cubic-bezier(.2,1.6,.4,1) both}#fzTrio.go canvas{filter:drop-shadow(0 0 16px #fff) brightness(1.3)}
+@keyframes fzIn{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.stage[data-k="fuse"] .leak{display:none}.stage.fzpop #chImg{animation:fzPop .55s cubic-bezier(.2,1.7,.4,1)}@keyframes fzPop{0%{transform:scale(.3)}100%{transform:none}}
 .booster::before{content:'';position:absolute;inset:0;background:#000;opacity:0;transition:opacity .45s;pointer-events:none}.booster.dim::before{opacity:.6}
 .bwrap.quake{animation:quake .45s}@keyframes quake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,4px)}}
 #chPillar{position:fixed;left:50%;width:130px;margin-left:-65px;top:0;height:var(--ph,40vh);background:linear-gradient(to top,var(--rc,#fff),rgba(255,255,255,0));opacity:0;pointer-events:none;filter:blur(5px);transform-origin:50% 100%;z-index:1}
@@ -274,7 +279,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.4.2</div>
+<div id="ver">v1.4.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -450,7 +455,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.4.2';
+const $=id=>document.getElementById(id), VER='v1.4.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -2802,14 +2807,28 @@ function eqBtn(it){ const b=$('bChEq'), sl=ITEMS[it.k].slot; b.disabled=false;
   b.onclick=()=>{ META.eq[sl]=it.id; saveMeta(); MS=metaStats(); sfx('pick',{vol:.6}); b.textContent='Angelegt ✓'; b.disabled=true; $('chCmp').hidden=true; }; }
 async function fuseReveal(it,oldR,back){
   chestQ=[]; chestBack=back; chestShop=false; chestBusy=true; chReset(); $('chName').textContent='Verschmelzen';
-  const st=$('chStage'); st.style.setProperty('--rc',RAR[oldR].c); $('chFlash').className=''; $('chRays').className='rays';
-  $('chImg').replaceChildren(itemCanvas(Object.assign({},it,{r:oldR}),240)); $('chCard').hidden=true; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chHint').hidden=true; $('chConf').innerHTML='';
-  st.className='stage shake1'; $('sChest').hidden=false; sfx('open',{vol:.5}); tone(220,.3,'triangle',.06,330);
-  await wait(700);
-  for(let s=oldR;s<=it.r;s++){ st.style.setProperty('--rc',RAR[s].c); st.className='stage shake'+Math.min(3,s-oldR+2)+' pulse'; tone(330*Math.pow(1.26,s),.2,'triangle',.08); sfx('gem',{vol:.45,rate:1+s*.15,vary:0}); await wait(s===it.r?560:480); }
-  $('chFlash').className='go'; sfx(it.r>=3?'bell':'levelup',{vol:.7,rate:it.r>=3?1.3:1}); vibe(it.r>=3?[30,40,60]:25);
-  st.className='stage open'; $('chImg').replaceChildren(itemCanvas(it,240)); $('chRays').className='rays on'; $('chRays').style.setProperty('--rc',RAR[it.r].c);
-  showCard(it); confetti(RAR[it.r].c, it.r>=3?40:24); await wait(500); $('bChNext').hidden=false; $('bChNext').textContent='Weiter'; eqBtn(it); chestBusy=false; }
+  const st=$('chStage'), oc=RAR[oldR].c, nc=RAR[it.r].c; st.dataset.k='fuse'; st.style.setProperty('--rc',oc+'66'); $('chFlash').className=''; $('chRays').className='rays';
+  $('chImg').replaceChildren(); $('chCard').hidden=true; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chHint').hidden=true;
+  const tri=document.createElement('div'); tri.id='fzTrio'; tri.style.setProperty('--oc',oc);
+  for(let k=0;k<3;k++){ const a=-Math.PI/2+k*TAU/3, w=document.createElement('span'); w.style.transform='translate('+Math.round(Math.cos(a)*74)+'px,'+Math.round(Math.sin(a)*74)+'px)'; const c=itemCanvas(Object.assign({},it,{r:oldR}),160); c.style.animationDelay=(k*.12)+'s'; w.append(c); tri.append(w); }
+  st.append(tri); st.className='stage'; $('sChest').hidden=false; sfx('open',{vol:.5});
+  for(let k=0;k<3;k++) setTimeout(()=>tone(392*Math.pow(1.12,k),.14,'triangle',.06),k*120);
+  await wait(900);
+  tri.classList.add('go'); for(const w of tri.children) w.style.transform='translate(0,0) scale(.55)'; $('sChest').classList.add('dim');
+  for(let q=0;q<7;q++) setTimeout(()=>{ tone(300*Math.pow(1.13,q),.12,'triangle',.05); if(q%2) sfx('gem',{vol:.3,rate:1+q*.08,vary:0}); },q*150);
+  await wait(1100);
+  tri.remove(); $('sChest').classList.remove('dim');
+  const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2;
+  st.style.setProperty('--rc',nc); $('chImg').replaceChildren(itemCanvas(it,240)); st.className='stage open lv'+Math.min(4,it.r+1)+' fzpop';
+  $('chFlash').className='go'; $('sChest').querySelector('.bwrap').classList.add('quake'); setTimeout(()=>$('sChest').querySelector('.bwrap').classList.remove('quake'),460);
+  sfx(it.r>=3?'bell':'levelup',{vol:.7,rate:it.r>=3?1.3:1}); sfx('coins',{vol:.45}); vibe(it.r>=3?[30,40,60]:[20,30,20]);
+  { const notes=[523,659,784,1047,1319]; for(let q=0;q<Math.min(5,it.r+2);q++) setTimeout(()=>tone(notes[q],.26,'triangle',.07),100+q*85); }
+  { const Pl=$('chPillar'); Pl.style.setProperty('--rc',nc); Pl.style.setProperty('--ph',cy+'px'); Pl.className=''; void Pl.offsetWidth; Pl.className='go'; }
+  { const Sh=$('chShock'); Sh.innerHTML=''; Sh.style.setProperty('--sy',cy+'px'); Sh.style.setProperty('--rc',nc); for(let q=0;q<(it.r>=3?3:2);q++){ const i=document.createElement('i'); i.style.animationDelay=(q*.16)+'s'; Sh.append(i); } }
+  { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className='go',200); }
+  $('chRays').className='rays on'; $('chRays').style.setProperty('--rc',nc);
+  confetti(nc, it.r>=3?44:30); await wait(650);
+  showCard(it); await wait(350); $('bChNext').hidden=false; $('bChNext').textContent='Weiter'; eqBtn(it); chestBusy=false; }
 function confetti(col,n){ const box=$('chConf'); box.innerHTML=''; const sr=$('chStage').getBoundingClientRect(); box.style.top=(sr.top+sr.height/2)+'px'; for(let i=0;i<n;i++){ const s=document.createElement('i'); const a=Math.random()*TAU, d=120+Math.random()*180;
   s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d-60)+'px;background:'+(i%3?col:'#fff')+';animation-delay:'+(Math.random()*.15)+'s'; box.append(s); } }
 $('chStage').onclick=()=>{ if(chestBusy){ chSkip=true; return; } petMode?petOpen():openChestNow(); };
@@ -4524,7 +4543,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
