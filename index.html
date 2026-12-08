@@ -282,7 +282,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.7.3</div>
+<div id="ver">v1.7.4</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -467,7 +467,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.7.3';
+const $=id=>document.getElementById(id), VER='v1.7.4';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -852,7 +852,7 @@ const CHAPTERS=[
  {n:'Zwielichtwald',rooms:ROOMS9,hp:7.2,hpr:.075,dmg:5,dmr:.027,gem:6.6,boss:'boss9',bossN:'Strix',bossSub:'Herr der Irrwege',pal:PAL_W,path:true,midI:11,
   skin:{blob:{col:'#7a6aa8'},shooter:{col:'#8f7ad0',skin:'eye'},charger:{col:'#4a4060',skin:'boar'},mortar:{col:'#6a5a7a',skin:'urn'},jumper:{col:'#6a5a9a'},elite:{col:'#2e2a4a'},golem:{col:'#8a86a0'},bat:{col:'#3a3050'},guard:{col:'#2a2640'},wraith:{col:'#cfe0ff'}},camps:[],
   ms:[{room:12,chest:1},{room:24,chest:3}],mid:'mwolf',midN:'Mondwolf',midSub:'Wächter der Wegkreuzung'},
- {n:'Rabenfeste',rooms:ROOMS10,hp:7.4,hpr:.065,dmg:5.3,dmr:.024,gem:7,boss:'boss10',bossN:'Morvan',bossSub:'Geisterkönig der Rabenfeste',pal:PAL_R,
+ {n:'Rabenfeste',rooms:ROOMS10,hp:8.5,hpr:.065,dmg:5.7,dmr:.024,gem:7.6,boss:'boss10',bossN:'Morvan',bossSub:'Geisterkönig der Rabenfeste',pal:PAL_R,
   skin:{blob:{col:'#7a7f96',skin:'gem'},shooter:{col:'#9a5a6a',skin:'eye'},charger:{col:'#4a4a5a',skin:'boar'},mortar:{col:'#6a6070',skin:'urn'},jumper:{col:'#5a5a72'},elite:{col:'#2a2a38'},golem:{col:'#8a8c9a'},bat:{col:'#2a2a3a'},guard:{col:'#262634'},wraith:{col:'#d6e8f0'}},camps:[9,20],
   ms:[{room:15,chest:1},{room:30,chest:3}],mid:'bknight',midN:'Schwarzer Ritter',midSub:'Wächter des Burgtors'}
 ];
@@ -1064,8 +1064,8 @@ const ED={
  boss9:{hp:92000,r:46,spd:70,dmg:50,gems:170,col:'#6a5878',heavy:true,boss:true},
  xbow:{hp:150,r:14,spd:70,dmg:20,gems:3,col:'#5a4a6a'},
  garg:{hp:260,r:16,spd:130,dmg:16,gems:4,col:'#8a8c9a'},
- bknight:{hp:3800,r:32,spd:85,dmg:38,gems:36,col:'#2e3040',heavy:true},
- boss10:{hp:95000,r:46,spd:70,dmg:54,gems:185,col:'#bfe4ef',heavy:true,boss:true}
+ bknight:{hp:4500,r:32,spd:85,dmg:38,gems:36,col:'#2e3040',heavy:true},
+ boss10:{hp:105000,r:46,spd:70,dmg:54,gems:185,col:'#bfe4ef',heavy:true,boss:true}
 };
 const CH={c:'blob',s:'shooter',h:'charger',j:'jumper',m:'mortar',E:'elite',w:'whirl',g:'wraith',k:'golem',n:'snail',b:'bat',q:'guard',z:'spark',t:'pylon',l:'slinger',d:'geode',x:'mite',y:'idol',p:'priest',r:'serpent',f:'wolf',i:'wisp',a:'xbow',e:'garg',G:'scarab',B:'boss'};
 let state='menu', G=null, eid=0;
