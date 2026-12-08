@@ -34,7 +34,7 @@ async def main():
         # Herausforderung
         await pg.evaluate("()=>{ document.getElementById('t_modes').click(); }"); await pg.wait_for_timeout(400)
         await pg.screenshot(path="m2_modes.png")
-        await pg.evaluate("()=>{ window.prompt=()=>'ab-c2d'; [...document.querySelectorAll('.chbtns .btn')][1].click(); }"); await pg.wait_for_timeout(1200)
+        await pg.evaluate("()=>{ window.prompt=()=>'ab-c2d'; [...document.querySelectorAll('.chbtns .btn')][2].click(); }"); await pg.wait_for_timeout(1200)
         r2=await pg.evaluate("()=>({chal:window.__spr.G.chal, mode:window.__spr.G.mode, wid:window.__spr.G.wid, pt:document.getElementById('pickT').textContent})")
         assert r2['chal']=='ABC2D' and r2['mode']=='week' and r2['wid']>100000, r2
         print("OK", r1, mz, r2, errs[:3]); await b.close()
