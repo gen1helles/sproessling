@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 8. Dezember 2026 · Version **v1.7.1** (Beta 1.7)
+Stand: 8. Dezember 2026 · Version **v1.7.2** (Beta 1.7)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -42,7 +42,7 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 
 - **Veröffentlichen nur in Absprache.** Verbesserungen und Fixes erst im Chat sammeln, dann fragen.
 - **Versionsschema:** Bugfix/kleiner Polish hebt die hintere Stelle (1.3.0 → 1.3.1). Nur größerer neuer Content hebt die mittlere (Beta 1.3 → 1.4).
-- **Patch-Notes** (`NOTES` im Code) nur bei größeren Updates, sehr kompakt, keine Technik, keine Zahlen.
+- **Patch-Notes** (`NOTES` im Code) nur bei größeren Updates, sehr kompakt, keine Technik, keine Zahlen. Neues Kapitel: Eintrag mit `ch:{ci,n,t}` – das Pop-up zeigt dann groß Kapitelname, Insel und zwei Sätze Teaser (Lust aufs Kapitel, keine Mechanik-Details), Stichpunkte entfallen. Spezial-Kapitel nie als „Spezial-Kapitel“ bezeichnen (Lukas, 8.12.).
 - Antworten auf Deutsch, knapp, direkt, ohne Floskeln. Bei unsicheren Aussagen eine Sicherheits-Einschätzung in % angeben.
 - Bei Änderungen Screenshots zeigen, wenn es um Optik geht.
 - Lukas regelmäßig an offenes Feedback erinnern (siehe Abschnitt 9), bis er es gegeben hat.
@@ -115,7 +115,7 @@ Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-P
 1. `VER='vX.Y.Z'` in index.html
 2. `<div id="ver">vX.Y.Z</div>` in index.html
 3. `V='fernweh-vX.Y.Z'` in sw.js
-4. Bei größeren Updates: neuen Eintrag vorne in `NOTES` (5–6 kurze Punkte).
+4. Bei größeren Updates: neuen Eintrag vorne in `NOTES` (5–6 kurze Punkte; bei neuem Kapitel zusätzlich `ch` mit Teaser).
 
 ### Veröffentlichen (nur nach Freigabe durch Lukas)
 `main` ist live: GitHub Pages baut automatisch aus `main`.
@@ -223,6 +223,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 8. Feedback-Verlauf
 
+- Lukas (8.12., v1.7.1): Patch-Notes-Pop-up zu unübersichtlich (alles gleich groß, Details unnötig). Gewünscht: Kapitel groß ankündigen, darunter zwei Sätze, die Lust aufs Kapitel machen. Umgesetzt in v1.7.2. Außerdem: Spezial-Kapitel nie so nennen – sie sollen durch ihr Design hervorstechen, nicht durch den Namen.
 - Freund (bis 7.12., 22 Runs, Bogen, Stufe 14→23): K5 viele Tode in **Raum 4 (4×) und Raum 9 (5×)**, später R11–R18, Sieg im 14. Versuch (v1.4.1, „Spaß viel“). K6: 3× Raum 3, 3× Moorvater, Sieg mit 2 % Leben. **K7 im ersten Versuch geschafft** (27 % Leben). Pakte meist abgelehnt. Folgerung: K5 R4/R9 sind Spitzen (Lukas starb auch 2× in R4) → entschärft (v1.7.1); K7 eher leicht, Lukas will erst selbst spielen.
 - Freund 1: v1.2.0 K2 Sieg 8:01, 62 % Leben (multi side crit hp rush2 vamp giant dodge syn_blood), Pakt abgelehnt. Mochte das Glücksrad. Fragte „Wann Switch-Port?“.
 - Lukas: v1.2.5 K2 Sieg 8:13, 28 % Leben (multi rico fire ice orbs atk3 crit rush2 breath syn_frostorb), Pakt Abpraller, Waffe „Super“. Zweimal am 2. Hüter der Hüterprobe gestorben (DEV5, DEV4) → Hüterprobe erleichtert.
@@ -312,6 +313,6 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - **1.2** Reiter „Proben“ mit Wochenprobe, Erfolge, Helden-Skills, Patch-Hinweis. 1.2.1: Pause mit Hauptmenü, neue Inseln, Dünenwächter entschärft, Skill-Übersicht bei der Wahl. 1.2.2: Install-Hinweis. 1.2.3: neue Item-Bilder, Truhen und Truhenöffnung. 1.2.4: Fusionshinweis, Treffer-Feedback. 1.2.5: Gegner-Skins, Siegesbildschirm, Musik, Goldtruhe. 1.2.6: PC-Modus, Bossmusik, Hüterprobe leichter.
 - **1.3** Teilen-Bild, Heilherzen, Tagesangebot, Item-Vorschau, Skarabäus-Graben, Truhen-Lichtspalt, Fanfare. 1.3.1: Feedback sammelt alle Runs, mehr Truhen. 1.3.2: Sternenfall deutlicher sichtbar. 1.3.3: Sichern/Laden repariert, Test-Codes setzen feste Werte, NORMAL stellt den echten Stand inkl. Run wieder her. 1.3.4: Hrimgar-Freeze behoben, weniger Ruckler bei vielen Treffern. 1.3.5: Boss-Vorraum mit Gang und Boss-Intro, Truhen per Tipp überall öffnen, maskierbares App-Icon. 1.3.6: weniger Kristalle in der Wochenprobe, Stab-Zusatzkugeln lenken schwächer, Freischalt-Pop-up. 1.3.7: große Info-Fenster (Albtraum, Rückenwind, Erfolge, Pakte, Helden), lesbarere Einblendungen, Nachhol-Pop-ups für alle, Knorzbart nicht mehr ausbuggbar, Ignar stärker, schönerer Durchgang durchs Boss-Tor. 1.3.8: Verschmelz-Geschenk mit Erklärung. 1.3.9: sichtbare Ausrüstung am Sprössling, Wochenregel Spiegelwelt statt Kristallfieber, Abpraller schwächer pro Sprung.
 - **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel. 1.4.1: Truhen fliegen ohne Text zum HUD und bleiben dort als Icon; Schneckenspuren verschwinden wieder; Verschmelz-Punkt am Ausrüstungsreiter; Vael (K5-Boss) stärker. 1.4.2: keine Gegner mehr in Felsnischen, Wurzeln heilen nur im Kampf; Wellenprobe späte Runden härter, Dämon seltener; Mehrfach-/Frontpfeil schwächer. 1.4.3: Fusion (neue Animation, neuer Name), Umschmieden, Meister-Talente, Herausforderung.
-- **1.7** Kapitel 10 Rabenfeste (30 Räume): Sägeblätter auf Schienen, Armbrustschützen, Wasserspeier, Speerfallen, Schwarzer Ritter, Morvan, eigene Musik und Insel. 1.7.1: K5 Raum 4 und 9 entschärft.
+- **1.7** Kapitel 10 Rabenfeste (30 Räume): Sägeblätter auf Schienen, Armbrustschützen, Wasserspeier, Speerfallen, Schwarzer Ritter, Morvan, eigene Musik und Insel. 1.7.1: K5 Raum 4 und 9 entschärft. 1.7.2: Patch-Notes zeigen neue Kapitel groß mit Insel und Teaser statt Stichpunkten.
 - **1.6** Kapitel 9 Zwielichtwald (Spezial-Kapitel Weggabelung): Türwahl nach jedem Raum, Flüche, Händler, Schatzkammer, Schattenwölfe, Irrlichter, Mondwolf, Strix, eigene Musik und Insel.
 - **1.5** Kapitel 8 Sonnentempel: Lichtstrahlen, Sonnenaugen, Priester mit Schilden, Jadeschlangen, Pfeilplatten, Zwischenboss Jadeschlange, Boss Aurion, eigene Musik und Insel.
