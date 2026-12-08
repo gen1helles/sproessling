@@ -8,7 +8,7 @@ async def main():
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev7'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
         await pg.evaluate("document.getElementById('t_modes').click()"); await pg.wait_for_timeout(500)
-        await pg.evaluate("()=>{ [...document.querySelectorAll('#modeList .btn')][3].click() }"); await pg.wait_for_timeout(900)
+        await pg.evaluate("()=>{ [...document.querySelectorAll('#modeList .btn')][4].click() }"); await pg.wait_for_timeout(900)
         r=await pg.evaluate("""()=>{ const s=window.__spr, G=s.G, out=[];
           for(const rm of [4,8,13,14,24]){ G.room=rm; G.pact=false; const e=s.mkEnemy('elite',200,300,0); G.en.push(e); s.kill(e); out.push(G.pact); }
           return {mode:G.mode,out}; }""")
