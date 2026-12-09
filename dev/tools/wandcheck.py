@@ -40,7 +40,8 @@ async def main():
             mk = (ehp / mx['dps']) / (b0[2] / b0[5]['dps']); mt = (edm / mx['hp']) / (b0[3] / b0[5]['hp'])
             amp = 'grün'
             if prev and (kl > prev[0] * 1.3 or tl > prev[1] * 1.3): amp = 'gelb'; warn.append(f"K{k}: Sprung >30 % gegenüber K{k-1}")
-            if mt > 1.0: amp = 'rot' if mt > 1.3 else 'gelb'; warn.append(f"K{k}: selbst mit MAX-Profil Treffer-Last {mt:.2f} (>1 = härter als K1 frisch)")
+            # Leitlinie Lukas 9.12.: Treffer-Last um 1 (so hart wie K1 frisch) ist gewollt; neue Kapitel nicht leichter als K1.
+            if mt > 1.3: amp = 'rot' if mt > 1.6 else 'gelb'; warn.append(f"K{k}: selbst mit MAX-Profil Treffer-Last {mt:.2f} (deutlich härter als K1 frisch)")
             if mk > 1.0: amp = 'rot'; warn.append(f"K{k}: selbst mit MAX-Profil Kill-Last {mk:.2f}")
             print(f"{k:>3} {n:15} {ehp:8.1f} {edm:8.2f} {bhp:7d} | {pr['dps']:7.0f} {pr['hp']:6d} | {kl:9.2f} {tl:12.2f} | {mk:9.2f} {mt:10.2f}  {amp}")
             prev = (kl, tl)
