@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 8. Dezember 2026 · Version **v1.7.6** (Beta 1.7)
+Stand: 8. Dezember 2026 · Version **v1.8.0** (Beta 1.8)
 
 Diese Datei ist das Gedächtnis des Projekts. Jeder neue Chat liest sie zuerst und hält sie aktuell (Abschnitte „Stand“, „Balancing“, „Feedback“, „Offen“, „Versionen“).
 
@@ -350,5 +350,6 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - **1.4** Kapitel 7 Kristallgrotten: Kristallscheiben, Schleuderer, Drusen, Splitterlinge, Kristallsporne, Drusenhüter, Prismara, eigene Musik und Insel. 1.4.1: Truhen fliegen ohne Text zum HUD und bleiben dort als Icon; Schneckenspuren verschwinden wieder; Verschmelz-Punkt am Ausrüstungsreiter; Vael (K5-Boss) stärker. 1.4.2: keine Gegner mehr in Felsnischen, Wurzeln heilen nur im Kampf; Wellenprobe späte Runden härter, Dämon seltener; Mehrfach-/Frontpfeil schwächer. 1.4.3: Fusion (neue Animation, neuer Name), Umschmieden, Meister-Talente, Herausforderung.
 - **1.8** (Sammel-Update) u. a. Kapitel 11 Erzklüfte (Loren, Sprengfässer, Sprengmeister, Stollenwühler, Erzriese, Mahlgor) und Kapitel 12 Dornenreich (Flucht vor der Dornenwand, Dornentore, Würgeranken, Dornenhetzer, Dornhirsch, Kugelmuster-Boss Ysolde).
 - **1.7** Kapitel 10 Rabenfeste (30 Räume): Sägeblätter auf Schienen, Armbrustschützen, Wasserspeier, Speerfallen, Schwarzer Ritter, Morvan, eigene Musik und Insel. 1.7.1: K5 Raum 4 und 9 entschärft. 1.7.2: Patch-Notes zeigen neue Kapitel groß mit Insel und Teaser statt Stichpunkten. 1.7.3: Kapitel 9 schwerer, Teilen-Bild mit Raster für 10+ Inseln. 1.7.4: Kapitel 10 schwerer. 1.7.5: faire Herausforderung (gleiche Ausrüstung für alle). 1.7.6: Wasserspeier in K10 fairer, Kapitel 7 etwas schwerer.
+- **1.8** Kapitel 11 Erzklüfte und Kapitel 12 Dornenreich (Flucht), Glut, Gefahren-Tür, erwachte Talente, Todesanalyse, K8-Strahlen sichtbarer, Hüterprobe schwerer. K13/K14 folgen in eigenem PR.
 - **1.6** Kapitel 9 Zwielichtwald (Spezial-Kapitel Weggabelung): Türwahl nach jedem Raum, Flüche, Händler, Schatzkammer, Schattenwölfe, Irrlichter, Mondwolf, Strix, eigene Musik und Insel.
 - **1.5** Kapitel 8 Sonnentempel: Lichtstrahlen, Sonnenaugen, Priester mit Schilden, Jadeschlangen, Pfeilplatten, Zwischenboss Jadeschlange, Boss Aurion, eigene Musik und Insel.
