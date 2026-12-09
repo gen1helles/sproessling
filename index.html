@@ -6050,8 +6050,8 @@ function updFlee(dt){ const W=G.fw; if(!W) return; const fight=G.phase==='fight'
   W.t+=dt;
   if(!fight){ if(G.phase!=='dying') W.y=Math.min(RH+T*2.5,W.y+dt*150); return; }
   if(W.t<(W.boss?2.2:3.5)) return;
-  let v=W.boss?36:20+1.1*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6;
-  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*5);
+  let v=W.boss?36:20+1.1*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6; else if(!W.boss&&W.y-P.y<T*3) v*=.45;
+  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*6.5);
   W.y=Math.max(lim,W.y-v*dt);
   if(!P.dead&&P.y+P.hr>W.y){ const dy=W.y-P.hr-P.y; moveCircle(P,0,Math.max(-8,dy),playerSolid); W.dmgT-=dt; if(W.dmgT<=0){ W.dmgT=.55; HSRC='fw'; hurt(11*cdm()); } } else W.dmgT=Math.min(W.dmgT,.15);
   for(const e of G.en){ if(e.dead||e.boss||e.mid||e.wallH||e.spawnT>0||e.y<W.y+6) continue; e.wT=(e.wT||0)-dt; if(e.wT<=0){ e.wT=.4; damage(e,e.maxHp*.34,{col:'#c07090',size:15}); } }
