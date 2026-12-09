@@ -156,6 +156,29 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .tile .eqd{position:absolute;left:3px;top:3px;font-style:normal;font-size:11px;font-weight:700;background:#ffd23f;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 4px}
 .hstats{display:flex;gap:10px;justify-content:center}.hstats span{background:#16232f;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:600}.hstats b{font-size:20px;margin-left:4px;color:#ffd23f}
 .allst{width:100%;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 12px}.allst summary{font-weight:700;cursor:pointer}.allst .stats{margin-top:6px}
+#bFuseAll{width:100%;margin:8px 0 2px}#bFuseAll[hidden]{display:none}
+.btn.revive{width:min(86vw,360px);font-size:22px;padding:14px 10px;margin:6px 0 10px;background:linear-gradient(#ffe27a,#ff9a3d);box-shadow:0 0 24px rgba(255,170,60,.55),0 5px 0 var(--ink)}.btn.revive[hidden]{display:none}
+#legFx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+#legFx .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% var(--cy),rgba(40,20,0,.2) 0,rgba(0,0,0,.92) 50%);opacity:0;transition:opacity .7s}
+#legFx.on .vig{opacity:1}
+#legFx .orb{position:absolute;left:50%;top:var(--cy);width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 30%,rgba(255,150,40,.55) 52%,rgba(255,120,20,0) 72%);transform:scale(var(--s,.6));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#legFx .orb.beat{animation:legBeat .32s ease-out}
+@keyframes legBeat{0%{filter:brightness(1)}35%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+#legFx .in{position:absolute;left:50%;top:var(--cy);width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px #ffb020;opacity:0;animation:legIn .75s ease-in forwards}
+@keyframes legIn{0%{transform:translate(var(--x),var(--y));opacity:0}25%{opacity:1}100%{transform:translate(0,0);opacity:.2}}
+#legFx .ring{position:absolute;left:50%;top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #ffd23f;box-shadow:0 0 30px #ffb020;animation:legRing .9s ease-out forwards}
+@keyframes legRing{from{transform:scale(.3);opacity:1}to{transform:scale(22);opacity:0}}
+#legFx .white{position:absolute;inset:0;background:#fff6d6;opacity:0}
+#legFx .white.go{animation:legWhite 1s ease-out forwards}
+@keyframes legWhite{0%{opacity:0}18%{opacity:1}40%{opacity:1}100%{opacity:0}}
+#legFx .ember{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px #ff9a3d;animation:legEmber linear forwards}
+@keyframes legEmber{to{transform:translate(var(--dx),-112vh) scale(.4);opacity:0}}
+.legshake{animation:legShake .09s linear infinite}
+@keyframes legShake{0%{translate:0 0}25%{translate:var(--a) calc(var(--a)*-1)}50%{translate:calc(var(--a)*-1) var(--a)}75%{translate:var(--a) var(--a)}100%{translate:0 0}}
+#chStamp.leg{font-size:50px;color:#ffd23f;filter:drop-shadow(0 0 16px #ffb020) drop-shadow(0 0 42px #ff7a1a)}
+#chStamp.leg.go{animation:stamp .6s cubic-bezier(.2,1.7,.4,1) both,legGlow 1.4s ease-in-out .6s infinite}
+@keyframes legGlow{50%{filter:drop-shadow(0 0 26px #ffe27a) drop-shadow(0 0 64px #ff9a3d)}}
+.rays.on.leg{opacity:.6;animation:spin 5s linear infinite}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
 .btn.mini{min-width:0;min-height:38px;font-size:14px;padding:4px 10px}
 #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}#inv .hint{grid-column:1/-1;font-size:15px;opacity:.9;text-align:center}
@@ -288,7 +311,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.9.3</div>
+<div id="ver">v1.10.0</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -330,7 +353,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
       <div class="hstage"><div class="scol"><button class="slot" id="sl_bow"></button><button class="slot" id="sl_mask"></button><button class="slot" id="sl_ring"></button></div><div id="heroStage"></div><div class="scol"><button class="slot" id="sl_cloak"></button><button class="slot" id="sl_charm"></button><button class="slot pet" id="sl_pet"></button></div></div>
       <div class="hstats"><span>Angriff <b id="heroAtk"></b></span><span>Leben <b id="heroHp"></b></span></div>
       <details class="allst"><summary>Alle Boni anzeigen</summary><div class="stats" id="gearStats"></div></details>
-      <div class="colh"><div class="seg"><button id="gmI">Gegenstände</button><button id="gmP">Begleiter</button></div><button class="btn alt mini" id="bSort">Nach Seltenheit</button></div>
+      <div class="colh"><div class="seg"><button id="gmI">Gegenstände</button><button id="gmP">Begleiter</button></div><button class="btn alt mini" id="bSort">Nach Seltenheit</button></div><button class="btn mini" id="bFuseAll" hidden>Alles fusionieren</button>
       <div id="inv"></div>
     </div>
     <div class="lpage" id="p_modes" hidden>
@@ -384,6 +407,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="endWin" hidden><div class="ewRays"></div><div id="ewIsl"></div></div>
   <h2 class="t1" id="endT">Besiegt</h2>
   <p class="sub" id="endS"></p>
+  <button class="btn revive" id="bRevive" hidden></button>
   <p id="endMini" hidden></p>
   <button class="btn alt mini" id="bEndDet" hidden>Alle Werte ▾</button>
   <div class="panel" id="endPan"><div class="stats" id="endStats"></div><div class="endsk" id="endSk"></div></div>
@@ -455,7 +479,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
     <p class="note2 pcno">Ziehen zum Laufen, loslassen = automatisch schießen.</p></div>
     <div class="sgrp"><h4>Spielstand</h4><div class="sgrid"><button class="btn alt" id="bSaveOut">Sichern</button><button class="btn alt" id="bSaveIn">Laden</button><button class="btn alt" id="bCode">Code eingeben</button><button class="btn alt" id="bIntro">Intro ansehen</button></div><p class="note2">Der Spielstand liegt nur in diesem Browser. Mit „Sichern“ bekommst du einen Code, mit dem du ihn auf ein anderes Gerät oder in einen anderen Browser mitnimmst. Test-Codes verändern deinen echten Spielstand nicht.</p></div>
     <div class="sgrp"><h4>Rückmeldung</h4><button class="btn alt wide" id="bFb">Feedback kopieren</button><p class="note2" id="fbInfo"></p></div>
-    <p class="note2" id="verSet"></p>
+    <p class="note2" id="ptSet"></p><p class="note2" id="verSet"></p>
     <button class="btn" id="bSetClose">Fertig</button>
   </div>
 </section>
@@ -475,7 +499,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.9.3';
+const $=id=>document.getElementById(id), VER='v1.10.0';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1407,7 +1431,7 @@ function secPick(){ const ch=chap(); if(G.mode||G.camp||G.exp||G.flee||ch.rooms[
   const q=L[(Math.random()*L.length)|0]; G.sec={c:q.c,r:q.r,hp:6,open:false,push:0}; G.secN=(G.secN||0)+1; }
 function secHit(x,y){ const s=G.sec; if(!s||s.open) return; if(Math.floor(x/T)!==s.c||Math.floor(y/T)!==s.r) return; s.hp--; burst(x,y,['#c9b8a0','#8a7e74','#fff'],6,160,{k:'chunk',size:.6}); tone(210+s.hp*25,.08,'square',.04,140); if(s.hp<=0) secOpen(); }
 function secOpen(){ const s=G.sec; s.open=true; grid[s.r][s.c]=0; terrDirty=true; calcFlow(); const x=s.c*T+T/2, y=s.r*T+T/2; burst(x,y,['#c9b8a0','#8a7e74','#ffe9a0'],26,320,{k:'chunk'}); shake(.3); sfx('boom',{vol:.5,rate:1.2}); sfx('bell',{vol:.45,rate:1.6}); banner('Ein Geheimgang!',''); }
-function secretStart(){ G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',''); sfx('bell',{vol:.5,rate:1.3});
+function secretStart(){ META.st=META.st||{}; META.st.secret=(META.st.secret||0)+1; G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',''); sfx('bell',{vol:.5,rate:1.3});
   if(puz){ const pos=[[T*2.5,RH*.45],[RW/2,RH*.3],[RW-T*2.5,RH*.45],[RW/2,RH*.62]].sort(()=>Math.random()-.5).slice(0,3); G.pz3={pl:pos.map(([x,y])=>({x,y,on:0})),ord:[0,1,2].sort(()=>Math.random()-.5),step:0,show:-2.2,done:false}; }
   else { G.sch={x:RW/2,y:RH*.42,t:Math.random()<.4?1:0,open:false}; const n=Math.round(10*chap().gem); for(let k=0;k<n;k++) G.gm.push({x:RW/2,y:RH*.5,vx:rand(-120,120),vy:rand(-120,120),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); } }
 function secretLogic(dt){
@@ -1833,8 +1857,7 @@ function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null; if(
   if(P.hp<=0){ P.hp=0; die(); }
   return true;
 }
-function die(){ if(G.boss&&!G.boss.dead&&G.boss.hp<G.boss.maxHp*.3&&!((META.feather||0)>0&&!G.revived)) bossSay(G.boss,'n',.3);
-  if((META.feather||0)>0&&!G.revived){ META.feather--; saveMeta(); G.revived=true; P.hp=Math.round(P.maxHp*.5); P.inv=2.5; G.bl=[]; G.mk=[];G.bm=[]; G.ln=[]; ring(P.x,P.y,10,140,'#ffd23f',.6,8); burst(P.x,P.y,['#ffd23f','#ff8a3d','#fff'],36,380); shake(.5); sfx('bell',{vol:.8,rate:1.2}); banner('Phönixfeder!','Du stehst wieder auf'); vibe([30,40,60]); return; }
+function die(){ if(G.boss&&!G.boss.dead&&G.boss.hp<G.boss.maxHp*.3) bossSay(G.boss,'n',.3);
   P.dead=true; G.phase='dying'; G.pt=0; timeScale=.25; sfx('over',{vol:.8,rate:.8}); tone(300,.9,'triangle',.08,80);
   burst(P.x,P.y,['#ffd65c','#62d26f','#fff'],30,380,{k:'chunk'}); shake(.8);
 }
@@ -2749,7 +2772,7 @@ function phaseLogic(rdt){
     if(G.mode==='week'){ const i=G.spl.length; G.spl.push(G.run); if(G.ghost){ if(G.ghost[i]!=null){ const d=G.run-G.ghost[i]; G.gd={d,t:0}; num(P.x,P.y-40,0,{s:'Geist '+sgn(d),col:d<=0?'#7fe06a':'#ff7a6a',size:19}); } else if(i===G.ghost.length&&i<(G.mlen||12)-1){ G.gd={d:null,t:0}; banner('Weiter als dein Freund!','Hier ist sein Geist gefallen'); } } }
     if(G.curse&&!G.camp){ G.curse.left--; if(G.curse.left<=0) breakCurse(); else num(P.x,P.y-34,0,{s:'Fluch: noch '+G.curse.left+(G.curse.left===1?' Raum':' Räume'),col:'#c9a0ff',size:16}); }
     if(!G.npc&&cgOk()&&Math.random()<.2){ G.cgN=(G.cgN||0)+1; const f=freeNear(RW/2+(Math.random()<.5?-1:1)*60,T*3.6); G.cg={x:f.x,y:f.y}; sfx('bell',{vol:.3,rate:.8}); }
-    G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
+    G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ META.st=META.st||{}; META.st.riskW=(META.st.riskW||0)+1; gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
     G.rdo=riskOffer(G.room); if(G.rdo){ terrDirty=true; if(G.npc){ const f=freeNear(RW/2,T*4.2); G.npc.x=f.x; G.npc.y=f.y; } setTimeout(()=>{ if(G.rdo) if(CH_I<=1) banner('Zwei Türen!','Rechts: Gefahr, dafür sichere Goldtruhe'); },900); }
     const rh=glutOn('heart')?0:MS.roomHeal+.07*(S.breath||0); if(rh&&G.room<NR()-1) heal(P.maxHp*rh);
     for(const b of G.bl) burst(b.x,b.y,['#ff8fc0','#fff'],4,120); G.bl=[]; G.mk=[];G.bm=[]; G.sched=[]; G.ln=[]; G.st=[]; G.pz=[]; if(G.sw) G.sw=G.sw.filter(s=>!s.free);
@@ -2843,6 +2866,11 @@ if(!META.chars){ META.chars=['sprout']; META.cl={}; if((best.total||0)>0||(META.
 if(!META.wpns){ META.wpns=['bow']; if(best.wins) META.wpns.push('sickle'); if(best.c2&&best.c2.wins) META.wpns.push('staff'); if(best.c3&&best.c3.wins) META.wpns.push('blades'); META.weapon='bow'; }
 if(!META.sk){ META.sk=[]; const won=[best.wins,best.c2&&best.c2.wins,best.c3&&best.c3.wins]; let n=0; won.forEach((w,ci)=>{ if(!w) return; for(let k=0;k<3;k++){ const L=Object.keys(SK_TIER).filter(id=>!META.sk.includes(id)&&SK_TIER[id]<=ci); if(!L.length) break; META.sk.push(L[(Math.random()*L.length)|0]); n++; } }); META.skRetro=n; } if(META.wl==null){ META.wl=1; META.xp=0; META.retro=Math.round((best.total||0)/3); } for(const it of META.items){ if(!it.m) it.m=1; if(!it.sub) it.sub=[]; }
 function saveMeta(){ store.set('meta',META); }
+/* Spielzeit (v1.10): echte aktive Zeit in META.pt (s), Startwert-Schätzung META.ptEst aus Run-Verlauf (Runs × Ø-Dauer der letzten Runs × 1,25 für Menüs) */
+let ptIn=Date.now(), ptS=0; ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{ ptIn=Date.now(); },{passive:true,capture:true}));
+function ptInit(){ if(!META||META.ptEst!=null) return; const fb=(META.fb||[]).filter(e=>e.t>0), runs=Math.max((META.st||{}).runs||0,META.fbN||0); const avg=fb.length?fb.reduce((a,e)=>a+e.t,0)/fb.length:0; META.ptEst=Math.round(runs*avg*1.25); META.pt=META.pt||0; }
+setInterval(()=>{ if(!META||document.visibilityState!=='visible') return; if(state!=='play'&&Date.now()-ptIn>120000) return; ptInit(); META.pt=(META.pt||0)+1; if(++ptS>=30){ ptS=0; saveMeta(); } },1000);
+function ptText(){ ptInit(); const est=META.ptEst||0, pt=META.pt||0, t=est+pt, h=Math.floor(t/3600), m=Math.floor(t%3600/60); return (est>0&&pt<est*3?'ca. ':'')+(h?h+' h '+m+' min':m+' min'); }
 // Ausgeruht-Bonus (v1.9, Ruhe-Vorrat wie WoW, immer als Bonus formuliert): füllt sich in Pausen linear in 20 h bis zu einer Run-Ladung
 // (gleitender Schnitt der verdienten Kristalle, mind. 100). Solange etwas drin ist, zählen am Run-Ende verdiente Kristalle doppelt.
 const RV_H=20;
@@ -3753,7 +3781,7 @@ function renderGear(){ $('t_gear').classList.toggle('dot',META.items.some(canFus
   { const b=$('sl_pet'); b.innerHTML=''; const pid=META.pet; if(pid&&(META.pets||{})[pid]){ b.style.borderColor=RAR[PETR[petD(pid).r]].c; b.append(petCanvas(pid,128)); const l=document.createElement('em'); l.textContent='★'+META.pets[pid]; b.append(l); } else { b.style.borderColor=''; const e=document.createElement('span'); e.textContent='Begleiter'; b.append(e); } b.onclick=()=>{ if(pid&&(META.pets||{})[pid]) openPet(pid); else { gearMode='pet'; renderGear(); } }; }
   { const cm=charMul(); $('heroAtk').textContent=Math.round(45*(1+MS.atk)*cm.atk); $('heroHp').textContent=100+MS.hp+cm.hp; }
   fillStats($('gearStats'),statRows(MS));
-  const inv=$('inv'); inv.innerHTML=''; $('gmI').className=gearMode==='item'?'on':''; $('gmP').className=gearMode==='pet'?'on':''; $('bSort').hidden=gearMode==='pet';
+  const inv=$('inv'); inv.innerHTML=''; $('gmI').className=gearMode==='item'?'on':''; $('gmP').className=gearMode==='pet'?'on':''; $('bSort').hidden=gearMode==='pet'; $('bFuseAll').hidden=gearMode==='pet'||!META.items.some(canFuse);
   $('gmI').onclick=()=>{ sfx('click'); gearMode='item'; renderGear(); }; $('gmP').onclick=()=>{ sfx('click'); gearMode='pet'; renderGear(); };
   if(gearMode==='pet'){ const own=META.pets||{}; const n=Object.keys(own).length;
     const h=document.createElement('p'); h.className='hint'; h.textContent=n?n+' von '+PETS.length+' Begleitern gefunden. Duplikate geben Seelensplitter für mehr Sterne.':'Noch kein Begleiter – im Laden gibt es den Begleiter-Ruf.'; inv.append(h);
@@ -3886,12 +3914,25 @@ function renderFuse(){ const it=fuseMain, nr=it.r+1, sn=SLOTS.find(s=>s.id===ITE
   const used=fuseSel.filter(x=>x==='J').length; for(let k=0;k<jokUse(it);k++){ const b=document.createElement('button'); const on=k<used; b.className='tile joker'+(on?' sel':''); b.innerHTML='<span>Joker</span>';
     b.onclick=()=>{ sfx('click'); if(on){ const i=fuseSel.lastIndexOf('J'); fuseSel.splice(i,1); } else { fuseSel.push('J'); if(fuseSel.length>2) fuseSel.shift(); } renderFuse(); }; L.append(b); }
   const g=$('bFuseGo'); g.disabled=fuseSel.length<2; g.replaceChildren(document.createTextNode(fuseSel.length<2?'Noch '+(2-fuseSel.length)+' wählen':'Fusionieren'),...(ref&&fuseSel.length===2?[document.createTextNode(' +'),gemTag(ref)]:[])); }
-function doFuse(){ const it=fuseMain; if(!it||fuseSel.length<2) return; const ref=fuseSel.reduce((a,o)=>a+(o==='J'?0:spentLvl(o)),0);
-  META.joker=(META.joker||0)-fuseSel.filter(x=>x==='J').length; META.items=META.items.filter(o=>!fuseSel.includes(o)); META.gems+=ref; const oldR=it.r; it.r++; it.l=Math.min(it.l,RMAX[it.r]);
+function fuseCore(it,mats){ const ref=mats.reduce((a,o)=>a+(o==='J'?0:spentLvl(o)),0);
+  META.joker=(META.joker||0)-mats.filter(x=>x==='J').length; for(const o of mats){ const i=META.items.indexOf(o); if(i>=0) META.items.splice(i,1); } META.gems+=ref; it.r++; it.l=Math.min(it.l,RMAX[it.r]);
   const have=new Set(it.sub.map(x=>x[0])), pool=SUBS.filter(x=>!have.has(x[0]));
   while(it.sub.length<NSUB[it.r]&&pool.length){ const [k,a,b]=pool.splice((Math.random()*pool.length)|0,1)[0]; let v=rand(a,b)*(1+.25*it.r); v=k==='hp'?Math.round(v):Math.round(v*1000)/1000; it.sub.push([k,v]); }
-  it.sub=it.sub.map(([k,v])=>[k,k==='hp'?Math.round(v*1.15):Math.round(v*1.15*1000)/1000]);
+  it.sub=it.sub.map(([k,v])=>[k,k==='hp'?Math.round(v*1.15):Math.round(v*1.15*1000)/1000]); return ref; }
+function doFuse(){ const it=fuseMain; if(!it||fuseSel.length<2) return; const oldR=it.r; fuseCore(it,fuseSel);
   saveMeta(); fuseSel=[]; $('sFuse').hidden=true; fuseReveal(it,oldR,()=>lobbyTab('gear')); }
+// Alles fusionieren: gleiche Gegenstände gleicher Seltenheit, auch in Ketten (3× Gut → Selten). Angelegte nur als Hauptteil, Material = niedrigste Stufen, Hauptteil = angelegt oder höchste Stufe. Keine Joker.
+function fuseAllRun(items,apply){ const eq=new Set(Object.values(META.eq||{})), res=[]; let go=true;
+  while(go){ go=false; for(let r=0;r<4;r++) for(const k of [...new Set(items.filter(o=>o.r===r).map(o=>o.k))]) for(;;){ const L=items.filter(o=>o.r===r&&o.k===k), mats=L.filter(o=>!eq.has(o.id)).sort((a,b)=>a.l-b.l||(a.m||0)-(b.m||0)), main=L.find(o=>eq.has(o.id))||mats[mats.length-1];
+    const m2=mats.filter(o=>o!==main).slice(0,2); if(!main||m2.length<2) break; apply(main,m2); if(!res.includes(main)) res.push(main); go=true; } }
+  return res; }
+function fuseAllAsk(){ sfx('click'); const cl=META.items.map(o=>Object.assign({},o)); let n=0, ref=0, res=fuseAllRun(cl,(m,ms)=>{ n++; ref+=ms.reduce((a,o)=>a+spentLvl(o),0); for(const o of ms) cl.splice(cl.indexOf(o),1); m.r++; m.l=Math.min(m.l,RMAX[m.r]); });
+  if(!n){ toast('Gerade nichts zu fusionieren'); return; } res=res.filter(m=>cl.includes(m)); const by={}; for(const m of res) by[m.r]=(by[m.r]||0)+1;
+  info({tag:'Fusion',title:'Alles fusionieren?',imgs:res.slice().sort((a,b)=>b.r-a.r).slice(0,4).map(m=>[itemCanvas(m,72),'']),text:n+(n===1?' Fusion':' Fusionen')+'. Danach hast du '+Object.keys(by).sort((a,b)=>b-a).map(r=>by[r]+' × '+RAR[r].n).join(', ')+'. Angelegte Teile bleiben angelegt, verbraucht werden die Teile mit der niedrigsten Stufe.'+(ref?' Du bekommst '+ref+' Kristalle für ihre Aufwertungen zurück.':''),go:['Abbrechen',null],ok:'Fusionieren',okFn:fuseAllGo}); }
+function fuseAllGo(){ const res=fuseAllRun(META.items,(m,ms)=>fuseCore(m,ms)).filter(m=>META.items.includes(m)); saveMeta(); sfx('levelup',{vol:.6}); vibe([20,30,40]); lobbyTab('gear');
+  setTimeout(()=>info({tag:'Fusion',title:res.length===1?'1 Gegenstand verbessert':res.length+' Gegenstände verbessert',imgs:res.slice().sort((a,b)=>b.r-a.r).slice(0,4).map(m=>[itemCanvas(m,72),RAR[m.r].n]),text:'Alle möglichen Fusionen sind erledigt.',ok:'Super!'}),250); }
+$('bFuseAll').onclick=fuseAllAsk;
+$('bRevive').onclick=featherRevive; for(const id of ['bEndChest','bAgain','bMenu']) $(id).addEventListener('click',()=>{ if(G) G.rvSnap=null; $('bRevive').hidden=true; },true);
 $('bFuseGo').onclick=doFuse; $('bFuseX').onclick=()=>{ sfx('click'); $('sFuse').hidden=true; if(fuseMain) openItem(fuseMain); };
 
 /* Truhen im Booster-Stil */
@@ -3938,7 +3979,7 @@ function showGems(n,jack){ const c=document.createElement('canvas'); c.width=c.h
   const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.append(gemTag('+'+n)); cm.append(d); $('chSpec').textContent=''; $('chQ').textContent=''; $('chCmp').hidden=true; $('chSet').textContent='';
   const card=$('chCard'); card.style.setProperty('--rc',jack?RAR[3].c:RAR[1].c); card.hidden=false; card.className='card2 fly r'+(jack?3:1); $('lGems').replaceChildren(gemTag(META.gems)); }
 function showFeather(){ $('chRar').hidden=false; $('chQ').hidden=false; $('chIcon').replaceChildren(supCanvas('feather',200)); $('chIcon').style.borderColor=RAR[4].c; $('chItName').textContent='Phönixfeder'; $('chRar').textContent='Legendär · Einmalig'; $('chRar').style.background=RAR[4].c;
-  const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.textContent='Du besitzt jetzt '+META.feather+' / 3'; cm.append(d); $('chSpec').textContent='Stehst einmal pro Run mit 50 % Leben wieder auf. Wird beim Tod automatisch verbraucht.'; $('chQ').textContent='Extrem selten!'; $('chCmp').hidden=true; $('chSet').textContent='';
+  const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.textContent='Du besitzt jetzt '+META.feather+' / 3'; cm.append(d); $('chSpec').textContent='Stehst einmal pro Run mit 50 % Leben wieder auf. Nach dem Tod kannst du sie im Endbildschirm einsetzen, wenn du willst.'; $('chQ').textContent='Extrem selten!'; $('chCmp').hidden=true; $('chSet').textContent='';
   const card=$('chCard'); card.style.setProperty('--rc',RAR[4].c); card.hidden=false; card.className='card2 fly r4'; }
 function showCard(it){ const rar=it.r, d=ITEMS[it.k]; chItem=it; $('chIcon').replaceChildren(itemCanvas(it,200)); $('chIcon').style.borderColor=RAR[rar].c;
   $('chItName').textContent=d.n; $('chRar').hidden=true;
@@ -3962,6 +4003,7 @@ async function fuseReveal(it,oldR,back){
   tri.classList.add('go'); for(const w of tri.children) w.style.transform='translate(0,0) scale(.55)'; $('sChest').classList.add('dim');
   for(let q=0;q<7;q++) setTimeout(()=>{ tone(300*Math.pow(1.13,q),.12,'triangle',.05); if(q%2) sfx('gem',{vol:.3,rate:1+q*.08,vary:0}); },q*150);
   await wait(1100);
+  const leg=it.r>=4; let fx=null; if(leg) fx=await legCharge(st,tri);
   tri.remove(); $('sChest').classList.remove('dim');
   const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2;
   st.style.setProperty('--rc',nc); $('chImg').replaceChildren(itemCanvas(it,240)); st.className='stage open lv'+Math.min(4,it.r+1)+' fzpop';
@@ -3970,10 +4012,27 @@ async function fuseReveal(it,oldR,back){
   { const notes=[523,659,784,1047,1319]; for(let q=0;q<Math.min(5,it.r+2);q++) setTimeout(()=>tone(notes[q],.26,'triangle',.07),100+q*85); }
   { const Pl=$('chPillar'); Pl.style.setProperty('--rc',nc); Pl.style.setProperty('--ph',cy+'px'); Pl.className=''; void Pl.offsetWidth; Pl.className='go'; }
   { const Sh=$('chShock'); Sh.innerHTML=''; Sh.style.setProperty('--sy',cy+'px'); Sh.style.setProperty('--rc',nc); for(let q=0;q<(it.r>=3?3:2);q++){ const i=document.createElement('i'); i.style.animationDelay=(q*.16)+'s'; Sh.append(i); } }
-  { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className='go',200); }
-  $('chRays').className='rays on'; $('chRays').style.setProperty('--rc',nc);
-  confetti(nc, it.r>=3?44:30); await wait(650);
+  { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className=leg?'go leg':'go',200); }
+  $('chRays').className='rays on'+(leg?' leg':''); $('chRays').style.setProperty('--rc',nc);
+  confetti(nc, leg?90:it.r>=3?44:30); if(leg) legBurst(fx,cy); await wait(leg?1100:650);
   showCard(it); await wait(350); $('bChNext').hidden=false; $('bChNext').textContent='Weiter'; eqBtn(it); chestBusy=false; }
+// Episch → Legendär (Lukas 9.12.: „soll krass abgehen“): Dunkelheit, Funken saugen sich in eine pulsierende Kugel, Herzschlag + Beben werden stärker, Weißblitz, dann Explosion mit Ringen, Goldregen und aufsteigender Glut.
+async function legCharge(st,tri){ const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2, fx=document.createElement('div'); fx.id='legFx'; fx.style.setProperty('--cy',cy+'px'); fx.innerHTML='<div class="vig"></div><div class="orb"></div><div class="white"></div>'; document.body.append(fx);
+  const orb=fx.querySelector('.orb'), bw=$('sChest').querySelector('.bwrap'); void fx.offsetWidth; fx.classList.add('on'); tri.style.opacity='.35'; vibe(20);
+  for(let b=0;b<5;b++){ const k=b/4; orb.style.setProperty('--s',(.6+k*1.1).toFixed(2)); orb.classList.remove('beat'); void orb.offsetWidth; orb.classList.add('beat');
+    tone(55+b*6,.3,'sine',.16+.03*b,40); tone(196*Math.pow(1.19,b),.5,'sawtooth',.03+.01*b,196*Math.pow(1.19,b)*1.5); if(b>=2) sfx('gem',{vol:.25+.08*b,rate:.7+b*.15,vary:0}); vibe(25+15*b);
+    bw.style.setProperty('--a',(1+b*1.6).toFixed(1)+'px'); bw.classList.add('legshake');
+    for(let q=0;q<10+b*4;q++){ const p=document.createElement('i'); p.className='in'; const a=Math.random()*TAU, d=160+Math.random()*220; p.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;animation-delay:'+(Math.random()*.25)+'s'; fx.append(p); setTimeout(()=>p.remove(),1100); }
+    await wait(chSkip?60:Math.round(560-b*70)); }
+  tone(80,1.2,'sawtooth',.06,880); tone(120,1.2,'square',.03,1400); await wait(chSkip?60:420);
+  fx.querySelector('.white').classList.add('go'); bw.classList.remove('legshake'); orb.remove(); await wait(chSkip?60:200); return fx; }
+function legBurst(fx,cy){ if(!fx) return; const bw=$('sChest').querySelector('.bwrap'); fx.classList.remove('on'); sfx('bell',{vol:.9,rate:1.1}); setTimeout(()=>sfx('bell',{vol:.7,rate:1.5}),220); sfx('coins',{vol:.7}); setTimeout(()=>sfx('coins',{vol:.6,rate:1.2}),400); vibe([60,40,90,40,140]);
+  { const ch=[262,330,392,523,659,784,1047,1319,1568]; ch.forEach((f,q)=>setTimeout(()=>tone(f,.9-q*.05,'triangle',.07),q*70)); setTimeout(()=>{ for(const f of [523,659,784,1047]) tone(f,1.6,'triangle',.05); },700); }
+  for(let q=0;q<5;q++) setTimeout(()=>{ const r=document.createElement('i'); r.className='ring'; fx.append(r); setTimeout(()=>r.remove(),950); },q*140);
+  bw.style.setProperty('--a','7px'); bw.classList.add('legshake'); setTimeout(()=>bw.classList.remove('legshake'),520);
+  setTimeout(()=>confetti('#ffd23f',70),500); setTimeout(()=>confetti('#ff9a3d',60),1000);
+  for(let q=0;q<46;q++){ const e=document.createElement('i'); e.className='ember'; e.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+((Math.random()-.5)*120)+'px;animation-duration:'+(2.4+Math.random()*2.6)+'s;animation-delay:'+(Math.random()*2.2)+'s'; fx.append(e); }
+  setTimeout(()=>fx.remove(),7500); }
 function confetti(col,n){ const box=$('chConf'); box.innerHTML=''; const sr=$('chStage').getBoundingClientRect(); box.style.top=(sr.top+sr.height/2)+'px'; for(let i=0;i<n;i++){ const s=document.createElement('i'); const a=Math.random()*TAU, d=120+Math.random()*180;
   s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d-60)+'px;background:'+(i%3?col:'#fff')+';animation-delay:'+(Math.random()*.15)+'s'; box.append(s); } }
 $('chStage').onclick=()=>{ if(chestBusy){ chSkip=true; return; } petMode?petOpen():openChestNow(); };
@@ -4019,7 +4078,7 @@ async function rollTalent(){
 for(const t of ['home','shop','gear','tal']) $('t_'+t).onclick=()=>{ if(t!==tab) sfx('click'); lobbyTab(t); };
 $('bSort').onclick=()=>{ sortBy=sortBy==='rar'?'slot':'rar'; renderGear(); };
 $('homeChests').onclick=$('shopChests').onclick=()=>openChests(META.chests,()=>lobbyTab(tab));
-$('bSet').onclick=()=>{ sfx('open',{vol:.4}); $('sSet').hidden=false; };
+$('bSet').onclick=()=>{ sfx('open',{vol:.4}); $('ptSet').textContent='Spielzeit: '+ptText(); $('sSet').hidden=false; };
 $('bFb').onclick=()=>{ const t=fbText(); const done=()=>{ META.fbSent=fbLast; saveMeta(); $('fbInfo').textContent='Kopiert! Einfach per Nachricht an Lukas schicken.'; sfx('pick',{vol:.5}); };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{ prompt('Kopieren:',t); }); else prompt('Kopieren:',t); };
 /* Spielstand übertragen: Sichern liefert immer den echten Spielstand (auch während eines Test-Profils). */
@@ -4354,7 +4413,19 @@ const ACH=[
  {id:'heroes',n:'Heldentrio',d:'Schalte alle 3 Helden frei.',g:300,t:()=>(META.chars||[]).length>=3},
  {id:'wpns',n:'Waffenkunde',d:'Besitze alle 4 Waffenarten.',g:200,t:()=>(META.wpns||[]).length>=4},
  {id:'leg',n:'Legendär',d:'Besitze einen legendären Gegenstand.',g:300,t:()=>META.items.some(i=>i.r>=4)},
- {id:'pet',n:'Treuer Freund',d:'Finde deinen ersten Begleiter.',g:100,t:()=>Object.keys(META.pets||{}).length>0}];
+ {id:'pet',n:'Treuer Freund',d:'Finde deinen ersten Begleiter.',g:100,t:()=>Object.keys(META.pets||{}).length>0},
+ {id:'c10',n:'Halbe Welt',d:'Befreie 10 Kapitel.',g:1500,t:()=>beatenCh().length>=10},
+ {id:'c14',n:'Himmelsstürmer',d:'Befreie 14 Kapitel.',g:3000,t:()=>beatenCh().length>=14},
+ {id:'flaw',n:'Makellos',d:'Gewinne ein Kapitel ab Kapitel 8 mit vollem Leben.',g:600,t:c=>c&&c.flaw},
+ {id:'gold5',n:'Goldsammler',d:'Hole 5 Gold-Medaillen.',g:600,t:()=>CHAPTERS.filter((_,i)=>(chBest(i).med||0)>=3).length>=5},
+ {id:'glut9',n:'Glutherz',d:'Schaffe Glut 9 in 3 verschiedenen Kapiteln.',g:800,t:()=>CHAPTERS.filter((_,i)=>(chBest(i).glut||0)>=9).length>=3},
+ {id:'w40',n:'Sturmbrecher',d:'Erreiche Runde 40 in der Wellenprobe.',g:1000,t:()=>((META.mb||{}).arena||0)>=40},
+ {id:'sec3',n:'Geheimniskrämer',d:'Finde 3 Geheimräume.',g:300,t:()=>((META.st||{}).secret||0)>=3},
+ {id:'nem',n:'Erzfeind',d:'Bring deinen Rivalen dazu aufzugeben.',g:500,t:()=>(META.rivDone||0)>=1},
+ {id:'leg3',n:'Schatzkammer',d:'Besitze 3 legendäre Gegenstände.',g:500,t:()=>META.items.filter(i=>i.r>=4).length>=3},
+ {id:'wmas',n:'Waffenmeister',d:'Befreie mit jeder der 4 Waffenarten mindestens ein Kapitel.',g:600,t:()=>Object.keys(META.wwin||{}).length>=4},
+ {id:'ghost',n:'Geisterjäger',d:'Schlage in einer Herausforderung den Geist eines Freundes.',g:300,t:c=>c&&c.ghost},
+ {id:'risk10',n:'Wagemut',d:'Schaffe 10 Gefahren-Türen.',g:300,t:()=>((META.st||{}).riskW||0)>=10}];
 function achCheck(c){ META.ach=META.ach||{}; const nw=[]; for(const a of ACH){ if(META.ach[a.id]) continue; let ok=false; try{ ok=!!a.t(c); }catch(_){} if(ok){ META.ach[a.id]=1; nw.push(a); } } if(nw.length) saveMeta(); return nw; }
 const achOpen=()=>ACH.filter(a=>(META.ach||{})[a.id]===1).length;
 function achIcon(done){ const c=document.createElement('canvas'); c.width=c.height=96; const g=c.getContext('2d'); g.scale(1.5,1.5); g.lineJoin='round';
@@ -4389,8 +4460,13 @@ function renderModes(){ const L=$('modeList'); L.innerHTML=''; const B=beatenCh(
   renderAch();
 }
 function shareText(){ const B=beatenCh(), mb=META.mb||{}; const top=B.length?CHAPTERS[B[B.length-1]].n:null;
-  return 'Sprössling 🌱 Mein Stand: '+(top?B.length+(B.length===1?' Insel':' Inseln')+' befreit (zuletzt '+top+')':'gerade angefangen')+' · Abenteuerstufe '+(META.wl||1)+(mb.arena?' · Wellenprobe: Runde '+mb.arena:'')+(mb.rushT?' · Hüterprobe: '+fmt(mb.rushT):'')+(META.wkp&&META.wkp.id===weekId()&&META.wkp.best?' · Wochenprobe KW '+isoWeek(new Date())+': '+(META.wkp.best===12?'geschafft'+(META.wkp.t?' in '+fmt(META.wkp.t):''):'Raum '+META.wkp.best+'/12'):'')+' – wie weit bist du? https://gen1helles.github.io/sproessling/'; }
+  return 'Sprössling 🌱 Mein Stand: '+(top?B.length+(B.length===1?' Insel':' Inseln')+' befreit (zuletzt '+top+')':'gerade angefangen')+' · Abenteuerstufe '+(META.wl||1)+' · Spielzeit '+ptText()+(mb.arena?' · Wellenprobe: Runde '+mb.arena:'')+(mb.rushT?' · Hüterprobe: '+fmt(mb.rushT):'')+(META.wkp&&META.wkp.id===weekId()&&META.wkp.best?' · Wochenprobe KW '+isoWeek(new Date())+': '+(META.wkp.best===12?'geschafft'+(META.wkp.t?' in '+fmt(META.wkp.t):''):'Raum '+META.wkp.best+'/12'):'')+' – wie weit bist du? https://gen1helles.github.io/sproessling/'; }
+// Phönixfeder (v1.10, Lukas 9.12.): nicht mehr automatisch. Bei Tod mit Feder Schnappschuss von META/best vor dem Abrechnen; Knopf im Endbildschirm stellt ihn wieder her und setzt den Run fort.
+function featherRevive(){ const sn=G&&G.rvSnap; if(!sn||state!=='end') return; G.rvSnap=null; META=JSON.parse(sn.m); best=JSON.parse(sn.b); if(G.riv) G.riv.res=sn.rr;
+  META.feather=Math.max(0,(META.feather||0)-1); saveMeta(); store.set('best',best); G.revived=true; P.dead=false; P.hp=Math.round(P.maxHp*.5); P.inv=2.5; G.bl=[]; G.mk=[]; G.bm=[]; G.ln=[]; G.phase='fight'; G.pt=0; timeScale=1;
+  $('bRevive').hidden=true; state='play'; show(null); showHud(true); saveRun(); ring(P.x,P.y,10,140,'#ffd23f',.6,8); burst(P.x,P.y,['#ffd23f','#ff8a3d','#fff'],36,380); shake(.5); sfx('bell',{vol:.8,rate:1.2}); banner('Phönixfeder!','Du stehst wieder auf'); vibe([30,40,60]); }
 function endRun(win){
+  G.rvSnap=!win&&P.dead&&(META.feather||0)>0&&!G.revived?{m:JSON.stringify(META),b:JSON.stringify(best),rr:G.riv?G.riv.res:null}:null;
   if(!win&&G.riv&&!G.riv.res) rivLose();
   store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
   if(!G.mode&&win&&CH_I+1<CHAPTERS.length) META.chap=Math.max(META.chap||0,CH_I+1);
@@ -4401,7 +4477,7 @@ function endRun(win){
   const wUnl=['sickle','staff','blades'][CH_I]; let newW=null; if(!G.mode&&win&&wUnl&&!META.wpns.includes(wUnl)){ META.wpns.push(wUnl); newW=newItem(1,'bow',wUnl); }
   if(win&&!G.mode) selCh=-1;
   META.tw=META.tw||{}; if(G.mode){} else if(win) META.tw[CH_I]=0; else if(!bb.wins&&!G.hard) META.tw[CH_I]=(META.tw[CH_I]||0)+1;
-  G.medNew=0; if(win&&!G.mode){ const md=medalOf(CH_I,G.run,P.hp/P.maxHp); if(md>(bb.med||0)){ bb.med=md; G.medNew=md; } }
+  G.medNew=0; if(win&&!G.mode){ META.wwin=META.wwin||{}; META.wwin[G.wpn||'bow']=1; } if(win&&!G.mode){ const md=medalOf(CH_I,G.run,P.hp/P.maxHp); if(md>(bb.med||0)){ bb.med=md; G.medNew=md; } }
   if(win){ bb.wins=(bb.wins||0)+1; if(!bb.time||G.run<bb.time){ bb.time=G.run; rec=true; } }
   if(G.kills>(best.kills||0)) best.kills=G.kills; META.st=META.st||{}; META.st.runs=(META.st.runs||0)+1; META.st.kills=(META.st.kills||0)+G.kills;
   if(G.gems>(best.gems||0)) best.gems=G.gems;
@@ -4442,7 +4518,7 @@ function endRun(win){
       winFanfare(); vibe([30,40,30,40,80]); } }
   $('rec').hidden=!(rec||G.mrec);
   { const shw=(win&&!G.mode&&!(bb.wins>1))||(G.mode&&G.mrec)||(G.mode==='week'&&win)||!!G.chal; $('endShare').hidden=!shw; if(shw){ META.shareNew=1; saveMeta(); } updShareDot(); }
-  { const nA=achCheck({nohit:G.nohitB,syn:SK.filter(q=>q.r==='X'&&S[q.id]).length,pacts:(G.pk||[]).filter(x=>x!=='abgelehnt').length}); if(nA.length) setTimeout(()=>{ info({tag:'Erfolg erreicht!',title:nA.map(a=>a.n).join(' · '),text:nA.map(a=>a.d).join(' ')+' Deine Belohnung ('+nA.reduce((x,a)=>x+(a.g||0),0)+' Kristalle) holst du im Reiter „Proben“ bei den Erfolgen ab.',ok:'Super!'}); },1500); } show('sEnd'); showHud(false); if(win) sfx('coins',{vol:.7});
+  { const gh=G.ghost&&G.mode==='week'?G.ghost:null, nA=achCheck({ghost:!!gh&&(((G.spl||[]).length>gh.length)||(!!G.mwin&&gh.length>=(G.mlen||12)&&G.run<gh[gh.length-1])),flaw:win&&!G.mode&&CH_I>=7&&P.hp>=P.maxHp-.5,nohit:G.nohitB,syn:SK.filter(q=>q.r==='X'&&S[q.id]).length,pacts:(G.pk||[]).filter(x=>x!=='abgelehnt').length}); if(nA.length) setTimeout(()=>{ info({tag:'Erfolg erreicht!',title:nA.map(a=>a.n).join(' · '),text:nA.map(a=>a.d).join(' ')+' Deine Belohnung ('+nA.reduce((x,a)=>x+(a.g||0),0)+' Kristalle) holst du im Reiter „Proben“ bei den Erfolgen ab.',ok:'Super!'}); },1500); } show('sEnd'); { const rb=$('bRevive'); rb.hidden=!G.rvSnap; if(G.rvSnap) rb.textContent='🪶 Wiederbeleben · '+META.feather+(META.feather===1?' Feder':' Federn'); }; showHud(false); if(win) sfx('coins',{vol:.7});
 }
 function winFanfare(){ if(!ac||muted) return; const T0=ac.currentTime+.25;
   const nt=(t,f,d,type,v,cut)=>{ const o=ac.createOscillator(), g=ac.createGain(), fl=ac.createBiquadFilter(); o.type=type; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=cut||3000; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.setValueAtTime(v,t+d*.6); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(fl); fl.connect(g); g.connect(master); o.start(t); o.stop(t+d+.05); };
@@ -6551,7 +6627,7 @@ function shareGo(){ sfx('click'); const t=shDuel?duelText():shareText(); const f
 $('bShGo').onclick=shareGo; $('bShX').onclick=()=>{ sfx('close',{vol:.4}); $('sShare').hidden=true; };
 function updShareDot(){ $('bShareTop').classList.toggle('new',!!META.shareNew); }
 $('bShare').onclick=$('bShareTop').onclick=$('bEndShare').onclick=doShare; updShareDot();
-const NOTES=[{v:'1.9',ch:{ci:12,n:'Die Arkane Bibliothek',t:'Bücher flattern durch endlose Regale, und Portale verbinden die Säle. Ozryn, der Archivar, hat dein letztes Kapitel schon geschrieben.'},l:[]},{v:'1.9',ch:{ci:13,n:'Das Wolkenreich',t:'Hoch über den Inseln reißt dich der Wind zum Abgrund. Über allem kreist Nimbor, der Wolkendrache.'},l:[]},{v:'1.9',l:['Bosse kämpfen in mehreren Phasen und haben neue Angriffe','Ein Rivale mit deiner Waffe taucht ab und zu auf','Geheimräume hinter rissigen Wänden','Verfluchte Geschenke: starker Segen, kurzer Fluch','Medaillen für jedes Kapitel','Ausgeruht-Bonus nach einer Pause','Dein eigener Garten neben der Insel','Duell-Karte und Geister-Lauf in der Herausforderung','Der Dämon kommt seltener']},{v:'1.8',ch:{ci:10,n:'Die Erzklüfte',t:'Tief im Berg rasen Loren durch die Stollen und Sprengfässer warten auf einen Funken. Unten gräbt Mahlgor, der Tiefenwurm.'},l:[]},{v:'1.8',ch:{ci:11,n:'Das Dornenreich',t:'Die Dornen wachsen dir nach, also lauf, kämpf dich durch die Tore und bleib nie stehen. Am Ende wartet die Dornenkönigin mit einem Sturm aus Blüten.'},l:[]},{v:'1.8',l:['Glut: Erschwernisse für geschaffte Kapitel, mehr Beute und ein Rekord zum Vergleichen','Gefahren-Tür: riskanter Raum mit sicherer Goldtruhe','Erwachte Talente: noch mehr Stufen nach dem Maximum','Nach einer Niederlage siehst du, was dich erwischt hat','Wasserspeier fairer, Sonnenstrahlen besser sichtbar','Kristallgrotten und Hüterprobe schwerer']},{v:'1.7',ch:{ci:9,n:'Die Rabenfeste',t:'Hoch über den Wolken thront die Rabenfeste, und Morvan, der Geisterkönig, duldet keine Eindringlinge. Sägeblätter kreischen durch die Gänge, Armbrüste zielen aus jedem Winkel – schaffst du alle 30 Räume?'},l:['Neues Kapitel 10: die Rabenfeste mit 30 Räumen','Sägeblätter auf Schienen, Speerfallen und Burggräben','Armbrustschützen und Wasserspeier','Der Schwarze Ritter und Morvan, der Geisterkönig','Eigene Musik und eine neue Insel']},{v:'1.6',ch:{ci:8,n:'Der Zwielichtwald',t:'Im Zwielichtwald teilt sich jeder Pfad – und du entscheidest, wohin er führt. Schatz, Fluch oder Gefahr: Wähle klug, bevor dich die Eule Strix im Mondlicht findet.'},l:['Neues Kapitel 9: der Zwielichtwald','Nach jedem Raum wählst du deinen Weg: Kampf, Gefahr, Fluch, Rast, Schatz oder Händler','Flüche bringen Sonderregeln wie Finsternis – und zwei Fähigkeiten','Schattenwölfe jagen im Rudel, Irrlichter springen umher','Ein neuer Zwischenboss, ein neuer Endboss und eigene Musik']},{v:'1.5',ch:{ci:7,n:'Der Sonnentempel',t:'Tief im Dschungel erwacht ein vergessener Tempel, in dem das Sonnenlicht selbst zur Waffe wird. Weiche den Strahlen aus und stell dich Aurion, dem Herz des Tempels.'},l:['Neues Kapitel 8: der Sonnentempel','Sonnenaugen feuern Lichtstrahlen – geh hinter Säulen in Deckung','Priester schützen ihre Verbündeten mit goldenen Schilden','Jadeschlangen, Pfeilplatten und eine neue Zwischenbossin','Ein neuer Endboss und eigene Musik']},{v:'1.4',ch:{ci:6,n:'Die Kristallgrotten',t:'Unter der Erde funkelt es in allen Farben – doch die Kristalle sind scharf und die Grotten lebendig. Folge dem Leuchten bis zu Prismara, wenn du dich traust.'},l:['Neues Kapitel 7: die Kristallgrotten','Neue Gegner, die Kristallscheiben über den Boden schleudern','Drusen, Splitterlinge und ein neuer Zwischenboss','Ein neuer Endboss wartet in der Tiefe','Eigene Musik für die Grotten']},{v:'1.3',l:['Teile deinen Fortschritt als Bild – wer von euch ist weiter?','Gegner lassen manchmal ein Heilherz fallen','Tagesangebot im Laden','Items im Laden antippen zeigt ihre Werte','Musik, mit eigener Bossmusik','Am PC: größere Darstellung und Tastenkürzel']},{v:'1.2',l:['Neuer Reiter „Proben“: Wochenprobe (jede Woche neu, für alle gleich), Wellenprobe und Hüterprobe','Erfolge mit Kristall-Belohnungen','Neuer Held: der Steinling','Jeder Held hat eigene Fähigkeiten, die im Run auftauchen können','Fortschritt mit Freunden teilen']}];
+const NOTES=[{v:'1.10',l:['12 neue Erfolge','Alles fusionieren mit einem Knopf','Die Phönixfeder setzt du jetzt selbst ein, wenn du stirbst','Legendäre Fusionen sind ein echtes Spektakel','Deine Spielzeit steht in den Einstellungen']},{v:'1.9',ch:{ci:12,n:'Die Arkane Bibliothek',t:'Bücher flattern durch endlose Regale, und Portale verbinden die Säle. Ozryn, der Archivar, hat dein letztes Kapitel schon geschrieben.'},l:[]},{v:'1.9',ch:{ci:13,n:'Das Wolkenreich',t:'Hoch über den Inseln reißt dich der Wind zum Abgrund. Über allem kreist Nimbor, der Wolkendrache.'},l:[]},{v:'1.9',l:['Bosse kämpfen in mehreren Phasen und haben neue Angriffe','Ein Rivale mit deiner Waffe taucht ab und zu auf','Geheimräume hinter rissigen Wänden','Verfluchte Geschenke: starker Segen, kurzer Fluch','Medaillen für jedes Kapitel','Ausgeruht-Bonus nach einer Pause','Dein eigener Garten neben der Insel','Duell-Karte und Geister-Lauf in der Herausforderung','Der Dämon kommt seltener']},{v:'1.8',ch:{ci:10,n:'Die Erzklüfte',t:'Tief im Berg rasen Loren durch die Stollen und Sprengfässer warten auf einen Funken. Unten gräbt Mahlgor, der Tiefenwurm.'},l:[]},{v:'1.8',ch:{ci:11,n:'Das Dornenreich',t:'Die Dornen wachsen dir nach, also lauf, kämpf dich durch die Tore und bleib nie stehen. Am Ende wartet die Dornenkönigin mit einem Sturm aus Blüten.'},l:[]},{v:'1.8',l:['Glut: Erschwernisse für geschaffte Kapitel, mehr Beute und ein Rekord zum Vergleichen','Gefahren-Tür: riskanter Raum mit sicherer Goldtruhe','Erwachte Talente: noch mehr Stufen nach dem Maximum','Nach einer Niederlage siehst du, was dich erwischt hat','Wasserspeier fairer, Sonnenstrahlen besser sichtbar','Kristallgrotten und Hüterprobe schwerer']},{v:'1.7',ch:{ci:9,n:'Die Rabenfeste',t:'Hoch über den Wolken thront die Rabenfeste, und Morvan, der Geisterkönig, duldet keine Eindringlinge. Sägeblätter kreischen durch die Gänge, Armbrüste zielen aus jedem Winkel – schaffst du alle 30 Räume?'},l:['Neues Kapitel 10: die Rabenfeste mit 30 Räumen','Sägeblätter auf Schienen, Speerfallen und Burggräben','Armbrustschützen und Wasserspeier','Der Schwarze Ritter und Morvan, der Geisterkönig','Eigene Musik und eine neue Insel']},{v:'1.6',ch:{ci:8,n:'Der Zwielichtwald',t:'Im Zwielichtwald teilt sich jeder Pfad – und du entscheidest, wohin er führt. Schatz, Fluch oder Gefahr: Wähle klug, bevor dich die Eule Strix im Mondlicht findet.'},l:['Neues Kapitel 9: der Zwielichtwald','Nach jedem Raum wählst du deinen Weg: Kampf, Gefahr, Fluch, Rast, Schatz oder Händler','Flüche bringen Sonderregeln wie Finsternis – und zwei Fähigkeiten','Schattenwölfe jagen im Rudel, Irrlichter springen umher','Ein neuer Zwischenboss, ein neuer Endboss und eigene Musik']},{v:'1.5',ch:{ci:7,n:'Der Sonnentempel',t:'Tief im Dschungel erwacht ein vergessener Tempel, in dem das Sonnenlicht selbst zur Waffe wird. Weiche den Strahlen aus und stell dich Aurion, dem Herz des Tempels.'},l:['Neues Kapitel 8: der Sonnentempel','Sonnenaugen feuern Lichtstrahlen – geh hinter Säulen in Deckung','Priester schützen ihre Verbündeten mit goldenen Schilden','Jadeschlangen, Pfeilplatten und eine neue Zwischenbossin','Ein neuer Endboss und eigene Musik']},{v:'1.4',ch:{ci:6,n:'Die Kristallgrotten',t:'Unter der Erde funkelt es in allen Farben – doch die Kristalle sind scharf und die Grotten lebendig. Folge dem Leuchten bis zu Prismara, wenn du dich traust.'},l:['Neues Kapitel 7: die Kristallgrotten','Neue Gegner, die Kristallscheiben über den Boden schleudern','Drusen, Splitterlinge und ein neuer Zwischenboss','Ein neuer Endboss wartet in der Tiefe','Eigene Musik für die Grotten']},{v:'1.3',l:['Teile deinen Fortschritt als Bild – wer von euch ist weiter?','Gegner lassen manchmal ein Heilherz fallen','Tagesangebot im Laden','Items im Laden antippen zeigt ihre Werte','Musik, mit eigener Bossmusik','Am PC: größere Darstellung und Tastenkürzel']},{v:'1.2',l:['Neuer Reiter „Proben“: Wochenprobe (jede Woche neu, für alle gleich), Wellenprobe und Hüterprobe','Erfolge mit Kristall-Belohnungen','Neuer Held: der Steinling','Jeder Held hat eigene Fähigkeiten, die im Run auftauchen können','Fortschritt mit Freunden teilen']}];
 function notesCheck(){ const seen=META.seenV||'1.0'; const vn=v=>v.split('.').map(Number).reduce((a,b)=>a*100+b,0); const L=NOTES.filter(n=>vn(n.v)>vn(seen)); if(!L.length){ return; }
   $('nsT').textContent='Neu in Version '+NOTES[0].v; const U=$('nsL'), Cc=$('nsC'); U.innerHTML=''; Cc.innerHTML=''; const chs=L.filter(n=>n.ch).slice(0,3); Cc.classList.toggle('multi',chs.length>1);
   for(const n of chs){ const d=document.createElement('div'); d.className='nsCh'; const tg=document.createElement('div'); tg.className='nwTag'; tg.textContent='Neues Kapitel '+(n.ch.ci+1); const h=document.createElement('h3'); h.textContent=n.ch.n; const p=document.createElement('p'); p.textContent=n.ch.t; d.append(tg,h,islandCanvas(440,300,n.ch.ci,true),p); Cc.append(d); }
