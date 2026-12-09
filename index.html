@@ -106,6 +106,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:rgba(10,20,30,.45);border:2px solid rgba(0,0,0,.35);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:600}
 .ctitle{margin:4px 0 0;font-size:38px;line-height:1;paint-order:stroke;-webkit-text-stroke:9px var(--ink)}
 .csub{margin:0;font-size:20px;font-weight:600;color:#ffd23f;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
+#island .chmed{position:absolute;right:2%;top:0;width:64px;height:64px;padding:0;border:0;background:none;z-index:3;cursor:pointer;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}#island .chmed canvas{width:64px;height:64px}
 #island{position:relative;width:min(98vw,460px);aspect-ratio:320/220;animation:float 4s ease-in-out infinite}#island canvas{width:100%;height:100%;display:block}#island #islFx{position:absolute;inset:0;pointer-events:none}
 #island.reveal canvas:not(#islFx){animation:irev 1.8s cubic-bezier(.2,.9,.3,1) both}@keyframes irev{0%{filter:brightness(0) saturate(0);transform:scale(.82)}45%{filter:brightness(2.2) saturate(.6);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
 .irays{position:absolute;left:50%;top:48%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,240,180,.35) 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:irays 3.2s ease-out forwards;pointer-events:none}@keyframes irays{0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(60deg) scale(1.1)}}
@@ -3390,6 +3391,16 @@ let tab='home';
 function toMenu(){ state='menu'; FAIR=false; MS=metaStats(); P.gear=gearLook(); show('lobby'); showHud(false); lobbyTab(tab); $('ewRain').innerHTML=''; if(META.news&&META.news.length){ const n=META.news.splice(0); saveMeta(); newsQ=n.filter(x=>typeof x==='object'); n.filter(x=>typeof x==='string').forEach((t,i)=>setTimeout(()=>toast(t),3800+i*3200)); if(newsQ.length) setTimeout(newsNext,450); } catchUp(); }
 let newsQ=[], newsGo=null, newsOk=null;
 // Großes Info-Fenster zum Wegklicken: {tag, title, imgs:[[canvas,label]], text, go:[label,fn]}
+// Kapitel-Medaillen (v1.9): Bronze = geschafft, Silber = Kampfzeit ≤ 26 s pro Raum und ≥ 25 % Leben, Gold = ≤ 18 s pro Raum und ≥ 50 % Leben.
+// Schwellen bewusst großzügig (Neon-White-Erfahrung: Entwickler setzen sie sonst zu streng); mit echten Siegzeiten aus Feedback-Exporten nachjustieren.
+const MED=['','Bronze','Silber','Gold'], MEDC=['','#d08a4a','#cfd8e2','#ffd23f'];
+const medT=ci=>{ const n=CHAPTERS[ci].rooms.length; return {s:n*26,g:n*18}; };
+function medalOf(ci,t,life){ const m=medT(ci); return t<=m.g&&life>=.5?3:t<=m.s&&life>=.25?2:1; }
+function drawMedal(g,x,y,r,tier){ g.save(); g.lineJoin='round'; g.fillStyle=tier===3?'#d83a3a':tier===2?'#3a6ad8':'#3aa060'; g.beginPath(); g.moveTo(x-r*.55,y); g.lineTo(x-r*.75,y+r*1.55); g.lineTo(x-r*.35,y+r*1.3); g.lineTo(x-r*.05,y+r*1.6); g.lineTo(x+r*.05,y+r*.4); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x+r*.55,y); g.lineTo(x+r*.75,y+r*1.55); g.lineTo(x+r*.35,y+r*1.3); g.lineTo(x+r*.05,y+r*1.6); g.lineTo(x-r*.05,y+r*.4); g.closePath(); g.fill();
+  g.fillStyle=MEDC[tier]; g.strokeStyle=OUT; g.lineWidth=Math.max(2,r*.18); g.beginPath(); g.arc(x,y,r,0,TAU); g.fill(); g.stroke(); g.fillStyle='rgba(255,255,255,.35)'; g.beginPath(); g.arc(x-r*.25,y-r*.3,r*.35,0,TAU); g.fill();
+  g.fillStyle=tier===3?'#fff6c0':'rgba(255,255,255,.7)'; g.beginPath(); for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*.24:r*.55; g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); } g.closePath(); g.fill(); g.lineWidth=Math.max(1.5,r*.08); g.stroke(); g.restore(); }
+function medalCanvas(tier,sz){ const c=document.createElement('canvas'); c.width=c.height=sz*2; const g=c.getContext('2d'); g.scale(2,2); drawMedal(g,sz/2,sz*.38,sz*.3,tier); c.style.width=c.style.height=sz+'px'; return c; }
+function medInfo(ci){ const bb=chBest(ci), m=medT(ci), t=bb.med||0; info({tag:'Kapitel-Medaille',title:t?MED[t]:'Noch keine Medaille',imgs:t?[[medalCanvas(t,110),'']]:[],text:'Bronze: Kapitel geschafft. Silber: in höchstens '+fmt(m.s)+' Kampfzeit mit mindestens 25 % Leben. Gold: in höchstens '+fmt(m.g)+' mit mindestens 50 % Leben.'+(bb.time?' Deine Bestzeit: '+fmt(bb.time)+'.':''),ok:'Okay'}); }
 function info(o){ newsQ.push(o); if($('sNews').hidden) newsNext(); }
 function newsNext(){ if(state==='play'){ newsQ=[]; return; } if(!$('sNotes').hidden||!$('sIntro').hidden||($('sSplash')&&$('sSplash').offsetParent)){ setTimeout(newsNext,600); return; } let n=newsQ.shift(); if(!n){ $('sNews').hidden=true; return; }
   if(n.t==='wpn'){ const w=WPN[WT(n.it.k)]; n={tag:'Neue Waffe!',title:w.n,imgs:[[itemCanvas(n.it,120),ITEMS[n.it.k].n]],ok:'Super!',text:w.d+' Du findest sie in der Ausrüstung.',go:['Zur Ausrüstung',()=>{ newsQ=[]; if(state==='menu') lobbyTab('gear'); }]}; }
@@ -3409,6 +3420,7 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
     q.push({tag:'Neu!',title:'Umschmieden',imgs:[[itemCanvas(Object.assign({},w),80),''],[itemCanvas(Object.assign({},w,{k:o}),80),'→ '+WPN[WT(o)].n]],text:'Probier andere Waffenarten aus, ohne von vorn anzufangen: Tippe in der Ausrüstung auf deine Waffe und dann auf „Umschmieden“. Seltenheit, Stufe und Zusatzwerte bleiben. Das erste Mal pro Waffenart ist gratis.',ok:'Super!'}); }
   if(beatenCh().length&&!META.seen.glut){ META.seen.glut=1; q.push({tag:'Neu!',title:'🔥 Glut',text:'Bei geschafften Kapiteln findest du neben „Albtraum“ jetzt den Knopf „Glut“. Dort schaltest du Erschwernisse zu, etwa schnellere Gegner oder keine Heilherzen. Jede Glut bringt +15 % Kristalle, und deine höchste geschaffte Glut wird gespeichert. Ideal zum Messen mit Freunden!',ok:'Feuer frei!'}); }
   if(beatenCh().length&&!META.seen.risk){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
+  if(beatenCh().length&&!META.seen.med){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
   rvTick(); if(beatenCh().length&&!META.seen.rest&&(META.rv||0)>=rvCap()*.5){ META.seen.rest=1; q.push({tag:'Neu!',title:'🌙 Ausgeruht',text:'Während du weg warst, hat sich dein Sprössling ausgeruht. Deine nächsten Runs bringen doppelte Kristalle, bis zu '+Math.floor(META.rv)+' extra. Der Vorrat füllt sich in jeder Pause wieder auf, ganz voll nach etwa einem Tag. Ein Dankeschön fürs Wiederkommen, Pausen kosten dich nie etwas.',ok:'Schön!'}); }
   if(META.restRef){ q.push({tag:'Änderung',title:'Erholung',text:'Erholung geht jetzt nur noch bis Stufe 5 (15 % Heilung pro Raum). Für deine Stufen darüber bekommst du '+META.restRef+' Kristalle zurück.',ok:'Alles klar'}); META.restRef=0; }
   const hadChal=!!META.seen.chal;
@@ -3432,7 +3444,7 @@ function chNewInfo(key,pal,title,text,ok){ const ci=CHAPTERS.findIndex(c=>c.pal=
 function renderHome(){
   META.chap=Math.max(META.chap||0,best.wins?1:0,(best.c2&&best.c2.wins)?2:0,(best.c3&&best.c3.wins)?3:0,(best.c4&&best.c4.wins)?4:0,(best.c5&&best.c5.wins)?5:0,(best.c6&&best.c6.wins)?6:0,(best.c7&&best.c7.wins)?7:0,(best.c8&&best.c8.wins)?8:0,(best.c9&&best.c9.wins)?9:0,...CHAPTERS.map((_,i)=>best['c'+(i+1)]&&best['c'+(i+1)].wins?i+1:0)); if(selCh<0) selCh=Math.min(META.chap,CHAPTERS.length-1); selCh=Math.min(selCh,META.chap); const ch=CHAPTERS[selCh], bb=chBest(selCh), N=ch.rooms.length, open=selCh<=META.chap;
   $('lChap').textContent='Kapitel '+(selCh+1)+' · '+ch.n; $('chT').textContent='Kapitel '+(selCh+1); $('chN').textContent=ch.n; $('chPrev').disabled=selCh===0; $('chNext').disabled=selCh>=CHAPTERS.length-1;
-  $('island').classList.remove('reveal'); const isl=islandCanvas(640,440,selCh); if(!open) isl.className='locked'; $('island').replaceChildren(isl); islFxStart(selCh,!open);
+  $('island').classList.remove('reveal'); const isl=islandCanvas(640,440,selCh); if(!open) isl.className='locked'; if(open&&bb.wins&&!bb.med){ bb.med=1; store.set('best',best); } $('island').replaceChildren(isl); if(open&&bb.wins){ const mb=document.createElement('button'); mb.className='chmed'; mb.append(medalCanvas(bb.med||1,64)); mb.onclick=()=>{ sfx('click'); medInfo(selCh); }; $('island').append(mb); } islFxStart(selCh,!open);
   if(open&&selCh>(META.seenIsl??Math.max(0,(META.chap||0)-1))){ META.seenIsl=selCh; saveMeta(); islReveal(ch.n); }
   if(open&&selCh===6&&!(META.seen||{}).k7) setTimeout(k7Info,2300);
   if(open&&selCh===7&&!(META.seen||{}).k8) setTimeout(k8Info,2300);
@@ -4193,6 +4205,7 @@ function endRun(win){
   const wUnl=['sickle','staff','blades'][CH_I]; let newW=null; if(!G.mode&&win&&wUnl&&!META.wpns.includes(wUnl)){ META.wpns.push(wUnl); newW=newItem(1,'bow',wUnl); }
   if(win&&!G.mode) selCh=-1;
   META.tw=META.tw||{}; if(G.mode){} else if(win) META.tw[CH_I]=0; else if(!bb.wins&&!G.hard) META.tw[CH_I]=(META.tw[CH_I]||0)+1;
+  G.medNew=0; if(win&&!G.mode){ const md=medalOf(CH_I,G.run,P.hp/P.maxHp); if(md>(bb.med||0)){ bb.med=md; G.medNew=md; } }
   if(win){ bb.wins=(bb.wins||0)+1; if(!bb.time||G.run<bb.time){ bb.time=G.run; rec=true; } }
   if(G.kills>(best.kills||0)) best.kills=G.kills; META.st=META.st||{}; META.st.runs=(META.st.runs||0)+1; META.st.kills=(META.st.kills||0)+G.kills;
   if(G.gems>(best.gems||0)) best.gems=G.gems;
@@ -4203,6 +4216,7 @@ function endRun(win){
   if(G.mode){ $('endT').textContent=G.mwin?'Geschafft!':'Ende'; $('endS').textContent=modeSub(); }
   const rows=[...(!win&&G.lastHit?[]:[['Gesamtzeit',fmt(G.tot)]]),['Kampfzeit',fmt(G.run)],['Gegner besiegt',G.kills],['Kristalle',G.gems],['Fähigkeiten',SK.reduce((a,s)=>a+S[s.id],0)],['Weitester Raum',Math.min(bb.room,N)+' / '+N]]; if(G.mode) rows.splice(5,1,...modeRows());
   if(bb.time) rows.push(['Bestzeit (Kampf)',fmt(bb.time)]);
+  if(G.medNew) rows.push(['🏅 Medaille',MED[G.medNew]+' (neu!)']);
   if(G.rvB>0) rows.push(['🌙 Ausgeruht-Bonus','+'+G.rvB+' Kristalle']);
   rows.push(['Erfahrung','+'+xpG]);
   const st=$('endStats'); st.innerHTML=''; for(const [a,b] of rows){ const x=document.createElement('span'); x.textContent=a; const y=document.createElement('span'); y.textContent=b; st.append(x,y); }
@@ -6283,7 +6297,8 @@ function shareCard(){ const W=1080, H=1350, c=document.createElement('canvas'); 
   txt('Inseln befreit: '+nB+' / '+CHAPTERS.length,W/2,866,40,'#fff');
   const NI=CHAPTERS.length, nc=NI<=6?3:NI<=8?4:NI<=10?5:6, nr=Math.ceil(NI/nc), gp=nc>3?14:24, rg=nc>3?8:-2, iw=Math.round(Math.min(nc>3?214:256,(1040-gp*(nc-1))/nc,((nr>2?370:340)-rg*(nr-1))/nr*256/176)), ih=Math.round(iw*176/256), ks=iw/214, y0=nc>3?904:900; for(let i=0;i<NI;i++){ const col=i%nc, row=(i/nc)|0, rn=Math.min(nc,NI-row*nc), x=W/2-(iw*rn+gp*(rn-1))/2+col*(iw+gp), y=y0+row*(ih+rg); const done=B.includes(i), open=i<=(META.chap||0);
     const ic=islandCanvas(iw,ih,i,true); g.save(); if(!done) g.filter=open?'saturate(.55) brightness(.7)':'grayscale(1) brightness(.32)'; g.drawImage(ic,x,y); g.restore(); g.filter='none';
-    if(done){ const cx1=x+iw-34*ks, cy1=y+34*ks; g.fillStyle='#7fe06a'; g.beginPath(); g.arc(cx1,cy1,20*ks,0,TAU); g.fill(); g.lineWidth=5*ks; g.strokeStyle=OUT; g.stroke(); g.lineWidth=7*ks; g.lineCap='round'; g.beginPath(); g.moveTo(cx1-10*ks,cy1); g.lineTo(cx1-3*ks,cy1+8*ks); g.lineTo(cx1+11*ks,cy1-8*ks); g.stroke(); }
+    if(done){ drawMedal(g,x+iw-34*ks,y+30*ks,22*ks,chBest(i).med||1); }
+    else if(done){ const cx1=x+iw-34*ks, cy1=y+34*ks; g.fillStyle='#7fe06a'; g.beginPath(); g.arc(cx1,cy1,20*ks,0,TAU); g.fill(); g.lineWidth=5*ks; g.strokeStyle=OUT; g.stroke(); g.lineWidth=7*ks; g.lineCap='round'; g.beginPath(); g.moveTo(cx1-10*ks,cy1); g.lineTo(cx1-3*ks,cy1+8*ks); g.lineTo(cx1+11*ks,cy1-8*ks); g.stroke(); }
     else if(!open) txt('?',x+iw/2,y+ih/2-6,Math.round(64*ks),'rgba(255,255,255,.5)','center',0); }
   // Rekorde
   const chips=[]; if(mb.arena) chips.push('Wellenprobe: Runde '+mb.arena); if(mb.rushT) chips.push('Hüterprobe: '+(mb.rushN||'')+' Hüter in '+fmt(mb.rushT)); const nA=Object.values(META.ach||{}).filter(v=>v>=1).length; chips.push('Erfolge: '+nA+' / '+ACH.length);
