@@ -1190,7 +1190,7 @@ function pathDoors(){ const Q=G.pth; if(Q.doors) return Q.doors; const ch=chap()
 const doorList=()=>(G&&!G.ante&&isPath()&&G.pth&&G.pth.doors)||(G&&!G.ante&&G.rdo&&RDOORS)||[{x:RW/2}];
 /* Gefahren-Tür (v1.8): in normalen Kapiteln manchmal zwei Türen – rechts ein härterer Raum mit garantierter Goldtruhe */
 const RDOORS=[{x:RW*.3,ty:'fight'},{x:RW*.7,ty:'elite'}];
-function riskOffer(i){ if(G.mode||isPath()||i<2||i+1>=NR()-1||G.camp||chap().camps.includes(i+1)||(G.riskN||0)>=3) return false;
+function riskOffer(i){ if(G.mode||isPath()||chap().flee||i<2||i+1>=NR()-1||G.camp||chap().camps.includes(i+1)||(G.riskN||0)>=3) return false;
   const rm=(chap().rooms[i+1]||[]).join(''); if(/[GEB]/.test(rm)) return false; return Math.random()<.28; }
 function iceMut(){ for(let k=0;k<4;k++){ const c0=1+((Math.random()*(COLS-2))|0), r0=2+((Math.random()*(ROWS-6))|0); for(let r=r0-1;r<=r0+1;r++) for(let c=c0-1;c<=c0+1;c++) if(r>=0&&r<ROWS&&c>=0&&c<COLS&&grid[r][c]===0&&Math.random()<.8) ICE[r][c]=1; } }
 function pathClear(){ if(G.rt==='curse'){ G.forceSk=true; G.xtraPick=(G.xtraPick||0)+1; banner('Fluch gebrochen!','Zwei Fähigkeiten warten'); }
