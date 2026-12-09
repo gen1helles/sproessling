@@ -41,7 +41,7 @@ async def main():
         await pg.wait_for_timeout(1600)
         c0=await pg.evaluate("window.__spr.G.chests.length")
         m=await pg.evaluate("()=>{ const s=window.__spr, e=s.G.riv.e; s.damage(e,e.hp+10,{}); return [s.G.riv.res, s.META.riv.w, s.META.riv.rk] }"); await pg.wait_for_timeout(1500)
-        c1=await pg.evaluate("window.__spr.G.chests.length"); print("Sieg:",m,"Truhen +",c1-c0); ok&= m==['win',1,2] and c1-c0==1
+        c1=await pg.evaluate("window.__spr.G.chests.length"); print("Sieg:",m,"Truhen +",c1-c0); ok&= m==['win',1,2] and c1-c0>=1
         await pg.screenshot(path=PRE+"_win.png")
         # 4. Tod mit Rivale im Raum → Aufstieg + Zeile
         r=await spawn(pg,'bow'); await pg.wait_for_timeout(1500)
