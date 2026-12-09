@@ -352,7 +352,7 @@ Ein dauerhafter Thread sammelt Ideen: geplant Mi + So morgens, dazu auf Zuruf. P
 4. **Geister-Zeiten in der Herausforderung:** Ergebnis des Freundes einfügen, im Lauf zeigt jeder Raum „+0:12 / −0:05“ gegen seine Zeit. Wettstreit live statt nur am Ende. Aufwand mittel, Nutzen hoch.
 5. **K15-Format „Gezeiten“ (Schiffsfriedhof an der Küste):** Flut steigt und fällt im Takt mit Vorwarnung, tiefe Bereiche werden Wasser (langsam, Schaden), nur Wracks und Felsen bleiben sicher. Neues Positionsspiel, nicht Tiefsee. Aufwand mittel–hoch, Nutzen hoch.
 
-**Runde 2 (9.12., Archero-Analyse: was motiviert, ohne Gier)** – offen
+**Runde 2 (9.12., Archero-Analyse: was motiviert, ohne Gier)** – gewählt: Nr. 3 (Ausgeruht-Bonus, baut der Hauptthread) und Nr. 5 (Werte-Mauer-Check, macht der Ideen-Thread als Mess-Werkzeug). Nicht gewählt: 1, 2, 4.
 Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidungen, sichtbaren Fortschritt auch bei Niederlagen und Vergleich mit Freunden. Nicht übernehmen: Energie, Serien/FOMO-Events, Battle Pass, Kauf-Pop-ups, viele Währungen, Kapitel als reine Werte-Mauer.
 1. **„Fast geschafft“-Ende:** Bei Niederlage zeigt der Endbildschirm Fortschritt statt nur Tod: neuer Raumrekord, „2 Räume weiter als letztes Mal“, Balken zur nächsten Heldenstufe. Aufwand gering, Nutzen hoch.
 2. **Nächstes Ziel in der Lobby:** eine Zeile mit dem nächsten erreichbaren Ziel (z. B. „noch 340 Kristalle bis Kraft 21“, „Bestwert K11: Raum 18/25“). Aufwand gering, Nutzen mittel–hoch.
