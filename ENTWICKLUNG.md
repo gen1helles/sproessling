@@ -289,6 +289,8 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 8. Feedback-Verlauf
 
+- Lukas (9.12., 23:25): legendäre Fusion schön, aber im letzten Abschnitt nicht flüssig → v1.10.3.
+
 - Lukas (9.12., 23:20): sah nach Update noch 1.10.0 (Browser-Cache von GitHub Pages, bis 10 min) → 1.10.2 lädt die Spieldatei immer frisch. Dabei gefunden: Icons fehlten seit 1.9.2. Regel: im Repo-Wurzelordner nie `rm *.png`; Tests schreiben Screenshots dorthin, `.gitignore` fängt sie ab.
 
 - Lukas (9.12., 23 Uhr): Truhen- und Fusions-Animationen oft nicht 100 % flüssig → v1.10.1. Messung (Chromium, CPU ×6 gedrosselt, DPR 3): Königstruhen aus dem Endbildschirm vorher Ø 38,7 ms/Frame, 110 Frames > 34 ms; nachher Ø 20,2 ms, 6 Frames. Legendäre Fusion p95 50 → 33 ms. Ursachen: Spiel-Canvas zeichnete hinter der Truhe weiter, Schockwellen animierten width/height, Säule mit blur-Filter, Truhe änderte Größe per Transition, Karte/Konfetti/Bild im selben Frame gebaut. Regel: in Overlays nur transform/opacity animieren, keine filter-/Größen-Animationen.
@@ -446,6 +448,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.10.3** Legendäre Fusion im Explosions-Teil flüssiger (Strahlen-Ebene kleiner, Glut ohne box-shadow, weniger Konfetti/Ringe, ein statt zwei Glow-Filter). Messung CPU ×6/DPR 3, 5–8 s: 86 → 147 Frames, lange Frames 18 → 4.
 - **1.10.2** Spieldatei wird beim Start immer frisch geladen (Service Worker fragt index.html mit no-cache nach, offline weiter aus dem Cache). Reparatur: App-Icons und thumb.png wiederhergestellt (versehentlich in 1.9.2 gelöscht → Service-Worker-Installation schlug seitdem fehl), Test-Screenshots aus dem Repo entfernt, `.gitignore` für Screenshots im Wurzelordner.
 - **1.10.1** Truhen- und Fusions-Animationen flüssiger (keine Layout-Animationen mehr, Spiel-Canvas pausiert hinter der Truhe, schwere Arbeit auf Folgeframes verteilt).
 - **1.10.0** (PR 27, Sammel-Update): Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm. Fusion Episch → Legendär mit eigener großer Animation (Dunkelheit, Aufladen mit Herzschlag, Weißblitz, Explosion, Goldregen).

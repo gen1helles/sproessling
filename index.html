@@ -167,16 +167,16 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 @keyframes legBeat{35%{opacity:1}100%{opacity:0}}
 #legFx .in{will-change:transform,opacity;position:absolute;left:50%;top:var(--cy);width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px #ffb020;opacity:0;animation:legIn .75s ease-in forwards}
 @keyframes legIn{0%{transform:translate(var(--x),var(--y));opacity:0}25%{opacity:1}100%{transform:translate(0,0);opacity:.2}}
-#legFx .ring{position:absolute;left:50%;top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #ffd23f;box-shadow:0 0 30px #ffb020;animation:legRing .9s ease-out forwards}
+#legFx .ring{position:absolute;left:50%;top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #ffd23f;animation:legRing .9s ease-out forwards;will-change:transform,opacity}
 @keyframes legRing{from{transform:scale(.3);opacity:1}to{transform:scale(22);opacity:0}}
 #legFx .white{position:absolute;inset:0;background:#fff6d6;opacity:0}
 #legFx .white.go{animation:legWhite 1s ease-out forwards}
 @keyframes legWhite{0%{opacity:0}18%{opacity:1}40%{opacity:1}100%{opacity:0}}
-#legFx .ember{will-change:transform;position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px #ff9a3d;animation:legEmber linear forwards}
+#legFx .ember{will-change:transform;position:absolute;bottom:-12px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff3b0 0,#ffd23f 22%,rgba(255,154,61,.45) 45%,rgba(255,154,61,0) 70%);animation:legEmber linear forwards}
 @keyframes legEmber{to{transform:translate(var(--dx),-112vh) scale(.4);opacity:0}}
 .legshake{animation:legShake .09s linear infinite}
 @keyframes legShake{0%{translate:0 0}25%{translate:var(--a) calc(var(--a)*-1)}50%{translate:calc(var(--a)*-1) var(--a)}75%{translate:var(--a) var(--a)}100%{translate:0 0}}
-#chStamp.leg{font-size:50px;color:#ffd23f;filter:drop-shadow(0 0 16px #ffb020) drop-shadow(0 0 42px #ff7a1a)}
+#chStamp.leg{font-size:50px;color:#ffd23f;filter:drop-shadow(0 0 18px #ff9a2a)}
 .rays.on.leg{opacity:.6;animation:spin 5s linear infinite}
 #chImg,#chStamp,#fzTrio,#fzTrio span,.card2.fly,.card2.flip{will-change:transform}#chConf i,#chRain i{will-change:transform,opacity}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
@@ -242,7 +242,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .lvb{display:inline-block;vertical-align:2px;background:#ffd23f;color:var(--ink);-webkit-text-stroke:0;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:12px;font-weight:700}.xpb{height:7px;border-radius:4px;background:rgba(0,0,0,.3);border:2px solid var(--ink);overflow:hidden;margin-top:4px;width:130px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7fe8ff,#c48cff);width:0}
 .xpend{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700}.xpb.big{width:min(70vw,260px);height:12px}#endLv.up{color:#ffd23f;animation:pop .5s}#endUp{display:flex;flex-direction:column;gap:4px;align-items:center}#endUp div{display:flex;align-items:center;gap:6px}#endUp canvas{width:40px;height:40px}#endRew .dim{opacity:.7;font-size:14px}
 .card.pact{background:linear-gradient(#3a2356,#1c1230);color:#fff;border-color:#b06cff;box-shadow:0 0 26px #b06cff88}.pico{display:flex;gap:4px}.pico canvas{width:58px!important;height:58px!important}
-.rays{position:absolute;left:50%;top:36%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;will-change:transform;background:repeating-conic-gradient(from 0deg,var(--rc,#fff) 0 7deg,transparent 7deg 22deg);opacity:0;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);pointer-events:none;transition:opacity .5s}
+.rays{position:absolute;left:50%;top:36%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;will-change:transform;background:repeating-conic-gradient(from 0deg,var(--rc,#fff) 0 7deg,transparent 7deg 22deg);opacity:0;-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);pointer-events:none;transition:opacity .5s}
 .rays.on{opacity:.32;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .stage{position:relative;width:220px;height:220px;cursor:pointer}
 .stage .glow{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,var(--rc,#fff5) 0,transparent 68%);transition:background .25s}
@@ -311,7 +311,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.10.2</div>
+<div id="ver">v1.10.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -499,7 +499,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.10.2';
+const $=id=>document.getElementById(id), VER='v1.10.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -4015,7 +4015,7 @@ async function fuseReveal(it,oldR,back){
   { const Sh=$('chShock'); Sh.innerHTML=''; Sh.style.setProperty('--sy',cy+'px'); Sh.style.setProperty('--rc',nc); for(let q=0;q<(it.r>=3?3:2);q++){ const i=document.createElement('i'); i.style.animationDelay=(q*.16)+'s'; Sh.append(i); } }
   { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className=leg?'go leg':'go',200); }
   $('chRays').className='rays on'+(leg?' leg':''); $('chRays').style.setProperty('--rc',nc);
-  confetti(nc, leg?90:it.r>=3?44:30); if(leg) legBurst(fx,cy); await wait(leg?1100:650);
+  confetti(nc, leg?60:it.r>=3?44:30); if(leg) legBurst(fx,cy); await wait(leg?1100:650);
   await nextFrame(); showCard(it); await wait(350); $('bChNext').hidden=false; $('bChNext').textContent='Weiter'; eqBtn(it); chestBusy=false; }
 // Episch → Legendär (Lukas 9.12.: „soll krass abgehen“): Dunkelheit, Funken saugen sich in eine pulsierende Kugel, Herzschlag + Beben werden stärker, Weißblitz, dann Explosion mit Ringen, Goldregen und aufsteigender Glut.
 async function legCharge(st,tri){ const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2, fx=document.createElement('div'); fx.id='legFx'; fx.style.setProperty('--cy',cy+'px'); fx.innerHTML='<div class="vig"></div><div class="orb"></div><div class="white"></div>'; document.body.append(fx);
@@ -4029,10 +4029,10 @@ async function legCharge(st,tri){ const sr=st.getBoundingClientRect(), cy=sr.top
   fx.querySelector('.white').classList.add('go'); bw.classList.remove('legshake'); orb.remove(); await wait(chSkip?60:200); return fx; }
 function legBurst(fx,cy){ if(!fx) return; const bw=$('sChest').querySelector('.bwrap'); fx.classList.remove('on'); sfx('bell',{vol:.9,rate:1.1}); setTimeout(()=>sfx('bell',{vol:.7,rate:1.5}),220); sfx('coins',{vol:.7}); setTimeout(()=>sfx('coins',{vol:.6,rate:1.2}),400); vibe([60,40,90,40,140]);
   { const ch=[262,330,392,523,659,784,1047,1319,1568]; ch.forEach((f,q)=>setTimeout(()=>tone(f,.9-q*.05,'triangle',.07),q*70)); setTimeout(()=>{ for(const f of [523,659,784,1047]) tone(f,1.6,'triangle',.05); },700); }
-  for(let q=0;q<5;q++) setTimeout(()=>{ const r=document.createElement('i'); r.className='ring'; fx.append(r); setTimeout(()=>r.remove(),950); },q*140);
+  for(let q=0;q<4;q++) setTimeout(()=>{ const r=document.createElement('i'); r.className='ring'; fx.append(r); setTimeout(()=>r.remove(),950); },q*140);
   bw.style.setProperty('--a','7px'); bw.classList.add('legshake'); setTimeout(()=>bw.classList.remove('legshake'),520);
-  setTimeout(()=>confetti('#ffd23f',70),500); setTimeout(()=>confetti('#ff9a3d',60),1000);
-  for(let q=0;q<46;q++){ const e=document.createElement('i'); e.className='ember'; e.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+((Math.random()-.5)*120)+'px;animation-duration:'+(2.4+Math.random()*2.6)+'s;animation-delay:'+(Math.random()*2.2)+'s'; fx.append(e); }
+  setTimeout(()=>confetti('#ffd23f',40),500); setTimeout(()=>confetti('#ff9a3d',30),1000);
+  for(let q=0;q<30;q++){ const e=document.createElement('i'); e.className='ember'; e.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+((Math.random()-.5)*120)+'px;animation-duration:'+(2.4+Math.random()*2.6)+'s;animation-delay:'+(Math.random()*2.2)+'s'; fx.append(e); }
   setTimeout(()=>fx.remove(),7500); }
 function confetti(col,n){ const box=$('chConf'); box.innerHTML=''; const sr=$('chStage').getBoundingClientRect(); box.style.top=(sr.top+sr.height/2)+'px'; for(let i=0;i<n;i++){ const s=document.createElement('i'); const a=Math.random()*TAU, d=120+Math.random()*180;
   s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d-60)+'px;background:'+(i%3?col:'#fff')+';animation-delay:'+(Math.random()*.15)+'s'; box.append(s); } }
