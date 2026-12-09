@@ -334,10 +334,21 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
   - **Abstieg:** Senkrechter Schacht, Kamera folgt, Ebenen mit Fallen und Gegnern, unten der Boss. Passung mittel, Aufwand mittel.
   - Claude-Favoriten: Weggabelung (nutzt vorhandene Räume), danach Flucht oder Brechender Boden, Titan als großes Finale.
 - Neuer Held (langfristig, Lukas): macht mehr Schaden, je weniger Leben er hat. Erst später.
+- Abgelehnt/zurückgestellt (nicht erneut vorschlagen): Fähigkeit verbannen (Glück bleibt), Startvorteil kaufen, Relikte und Monster-Kodex (vorerst nicht). Kapitel-Themen Roboter, Tiefsee, Astronaut, Naschland.
 - Performance-Pass für Firefox mobil (Lukas, 6.12.: ganz nach hinten).
 - Echtes Breitbild-Layout am PC (Menüs nebeneinander) – aktuell bewusst nicht.
 - Letzten Treffer normaler Gegner im Feedback erfassen.
 - Teilen-Bild kann in der Claude-App am PC nicht gespeichert werden (Artifact erlaubt keine Downloads); auf GitHub Pages und am Handy geht es.
+
+### Ideen-Runden (eigener Ideen-Thread, ab 9.12.)
+Ein dauerhafter Thread sammelt Ideen: geplant Mi + So morgens, dazu auf Zuruf. Pro Runde Top 5 (je 1 Satz, Aufwand, Nutzen), keine Wiederholung, nichts Abgelehntes. Gebaut wird erst nach Lukas' Auswahl im Hauptthread. Status: offen / gewählt / abgelehnt.
+
+**Runde 1 (9.12.)** – alles offen
+1. **Kapitel-Medaillen:** je geschafftem Kapitel Bronze/Silber/Gold für Bestzeit und für Sieg mit viel Restleben, sichtbar an der Insel und im Teilen-Bild. Wiederspielwert für alte Kapitel, rein Können. Aufwand gering, Nutzen hoch.
+2. **Musterprobe:** neue Probe nur mit Ausweichen, Kugelmuster aller Bosse in steigender Dichte, Wertung = überlebte Zeit, teilbar. Aufwand mittel (Muster vorhanden), Nutzen hoch.
+3. **Verfluchte Truhe:** seltener Fund im Raum; wer sie öffnet, muss den nächsten Kampfraum mit höchstens 1 Treffer schaffen, dann Goldtruhe + Extra-Fähigkeit, sonst verfällt sie (Vorbild Dead Cells). Risiko über Können statt über Gegnerwerte. Aufwand gering–mittel, Nutzen mittel–hoch.
+4. **Geister-Zeiten in der Herausforderung:** Ergebnis des Freundes einfügen, im Lauf zeigt jeder Raum „+0:12 / −0:05“ gegen seine Zeit. Wettstreit live statt nur am Ende. Aufwand mittel, Nutzen hoch.
+5. **K15-Format „Gezeiten“ (Schiffsfriedhof an der Küste):** Flut steigt und fällt im Takt mit Vorwarnung, tiefe Bereiche werden Wasser (langsam, Schaden), nur Wracks und Felsen bleiben sicher. Neues Positionsspiel, nicht Tiefsee. Aufwand mittel–hoch, Nutzen hoch.
 
 ---
 
