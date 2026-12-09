@@ -48,9 +48,9 @@ async def main():
             print(i, await pg.evaluate(st)); await pg.screenshot(path=name+"1.png")
             await pg.evaluate("()=>{ const B=window.__spr.G.boss; if(B){ B.hp=B.maxHp*.45; } }"); await pg.wait_for_timeout(6500); await pg.screenshot(path=name+"2.png")
             print('  p2', await pg.evaluate("()=>{const B=window.__spr.G.boss; return B&&{st:B.st,p2:B.p2,hp:Math.round(B.hp)}}"))
-            acts={'lib_mid':['slam','storm','close','pages','summon'],'lib_boss':['orbit','runes','gates','pages','summon'],'sky_mid':['dive','feathers','gust','tornado'],'sky_boss':['breath','dive','hail','gust','tornado','summon']}[name]
+            acts={'lib_mid':['slam','storm','close','pages','summon','rain'],'lib_boss':['orbit','runes','gates','pages','summon','curtain','orbitRunes','finale'],'sky_mid':['dive','feathers','gust','tornado','cross'],'sky_boss':['breath','dive','hail','gust','tornado','summon','cyclone','skyfall']}[name]
             for a in acts:
-                await pg.evaluate(f"()=>{{ const s=window.__spr, B=s.G.boss; s.G.bl=[]; B.seq=['{a}']; B.st='idle'; B.t=0; B.alpha=1; B.air=false; }}"); await pg.wait_for_timeout(900 if a not in ('dive','gates','breath','gust') else 1300)
+                await pg.evaluate(f"()=>{{ const s=window.__spr, B=s.G.boss; s.G.bl=[]; B.lph=B.ph||0; B.seq=['{a}']; B.st='idle'; B.t=0; B.alpha=1; B.air=false; }}"); await pg.wait_for_timeout(900 if a not in ('dive','gates','breath','gust','curtain','rain','finale','cyclone','skyfall','cross') else 1500)
                 await pg.screenshot(path=f"{name}_{a}.png"); await pg.wait_for_timeout(1800)
                 print('  ', a, await pg.evaluate("()=>{const B=window.__spr.G.boss; return B&&B.st}"))
         await pg.evaluate("()=>{ const s=window.__spr; s.G.waves=0; for(const e of s.G.en.slice()) if(!e.dead) s.kill(e); }"); await pg.wait_for_timeout(3500)
