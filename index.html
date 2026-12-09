@@ -156,6 +156,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .tile .eqd{position:absolute;left:3px;top:3px;font-style:normal;font-size:11px;font-weight:700;background:#ffd23f;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 4px}
 .hstats{display:flex;gap:10px;justify-content:center}.hstats span{background:#16232f;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:600}.hstats b{font-size:20px;margin-left:4px;color:#ffd23f}
 .allst{width:100%;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 12px}.allst summary{font-weight:700;cursor:pointer}.allst .stats{margin-top:6px}
+#bFuseAll{width:100%;margin:8px 0 2px}#bFuseAll[hidden]{display:none}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
 .btn.mini{min-width:0;min-height:38px;font-size:14px;padding:4px 10px}
 #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}#inv .hint{grid-column:1/-1;font-size:15px;opacity:.9;text-align:center}
@@ -330,7 +331,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
       <div class="hstage"><div class="scol"><button class="slot" id="sl_bow"></button><button class="slot" id="sl_mask"></button><button class="slot" id="sl_ring"></button></div><div id="heroStage"></div><div class="scol"><button class="slot" id="sl_cloak"></button><button class="slot" id="sl_charm"></button><button class="slot pet" id="sl_pet"></button></div></div>
       <div class="hstats"><span>Angriff <b id="heroAtk"></b></span><span>Leben <b id="heroHp"></b></span></div>
       <details class="allst"><summary>Alle Boni anzeigen</summary><div class="stats" id="gearStats"></div></details>
-      <div class="colh"><div class="seg"><button id="gmI">Gegenstände</button><button id="gmP">Begleiter</button></div><button class="btn alt mini" id="bSort">Nach Seltenheit</button></div>
+      <div class="colh"><div class="seg"><button id="gmI">Gegenstände</button><button id="gmP">Begleiter</button></div><button class="btn alt mini" id="bSort">Nach Seltenheit</button></div><button class="btn mini" id="bFuseAll" hidden>Alles fusionieren</button>
       <div id="inv"></div>
     </div>
     <div class="lpage" id="p_modes" hidden>
@@ -455,7 +456,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
     <p class="note2 pcno">Ziehen zum Laufen, loslassen = automatisch schießen.</p></div>
     <div class="sgrp"><h4>Spielstand</h4><div class="sgrid"><button class="btn alt" id="bSaveOut">Sichern</button><button class="btn alt" id="bSaveIn">Laden</button><button class="btn alt" id="bCode">Code eingeben</button><button class="btn alt" id="bIntro">Intro ansehen</button></div><p class="note2">Der Spielstand liegt nur in diesem Browser. Mit „Sichern“ bekommst du einen Code, mit dem du ihn auf ein anderes Gerät oder in einen anderen Browser mitnimmst. Test-Codes verändern deinen echten Spielstand nicht.</p></div>
     <div class="sgrp"><h4>Rückmeldung</h4><button class="btn alt wide" id="bFb">Feedback kopieren</button><p class="note2" id="fbInfo"></p></div>
-    <p class="note2" id="verSet"></p>
+    <p class="note2" id="ptSet"></p><p class="note2" id="verSet"></p>
     <button class="btn" id="bSetClose">Fertig</button>
   </div>
 </section>
@@ -2843,6 +2844,11 @@ if(!META.chars){ META.chars=['sprout']; META.cl={}; if((best.total||0)>0||(META.
 if(!META.wpns){ META.wpns=['bow']; if(best.wins) META.wpns.push('sickle'); if(best.c2&&best.c2.wins) META.wpns.push('staff'); if(best.c3&&best.c3.wins) META.wpns.push('blades'); META.weapon='bow'; }
 if(!META.sk){ META.sk=[]; const won=[best.wins,best.c2&&best.c2.wins,best.c3&&best.c3.wins]; let n=0; won.forEach((w,ci)=>{ if(!w) return; for(let k=0;k<3;k++){ const L=Object.keys(SK_TIER).filter(id=>!META.sk.includes(id)&&SK_TIER[id]<=ci); if(!L.length) break; META.sk.push(L[(Math.random()*L.length)|0]); n++; } }); META.skRetro=n; } if(META.wl==null){ META.wl=1; META.xp=0; META.retro=Math.round((best.total||0)/3); } for(const it of META.items){ if(!it.m) it.m=1; if(!it.sub) it.sub=[]; }
 function saveMeta(){ store.set('meta',META); }
+/* Spielzeit (v1.10): echte aktive Zeit in META.pt (s), Startwert-Schätzung META.ptEst aus Run-Verlauf (Runs × Ø-Dauer der letzten Runs × 1,25 für Menüs) */
+let ptIn=Date.now(), ptS=0; ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{ ptIn=Date.now(); },{passive:true,capture:true}));
+function ptInit(){ if(!META||META.ptEst!=null) return; const fb=(META.fb||[]).filter(e=>e.t>0), runs=Math.max((META.st||{}).runs||0,META.fbN||0); const avg=fb.length?fb.reduce((a,e)=>a+e.t,0)/fb.length:0; META.ptEst=Math.round(runs*avg*1.25); META.pt=META.pt||0; }
+setInterval(()=>{ if(!META||document.visibilityState!=='visible') return; if(state!=='play'&&Date.now()-ptIn>120000) return; ptInit(); META.pt=(META.pt||0)+1; if(++ptS>=30){ ptS=0; saveMeta(); } },1000);
+function ptText(){ ptInit(); const est=META.ptEst||0, pt=META.pt||0, t=est+pt, h=Math.floor(t/3600), m=Math.floor(t%3600/60); return (est>0&&pt<est*3?'ca. ':'')+(h?h+' h '+m+' min':m+' min'); }
 // Ausgeruht-Bonus (v1.9, Ruhe-Vorrat wie WoW, immer als Bonus formuliert): füllt sich in Pausen linear in 20 h bis zu einer Run-Ladung
 // (gleitender Schnitt der verdienten Kristalle, mind. 100). Solange etwas drin ist, zählen am Run-Ende verdiente Kristalle doppelt.
 const RV_H=20;
@@ -3753,7 +3759,7 @@ function renderGear(){ $('t_gear').classList.toggle('dot',META.items.some(canFus
   { const b=$('sl_pet'); b.innerHTML=''; const pid=META.pet; if(pid&&(META.pets||{})[pid]){ b.style.borderColor=RAR[PETR[petD(pid).r]].c; b.append(petCanvas(pid,128)); const l=document.createElement('em'); l.textContent='★'+META.pets[pid]; b.append(l); } else { b.style.borderColor=''; const e=document.createElement('span'); e.textContent='Begleiter'; b.append(e); } b.onclick=()=>{ if(pid&&(META.pets||{})[pid]) openPet(pid); else { gearMode='pet'; renderGear(); } }; }
   { const cm=charMul(); $('heroAtk').textContent=Math.round(45*(1+MS.atk)*cm.atk); $('heroHp').textContent=100+MS.hp+cm.hp; }
   fillStats($('gearStats'),statRows(MS));
-  const inv=$('inv'); inv.innerHTML=''; $('gmI').className=gearMode==='item'?'on':''; $('gmP').className=gearMode==='pet'?'on':''; $('bSort').hidden=gearMode==='pet';
+  const inv=$('inv'); inv.innerHTML=''; $('gmI').className=gearMode==='item'?'on':''; $('gmP').className=gearMode==='pet'?'on':''; $('bSort').hidden=gearMode==='pet'; $('bFuseAll').hidden=gearMode==='pet'||!META.items.some(canFuse);
   $('gmI').onclick=()=>{ sfx('click'); gearMode='item'; renderGear(); }; $('gmP').onclick=()=>{ sfx('click'); gearMode='pet'; renderGear(); };
   if(gearMode==='pet'){ const own=META.pets||{}; const n=Object.keys(own).length;
     const h=document.createElement('p'); h.className='hint'; h.textContent=n?n+' von '+PETS.length+' Begleitern gefunden. Duplikate geben Seelensplitter für mehr Sterne.':'Noch kein Begleiter – im Laden gibt es den Begleiter-Ruf.'; inv.append(h);
@@ -3886,12 +3892,24 @@ function renderFuse(){ const it=fuseMain, nr=it.r+1, sn=SLOTS.find(s=>s.id===ITE
   const used=fuseSel.filter(x=>x==='J').length; for(let k=0;k<jokUse(it);k++){ const b=document.createElement('button'); const on=k<used; b.className='tile joker'+(on?' sel':''); b.innerHTML='<span>Joker</span>';
     b.onclick=()=>{ sfx('click'); if(on){ const i=fuseSel.lastIndexOf('J'); fuseSel.splice(i,1); } else { fuseSel.push('J'); if(fuseSel.length>2) fuseSel.shift(); } renderFuse(); }; L.append(b); }
   const g=$('bFuseGo'); g.disabled=fuseSel.length<2; g.replaceChildren(document.createTextNode(fuseSel.length<2?'Noch '+(2-fuseSel.length)+' wählen':'Fusionieren'),...(ref&&fuseSel.length===2?[document.createTextNode(' +'),gemTag(ref)]:[])); }
-function doFuse(){ const it=fuseMain; if(!it||fuseSel.length<2) return; const ref=fuseSel.reduce((a,o)=>a+(o==='J'?0:spentLvl(o)),0);
-  META.joker=(META.joker||0)-fuseSel.filter(x=>x==='J').length; META.items=META.items.filter(o=>!fuseSel.includes(o)); META.gems+=ref; const oldR=it.r; it.r++; it.l=Math.min(it.l,RMAX[it.r]);
+function fuseCore(it,mats){ const ref=mats.reduce((a,o)=>a+(o==='J'?0:spentLvl(o)),0);
+  META.joker=(META.joker||0)-mats.filter(x=>x==='J').length; for(const o of mats){ const i=META.items.indexOf(o); if(i>=0) META.items.splice(i,1); } META.gems+=ref; it.r++; it.l=Math.min(it.l,RMAX[it.r]);
   const have=new Set(it.sub.map(x=>x[0])), pool=SUBS.filter(x=>!have.has(x[0]));
   while(it.sub.length<NSUB[it.r]&&pool.length){ const [k,a,b]=pool.splice((Math.random()*pool.length)|0,1)[0]; let v=rand(a,b)*(1+.25*it.r); v=k==='hp'?Math.round(v):Math.round(v*1000)/1000; it.sub.push([k,v]); }
-  it.sub=it.sub.map(([k,v])=>[k,k==='hp'?Math.round(v*1.15):Math.round(v*1.15*1000)/1000]);
+  it.sub=it.sub.map(([k,v])=>[k,k==='hp'?Math.round(v*1.15):Math.round(v*1.15*1000)/1000]); return ref; }
+function doFuse(){ const it=fuseMain; if(!it||fuseSel.length<2) return; const oldR=it.r; fuseCore(it,fuseSel);
   saveMeta(); fuseSel=[]; $('sFuse').hidden=true; fuseReveal(it,oldR,()=>lobbyTab('gear')); }
+// Alles fusionieren: gleiche Gegenstände gleicher Seltenheit, auch in Ketten (3× Gut → Selten). Angelegte nur als Hauptteil, Material = niedrigste Stufen, Hauptteil = angelegt oder höchste Stufe. Keine Joker.
+function fuseAllRun(items,apply){ const eq=new Set(Object.values(META.eq||{})), res=[]; let go=true;
+  while(go){ go=false; for(let r=0;r<4;r++) for(const k of [...new Set(items.filter(o=>o.r===r).map(o=>o.k))]) for(;;){ const L=items.filter(o=>o.r===r&&o.k===k), mats=L.filter(o=>!eq.has(o.id)).sort((a,b)=>a.l-b.l||(a.m||0)-(b.m||0)), main=L.find(o=>eq.has(o.id))||mats[mats.length-1];
+    const m2=mats.filter(o=>o!==main).slice(0,2); if(!main||m2.length<2) break; apply(main,m2); if(!res.includes(main)) res.push(main); go=true; } }
+  return res; }
+function fuseAllAsk(){ sfx('click'); const cl=META.items.map(o=>Object.assign({},o)); let n=0, ref=0, res=fuseAllRun(cl,(m,ms)=>{ n++; ref+=ms.reduce((a,o)=>a+spentLvl(o),0); for(const o of ms) cl.splice(cl.indexOf(o),1); m.r++; m.l=Math.min(m.l,RMAX[m.r]); });
+  if(!n){ toast('Gerade nichts zu fusionieren'); return; } res=res.filter(m=>cl.includes(m)); const by={}; for(const m of res) by[m.r]=(by[m.r]||0)+1;
+  info({tag:'Fusion',title:'Alles fusionieren?',imgs:res.slice().sort((a,b)=>b.r-a.r).slice(0,4).map(m=>[itemCanvas(m,72),'']),text:n+(n===1?' Fusion':' Fusionen')+'. Danach hast du '+Object.keys(by).sort((a,b)=>b-a).map(r=>by[r]+' × '+RAR[r].n).join(', ')+'. Angelegte Teile bleiben angelegt, verbraucht werden die Teile mit der niedrigsten Stufe.'+(ref?' Du bekommst '+ref+' Kristalle für ihre Aufwertungen zurück.':''),go:['Abbrechen',null],ok:'Fusionieren',okFn:fuseAllGo}); }
+function fuseAllGo(){ const res=fuseAllRun(META.items,(m,ms)=>fuseCore(m,ms)).filter(m=>META.items.includes(m)); saveMeta(); sfx('levelup',{vol:.6}); vibe([20,30,40]); lobbyTab('gear');
+  setTimeout(()=>info({tag:'Fusion',title:res.length===1?'1 Gegenstand verbessert':res.length+' Gegenstände verbessert',imgs:res.slice().sort((a,b)=>b.r-a.r).slice(0,4).map(m=>[itemCanvas(m,72),RAR[m.r].n]),text:'Alle möglichen Fusionen sind erledigt.',ok:'Super!'}),250); }
+$('bFuseAll').onclick=fuseAllAsk;
 $('bFuseGo').onclick=doFuse; $('bFuseX').onclick=()=>{ sfx('click'); $('sFuse').hidden=true; if(fuseMain) openItem(fuseMain); };
 
 /* Truhen im Booster-Stil */
@@ -4019,7 +4037,7 @@ async function rollTalent(){
 for(const t of ['home','shop','gear','tal']) $('t_'+t).onclick=()=>{ if(t!==tab) sfx('click'); lobbyTab(t); };
 $('bSort').onclick=()=>{ sortBy=sortBy==='rar'?'slot':'rar'; renderGear(); };
 $('homeChests').onclick=$('shopChests').onclick=()=>openChests(META.chests,()=>lobbyTab(tab));
-$('bSet').onclick=()=>{ sfx('open',{vol:.4}); $('sSet').hidden=false; };
+$('bSet').onclick=()=>{ sfx('open',{vol:.4}); $('ptSet').textContent='Spielzeit: '+ptText(); $('sSet').hidden=false; };
 $('bFb').onclick=()=>{ const t=fbText(); const done=()=>{ META.fbSent=fbLast; saveMeta(); $('fbInfo').textContent='Kopiert! Einfach per Nachricht an Lukas schicken.'; sfx('pick',{vol:.5}); };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{ prompt('Kopieren:',t); }); else prompt('Kopieren:',t); };
 /* Spielstand übertragen: Sichern liefert immer den echten Spielstand (auch während eines Test-Profils). */
@@ -4401,7 +4419,7 @@ function renderModes(){ const L=$('modeList'); L.innerHTML=''; const B=beatenCh(
   renderAch();
 }
 function shareText(){ const B=beatenCh(), mb=META.mb||{}; const top=B.length?CHAPTERS[B[B.length-1]].n:null;
-  return 'Sprössling 🌱 Mein Stand: '+(top?B.length+(B.length===1?' Insel':' Inseln')+' befreit (zuletzt '+top+')':'gerade angefangen')+' · Abenteuerstufe '+(META.wl||1)+(mb.arena?' · Wellenprobe: Runde '+mb.arena:'')+(mb.rushT?' · Hüterprobe: '+fmt(mb.rushT):'')+(META.wkp&&META.wkp.id===weekId()&&META.wkp.best?' · Wochenprobe KW '+isoWeek(new Date())+': '+(META.wkp.best===12?'geschafft'+(META.wkp.t?' in '+fmt(META.wkp.t):''):'Raum '+META.wkp.best+'/12'):'')+' – wie weit bist du? https://gen1helles.github.io/sproessling/'; }
+  return 'Sprössling 🌱 Mein Stand: '+(top?B.length+(B.length===1?' Insel':' Inseln')+' befreit (zuletzt '+top+')':'gerade angefangen')+' · Abenteuerstufe '+(META.wl||1)+' · Spielzeit '+ptText()+(mb.arena?' · Wellenprobe: Runde '+mb.arena:'')+(mb.rushT?' · Hüterprobe: '+fmt(mb.rushT):'')+(META.wkp&&META.wkp.id===weekId()&&META.wkp.best?' · Wochenprobe KW '+isoWeek(new Date())+': '+(META.wkp.best===12?'geschafft'+(META.wkp.t?' in '+fmt(META.wkp.t):''):'Raum '+META.wkp.best+'/12'):'')+' – wie weit bist du? https://gen1helles.github.io/sproessling/'; }
 function endRun(win){
   if(!win&&G.riv&&!G.riv.res) rivLose();
   store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
