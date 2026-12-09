@@ -1,0 +1,8 @@
+# Test-Screenshots landen im Repo-Wurzelordner, nicht einchecken
+/*.png
+!/icon-192.png
+!/icon-512.png
+!/icon-maskable-192.png
+!/icon-maskable-512.png
+!/thumb.png
+/*.gif
