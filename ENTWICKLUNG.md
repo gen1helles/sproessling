@@ -352,6 +352,14 @@ Ein dauerhafter Thread sammelt Ideen: geplant Mi + So morgens, dazu auf Zuruf. P
 4. **Geister-Zeiten in der Herausforderung:** Ergebnis des Freundes einfügen, im Lauf zeigt jeder Raum „+0:12 / −0:05“ gegen seine Zeit. Wettstreit live statt nur am Ende. Aufwand mittel, Nutzen hoch.
 5. **K15-Format „Gezeiten“ (Schiffsfriedhof an der Küste):** Flut steigt und fällt im Takt mit Vorwarnung, tiefe Bereiche werden Wasser (langsam, Schaden), nur Wracks und Felsen bleiben sicher. Neues Positionsspiel, nicht Tiefsee. Aufwand mittel–hoch, Nutzen hoch.
 
+**Runde 2 (9.12., Archero-Analyse: was motiviert, ohne Gier)** – offen
+Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidungen, sichtbaren Fortschritt auch bei Niederlagen und Vergleich mit Freunden. Nicht übernehmen: Energie, Serien/FOMO-Events, Battle Pass, Kauf-Pop-ups, viele Währungen, Kapitel als reine Werte-Mauer.
+1. **„Fast geschafft“-Ende:** Bei Niederlage zeigt der Endbildschirm Fortschritt statt nur Tod: neuer Raumrekord, „2 Räume weiter als letztes Mal“, Balken zur nächsten Heldenstufe. Aufwand gering, Nutzen hoch.
+2. **Nächstes Ziel in der Lobby:** eine Zeile mit dem nächsten erreichbaren Ziel (z. B. „noch 340 Kristalle bis Kraft 21“, „Bestwert K11: Raum 18/25“). Aufwand gering, Nutzen mittel–hoch.
+3. **Ausgeruht-Bonus:** Nach mind. 20 Std. Pause bringt der erste Run doppelte Kristalle. Belohnt Zurückkommen, bestraft aber kein Fehlen (Gegenteil von Daily-Login). Aufwand gering, Nutzen mittel.
+4. **Skill-Rhythmus prüfen:** In den ersten 2–3 Räumen schnelle Fähigkeitswahlen (früher Machtrausch), danach seltener, dafür größere Sprünge. Erst messen, dann ggf. anpassen. Aufwand gering, Nutzen mittel (unsicher).
+5. **Wand-Check gegen Grind:** Für jedes Kapitel prüfen, ob es mit normalem Fortschritt (ohne Farmen) und gutem Spiel schaffbar ist; sonst wird +25 %/Kapitel später zur Archero-Werte-Mauer. Aufwand mittel (Testläufe mit DEV-Profilen), Nutzen hoch.
+
 ---
 
 ## 10. Versionen (Kurzfassung)
