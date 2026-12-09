@@ -1311,8 +1311,20 @@ function resetPlayer(){
   Object.assign(P,{rushT:0,campHp:0,x:RW/2,y:RH-T*1.6,vx:0,vy:0,r:13,hr:9,inv:0,aim:-Math.PI/2,look:-Math.PI/2,charge:1,recoil:0,sq:0,dead:false,moving:false,walkT:0,maxHp:100});
   recalc(); P.hp=P.maxHp; if(FAIR){ const real=META; META=Object.assign({},real,FAIRM); try{ P.gear=gearLook(); } finally{ META=real; } } else P.gear=gearLook();
 }
+// Verfluchte Geschenke (v1.9, Vorbild Hades-Chaos: Fluch für wenige Räume, danach dauerhafter Segen für den Run).
+// Spieler-Rückmeldung: Flüche in Bosskämpfe hinein fühlen sich schlecht an → Angebot nur, wenn die nächsten 3 Räume keinen Boss/Zwischenboss haben.
+const CURSES=[{k:'frail',n:'Zerbrechlich',d:'du nimmst 40 % mehr Schaden'},{k:'slow',n:'Bleifüße',d:'du bist 25 % langsamer'},{k:'weak',n:'Kraftlos',d:'30 % weniger Angriff'},{k:'swift',n:'Hetzjagd',d:'Gegner sind 30 % schneller'},{k:'dry',n:'Dürre',d:'keine Heilung'}];
+const BLESS=[{k:'atk',n:'Urkraft',d:'+30 % Angriff',ic:'atk',cat:'s'},{k:'hp',n:'Eichenherz',d:'+35 % max. Leben',ic:'hp',cat:'d'},{k:'as',n:'Wirbelwind',d:'+25 % Angriffstempo',ic:'speed',cat:'s'},{k:'crit',n:'Adlerauge',d:'+12 % Krit-Chance, +40 % Krit-Schaden',ic:'crit',cat:'s'},{k:'feet',n:'Federleicht',d:'+15 % Lauftempo, 8 % Ausweichen',ic:'move',cat:'d'}];
+const CURSE_N=3;
+const curseOn=k=>!!(G&&G.curse&&G.curse.k===k);
+function cgOk(){ const ch=chap(); if(G.mode||G.curse||G.npc||G.camp||G.exp||ch.rooms[0].exp||G.flee) return false; const N=NR(); if(G.room<2||G.room+CURSE_N>=N-1) return false; if((G.cgN||0)>=(N>=25?2:1)) return false;
+  const mc=Object.keys(CH).find(c=>CH[c]===ch.mid); for(let i=G.room+1;i<=G.room+CURSE_N;i++){ if(ch.midI===i) return false; const d=ch.rooms[i]; const rows=d&&(Array.isArray(d)?d:d.rows); if(mc&&rows&&rows.join('').includes(mc)) return false; } return true; }
+function breakCurse(){ const c=G.curse; if(!c) return; G.curse=null; G.cbl=G.cbl||{}; G.cbl[c.bl]=(G.cbl[c.bl]||0)+1; const b=BLESS.find(x=>x.k===c.bl); const mh=P.maxHp; recalc(); if(P.maxHp>mh) heal(P.maxHp-mh,true); (G.pk=G.pk||[]).push('Segen: '+b.n);
+  banner('Fluch gebrochen!',b.n+': '+b.d); ring(P.x,P.y,10,120,'#ffe27a',.5,8); burst(P.x,P.y,['#ffe27a','#fff','#b06cff'],30,320); sfx('bell',{vol:.7,rate:1.3}); vibe([20,30,40]); }
 function recalc(){ const mn=(G&&G.mn)||{};
   const pb=(G&&G.pb)||{}, cm=charMul(), tw=(G&&G.tw)||0; P.atk=(1+tw)*cm.atk*45*(1+.1*S.atk+MS.atk)*(1+.05*(mn.atk||0))*(1+.3*(pb.atk||0)); P.interval=.6/(1+.1*S.speed+MS.as+.04*(mn.as||0))/WP().sp/(1+.25*(pb.as||0)); P.critC=.08+.08*S.crit+MS.crit+.02*(mn.crit||0)+.15*(pb.crit||0); P.critM=1.8+.3*S.crit+MS.critDmg+.5*(pb.crit||0); P.maxHp=100+25*S.hp+MS.hp+(P.campHp||0)+15*(mn.hp||0)+((G&&G.wpn)==='blades'?20:0)+cm.hp; P.maxHp=Math.round(P.maxHp*(1+tw)*(1+(MS.hpP||0))*(G&&G.wr==='glass'&&G.mode==='week'?.6:1)); if(G&&G.wr==='glass'&&G.mode==='week') P.atk*=1.5; P.speed=168*(1+.12*S.move+MS.move+.05*(mn.move||0))*(curChar()==='wanderer'?1.05:curChar()==='golem'?.94:1); P.cdodge=(curChar()==='wanderer'?(6+.3*(chLv('wanderer')-1))/100:0)+(S.h_veil?.08:0);
+  { const cb=(G&&G.cbl)||{}; if(cb.atk) P.atk*=1+.3*cb.atk; if(cb.hp) P.maxHp=Math.round(P.maxHp*(1+.35*cb.hp)); if(cb.as) P.interval/=1+.25*cb.as; if(cb.crit){ P.critC+=.12*cb.crit; P.critM+=.4*cb.crit; } if(cb.feet){ P.speed*=1+.15*cb.feet; P.cdodge+=.08*cb.feet; }
+    if(curseOn('weak')) P.atk*=.7; if(curseOn('slow')) P.speed*=.75; }
 }
 // Vorraum vor dem Endboss: ruhiger Gang, Halle, Tor (nur Kapitel)
 const ANTE=["###.....###","##.......##","##.......##","##.......##","##.......##","##.......##","###.....###","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####"];
@@ -1361,7 +1373,7 @@ function openShop(){ state='pick'; pickFirst=false; G.banner=null; fillOwn(); co
 const anteNext=()=>!G.mode&&!G.ante&&G.room===NR()-2;
 function loadRoom(i,defer,ante){
   G.room=i; G.rdo=false; G.risk=!ante&&!!G.riskNx; G.riskNx=false; if(G.risk) G.riskN=(G.riskN||0)+1; G.ante=ante?{t:0,op:0}:null; G.intro=null; if(G.mode) modeRoom(i); if(i>0&&!ante) setTimeout(saveRun,0); const pth=!ante&&isPath(), R=parseRoom(i,ante?ANTE:pth?pathDef(i):null); grid=R.g; ICE=R.ice; VENTS=R.vents; envInit(R); G.pz=[]; G.spawns=R.sp; G.exp=R.exp; G.altars=R.alt; G.evt=null; G.altPick=false; G.fog=R.exp?new Uint8Array(COLS*ROWS):null; G.camp=!ante&&!G.mode&&(chap().camps.includes(i)||(pth&&G.pth.cur.ty==='rest')); G.rt=pth?G.pth.cur.ty:null; G.mut=pth?G.pth.cur.mut||null:null; G.forceSk=false; G.forceMinor=false; G.dark=0; G.shopN=null; if(G.mut==='ice') iceMut(); if(pth) pathDoors(); G.campT=0; G.campDone=false;
-  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R);
+  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.cg=null;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R);
   P.x=RW/2; P.y=RH-T*1.4; P.vx=P.vy=0; P.charge=P.interval; P.shield=MS.shield+(S.rune||0);
   terrDirty=true; calcFlow(); G.cam=camTarget(); 
   if(i>0&&!META.hint1){ META.hint1=1; saveMeta(); } updHint();
@@ -1536,6 +1548,9 @@ const BSAY={boss:{i:'Wer stapft durch meinen Moosgrund?',p:'Jetzt wird’s knorr
  boss13:{i:'Psst! Hier wird gelesen.',p:'Kapitel zwei: dein Ende!',w:'Das letzte … Kapitel …',n:'Eine Fußnote. Mehr nicht.'},
  boss14:{i:'So hoch hinaus, kleiner Spross?',p:'Spür den Sturm unter meinen Flügeln!',w:'Ich … falle …',n:'Tief gefallen.'}};
 function bossSay(e,k,dl){ const L=e&&BSAY[e.type]; if(!L||!L[k]) return; G.say={e,text:L[k],t:-(dl||0),life:k==='i'?2.8:2.3}; }
+// Fluch-Anzeige oben links (Name + verbleibende Räume)
+function drawCurse(){ const c=G&&G.curse; if(!c||state!=='play'&&state!=='pick') return; const t='☠ '+c.n+' · noch '+c.left; cx.save(); cx.setTransform(DPR,0,0,DPR,0,0); cx.font='700 13px Fredoka, ui-rounded, sans-serif'; const w=cx.measureText(t).width+18, x=10, y=(drawCurse.sat??=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0))+52;
+  cx.globalAlpha=.92; cx.fillStyle='#3a1f5a'; cx.strokeStyle=OUT; cx.lineWidth=2.5; rrect(cx,x,y,w,22,11); cx.fill(); cx.stroke(); cx.fillStyle='#e2c8ff'; cx.textBaseline='middle'; cx.fillText(t,x+9,y+11.5); cx.restore(); }
 const FZ={z:1};
 function drawSay(X0,Y0){ const q=G&&G.say; if(!q) return; q.t+=1/60; if(q.t<0) return; if(q.t>q.life){ G.say=null; return; } const e=q.e;
   const al=Math.min(1,q.t/.15,(q.life-q.t)/.3), W=cv.width/DPR; let x=X0+e.x*scale, y=Y0+(e.y-e.r*1.9-(e.z||0))*scale-14; if(FZ.z&&FZ.z!==1){ x=(FZ.z*x*DPR+FZ.cx*(1-FZ.z)+FZ.px)/DPR; y=(FZ.z*y*DPR+FZ.cy*(1-FZ.z)+FZ.py)/DPR; }
@@ -1702,10 +1717,11 @@ function kill(e){
   else if(e.boss){ G.phase='victory'; G.pt=0; timeScale=.18; G.fin={x:e.x,y:e.y-e.r*.6,t:0}; bossSay(e,'w'); G.bl=[]; G.mk=[];G.bm=[]; for(const o of G.en) if(!o.dead&&o!==e) kill(o); sfx('bell',{vol:.8,rate:1.2}); }
 }
 function heal(v,quiet){
+  if(curseOn('dry')&&G.phase!=='victory') return;
   const old=P.hp; P.hp=Math.min(P.maxHp,P.hp+v); const d=P.hp-old;
   if(d>=1){ num(P.x,P.y-20,d,{s:'+'+Math.round(d),col:'#8ef07a',size:quiet?15:22}); if(!quiet) burst(P.x,P.y,['#8ef07a','#fff'],10,160); }
 }
-function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null;
+function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null; if(curseOn('frail')) d*=1.4;
   if(P.inv>0||P.dead||G.phase!=='fight') return false;
   const dg=MS.dodge+[0,.1,.18][S.dodge||0]+(P.cdodge||0);
   if(dg&&Math.random()<dg){ P.inv=.35; if(S.h_shade){ P.shT=2; ring(P.x,P.y,8,40,'#9a7cff',.3,4); } if(S.syn_phantom){ P.phT=2; ring(P.x,P.y,8,50,'#c9a0ff',.35,5); } num(P.x,P.y-18,0,{s:'Ausgewichen',col:'#c9d2ff',size:16}); sfx('dash',{vol:.3,rate:1.6,min:.1}); return false; }
@@ -2424,7 +2440,7 @@ function updEnemy(e,dt){ curE=e; if(e.boss&&e.p2&&!e.sp2){ e.sp2=1; bossSay(e,'p
   if(e.sleep){ if(!e.lk&&(dist(e,P)<300||e.hp<e.maxHp)){ e.sleep=false; for(const o of G.en) if(o.sleep&&!o.lk&&dist(o,e)<170) o.sleep=false; } else { e.vx=e.vy=0; return; } }
   BH[e.type](e,dt); if(e.rage&&e.st==='idle'&&e.t>0) e.t-=dt*.55;
   if(e.dead) return;
-  if(e.champ==='fast'){ e.vx*=1.4; e.vy*=1.4; } if(glutOn('fast')){ e.vx*=1.2; e.vy*=1.2; }
+  if(e.champ==='fast'){ e.vx*=1.4; e.vy*=1.4; } if(glutOn('fast')){ e.vx*=1.2; e.vy*=1.2; } if(curseOn('swift')){ e.vx*=1.3; e.vy*=1.3; }
   const sm=e.slow>0?.55:1;
   if(e.air){ e.hitWall=false; }
   else if(e.fly){ e.x=clamp(e.x+(e.vx*sm+e.kvx)*dt,16,RW-16); e.y=clamp(e.y+(e.vy*sm+e.kvy)*dt,16,RH-16); e.hitWall=false; }
@@ -2460,6 +2476,7 @@ function updatePlayer(dt){
     if(t){ P.target=t; const want=Math.atan2(t.y-P.y,t.x-P.x); P.aim=want; P.look=want;
       if(P.charge>=P.interval){ const snap=P.charge>=P.interval*1.3; fire(); P.charge-=P.interval; if(snap){ ring(P.x,P.y,6,26,'#ffe066',.18,3); tone(1200,.04,'triangle',.03,1700); } } }
   }
+  if(G.cg&&G.phase==='door'&&!G.cg.used&&Math.hypot(P.x-G.cg.x,P.y-G.cg.y)<40&&state==='play'){ G.cg.used=true; sfx('bell',{vol:.5,rate:.9}); openPick('curse'); }
   if(G.npc&&G.phase==='door'&&!G.npc.used&&Math.hypot(P.x-G.npc.x,P.y-G.npc.y)<44&&state==='play'){ G.npc.used=true; sfx('bell',{vol:.5,rate:.6}); openPick('pact'); }
   if(G.shopN&&!G.shopN.used&&G.phase==='door'&&state==='play'&&Math.hypot(P.x-G.shopN.x,P.y-G.shopN.y)<46){ G.shopN.used=true; openShop(); }
   if(G.phase==='door'&&P.y<4&&!G.trans&&(!G.ante||G.doorT>.5)){ const d=doorList().find(q=>Math.abs(P.x-q.x)<24); if(d){ if(d.ty&&G.pth&&isPath()) G.pth.nx={i:G.room+1,ty:d.ty,mut:d.mut}; if(G.rdo) G.riskNx=d.ty==='elite'; G.npc=null; G.trans={t:0,out:true}; sfx('open',{vol:.5}); } }
@@ -2626,6 +2643,8 @@ function phaseLogic(rdt){
   if(G.phase==='fight'&&G.waves>0&&G.pt>1.2&&G.en.filter(e=>!e.dead&&e.type!=='gbeetle'&&e.type!=='pylon').length<=(CH_I>=3?2:1)) spawnWave();
   if(G.phase==='fight'&&G.en.length===0&&!(G.waves>0)&&!(G.exp&&G.altars.some(a=>a.st<2))){
     if(G.pact&&!G.camp&&G.room<NR()-1){ G.pact=false; if(G.mode!=='arena'){ G.pactN=1; if(!G.mode){ META.pactMiss=0; saveMeta(); } } const f=freeNear(RW/2+(Math.random()<.5?-1:1)*52,T*3.5); G.npc={x:f.x,y:f.y,t:0}; sfx('bell',{vol:.35,rate:.55}); }
+    if(G.curse&&!G.camp){ G.curse.left--; if(G.curse.left<=0) breakCurse(); else num(P.x,P.y-34,0,{s:'Fluch: noch '+G.curse.left+(G.curse.left===1?' Raum':' Räume'),col:'#c9a0ff',size:16}); }
+    if(!G.npc&&cgOk()&&Math.random()<.2){ G.cgN=(G.cgN||0)+1; const f=freeNear(RW/2+(Math.random()<.5?-1:1)*60,T*3.6); G.cg={x:f.x,y:f.y}; sfx('bell',{vol:.3,rate:.8}); }
     G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
     G.rdo=riskOffer(G.room); if(G.rdo){ terrDirty=true; if(G.npc){ const f=freeNear(RW/2,T*4.2); G.npc.x=f.x; G.npc.y=f.y; } setTimeout(()=>{ if(G.rdo) banner('Zwei Türen!','Rechts: Gefahr, dafür sichere Goldtruhe'); },900); }
     const rh=glutOn('heart')?0:MS.roomHeal+.07*(S.breath||0); if(rh&&G.room<NR()-1) heal(P.maxHp*rh);
@@ -3438,6 +3457,8 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
     q.push({tag:'Neu!',title:'Umschmieden',imgs:[[itemCanvas(Object.assign({},w),80),''],[itemCanvas(Object.assign({},w,{k:o}),80),'→ '+WPN[WT(o)].n]],text:'Probier andere Waffenarten aus, ohne von vorn anzufangen: Tippe in der Ausrüstung auf deine Waffe und dann auf „Umschmieden“. Seltenheit, Stufe und Zusatzwerte bleiben. Das erste Mal pro Waffenart ist gratis.',ok:'Super!'}); }
   if(beatenCh().length&&!META.seen.glut){ META.seen.glut=1; q.push({tag:'Neu!',title:'🔥 Glut',text:'Bei geschafften Kapiteln findest du neben „Albtraum“ jetzt den Knopf „Glut“. Dort schaltest du Erschwernisse zu, etwa schnellere Gegner oder keine Heilherzen. Jede Glut bringt +15 % Kristalle, und deine höchste geschaffte Glut wird gespeichert. Ideal zum Messen mit Freunden!',ok:'Feuer frei!'}); }
   if(beatenCh().length&&!META.seen.risk){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
+  if(beatenCh().length&&!META.seen.cgift){ META.seen.cgift=1; q.push({tag:'Neu!',title:'Verfluchte Geschenke',text:'Manchmal liegt nach einem Raum ein lila Geschenk mit Ketten herum. Darin steckt ein starker Segen für den ganzen Run, zum Beispiel +30 % Angriff. Der Haken: Erst musst du 3 Räume mit einem Fluch überstehen, etwa langsamer laufen oder keine Heilung. Vor Bossen taucht es nie auf. Du kannst es auch liegen lassen.',ok:'Mutig!'}); }
+  if(beatenCh().length&&!META.seen.gates){ META.seen.gates=1; q.push({tag:'Änderung',title:'Stärkere Bosse',text:'Bosse halten mehr aus und kämpfen in mehreren Phasen. Die Striche im Lebensbalken zeigen die Phasen. Erreichst du einen Strich, schützt sich der Boss kurz mit einem goldenen Schild und greift heftig an. Danach geht es mit neuen Angriffen weiter. Eine Phase kannst du nicht überspringen.',ok:'Bring es!'}); }
   if(beatenCh().length&&!META.seen.med){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
   rvTick(); if(beatenCh().length&&!META.seen.rest&&(META.rv||0)>=rvCap()*.5){ META.seen.rest=1; q.push({tag:'Neu!',title:'🌙 Ausgeruht',text:'Während du weg warst, hat sich dein Sprössling ausgeruht. Deine nächsten Runs bringen doppelte Kristalle, bis zu '+Math.floor(META.rv)+' extra. Der Vorrat füllt sich in jeder Pause wieder auf, ganz voll nach etwa einem Tag. Ein Dankeschön fürs Wiederkommen, Pausen kosten dich nie etwas.',ok:'Schön!'}); }
   if(META.restRef){ q.push({tag:'Änderung',title:'Erholung',text:'Erholung geht jetzt nur noch bis Stufe 5 (15 % Heilung pro Raum). Für deine Stufen darüber bekommst du '+META.restRef+' Kristalle zurück.',ok:'Alles klar'}); META.restRef=0; }
@@ -3982,6 +4003,10 @@ function wheelWin(i){ const sg=WSEG[i]; drawWheel(i); let txt=sg.n.replace('\n',
 function openPick(first){
   state='pick'; pickFirst=first; if(G){ G.banner=null; if(G.cfly&&G.cfly.length){ for(const f of G.cfly) chestLand(f); G.cfly=[]; } } fillOwn();
   if(!first&&G.wheel){ G.wheel=false; openWheel(()=>openPick(false)); return; }
+  if(first==='curse'){ pickFirst=false; G.banner=null; $('pickT').textContent='Verfluchtes Geschenk'; $('pickSub').textContent='Ertrage den Fluch '+CURSE_N+' Räume lang, dann gehört der Segen dir'; const el=$('cards'); el.innerHTML='';
+    const cs=CURSES.slice().sort(()=>Math.random()-.5), bs=BLESS.slice().sort(()=>Math.random()-.5); const opts=[0,1].map(i=>({id:'curse_yes',r:'S',c:cs[i],b:bs[i],n:bs[i].n,d:'Segen: '+bs[i].d+'. Fluch für '+CURSE_N+' Räume: '+cs[i].n+' – '+cs[i].d+'.'})).concat([{id:'curse_no',r:'B',n:'Liegen lassen',d:'Kein Risiko, kein Segen.'}]);
+    opts.forEach((o,i)=>{ const b=document.createElement('button'); b.className='card r'+o.r+(o.b?' pact curse':''); b.style.animationDelay=(i*.08)+'s'; b.append(o.b?iconCanvas(o.b.ic,o.b.cat,128):iconCanvas('hp','d',128)); const t=document.createElement('div'); t.innerHTML='<b></b><span></span>'; t.children[0].textContent=o.n; t.children[1].textContent=o.d; b.append(t); b.onclick=()=>choose(o,b); el.append(b); });
+    $('bReroll').hidden=true; show('sPick'); tone(160,.5,'sawtooth',.05,90); pickLock=performance.now()+600; return; }
   if(first==='pact'){ pickFirst=false; const sk=pactSkills();
     if(sk.length===2){ G.banner=null; $('pickT').textContent='Schattenpakt'; $('pickSub').textContent='Nimm eine Macht – sie kostet Leben'; const el=$('cards'); el.innerHTML='';
       const cut=Math.min(Math.round(P.maxHp*.35),Math.max(0,P.maxHp-40));
@@ -4032,6 +4057,8 @@ function choose(s,btn){
       if(k==='heal') heal(P.maxHp*.25); else if(k==='gem') G.gems+=gemBonus(); else { G.mn[k]=(G.mn[k]||0)+1; recalc(); if(k==='hp') heal(15); }
       num(P.x,P.y-30,0,{s:s.n,col:CATC[s.cat],size:17}); ring(P.x,P.y,8,50,CATC[s.cat],.35,4);
       show(null); state='play'; G.phase='door'; G.doorT=0; G.pt=0; sfx('door',{vol:.6}); return; }
+    if(s.id.startsWith('curse_')){ if(s.id==='curse_yes'){ G.curse={k:s.c.k,bl:s.b.k,left:CURSE_N,n:s.c.n}; recalc(); P.hp=Math.min(P.hp,P.maxHp); num(P.x,P.y-30,0,{s:'Fluch: '+s.c.n,col:'#c9a0ff',size:19}); ring(P.x,P.y,8,80,'#8a4ad8',.5,6); burst(P.x,P.y,['#8a4ad8','#2a1840','#e2c8ff'],22,260); shake(.25); sfx('bell',{vol:.5,rate:.5}); }
+      if(G.cg){ burst(G.cg.x,G.cg.y,['#8a4ad8','#e2c8ff','#fff'],16,220); G.cg=null; } show(null); state='play'; return; }
     if(s.id.startsWith('pact_')){
       if(s.id==='pact_yes'){ G.pk=G.pk||[]; if(s.pb){ G.pb=G.pb||{}; G.pb[s.pb.k]=1; G.pk.push(s.pb.n); } else { for(const k of s.sk){ S[k.id]++; G.pk.push(k.n); } } P.campHp=(P.campHp||0)-s.cut; recalc(); P.hp=Math.min(P.hp,P.maxHp);
         num(P.x,P.y-30,0,{s:'Pakt!',col:'#b06cff',size:20}); ring(P.x,P.y,8,80,'#b06cff',.5,6); burst(P.x,P.y,['#b06cff','#2a1840','#fff'],22,260); shake(.3); sfx('bell',{vol:.6,rate:.6}); }
@@ -5640,6 +5667,12 @@ function render(){
     const gl=.5+.5*Math.sin(t*4); cx.fillStyle='rgba(255,210,90,'+(.25+.2*gl)+')'; cx.beginPath(); cx.arc(16,-20,9,0,TAU); cx.fill(); rrect(cx,13,-24,6,8,2); cx.fillStyle='#ffd86a'; cx.fill(); cx.lineWidth=1.6; cx.strokeStyle=OUT; cx.stroke();
     cx.restore();
     if(!n.used&&G.phase==='door'){ const fy=Math.sin(t*3)*3; cx.save(); cx.textAlign='center'; cx.font='700 13px Fredoka, ui-rounded, sans-serif'; cx.lineWidth=4; cx.lineJoin='round'; cx.strokeStyle=OUT; cx.strokeText('Händler',x,y-62+fy); cx.fillStyle='#ffe066'; cx.fillText('Händler',x,y-62+fy); cx.restore(); } }
+  if(G.cg){ const t=G.time, x=G.cg.x, y=G.cg.y, fy=Math.sin(t*2.6)*3; cx.fillStyle='rgba(138,74,216,'+(.25+Math.sin(t*4)*.08)+')'; cx.beginPath(); cx.ellipse(x,y+16,40,13,0,0,TAU); cx.fill();
+    if(Math.random()<.25) part({x:x+rand(-14,14),y:y+rand(-8,8),vx:rand(-8,8),vy:-30,r:rand(2,4),col:pick(['#b06cff','#e2c8ff']),life:.7,drag:1});
+    cx.save(); cx.translate(x,y-6+fy); cx.lineJoin='round'; cx.fillStyle='#5a2a8a'; cx.strokeStyle=OUT; cx.lineWidth=3; rrect(cx,-17,-10,34,26,5); cx.fill(); cx.stroke(); cx.fillStyle='#7a3ab8'; rrect(cx,-20,-18,40,11,4); cx.fill(); cx.stroke();
+    cx.fillStyle='#ffd23f'; cx.fillRect(-3,-18,6,34); cx.strokeRect(-3,-18,6,34); cx.beginPath(); cx.ellipse(-7,-21,7,4,-.4,0,TAU); cx.ellipse(7,-21,7,4,.4,0,TAU); cx.fill(); cx.stroke();
+    cx.strokeStyle='rgba(30,20,40,.85)'; cx.lineWidth=2; cx.setLineDash([3,2]); cx.beginPath(); cx.moveTo(-17,-6); cx.lineTo(17,12); cx.moveTo(17,-6); cx.lineTo(-17,12); cx.stroke(); cx.setLineDash([]);
+    ell(0,2,4,4,'#e2c8ff',2); cx.restore(); }
   if(G.npc){ const n=G.npc, t=G.time, fy=Math.sin(t*2.2)*4, x=n.x, y=n.y;
     cx.fillStyle='rgba(120,60,200,'+(.22+Math.sin(t*4)*.08)+')'; cx.beginPath(); cx.ellipse(x,y+22,54,18,0,0,TAU); cx.fill();
     if(Math.random()<.3) part({x:x+rand(-14,14),y:y+rand(-10,12),vx:rand(-6,6),vy:-28,r:rand(3,6),R:1.6,col:'#2a1840',life:.7,k:'smoke',drag:1});
@@ -5720,7 +5753,7 @@ function render(){
   // Bildschirmebene
   cx.setTransform(DPR,0,0,DPR,0,0); if(G.exp) drawMinimap();
   if(G.fin&&G.fin.t<.35){ cx.fillStyle='rgba(255,250,230,'+(.55*(1-G.fin.t/.35))+')'; cx.fillRect(0,0,cv.width,cv.height); }
-  drawSay(X0,Y0);
+  drawSay(X0,Y0); drawCurse();
   if(G.banner){ const b=G.banner, q=b.t/b.life, sc=q<.12?lerp(.4,1,q/.12)*(q<.08?1.15:1):1, al=q>.75?1-(q-.75)/.25:1;
     cx.globalAlpha=al; cx.save(); cx.translate(W/2,oy+VH*scale*.3); cx.scale(sc,sc); cx.textAlign='center'; cx.textBaseline='middle'; cx.lineJoin='round';
     cx.font='700 40px Fredoka, ui-rounded, sans-serif'; cx.lineWidth=11; cx.strokeStyle=OUT; cx.strokeText(b.text,0,0); cx.fillStyle='#fff'; cx.fillText(b.text,0,0);
