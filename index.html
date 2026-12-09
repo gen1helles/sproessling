@@ -282,7 +282,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.7.5</div>
+<div id="ver">v1.7.6</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -467,7 +467,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.7.5';
+const $=id=>document.getElementById(id), VER='v1.7.6';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -843,7 +843,7 @@ const CHAPTERS=[
  {n:'Nebelmoor',rooms:ROOMS6,hp:4,hpr:.22,dmg:3.2,dmr:.08,gem:4.2,boss:'boss6',bossN:'Moorvater',bossSub:'Herz des Nebelmoors',pal:PAL_M,exPool:['wraith','snail','bat','shooter','golem','guard','blob','spark','charger'],
   skin:{blob:{col:'#7fb08a',skin:'bog'},shooter:{col:'#4f8a6a',skin:'glow'},charger:{col:'#3a6a5a',skin:'croc'},jumper:{col:'#8ab04a'},mortar:{col:'#6a9a5a'},elite:{col:'#2e4a3a'},snail:{col:'#6a7a4a'},bat:{col:'#3a5a4a'},guard:{col:'#2a3a2e'},wraith:{col:'#c8ffe0'},golem:{col:'#7a9a8a'},spark:{col:'#c8ff9a'}},camps:[],
   ms:[{room:2,chest:1},{room:4,chest:3}]},
- {n:'Kristallgrotten',rooms:ROOMS7,hp:4,hpr:.07,dmg:3.3,dmr:.026,gem:4.8,boss:'boss7',bossN:'Prismara',bossSub:'Herz der Kristallgrotten',pal:PAL_K,
+ {n:'Kristallgrotten',rooms:ROOMS7,hp:4.4,hpr:.07,dmg:3.5,dmr:.026,gem:4.8,boss:'boss7',bossN:'Prismara',bossSub:'Herz der Kristallgrotten',pal:PAL_K,
   skin:{blob:{col:'#8f7ae6',skin:'gem'},shooter:{col:'#c9a2ff',skin:'icicle'},charger:{col:'#4a5a7a'},elite:{col:'#4a3a7a'},golem:{col:'#b49cf0'},bat:{col:'#5a3a7a'},guard:{col:'#263644'},wraith:{col:'#e6d2ff'}},camps:[8,18],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'warden',midN:'Drusenhüter',midSub:'Wächter der Grotten'},
  {n:'Sonnentempel',rooms:ROOMS8,hp:4.8,hpr:.07,dmg:3.6,dmr:.026,gem:5.4,boss:'boss8',bossN:'Aurion',bossSub:'Herz des Sonnentempels',pal:PAL_T,
@@ -1051,8 +1051,8 @@ const ED={
  slinger:{hp:150,r:15,spd:62,dmg:15,gems:3,col:'#6f5aa8'},
  geode:{hp:300,r:19,spd:30,dmg:16,gems:4,col:'#6d6a82',heavy:true},
  mite:{hp:85,r:12,spd:118,dmg:13,gems:2,col:'#d58cff'},
- warden:{hp:2800,r:34,spd:46,dmg:30,gems:30,col:'#5d6f80',heavy:true},
- boss7:{hp:62000,r:42,spd:64,dmg:46,gems:150,col:'#7a5ad0',heavy:true,boss:true},
+ warden:{hp:3100,r:34,spd:46,dmg:30,gems:30,col:'#5d6f80',heavy:true},
+ boss7:{hp:68000,r:42,spd:64,dmg:46,gems:150,col:'#7a5ad0',heavy:true,boss:true},
  idol:{hp:300,r:18,spd:0,dmg:17,gems:4,col:'#cdbd8e',heavy:true},
  priest:{hp:170,r:15,spd:58,dmg:14,gems:3,col:'#e0b04a'},
  serpent:{hp:130,r:13,spd:100,dmg:15,gems:2,col:'#3fa36a'},
@@ -1063,7 +1063,7 @@ const ED={
  mwolf:{hp:4000,r:30,spd:95,dmg:34,gems:34,col:'#565a86',heavy:true},
  boss9:{hp:92000,r:46,spd:70,dmg:50,gems:170,col:'#6a5878',heavy:true,boss:true},
  xbow:{hp:150,r:14,spd:70,dmg:20,gems:3,col:'#5a4a6a'},
- garg:{hp:260,r:16,spd:130,dmg:16,gems:4,col:'#8a8c9a'},
+ garg:{hp:290,r:16,spd:130,dmg:16,gems:4,col:'#8a8c9a'},
  bknight:{hp:4500,r:32,spd:85,dmg:38,gems:36,col:'#2e3040',heavy:true},
  boss10:{hp:105000,r:46,spd:70,dmg:54,gems:185,col:'#bfe4ef',heavy:true,boss:true}
 };
@@ -1146,7 +1146,7 @@ function wavesFor(){ if(G.exp||G.mode==='rush') return 0; const sp=G.spawns, bos
   const r=G.room; if(chap().path) return r>=9?3:r>=3?2:1; if(CH_I===0) return r>=6?1:0; if(CH_I===1) return r>=12?2:r>=3?1:0; if(CH_I>=3) return r>=12?3:r>=5?2:r>=1?1:0; return r>=13?3:r>=6?2:r>=2?1:0; }
 function spawnWave(){ G.waves--; G.waveN=(G.waveN||1)+1; const types=G.spawns.map(s=>s.type), n=Math.max(2,Math.round(types.length*(CH_I>=3?.9:.7)));
   for(let k=0;k<n;k++){ let f=null; const low=k%2===0; for(let q=0;q<24;q++){ const c=freeNear(rand(30,RW-30),low?rand(RH*.55,RH-40):rand(30,RH*.5)); if(Math.hypot(c.x-P.x,c.y-P.y)>150){ f=c; break; } } if(!f) continue;
-    const e=mkEnemy(types[(Math.random()*types.length)|0],f.x,f.y,k); e.spawnT=1.15+k*.06; e.waveE=true; G.en.push(e); }
+    let ty=types[(Math.random()*types.length)|0]; if(ty==='garg'&&G.en.filter(o=>!o.dead&&o.type==='garg').length>=3){ const o2=types.filter(t=>t!=='garg'); ty=o2.length?o2[(Math.random()*o2.length)|0]:'charger'; } const e=mkEnemy(ty,f.x,f.y,k); e.spawnT=1.15+k*.06; e.waveE=true; G.en.push(e); }
   tone(180,.4,'sawtooth',.04,90); }
 function spawnRoom(){
   G.hitB=false; G.phase='fight'; G.pt=0; G.waveN=1; G.waves=wavesFor()+(G.mut==='swarm'?1:0);
@@ -1374,7 +1374,7 @@ function damage(e,dmg,o){
   if(e.dead) return;
   if(e.champ==='armor') dmg*=.7;
   if(e.ward>0){ dmg*=.35; if(Math.random()<.15) burst(e.x,e.y-e.r*.4,['#ffe9a0','#fff'],3,120,{size:.6}); }
-  if(e.shell){ dmg*=.3; if(Math.random()<.12) burst(e.x,e.y-e.r*.4,['#c9c4d8','#fff'],3,120,{size:.6}); }
+  if(e.shell){ dmg*=e.type==='garg'?.5:.3; if(Math.random()<.12) burst(e.x,e.y-e.r*.4,['#c9c4d8','#fff'],3,120,{size:.6}); }
   e.hp-=dmg; e.flash=.085; e.sq=1; e.hitT=2.5;
   if(o.dx!=null){ const m=e.boss||e.mid||e.champ==='armor'?0:e.heavy?.22:1; e.kvx+=o.dx*o.kb*m; e.kvy+=o.dy*o.kb*m; }
   if(o.crit) num(e.x,e.y-e.r,dmg,{crit:true,col:'#ffd23f',s:Math.round(dmg)+'!'});
@@ -1687,10 +1687,10 @@ const BH={
     else { if(!e.side) e.side=Math.random()<.5?-1:1; if(e.hitWall) e.side*=-1; const ux=(P.x-e.x)/d, uy=(P.y-e.y)/d, k=d<260?-.9:d>340?.5:0; e.vx=(-uy*e.side*.6+ux*k)*sp; e.vy=(ux*e.side*.6+uy*k)*sp; }
     if(e.t<=0){ if(see&&d<470){ e.st='draw'; e.t=sr>=15?.9:1.05; e.k=sr>=18?1:0; e.da=Math.atan2(P.y-e.y,P.x-e.x); e.vx=e.vy=0; tone(260,.2,'triangle',.03,420); } else e.t=.4; } },
   garg(e,dt){ e.t-=dt; e.face=P.x<e.x?-1:1; const sr=G.sr!=null?G.sr:G.room;
-    if(e.st==='stone'){ e.vx=e.vy=0; e.shell=true; e.fly=false; e.st0+=dt; if(e.t<=0||(e.st0>.8&&dist(e,P)<130)){ e.st='wake'; e.t=.5; tone(150,.4,'sawtooth',.04,300); } return; }
+    if(e.st==='stone'){ e.vx=e.vy=0; e.shell=true; e.fly=false; e.st0+=dt; if((e.t<=0||(e.st0>.8&&dist(e,P)<130))&&G.en.filter(o=>!o.dead&&o.type==='garg'&&(o.st==='fly'||o.st==='wake')).length<2){ e.st='wake'; e.t=.5; tone(150,.4,'sawtooth',.04,300); } return; }
     if(e.st==='wake'){ e.vx=e.vy=0; if(e.t<=0){ e.st='fly'; e.shell=false; e.t=2.6; e.emit=.55; e.oa=Math.atan2(e.y-P.y,e.x-P.x); e.sd=Math.random()<.5?-1:1; burst(e.x,e.y-8,['#8a8c9a','#c8ccd8'],8,160); } return; }
-    if(e.st==='fly'){ e.fly=true; e.oa+=dt*1.1*e.sd; const tx=P.x+Math.cos(e.oa)*170, ty=P.y+Math.sin(e.oa)*170-30, dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, s2=Math.min(ED.garg.spd*1.3,dd*4); e.vx=dx/dd*s2; e.vy=dy/dd*s2;
-      e.emit-=dt; if(e.emit<=0){ e.emit=sr>=18?.75:.9; const a0=Math.atan2(P.y-e.y,P.x-e.x); for(let k=-1;k<=1;k++){ bullet(e.x,e.y-14,a0+k*.25,150,e.dmg*.75,8); G.bl[G.bl.length-1].fire=true; } e.sq=1; tone(330,.1,'sawtooth',.03,180); }
+    if(e.st==='fly'){ e.fly=true; e.oa+=dt*.65*e.sd; const tx=P.x+Math.cos(e.oa)*170, ty=P.y+Math.sin(e.oa)*170-30, dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, s2=Math.min(ED.garg.spd*.9,dd*4); e.vx=dx/dd*s2; e.vy=dy/dd*s2;
+      e.emit-=dt; if(e.emit<=0){ e.emit=sr>=18?1:1.2; const a0=Math.atan2(P.y-e.y,P.x-e.x); for(let k=-1;k<=1;k++){ bullet(e.x,e.y-14,a0+k*.25,150,e.dmg*.75,8); G.bl[G.bl.length-1].fire=true; } e.sq=1; tone(330,.1,'sawtooth',.03,180); }
       if(e.t<=0){ e.st='land'; e.t=.35; } return; }
     if(e.st==='land'){ e.vx=e.vy=0; if(e.t<=0){ const f=freeNear(e.x,e.y); e.x=f.x; e.y=f.y; e.fly=false; e.st='stone'; e.shell=true; e.st0=0; e.t=rand(1.8,2.6); burst(e.x,e.y+6,['#6a6c7a','#c8ccd8'],8,140); sfx('boom',{vol:.15,rate:2,min:.08}); } return; }
     e.st='stone'; },
