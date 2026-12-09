@@ -43,6 +43,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);touch-action
 #boss[hidden]{display:none}
 #boss .bar{width:100%;height:14px;margin-top:2px}
 #boss .bar i{background:linear-gradient(#ff8a6a,#e5413a)}
+#boss .bar{position:relative}#boss .bar .gt{position:absolute;top:1px;bottom:1px;width:2px;margin-left:-1px;background:rgba(255,240,200,.9);z-index:1}
+#boss.shield .bar i{background:linear-gradient(#fff1a8,#e8b830)}
 .scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px);background:rgba(22,28,44,.58);text-align:center;overflow:auto}
 .scr[hidden]{display:none}
 .t1{font-size:clamp(44px,13vw,64px);font-weight:700;line-height:1;margin:0;paint-order:stroke;-webkit-text-stroke:10px var(--ink);letter-spacing:.5px}
@@ -911,10 +913,10 @@ const CHAPTERS=[
  {n:'Kristallgrotten',rooms:ROOMS7,hp:4.4,hpr:.07,dmg:3.5,dmr:.026,gem:4.8,boss:'boss7',bossN:'Prismara',bossSub:'Herz der Kristallgrotten',pal:PAL_K,
   skin:{blob:{col:'#8f7ae6',skin:'gem'},shooter:{col:'#c9a2ff',skin:'icicle'},charger:{col:'#4a5a7a'},elite:{col:'#4a3a7a'},golem:{col:'#b49cf0'},bat:{col:'#5a3a7a'},guard:{col:'#263644'},wraith:{col:'#e6d2ff'}},camps:[8,18],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'warden',midN:'Drusenhüter',midSub:'Wächter der Grotten'},
- {n:'Sonnentempel',rooms:ROOMS8,hp:4.8,hpr:.07,dmg:3.6,dmr:.026,gem:5.4,boss:'boss8',bossN:'Aurion',bossSub:'Herz des Sonnentempels',pal:PAL_T,
+ {n:'Sonnentempel',rooms:ROOMS8,hp:6.2,hpr:.07,dmg:4.15,dmr:.026,gem:5.4,boss:'boss8',bossN:'Aurion',bossSub:'Herz des Sonnentempels',pal:PAL_T,
   skin:{blob:{col:'#7cb45a',skin:'leaf'},shooter:{col:'#d9a441',skin:'eye'},charger:{col:'#6a5a3a',skin:'boar'},mortar:{col:'#c9803f',skin:'urn'},jumper:{col:'#4fae6a'},elite:{col:'#3a5a2a'},golem:{col:'#c9b98a'},bat:{col:'#3a6a4a'},guard:{col:'#2f4a3a'},wraith:{col:'#fff0c0'}},camps:[8,18],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'naga',midN:'Jadeschlange',midSub:'Wächterin des Tempels'},
- {n:'Zwielichtwald',rooms:ROOMS9,hp:7.2,hpr:.075,dmg:5,dmr:.027,gem:6.6,boss:'boss9',bossN:'Strix',bossSub:'Herr der Irrwege',pal:PAL_W,path:true,midI:11,
+ {n:'Zwielichtwald',rooms:ROOMS9,hp:8.6,hpr:.07,dmg:5.8,dmr:.027,gem:6.6,boss:'boss9',bossN:'Strix',bossSub:'Herr der Irrwege',pal:PAL_W,path:true,midI:11,
   skin:{blob:{col:'#7a6aa8'},shooter:{col:'#8f7ad0',skin:'eye'},charger:{col:'#4a4060',skin:'boar'},mortar:{col:'#6a5a7a',skin:'urn'},jumper:{col:'#6a5a9a'},elite:{col:'#2e2a4a'},golem:{col:'#8a86a0'},bat:{col:'#3a3050'},guard:{col:'#2a2640'},wraith:{col:'#cfe0ff'}},camps:[],
   ms:[{room:12,chest:1},{room:24,chest:3}],mid:'mwolf',midN:'Mondwolf',midSub:'Wächter der Wegkreuzung'},
  {n:'Rabenfeste',rooms:ROOMS10,hp:8.5,hpr:.065,dmg:5.7,dmr:.024,gem:7.6,boss:'boss10',bossN:'Morvan',bossSub:'Geisterkönig der Rabenfeste',pal:PAL_R,
@@ -1238,10 +1240,10 @@ const ED={
  jumper:{hp:130,r:15,spd:0,dmg:14,gems:3,col:'#ffa53a'},
  mortar:{hp:120,r:16,spd:0,dmg:15,gems:3,col:'#ff7fc4'},
  elite:{hp:950,r:24,spd:52,dmg:20,gems:14,col:'#3d56c8',heavy:true},
- boss:{hp:6800,r:38,spd:55,dmg:22,gems:40,col:'#a87447',heavy:true,boss:true},
+ boss:{hp:15000,r:38,spd:55,dmg:22,gems:40,col:'#a87447',heavy:true,boss:true},
  whirl:{hp:140,r:15,spd:72,dmg:12,gems:3,col:'#d8b57a'},
  scarab:{hp:2800,r:30,spd:62,dmg:24,gems:20,col:'#e0b040',heavy:true},
- boss2:{hp:16000,r:40,spd:60,dmg:26,gems:60,col:'#d9a25b',heavy:true,boss:true},
+ boss2:{hp:28000,r:40,spd:60,dmg:26,gems:60,col:'#d9a25b',heavy:true,boss:true},
  wraith:{hp:130,r:14,spd:0,dmg:13,gems:3,col:'#a9dcff'},
  golem:{hp:300,r:21,spd:40,dmg:18,gems:4,col:'#8fb3d9',heavy:true},
  shard:{hp:60,r:10,spd:135,dmg:10,gems:1,col:'#c4ecff'},
@@ -1250,41 +1252,41 @@ const ED={
  bat:{hp:110,r:13,spd:150,dmg:14,gems:3,col:'#6a3a5a'},
  guard:{hp:340,r:18,spd:40,dmg:18,gems:4,col:'#3a3048',heavy:true},
  brute:{hp:2400,r:34,spd:40,dmg:30,gems:30,col:'#5a4440',heavy:true},
- boss4:{hp:42500,r:40,spd:60,dmg:34,gems:100,col:'#3a2a2a',heavy:true,boss:true},
+ boss4:{hp:64000,r:40,spd:60,dmg:34,gems:100,col:'#3a2a2a',heavy:true,boss:true},
  gbeetle:{hp:180,r:13,spd:150,dmg:0,gems:14,col:'#ffd23f'},
  spark:{hp:100,r:12,spd:110,dmg:15,gems:3,col:'#ffe66a'},
  pylon:{hp:260,r:17,spd:0,dmg:16,gems:4,col:'#6a6ad0',heavy:true},
- boss6:{hp:56000,r:44,spd:62,dmg:44,gems:140,col:'#4a6a3a',heavy:true,boss:true},
- boss5:{hp:50000,r:40,spd:70,dmg:38,gems:120,col:'#3a3866',heavy:true,boss:true},
- boss3:{hp:26000,r:36,spd:70,dmg:30,gems:80,col:'#4f63b0',heavy:true,boss:true},
+ boss6:{hp:95000,r:44,spd:62,dmg:44,gems:140,col:'#4a6a3a',heavy:true,boss:true},
+ boss5:{hp:80000,r:40,spd:70,dmg:38,gems:120,col:'#3a3866',heavy:true,boss:true},
+ boss3:{hp:42000,r:36,spd:70,dmg:30,gems:80,col:'#4f63b0',heavy:true,boss:true},
  slinger:{hp:150,r:15,spd:62,dmg:15,gems:3,col:'#6f5aa8'},
  geode:{hp:300,r:19,spd:30,dmg:16,gems:4,col:'#6d6a82',heavy:true},
  mite:{hp:85,r:12,spd:118,dmg:13,gems:2,col:'#d58cff'},
  warden:{hp:3100,r:34,spd:46,dmg:30,gems:30,col:'#5d6f80',heavy:true},
- boss7:{hp:68000,r:42,spd:64,dmg:46,gems:150,col:'#7a5ad0',heavy:true,boss:true},
+ boss7:{hp:115000,r:42,spd:64,dmg:46,gems:150,col:'#7a5ad0',heavy:true,boss:true},
  idol:{hp:300,r:18,spd:0,dmg:17,gems:4,col:'#cdbd8e',heavy:true},
  priest:{hp:170,r:15,spd:58,dmg:14,gems:3,col:'#e0b04a'},
  serpent:{hp:130,r:13,spd:100,dmg:15,gems:2,col:'#3fa36a'},
  naga:{hp:2800,r:30,spd:82,dmg:32,gems:32,col:'#3f9a6a',heavy:true},
- boss8:{hp:70000,r:44,spd:60,dmg:46,gems:160,col:'#e8b84a',heavy:true,boss:true},
+ boss8:{hp:126000,r:44,spd:60,dmg:46,gems:160,col:'#e8b84a',heavy:true,boss:true},
  wolf:{hp:140,r:14,spd:118,dmg:16,gems:3,col:'#4f4a70'},
  wisp:{hp:115,r:12,spd:0,dmg:15,gems:3,col:'#9fe8ff'},
  mwolf:{hp:4000,r:30,spd:95,dmg:34,gems:34,col:'#565a86',heavy:true},
- boss9:{hp:92000,r:46,spd:70,dmg:50,gems:170,col:'#6a5878',heavy:true,boss:true},
+ boss9:{hp:165000,r:46,spd:70,dmg:50,gems:170,col:'#6a5878',heavy:true,boss:true},
  xbow:{hp:150,r:14,spd:70,dmg:20,gems:3,col:'#5a4a6a'},
  garg:{hp:290,r:16,spd:130,dmg:16,gems:4,col:'#8a8c9a'},
  bknight:{hp:4500,r:32,spd:85,dmg:38,gems:36,col:'#2e3040',heavy:true},
- boss10:{hp:105000,r:46,spd:70,dmg:54,gems:185,col:'#bfe4ef',heavy:true,boss:true},
+ boss10:{hp:175000,r:46,spd:70,dmg:54,gems:185,col:'#bfe4ef',heavy:true,boss:true},
  tome:{hp:150,r:14,spd:90,dmg:15,gems:3,col:'#7a3a5a'},
  inkling:{hp:180,r:15,spd:100,dmg:16,gems:3,col:'#2a2f5a'},
  scribe:{hp:160,r:15,spd:60,dmg:17,gems:3,col:'#5a4aa0'},
  foliant:{hp:4000,r:34,spd:55,dmg:34,gems:34,col:'#7a3436',heavy:true},
- boss13:{hp:190000,r:46,spd:66,dmg:54,gems:195,col:'#6a4ac0',heavy:true,boss:true},
+ boss13:{hp:285000,r:46,spd:66,dmg:54,gems:195,col:'#6a4ac0',heavy:true,boss:true},
  harpy:{hp:150,r:14,spd:125,dmg:17,gems:3,col:'#b88a5a'},
  jelly:{hp:240,r:17,spd:40,dmg:15,gems:4,col:'#eef4ff'},
  drake:{hp:170,r:15,spd:85,dmg:16,gems:3,col:'#3f9aa6'},
  griffin:{hp:3900,r:34,spd:95,dmg:36,gems:36,col:'#d2a456',heavy:true},
- boss14:{hp:235000,r:50,spd:72,dmg:56,gems:205,col:'#8ab8e8',heavy:true,boss:true}
+ boss14:{hp:350000,r:50,spd:72,dmg:56,gems:205,col:'#8ab8e8',heavy:true,boss:true}
 };
 const CH={c:'blob',s:'shooter',h:'charger',j:'jumper',m:'mortar',E:'elite',w:'whirl',g:'wraith',k:'golem',n:'snail',b:'bat',q:'guard',z:'spark',t:'pylon',l:'slinger',d:'geode',x:'mite',y:'idol',p:'priest',r:'serpent',f:'wolf',i:'wisp',a:'xbow',e:'garg',T:'tome',I:'inkling',M:'scribe',H:'harpy',Q:'jelly',D:'drake',G:'scarab',B:'boss'};
 let state='menu', G=null, eid=0;
@@ -1392,7 +1394,7 @@ function spawnRoom(){
   else banner(boss?chap().bossN:mid?chap().midN:'Raum '+(G.room+1), boss?chap().bossSub:mid?chap().midSub:hintK()!=null?hintK():(C.library&&G.room===0?'Fliegende Bücher feuern Seiten, die kurz innehalten':C.library&&G.room===1?'Tritt in ein Portal – auch deine Pfeile fliegen hindurch':C.library&&G.room===2?'Runenschreiber zeichnen Runen unter dich – bleib in Bewegung':C.library&&G.room===3?'Tintlinge tauchen ab und brechen unter dir hervor':C.sky&&G.room===0?'Harpyien stoßen entlang der roten Bahn herab':C.sky&&G.room===1?'Wind schiebt dich und feindliche Geschosse':C.sky&&G.room===2?'Drachlinge speien Feuer – halte Abstand':C.sky&&G.room===3?'Wolkenquallen saugen dich an und platzen dann':CH_I===8&&!G.h9i&&G.spawns.some(s=>s.type==='wisp')?(G.h9i=1,'Irrlichter springen und streuen Lichtkugeln'):CH_I===8&&!G.h9f&&G.spawns.some(s=>s.type==='wolf')?(G.h9f=1,'Schattenwölfe springen – achte auf die rote Bahn'):CH_I===0&&G.room===4?'Achtung: Panzerkäfer':CH_I===2&&G.room===1?'Eisgeister tauchen ab':CH_I===9&&G.room===1?'Wasserspeier sind aus Stein – triff sie im Flug':CH_I===9&&G.room===2?'Armbrüste zielen mit roter Linie – weich seitlich aus':CH_I===9&&G.room===3?'Speerfallen stechen aus dem Boden':CH_I===7&&G.room===0?'Sonnenaugen feuern Lichtstrahlen – Säulen schützen':CH_I===7&&G.room===1?'Jadeschlangen schnellen vor':CH_I===7&&G.room===2?'Priester schützen ihre Verbündeten':CH_I===7&&G.room===3?'Pfeilplatten schießen in vier Richtungen':CH_I===6&&G.room===1?'Splitterscheiben rutschen nur bis zur Markierung':CH_I===6&&G.room===2?'Drusen sind nur offen verwundbar':CH_I===6&&G.room===3?'Kristallsporne brechen aus dem Boden':CH_I===6&&G.room===4?'Splitterlinge zerspringen beim Tod':CH_I===4&&G.room===0?'Achtung: Blitze schlagen ein':CH_I===4&&G.room===1?'Blitzpfeiler spannen Lichtbögen':CH_I===2&&G.room===0?'Vorsicht: Eis ist rutschig':''));
   $('bossName').textContent=boss?chap().bossN:chap().midN||'';
   if(boss||mid){ sfx('bell',{vol:.7}); tone(110,.7,'sawtooth',.08,50); }
-  if(boss&&!G.mode&&G.boss){ G.boss.spawnT=2.1; G.intro={t:0}; if(G.banner) G.banner.life=2.9; bossSay(G.boss,'i',2.3); }
+  if(boss&&!G.mode&&G.boss){ G.boss.spawnT=2.1; G.intro={t:0}; if(G.banner) G.banner.life=2.9; bossSay(G.boss,'i',2.9); }
   else if(boss&&G.boss) bossSay(G.boss,'i',.8);
   else if(!G.camp&&!G.flee&&G.rt!=='treasure'&&G.rt!=='shop'&&G.room>=2&&(G.beetles||0)<2&&!G.spawns.some(s=>s.type==='elite')&&Math.random()<.16){ G.beetles=(G.beetles||0)+1;
     let f=null; for(let k=0;k<20;k++){ const q=freeNear(rand(40,RW-40),rand(40,RH*.55)); if(Math.hypot(q.x-P.x,q.y-P.y)>200){ f=q; break; } }
@@ -1527,10 +1529,13 @@ const BSAY={boss:{i:'Wer stapft durch meinen Moosgrund?',p:'Jetzt wird’s knorr
  boss9:{i:'Huhu. Du hast dich verlaufen, oder?',p:'Die Nacht gehört mir!',w:'Der Morgen … graut …',n:'Huhu. Nochmal?'},
  boss10:{i:'Ein Sprössling? In MEINER Feste?',p:'Erhebt euch, meine Geister!',w:'Meine Feste … fällt …',n:'Knie nieder, kleiner Spross.'},
  boss11:{i:'Ich rieche frisches Grün …',p:'Ich grabe dich ein!',w:'Zurück … in die Tiefe …',n:'Verschüttet.'},
- boss12:{i:'Wie mutig. Und wie dumm.',p:'Blüht, meine Dornen!',w:'Selbst Rosen … welken …',n:'Meine Dornen vergessen nie.'}};
+ boss12:{i:'Wie mutig. Und wie dumm.',p:'Blüht, meine Dornen!',w:'Selbst Rosen … welken …',n:'Meine Dornen vergessen nie.'},
+ boss13:{i:'Psst! Hier wird gelesen.',p:'Kapitel zwei: dein Ende!',w:'Das letzte … Kapitel …',n:'Eine Fußnote. Mehr nicht.'},
+ boss14:{i:'So hoch hinaus, kleiner Spross?',p:'Spür den Sturm unter meinen Flügeln!',w:'Ich … falle …',n:'Tief gefallen.'}};
 function bossSay(e,k,dl){ const L=e&&BSAY[e.type]; if(!L||!L[k]) return; G.say={e,text:L[k],t:-(dl||0),life:k==='i'?2.8:2.3}; }
+const FZ={z:1};
 function drawSay(X0,Y0){ const q=G&&G.say; if(!q) return; q.t+=1/60; if(q.t<0) return; if(q.t>q.life){ G.say=null; return; } const e=q.e;
-  const al=Math.min(1,q.t/.15,(q.life-q.t)/.3), W=cv.width/DPR; let x=X0+e.x*scale, y=Y0+(e.y-e.r*1.9-(e.z||0))*scale-14;
+  const al=Math.min(1,q.t/.15,(q.life-q.t)/.3), W=cv.width/DPR; let x=X0+e.x*scale, y=Y0+(e.y-e.r*1.9-(e.z||0))*scale-14; if(FZ.z&&FZ.z!==1){ x=(FZ.z*x*DPR+FZ.cx*(1-FZ.z)+FZ.px)/DPR; y=(FZ.z*y*DPR+FZ.cy*(1-FZ.z)+FZ.py)/DPR; }
   cx.save(); cx.globalAlpha=al; cx.font='700 14px Fredoka, ui-rounded, sans-serif'; const tw=cx.measureText(q.text).width, w=tw+24, h=30; const bx=clamp(x-w/2,8,W-8-w), by=Math.max(70,y-h);
   cx.fillStyle='#fffaf0'; cx.strokeStyle=OUT; cx.lineWidth=3; rrect(cx,bx,by,w,h,12); cx.fill(); cx.stroke();
   const tx=clamp(x,bx+16,bx+w-16); cx.beginPath(); cx.moveTo(tx-7,by+h-1.5); cx.lineTo(tx,by+h+9); cx.lineTo(tx+7,by+h-1.5); cx.fill(); cx.stroke(); cx.fillRect(tx-6,by+h-4,12,4);
@@ -1625,10 +1630,25 @@ function applyHit(e,s){
   else if(MS.storm&&!s.noChain&&Math.random()<MS.storm) chain(e,s.dmg*.5,2);
   if(MS.bleed&&!e.dead){ e.burn=Math.max(e.burn,2); e.burnDps=Math.max(e.burnDps,s.dmg*MS.bleed); }
 }
+// Phasen-Tore (v1.9). Quellen: Shmup-/Boss-Design (Lebensbalken in Abschnitte, jede Phase eskaliert, Profis ca. halbe Zeit, Schwächere nicht 4×),
+// Warframe-Feedback (Schadensdämpfung und reines Warten im Schild fühlen sich schlecht an → kurzer Schild MIT Übergangs-Angriff, kein Deckel).
+// Tore: K1–K3 eins bei 50 % (= bisherige Phase 2), K4–K9 zwei (50 %, 25 %), ab K10 drei (75 %, 50 %, 25 %). Schaden über ein Tor hinaus verfällt,
+// so kann keine Phase übersprungen werden. Danach 2,5 s goldener Schild, in dem der Boss seinen Übergangs-Angriff zeigt. e.ph = erreichte Tore;
+// ab dem 25-%-Tor Raserei: Pausen zwischen Angriffen ca. 35 % kürzer (in updEnemy). Eigene Muster je Boss können e.ph abfragen.
+const GATE_T=2.5;
+function bossGates(e){ const d=ED[e.type]; if(d&&d.gates) return d.gates; const n=+(e.type.slice(4)||1); return n<=3?[.5]:n<=9?[.5,.25]:[.75,.5,.25]; }
+function bossGate(e,dmg){ if(e.gate>0){ if(Math.random()<.2) burst(e.x+rand(-e.r,e.r)*.7,e.y-e.z-e.r*rand(.2,1.1),['#ffe9a0','#fff6d0','#d8b860'],2,120,{size:.6}); return 0; }
+  const gs=bossGates(e), k=e.ph||0, g=gs[k]; if(g==null) return dmg; const L=e.maxHp*g; if(e.hp-dmg>L) return dmg;
+  e.ph=k+1; e.gate=GATE_T; e.rage=g<=.25; e.gw=g===.5?0:3; e.gwt=.35; ring(e.x,e.y-e.z,e.r,e.r*2.6,'#ffe27a',.45,7); burst(e.x,e.y-e.z-e.r*.5,['#ffe9a0','#ffd23f','#fff'],22,300,{size:1.2}); sfx('bell',{vol:.55,rate:1.5}); tone(880,.35,'sine',.05,1320); shake(.25);
+  if(g!==.5) banner(chap().bossN+(e.rage?' rast!':' wird stärker!'),'');
+  return Math.max(0,e.hp-L+1); }
+// Übergangs-Angriff an Toren ohne eigene Phase-2-Szene (75 % und 25 %): 3 versetzte Kugelringe während des Schilds
+function gateWaves(e,dt){ if(!(e.gw>0)) return; e.gwt-=dt; if(e.gwt>0) return; e.gwt=.6; e.gw--; ringBullets(e.x,e.y-e.z-10,e.rage?16:12,e.rage?125:110,e.dmg*.5,(3-e.gw)*.13+rand(0,.1)); sfx('dash',{vol:.25,rate:1.7,min:.05}); }
 function damage(e,dmg,o){
   if(e.dead) return;
   if(e.champ==='armor') dmg*=.7;
   if(e.ward>0){ dmg*=.35; if(Math.random()<.15) burst(e.x,e.y-e.r*.4,['#ffe9a0','#fff'],3,120,{size:.6}); }
+  if(e.boss&&dmg>0){ dmg=bossGate(e,dmg); if(dmg<=0) return; }
   if(e.shell){ dmg*=e.type==='garg'?.5:.3; if(Math.random()<.12) burst(e.x,e.y-e.r*.4,['#c9c4d8','#fff'],3,120,{size:.6}); }
   e.hp-=dmg; e.flash=.085; e.sq=1; e.hitT=2.5;
   if(o.dx!=null){ const m=e.boss||e.mid||e.champ==='armor'?0:e.heavy?.22:1; e.kvx+=o.dx*o.kb*m; e.kvy+=o.dy*o.kb*m; }
@@ -2369,6 +2389,7 @@ const BH={
   }
 };
 function updEnemy(e,dt){ curE=e; if(e.boss&&e.p2&&!e.sp2){ e.sp2=1; bossSay(e,'p'); }
+  if(e.gate>0){ e.gate-=dt; gateWaves(e,dt); if(e.gate<=0){ ring(e.x,e.y-e.z,e.r*2.4,e.r*.8,'#ffe27a',.35,5); sfx('shatter',{vol:.35,rate:1.3}); } }
   if(e.flash>0) e.flash-=dt; e.sq=Math.max(0,e.sq-dt*6); if(e.ward>0){ e.ward-=dt; if(!G.en.some(o=>o.id===e.wardBy&&!o.dead)) e.ward=0; } if(e.hitT>0) e.hitT-=dt; if(e.orbCd>0) e.orbCd-=dt;
   if(e.spawnT>0){ e.spawnT-=dt; if(e.spawnT<=0){ burst(e.x,e.y,['#fff',e.col],8,160); sfx('pick',{vol:.25,rate:.7,min:.05}); if(e.boss&&G.intro){ shake(.45); ring(e.x,e.y,12,170,e.col,.5,8); burst(e.x,e.y,[e.col,'#fff','#2a1f2e'],26,320); tone(70,.9,'sawtooth',.1,40); vibe(60); } } return; }
   if(e.burn>0){ e.burn-=dt; e.burnT-=dt; if(e.burnT<=0){ e.burnT=.4; damage(e,e.burnDps*.4,{col:'#ffa043',size:15}); if(e.dead) return; }
@@ -2380,7 +2401,7 @@ function updEnemy(e,dt){ curE=e; if(e.boss&&e.p2&&!e.sp2){ e.sp2=1; bossSay(e,'p
   e.kvx*=Math.exp(-dt*10); e.kvy*=Math.exp(-dt*10);
   if(e.frozen>0){ e.frozen-=dt; if(e.frozen<=0){ burst(e.x,e.y,['#bff6ff','#fff'],8,160); sfx('shatter',{vol:.4}); } e.hitWall=moveCircle(e,e.kvx*dt,e.kvy*dt,moveSolid); return; }
   if(e.sleep){ if(!e.lk&&(dist(e,P)<300||e.hp<e.maxHp)){ e.sleep=false; for(const o of G.en) if(o.sleep&&!o.lk&&dist(o,e)<170) o.sleep=false; } else { e.vx=e.vy=0; return; } }
-  BH[e.type](e,dt);
+  BH[e.type](e,dt); if(e.rage&&e.st==='idle'&&e.t>0) e.t-=dt*.55;
   if(e.dead) return;
   if(e.champ==='fast'){ e.vx*=1.4; e.vy*=1.4; } if(glutOn('fast')){ e.vx*=1.2; e.vy*=1.2; }
   const sm=e.slow>0?.55:1;
@@ -4698,6 +4719,7 @@ function drawEnemy(e){
   cx.restore();
   if(e.frozen>0){ cx.fillStyle='rgba(170,235,255,.5)'; cx.strokeStyle='#fff'; cx.lineWidth=2.5; rrect(cx,e.x-e.r*1.25,e.y-e.r*1.5,e.r*2.5,e.r*2.3,8); cx.fill(); cx.stroke();
     cx.strokeStyle='rgba(255,255,255,.8)'; cx.beginPath(); cx.moveTo(e.x-e.r*.8,e.y-e.r*1.1); cx.lineTo(e.x-e.r*.3,e.y-e.r*1.3); cx.stroke(); }
+  if(e.gate>0){ const a=Math.min(1,e.gate*2), wy=e.y-e.z-e.r*.45, wr=e.r*1.45+Math.sin(G.time*6)*2; cx.save(); cx.fillStyle='rgba(255,220,110,'+(.16*a)+')'; cx.strokeStyle='rgba(255,226,122,'+(.85*a)+')'; cx.lineWidth=3; cx.setLineDash([10,6]); cx.lineDashOffset=-G.time*30; cx.beginPath(); cx.arc(e.x,wy,wr,0,TAU); cx.fill(); cx.stroke(); cx.restore(); }
   if(e.ward>0&&e.spawnT<=0){ const a=Math.min(1,e.ward*2), wy=e.y-e.z-e.r*.35, wr=e.r*1.5+Math.sin(G.time*5)*1.5; cx.fillStyle='rgba(255,225,120,'+(.14*a)+')'; cx.strokeStyle='rgba(255,210,90,'+(.8*a)+')'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(e.x,wy,wr,0,TAU); cx.fill(); cx.stroke();
     cx.fillStyle='rgba(255,245,200,'+(.9*a)+')'; for(let k=0;k<3;k++){ const q=G.time*2+k*TAU/3; cx.beginPath(); cx.arc(e.x+Math.cos(q)*wr,wy+Math.sin(q)*wr,2.2,0,TAU); cx.fill(); } }
   if(e.st==='stun'&&!e.boss||(e.boss&&e.st==='stun')){ for(let k=0;k<3;k++){ const a=G.time*6+k*TAU/3; star(e.x+Math.cos(a)*e.r*.8,e.y-e.r*1.3+Math.sin(a)*4,4); } }
@@ -5538,8 +5560,11 @@ function render(){
   if(terrDirty) buildTerrain();
   const s=scale*DPR, m=B+14; if(G.exp||G.flee){ const t=camTarget(); G.cam=G.cam||t; G.cam.x+=(t.x-G.cam.x)*.18; G.cam.y+=(t.y-G.cam.y)*.18; } else G.cam={x:0,y:0};
   const X0=ox+shx-G.cam.x*scale, Y0=oy+shy-G.cam.y*scale; cx.save();
-  let fz=1, fcx=0, fcy=0; if(G.fin){ const t=G.fin.t; fz=1+.38*(t<.3?t/.3*(2-t/.3):t<1.25?1:Math.max(0,1-(t-1.25)/.6)); fcx=(X0+G.fin.x*scale)*DPR; fcy=(Y0+G.fin.y*scale)*DPR; fcx=lerp(fcx,cv.width/2,.35); fcy=lerp(fcy,cv.height/2,.35); }
-  const fzT=(a,b,c,d,e2,f)=>cx.setTransform(a*fz,b,c,d*fz,fz*e2+fcx*(1-fz),fz*f+fcy*(1-fz));
+  let fz=1, fcx=0, fcy=0; if(G.fin){ const t=G.fin.t; fz=1+.38*(t<.3?t/.3*(2-t/.3):t<1.25?1:Math.max(0,1-(t-1.25)/.6)); fcx=(X0+G.fin.x*scale)*DPR; fcy=(Y0+G.fin.y*scale)*DPR; }
+  // Zoom um den Boss und gleichzeitig ein Stück zur Bildmitte schwenken
+  const fpk=(fz-1)/.38, fpx=(cv.width/2-fcx)*.4*fpk, fpy=(cv.height*.45-fcy)*.4*fpk;
+  FZ.z=fz; FZ.cx=fcx; FZ.cy=fcy; FZ.px=fpx; FZ.py=fpy;
+  const fzT=(a,b,c,d,e2,f)=>cx.setTransform(a*fz,b,c,d*fz,fz*e2+fcx*(1-fz)+fpx,fz*f+fcy*(1-fz)+fpy);
   if(fz!==1) fzT(1,0,0,1,0,0);
   if(G.exp||G.flee){ cx.beginPath(); cx.rect((ox-B*scale)*DPR,(oy-(B+FACE)*scale)*DPR,(VW+2*B)*scale*DPR,(VH+2*B+FACE)*scale*DPR); cx.clip(); }
   cx.drawImage(terr,Math.round(X0*DPR-m*s),Math.round(Y0*DPR-m*s));
@@ -5714,11 +5739,11 @@ Object.assign(ED,{
  sapper:{hp:170,r:15,spd:62,dmg:18,gems:3,col:'#8a5a3a'},
  mole:{hp:260,r:16,spd:74,dmg:20,gems:4,col:'#6a5040'},
  orebrute:{hp:4400,r:34,spd:48,dmg:37,gems:38,col:'#6a5a50',heavy:true},
- boss11:{hp:128000,r:40,spd:82,dmg:54,gems:200,col:'#7a5a48',heavy:true,boss:true},
+ boss11:{hp:192000,r:40,spd:82,dmg:54,gems:200,col:'#7a5a48',heavy:true,boss:true},
  vine:{hp:320,r:17,spd:0,dmg:18,gems:4,col:'#4a6a3a',heavy:true},
  hound:{hp:150,r:14,spd:128,dmg:18,gems:3,col:'#4a2a34'},
  stag:{hp:4350,r:34,spd:90,dmg:37,gems:40,col:'#3a2a2e',heavy:true},
- boss12:{hp:155000,r:42,spd:62,dmg:54,gems:215,col:'#5a2a3a',heavy:true,boss:true}});
+ boss12:{hp:232000,r:42,spd:62,dmg:54,gems:215,col:'#5a2a3a',heavy:true,boss:true}});
 Object.assign(CH,{u:'sapper',W:'mole',R:'vine',F:'hound'});
 { const a=CHAPTERS.find(c=>c.pal===PAL_E), b=CHAPTERS.find(c=>c.pal===PAL_N); a.islD=islMine; a.islFx=fxMine; b.islD=islThorn; b.islFx=fxThorn; }
 const cdm=()=>chap().dmg*(1+chap().dmr*(G.sr!=null?G.sr:G.room))*(G.hard?1.35:1);
@@ -6116,7 +6141,7 @@ function updHud(){
   setTxt('room',G.mode==='arena'?'Runde '+(G.room+1):G.mode==='rush'?'Hüter '+(G.room+1)+'/'+G.mlen:G.room===NR()-1?'Boss':(G.exp?'Gebiet ':'Raum ')+(G.room+1)+'/'+NR()); setTxt('gemt',String(G.gems));
   const nc=G.chests.length, na=nc-(G.cfly?G.cfly.length:0); if($('chs').hidden!==(nc===0)) $('chs').hidden=nc===0; $('chs').classList.toggle('e',na<=0); setTxt('chn',na>1?String(na):'');
   if(na>0&&hudC.chT===undefined){ const t=G.chests[G.chests.length-1]; chestIcon(t); }
-  const b=G.boss&&!G.boss.dead&&G.boss.spawnT<=0; if($('boss').hidden===!!b) $('boss').hidden=!b; if(b) setW('bossf',Math.max(0,G.boss.hp/G.boss.maxHp));
+  const b=G.boss&&!G.boss.dead&&G.boss.spawnT<=0; if($('boss').hidden===!!b) $('boss').hidden=!b; if(b){ setW('bossf',Math.max(0,G.boss.hp/G.boss.maxHp)); const bx=$('boss'), sh=G.boss.gate>0, gk=G.boss.boss?bossGates(G.boss).join(','):''; if(bx.dataset.g!==gk){ bx.dataset.g=gk; const br=bx.querySelector('.bar'); br.querySelectorAll('.gt').forEach(n=>n.remove()); if(gk) for(const g of gk.split(',')){ const t=document.createElement('b'); t.className='gt'; t.style.left=(g*100)+'%'; br.appendChild(t); } } if(bx.classList.contains('shield')!==sh) bx.classList.toggle('shield',sh); }
 }
 
 /* ---------- Symbole ---------- */
@@ -6327,7 +6352,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={ports:()=>PORTS,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={ports:()=>PORTS,damage,bossGates,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
