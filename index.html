@@ -288,7 +288,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.9.2</div>
+<div id="ver">v1.9.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -475,7 +475,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.9.2';
+const $=id=>document.getElementById(id), VER='v1.9.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -5996,7 +5996,7 @@ const K11INIT={
 
 /* Raum laden */
 function initK11(R){
-  G.kg=[]; G.rk=[]; G.rb=[]; G.trk=[]; G.gts=[]; G.fw=null; G.flee=!!R.flee&&!G.mode; G.fh=7;
+  G.kg=[]; G.rk=[]; G.rb=[]; G.trk=[]; G.gts=[]; G.fw=null; G.flee=!!R.flee&&!G.mode; G.fh=10;
   for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){ const v=grid[r][c]; if(v===5) G.kg.push({c,r,x:c*T+T/2,y:r*T+T/2,f:-1}); }
   for(let r=0;r<ROWS;r++){ if(grid[r].some(v=>v===4)) G.gts.push({r,y:r*T,open:false,op:0}); }
   (R.trk||[]).forEach((t,k)=>G.trk.push(Object.assign({},t,{st:'wait',w:rand(1.6,2.6)+k*1.1,d:k%2?-1:1,p:0,hit:new Set()})));
@@ -6050,12 +6050,12 @@ function updFlee(dt){ const W=G.fw; if(!W) return; const fight=G.phase==='fight'
   W.t+=dt;
   if(!fight){ if(G.phase!=='dying') W.y=Math.min(RH+T*2.5,W.y+dt*150); return; }
   if(W.t<(W.boss?2.2:3.5)) return;
-  let v=W.boss?36:20+1.6*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6;
-  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*5);
+  let v=W.boss?36:20+1.1*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6; else if(!W.boss&&W.y-P.y<T*3) v*=.45;
+  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*6.5);
   W.y=Math.max(lim,W.y-v*dt);
   if(!P.dead&&P.y+P.hr>W.y){ const dy=W.y-P.hr-P.y; moveCircle(P,0,Math.max(-8,dy),playerSolid); W.dmgT-=dt; if(W.dmgT<=0){ W.dmgT=.55; HSRC='fw'; hurt(11*cdm()); } } else W.dmgT=Math.min(W.dmgT,.15);
   for(const e of G.en){ if(e.dead||e.boss||e.mid||e.wallH||e.spawnT>0||e.y<W.y+6) continue; e.wT=(e.wT||0)-dt; if(e.wT<=0){ e.wT=.4; damage(e,e.maxHp*.34,{col:'#c07090',size:15}); } }
-  if(G.flee&&G.room>=3){ G.fh-=dt; if(G.fh<=0){ G.fh=rand(10,13); if(G.en.filter(e=>e.wallH&&!e.dead).length<2&&W.y<RH+T*1.5&&W.y-P.y<480){ const f=freeNear(rand(60,RW-60),Math.min(W.y-T*2.2,RH-T*1.5)); const e=mkEnemy('hound',f.x,f.y,0); e.sleep=false; e.wallH=true; e.spawnT=.9; e.waveE=true; G.en.push(e); tone(160,.4,'sawtooth',.04,90); } } } }
+  if(G.flee&&G.room>=5){ G.fh-=dt; if(G.fh<=0){ G.fh=rand(15,19); if(G.en.filter(e=>e.wallH&&!e.dead).length<(G.room>=10?2:1)&&W.y<RH+T*1.5&&W.y-P.y<480){ const f=freeNear(rand(60,RW-60),Math.min(W.y-T*2.2,RH-T*1.5)); const e=mkEnemy('hound',f.x,f.y,0); e.sleep=false; e.wallH=true; e.spawnT=.9; e.waveE=true; G.en.push(e); tone(160,.4,'sawtooth',.04,90); } } } }
 
 /* Gegnerverhalten */
 Object.assign(BH,{

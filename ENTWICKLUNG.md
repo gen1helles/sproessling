@@ -245,6 +245,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **Dornenwand K12 (v1.9.3):** Tempo 20 + 1,1 × Raum statt 1,6 (Raum 4: 23 statt 25, Raum 16: 38 statt 46 px/s). Wand-Hetzer erst ab Raum 6 statt 4, alle 15–19 s statt 10–13 s, erster nach 10 s, bis Raum 9 höchstens einer gleichzeitig (danach 2). Dazu: Wand bremst auf 45 %, wenn der Spieler weniger als 3 Felder vor ihr steht, und hält vor geschlossenen Toren 6,5 statt 5 Felder Abstand. Grund: Freund-Export 9.12. (8 Tode in R4, 6× Würgeranke): R4 hat 6 Ranken in 3 Abschnitten, die Wand drückte in deren Peitschen-/Ringreichweite. Grund außerdem: Lukas 9.12., R1–3 jetzt fair, ab R4 wieder unmachbar (ab R4 kamen die Hetzer aus der Wand dazu).
 - **Dornenwand K12 (v1.9.1):** startet nach 3,5 statt 2,2 s, Tempo 20 + 1,6 × Raum px/s statt 28 + 1,4 × Raum (Raum 1: 20 statt 28, ab Raum 5 gleich, später minimal langsamer) und hält vor geschlossenen Toren 5 statt 3,4 Felder Abstand (mehr als die Reichweite der Würgeranke). Gegner unverändert. Grund: Freund starb ~20× in Raum 1, eingeklemmt zwischen Wand und Würgeranke.
 - **Boss-Kampfdauer (Lukas 9.12.: alle Bosse realistisch 45–60 s):** Mehr Leben + Phasen-Tore + komplexere Muster (Lukas: „So machen wir das“). Gemessen per Simulation (Spieler steht still und ist unverwundbar; echte Kämpfe ca. +30–50 % wegen Ausweichen): starker Sichel-Build K1 9 s, K3 20 s, K5 33 s, K8 24 s, K9 27 s, K10 36 s, K12 39 s, K13 52 s; mittlerer Bogen-Build K1 24 s, K3 50 s, K5 64 s, K8 61 s, K10 109 s. **Offen:** Nimbor (K14) mit neuen Phasen > 130 s → K13/K14-Thread passt an; große Spanne zwischen Waffen/Builds (Sichel vs. Bogen) beobachten.
 - **K8/K9 schwerer (9.12.):** K8 hp 6,2 · hpr ,07 · dmg 4,15; K9 hp 8,6 · hpr ,07 · dmg 5,8. Grund: Lukas K8 „sehr leicht“ (Aurion nach 8 s tot), K9 mit 100 % Leben im 2. Versuch.
@@ -287,6 +288,9 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 ---
 
 ## 8. Feedback-Verlauf
+
+- Freund-Export (9.12., 20 Runs, v1.8–1.9.2): K12 vor 1.9.1 fünfmal R1 † Würgeranke; nach 1.9.1 achtmal R4 † (6× Würgeranke, 2× Springer) nach 1:10–1:25. K11 geschafft (12:40, 100 %). K1/K2 Glut 9 geschafft.
+- Lukas (9.12., 20:30): K12 Raum 1–3 nach 1.9.1 fair, ab Raum 4 Dornenwand wieder unmachbar → v1.9.3.
 
 - Lukas (9.12., 19 Uhr): Rückkehrer und Neulinge sollen Info-Pop-ups nicht alle auf einmal bekommen (nervig, demotivierend) → v1.9.2. Werte (Krit, Ausweichen …) im Pause-Menü und bei der Fähigkeitenwahl sehen → v1.9.2.
 
@@ -430,6 +434,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.9.3** K12: Dornenwand ab Raum 4 fairer (langsamer, Hetzer aus der Wand später und seltener).
 - **1.9.2** Info-Pop-ups kommen nach und nach statt alle auf einmal (max. 2 pro Lobby-Besuch, Patch-Notes gekürzt). Aktuelle Werte (Leben, Schaden, Angriffe/s, Krit, Ausweichen, Laufen, Geschoss-Schutz, Schild) bei der Fähigkeitenwahl und ausführlicher im Pause-Menü.
 - **1.9.1** K12: Dornenwand in den ersten Räumen langsamer, mehr Platz vor geschlossenen Toren.
 - **1.9** (Sammel-Update) Boss-Phasen-Tore und mehr Boss-Leben, neue K8-Boss-Angriffe, K8/K9 schwerer, Rivale, Geheimräume, Verfluchte Geschenke, Medaillen, Ausgeruht-Bonus, Garten, Duell-Karte + Geister-Lauf, Sprechblasen, Finisher-Zeitlupe, Dämon seltener, Erholung max. 15 %. Dazu Kapitel 13 Arkane Bibliothek (Portale, Bücher, Tintlinge, Runenschreiber, Foliant, Ozryn) und Kapitel 14 Wolkenreich (Wind, Abgrund, Harpyien, Wolkenquallen, Drachlinge, Sturmgreif, Nimbor), eigene Musik und Inseln.
