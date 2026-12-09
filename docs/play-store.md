@@ -101,7 +101,7 @@ Beispiel: 300 Spieler × 2 % × 4 € × 0,85 ≈ **20 € im Jahr**. Mit viel G
 
 ### 3.4 Steuer und Dienstrecht (nur Hinweise, bitte selbst prüfen)
 
-- **Nebentätigkeit (falls verbeamtet in Bayern):** Art. 82 BayBG nennt u. a. „schriftstellerische, wissenschaftliche, künstlerische Tätigkeit“ und geringfügige Tätigkeiten (≤ 10 h/Woche, ≤ 10.000 €/Jahr) als genehmigungsfrei. Ob App-Verkauf darunter fällt, ist nicht eindeutig. **Vorher kurz formlos bei der Schulleitung/dem Dienstherrn nachfragen.** [BayBG Art. 82](https://www.gesetze-bayern.de/Content/Document/BayBG-82) (60 %)
+- **Nebentätigkeit (falls verbeamtet in Bayern):** Art. 82 BayBG nennt u. a. „schriftstellerische, wissenschaftliche, künstlerische Tätigkeit“ und geringfügige Tätigkeiten (≤ 10 h/Woche, ≤ 10.000 €/Jahr) als genehmigungsfrei. Ob App-Verkauf darunter fällt, ist nicht eindeutig. **Vorher kurz formlos beim Dienstvorgesetzten nachfragen.** [BayBG Art. 82](https://www.gesetze-bayern.de/Content/Document/BayBG-82) (60 %)
 - **Gewerbe:** Verkauf von Apps gilt meist als gewerblich → Gewerbeanmeldung (~20–40 €). (65 %)
 - **Steuer:** Einnahmen in die Einkommensteuer-Erklärung (Anlage EÜR/G). Kleinunternehmerregel (seit 2025: Vorjahr ≤ 25.000 €) → keine eigene Umsatzsteuer-Rechnung nötig. (70 %)
 - Bei Angestellten-Status statt Beamtentum gelten andere Regeln (Tarifvertrag: Anzeigepflicht).
