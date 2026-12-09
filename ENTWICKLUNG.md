@@ -244,6 +244,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **Dornenwand K12 (v1.9.1):** startet nach 3,5 statt 2,2 s, Tempo 20 + 1,6 × Raum px/s statt 28 + 1,4 × Raum (Raum 1: 20 statt 28, ab Raum 5 gleich, später minimal langsamer) und hält vor geschlossenen Toren 5 statt 3,4 Felder Abstand (mehr als die Reichweite der Würgeranke). Gegner unverändert. Grund: Freund starb ~20× in Raum 1, eingeklemmt zwischen Wand und Würgeranke.
 - **Boss-Kampfdauer (Lukas 9.12.: alle Bosse realistisch 45–60 s):** Mehr Leben + Phasen-Tore + komplexere Muster (Lukas: „So machen wir das“). Gemessen per Simulation (Spieler steht still und ist unverwundbar; echte Kämpfe ca. +30–50 % wegen Ausweichen): starker Sichel-Build K1 9 s, K3 20 s, K5 33 s, K8 24 s, K9 27 s, K10 36 s, K12 39 s, K13 52 s; mittlerer Bogen-Build K1 24 s, K3 50 s, K5 64 s, K8 61 s, K10 109 s. **Offen:** Nimbor (K14) mit neuen Phasen > 130 s → K13/K14-Thread passt an; große Spanne zwischen Waffen/Builds (Sichel vs. Bogen) beobachten.
 - **K8/K9 schwerer (9.12.):** K8 hp 6,2 · hpr ,07 · dmg 4,15; K9 hp 8,6 · hpr ,07 · dmg 5,8. Grund: Lukas K8 „sehr leicht“ (Aurion nach 8 s tot), K9 mit 100 % Leben im 2. Versuch.
 - **Erholung max. 15 % pro Raum** (Lukas 9.12.): keine erwachten Stufen, Erstattung.
@@ -286,6 +287,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 8. Feedback-Verlauf
 
+- Freund (9.12., K12, ca. 20 Anläufe, +16 % Rückenwind): stirbt fast immer in Raum 1 (einmal Raum 2), Dornenwand zu schnell, schiebt einen in die Gegner (Tod durch Würgeranke 82 %). Lukas: nur das „Unmögliche“ fixen, Kapitel nicht leichter → v1.9.1.
 - Lukas (9.12., v1.8.0): K8 mit Sichel sehr leicht, Aurion nach 8 s tot; Sonnenauge-Doppelstrahl: Mitte ist sicher. Albtraum-K1-Boss zu leicht. → alle Bosse 45–60 s, Phasen-Tore, K8/K9 schwerer, Sonnenauge-Fix (1.9).
 - Lukas (9.12.): Erholung darf nicht über 15 % pro Raum gehen. Pakt-Dämon kommt viel zu oft (in einem K9-Run 8×, 7× abgelehnt).
 - Lukas (9.12., K9, Sichel/Wanderer): R12 † Mondwolf (Boss „Gut“), dann Sieg mit 100 % Leben in 6:17 (Spaß „Okay“) → K9 schwerer.
@@ -425,6 +427,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.9.1** K12: Dornenwand in den ersten Räumen langsamer, mehr Platz vor geschlossenen Toren.
 - **1.9** (Sammel-Update) Boss-Phasen-Tore und mehr Boss-Leben, neue K8-Boss-Angriffe, K8/K9 schwerer, Rivale, Geheimräume, Verfluchte Geschenke, Medaillen, Ausgeruht-Bonus, Garten, Duell-Karte + Geister-Lauf, Sprechblasen, Finisher-Zeitlupe, Dämon seltener, Erholung max. 15 %. Dazu Kapitel 13 Arkane Bibliothek (Portale, Bücher, Tintlinge, Runenschreiber, Foliant, Ozryn) und Kapitel 14 Wolkenreich (Wind, Abgrund, Harpyien, Wolkenquallen, Drachlinge, Sturmgreif, Nimbor), eigene Musik und Inseln.
 - **1.0** Beta-Start: Splash, Intro, Erststart-Hinweis, UI-Polish. 1.0.1: K2 R8 entschärft.
 - **1.1** Modi-Reiter (Wellenprobe, Hüterprobe, Fortschritt teilen), neuer Held Steinling.
