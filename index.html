@@ -1303,6 +1303,7 @@ function newRun(ci,mode){
   G.glut=(!mode&&chBest(CH_I).wins&&(META.glut||{})[CH_I])?(META.glut[CH_I]||[]).slice():[];
   if(mode){ G.mode=mode; G.hard=false; G.glut=[]; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.chal=chalNext; chalNext=null; G.wid=G.chal?100000+chalNum(G.chal):weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } }
   // Dämon (v1.9): höchstens einmal pro Run. In Kapiteln nur in etwa jedem 2.–3. Run – spätestens nach 2 Runs ohne ihn kommt er sicher
+  G.ghost=(G.mode==='week'&&G.chal&&ghostNext)?ghostNext:null; ghostNext=null; G.spl=[];
   G.pactN=0; if(!G.mode){ const pm=META.pactMiss||0; G.pactOk=pm>=2||Math.random()<.35; META.pactMiss=pm+1; saveMeta(); } else G.pactOk=true;
   resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=!G.fair&&META.pet&&(META.pets||{})[META.pet]?{id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}:null;
   showHud(true); openPick(true);
@@ -1373,7 +1374,7 @@ function openShop(){ state='pick'; pickFirst=false; G.banner=null; fillOwn(); co
 const anteNext=()=>!G.mode&&!G.ante&&G.room===NR()-2;
 function loadRoom(i,defer,ante){
   G.room=i; G.rdo=false; G.risk=!ante&&!!G.riskNx; G.riskNx=false; if(G.risk) G.riskN=(G.riskN||0)+1; G.ante=ante?{t:0,op:0}:null; G.intro=null; if(G.mode) modeRoom(i); if(i>0&&!ante) setTimeout(saveRun,0); const pth=!ante&&isPath(), R=parseRoom(i,ante?ANTE:pth?pathDef(i):null); grid=R.g; ICE=R.ice; VENTS=R.vents; envInit(R); G.pz=[]; G.spawns=R.sp; G.exp=R.exp; G.altars=R.alt; G.evt=null; G.altPick=false; G.fog=R.exp?new Uint8Array(COLS*ROWS):null; G.camp=!ante&&!G.mode&&(chap().camps.includes(i)||(pth&&G.pth.cur.ty==='rest')); G.rt=pth?G.pth.cur.ty:null; G.mut=pth?G.pth.cur.mut||null:null; G.forceSk=false; G.forceMinor=false; G.dark=0; G.shopN=null; if(G.mut==='ice') iceMut(); if(pth) pathDoors(); G.campT=0; G.campDone=false;
-  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.cg=null;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R);
+  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.cg=null;G.rdmg=0;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R);
   P.x=RW/2; P.y=RH-T*1.4; P.vx=P.vy=0; P.charge=P.interval; P.shield=MS.shield+(S.rune||0);
   terrDirty=true; calcFlow(); G.cam=camTarget(); 
   if(i>0&&!META.hint1){ META.hint1=1; saveMeta(); } updHint();
@@ -1549,7 +1550,9 @@ const BSAY={boss:{i:'Wer stapft durch meinen Moosgrund?',p:'Jetzt wird’s knorr
  boss14:{i:'So hoch hinaus, kleiner Spross?',p:'Spür den Sturm unter meinen Flügeln!',w:'Ich … falle …',n:'Tief gefallen.'}};
 function bossSay(e,k,dl){ const L=e&&BSAY[e.type]; if(!L||!L[k]) return; G.say={e,text:L[k],t:-(dl||0),life:k==='i'?2.8:2.3}; }
 // Fluch-Anzeige oben links (Name + verbleibende Räume)
-function drawCurse(){ const c=G&&G.curse; if(!c||state!=='play'&&state!=='pick') return; const t='☠ '+c.n+' · noch '+c.left; cx.save(); cx.setTransform(DPR,0,0,DPR,0,0); cx.font='700 13px Fredoka, ui-rounded, sans-serif'; const w=cx.measureText(t).width+18, x=10, y=(drawCurse.sat??=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0))+52;
+function drawGhost(){ if(!G||!G.ghost||state!=='play'&&state!=='pick') return; const q=G.gd, i=(G.spl||[]).length; const t=q&&q.d!=null?'👻 '+sgn(q.d):i>=G.ghost.length?'👻 überholt':'👻 Geist'; cx.save(); cx.setTransform(DPR,0,0,DPR,0,0); cx.font='700 13px Fredoka, ui-rounded, sans-serif'; const w=cx.measureText(t).width+18, x=10, y=(drawCurse.sat||0)+(G.curse?78:52);
+  cx.globalAlpha=.92; cx.fillStyle=q&&q.d!=null?(q.d<=0?'#1f5a2a':'#5a1f1f'):'#2a3550'; cx.strokeStyle=OUT; cx.lineWidth=2.5; rrect(cx,x,y,w,22,11); cx.fill(); cx.stroke(); cx.fillStyle='#fff'; cx.textBaseline='middle'; cx.fillText(t,x+9,y+11.5); cx.restore(); }
+function drawCurse(){ drawGhost(); const c=G&&G.curse; if(!c||state!=='play'&&state!=='pick') return; const t='☠ '+c.n+' · noch '+c.left; cx.save(); cx.setTransform(DPR,0,0,DPR,0,0); cx.font='700 13px Fredoka, ui-rounded, sans-serif'; const w=cx.measureText(t).width+18, x=10, y=(drawCurse.sat??=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0))+52;
   cx.globalAlpha=.92; cx.fillStyle='#3a1f5a'; cx.strokeStyle=OUT; cx.lineWidth=2.5; rrect(cx,x,y,w,22,11); cx.fill(); cx.stroke(); cx.fillStyle='#e2c8ff'; cx.textBaseline='middle'; cx.fillText(t,x+9,y+11.5); cx.restore(); }
 const FZ={z:1};
 function drawSay(X0,Y0){ const q=G&&G.say; if(!q) return; q.t+=1/60; if(q.t<0) return; if(q.t>q.life){ G.say=null; return; } const e=q.e;
@@ -1728,7 +1731,7 @@ function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null; if(
   if(P.shield>0){ P.shield--; P.inv=.6; if(G.char==='golem'&&S.h_quake){ for(const e of G.en) if(!e.dead&&e.spawnT<=0&&Math.hypot(e.x-P.x,e.y-P.y)<120) damage(e,P.atk*1.6,{}); ring(P.x,P.y,10,120,'#c9b48a',.45,8); shake(.35); } ring(P.x,P.y,10,34,'#7fe8ff',.35,5); num(P.x,P.y-18,0,{s:'Geblockt',col:'#7fe8ff',size:16}); sfx('freeze',{vol:.5}); return false; }
   G.hitB=true;
   if(proj) d*=1-MS.projRed;
-  d=Math.round(d); G.dmgBy=G.dmgBy||{}; G.dmgBy[src]=(G.dmgBy[src]||0)+Math.min(d,Math.max(0,P.hp)); G.lastHit=src; P.hp-=d; P.inv=.9; P.sq=1; G.hurtFx=1;
+  d=Math.round(d); G.dmgBy=G.dmgBy||{}; G.dmgBy[src]=(G.dmgBy[src]||0)+Math.min(d,Math.max(0,P.hp)); G.lastHit=src; G.rdmg=(G.rdmg||0)+d/P.maxHp; P.hp-=d; P.inv=.9; P.sq=1; G.hurtFx=1;
   shake(.5); stop(.085,true); sfx('hurt',{vol:.7}); tone(200,.18,'square',.05,90); vibe(45);
   num(P.x,P.y-18,d,{col:'#ff5a5a',size:24,s:'-'+d}); burst(P.x,P.y,['#ffd65c','#fff','#ff7a7a'],10,240);
   if(P.hp<=0){ P.hp=0; die(); }
@@ -2643,6 +2646,8 @@ function phaseLogic(rdt){
   if(G.phase==='fight'&&G.waves>0&&G.pt>1.2&&G.en.filter(e=>!e.dead&&e.type!=='gbeetle'&&e.type!=='pylon').length<=(CH_I>=3?2:1)) spawnWave();
   if(G.phase==='fight'&&G.en.length===0&&!(G.waves>0)&&!(G.exp&&G.altars.some(a=>a.st<2))){
     if(G.pact&&!G.camp&&G.room<NR()-1){ G.pact=false; if(G.mode!=='arena'){ G.pactN=1; if(!G.mode){ META.pactMiss=0; saveMeta(); } } const f=freeNear(RW/2+(Math.random()<.5?-1:1)*52,T*3.5); G.npc={x:f.x,y:f.y,t:0}; sfx('bell',{vol:.35,rate:.55}); }
+    (G.rlog=G.rlog||[]).push(G.rdmg||0);
+    if(G.mode==='week'){ const i=G.spl.length; G.spl.push(G.run); if(G.ghost){ if(G.ghost[i]!=null){ const d=G.run-G.ghost[i]; G.gd={d,t:0}; num(P.x,P.y-40,0,{s:'Geist '+sgn(d),col:d<=0?'#7fe06a':'#ff7a6a',size:19}); } else if(i===G.ghost.length&&i<(G.mlen||12)-1){ G.gd={d:null,t:0}; banner('Weiter als dein Freund!','Hier ist sein Geist gefallen'); } } }
     if(G.curse&&!G.camp){ G.curse.left--; if(G.curse.left<=0) breakCurse(); else num(P.x,P.y-34,0,{s:'Fluch: noch '+G.curse.left+(G.curse.left===1?' Raum':' Räume'),col:'#c9a0ff',size:16}); }
     if(!G.npc&&cgOk()&&Math.random()<.2){ G.cgN=(G.cgN||0)+1; const f=freeNear(RW/2+(Math.random()<.5?-1:1)*60,T*3.6); G.cg={x:f.x,y:f.y}; sfx('bell',{vol:.3,rate:.8}); }
     G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
@@ -3457,6 +3462,7 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
     q.push({tag:'Neu!',title:'Umschmieden',imgs:[[itemCanvas(Object.assign({},w),80),''],[itemCanvas(Object.assign({},w,{k:o}),80),'→ '+WPN[WT(o)].n]],text:'Probier andere Waffenarten aus, ohne von vorn anzufangen: Tippe in der Ausrüstung auf deine Waffe und dann auf „Umschmieden“. Seltenheit, Stufe und Zusatzwerte bleiben. Das erste Mal pro Waffenart ist gratis.',ok:'Super!'}); }
   if(beatenCh().length&&!META.seen.glut){ META.seen.glut=1; q.push({tag:'Neu!',title:'🔥 Glut',text:'Bei geschafften Kapiteln findest du neben „Albtraum“ jetzt den Knopf „Glut“. Dort schaltest du Erschwernisse zu, etwa schnellere Gegner oder keine Heilherzen. Jede Glut bringt +15 % Kristalle, und deine höchste geschaffte Glut wird gespeichert. Ideal zum Messen mit Freunden!',ok:'Feuer frei!'}); }
   if(beatenCh().length&&!META.seen.risk){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
+  if(beatenCh().length&&!META.seen.duel){ META.seen.duel=1; q.push({tag:'Neu!',title:'Duell-Karte & Geister-Lauf',imgs:[[modeIcon('chal'),'']],text:'Nach einer Herausforderung teilst du jetzt eine Duell-Karte: Jeder Raum ist ein Kästchen, grün ohne Treffer, gelb leicht, orange schwer. Im Text steckt dein Geist mit deinen Zwischenzeiten. Fügt dein Freund ihn unter „Code“ ein, sieht er nach jedem Raum, ob er vor oder hinter dir liegt.',ok:'Duell an!'}); }
   if(beatenCh().length&&!META.seen.cgift){ META.seen.cgift=1; q.push({tag:'Neu!',title:'Verfluchte Geschenke',text:'Manchmal liegt nach einem Raum ein lila Geschenk mit Ketten herum. Darin steckt ein starker Segen für den ganzen Run, zum Beispiel +30 % Angriff. Der Haken: Erst musst du 3 Räume mit einem Fluch überstehen, etwa langsamer laufen oder keine Heilung. Vor Bossen taucht es nie auf. Du kannst es auch liegen lassen.',ok:'Mutig!'}); }
   if(beatenCh().length&&!META.seen.gates){ META.seen.gates=1; q.push({tag:'Änderung',title:'Stärkere Bosse',text:'Bosse halten mehr aus und kämpfen in mehreren Phasen. Die Striche im Lebensbalken zeigen die Phasen. Erreichst du einen Strich, schützt sich der Boss kurz mit einem goldenen Schild und greift heftig an. Danach geht es mit neuen Angriffen weiter. Eine Phase kannst du nicht überspringen.',ok:'Bring es!'}); }
   if(beatenCh().length&&!META.seen.med){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
@@ -4122,6 +4128,13 @@ const chalFair=c=>c.length===6&&c[0]==='F'; const CHA='ABCDEFGHJKLMNPQRSTUVWXYZ2
 const chalNum=c=>{ let n=0; for(const ch of c) n=n*32+Math.max(0,CHA.indexOf(ch)); return n; };
 const chalNew=f=>{ let c=f?'F':''; for(let i=0;i<5;i++) c+=CHA[(Math.random()*32)|0]; return c; };
 const chalClean=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[IO01]/g,'');
+// Geister-Lauf (v1.9): Zwischenzeiten des Freundes reisen im Code mit („KX7QP-GEIST-0a1b…“, je Raum 2 Zeichen Basis 36 = Sekunden Kampfzeit).
+// Im Lauf zeigt jeder geschaffte Raum den Abstand wie ein Speedrun-Timer (grün schneller, rot langsamer).
+let ghostNext=null;
+const ghostEnc=a=>a.map(v=>Math.min(1295,Math.max(0,Math.round(v))).toString(36).padStart(2,'0')).join('');
+function ghostParse(t){ const m=String(t||'').match(/GEIST[^0-9a-zA-Z]*([0-9a-zA-Z]+)/i); if(!m) return null; const q=m[1].toLowerCase(), a=[]; for(let i=0;i+1<q.length&&a.length<12;i+=2){ const v=parseInt(q.substr(i,2),36); if(isNaN(v)) return null; a.push(v); } return a.length?a:null; }
+const ghostCode=()=>G.chal+'-GEIST-'+ghostEnc(G.spl||[]);
+const sgn=d=>(d<0?'−':'+')+fmt(Math.abs(d));
 function chalStart(c){ if(!beatenCh().length) return; audioInit(); sfx('click'); store.set('run',null); chalNext=c; newRun(0,'week'); }
 function chalText(){ return 'Sprössling-Herausforderung '+G.chal+(G.fair?' (fair, gleiche Ausrüstung)':'')+': '+(G.mwin?'geschafft in '+fmt(G.run):'Raum '+G.room+' von 12')+'. Schaffst du es besser? Im Spiel unter Proben → Herausforderung den Code eingeben: https://gen1helles.github.io/sproessling/'; }
 function weekPlan(wid){ const R=mulberry(wid*7919+17), rule=WRULES[(R()*WRULES.length)|0], rooms=[];
@@ -4229,7 +4242,7 @@ function renderModes(){ const L=$('modeList'); L.innerHTML=''; const B=beatenCh(
     const tx=document.createElement('div'); tx.innerHTML='<b>Herausforderung</b><span class="sd"></span><span class="mrec"></span>'; tx.children[1].textContent='Dieselben 12 Räume wie deine Freunde. „Neu“ mit deiner Ausrüstung, „Fair“ mit gleicher Ausrüstung für alle.';
     tx.children[2].textContent=!B.length?'Freigeschaltet, sobald du Kapitel 1 befreit hast.':META.chalLast?'Zuletzt: Code '+META.chalLast:'Noch nicht gespielt';
     const bx=document.createElement('div'); bx.className='chbtns'; const b1=document.createElement('button'); b1.className='btn buy'; b1.textContent='Neu'; b1.disabled=!B.length; b1.onclick=()=>{ const c=chalNew(); META.chalLast=c; saveMeta(); chalStart(c); };
-    const b2=document.createElement('button'); b2.className='btn buy alt'; b2.textContent='Code'; b2.disabled=!B.length; b2.onclick=()=>{ const c=chalClean(prompt('Code deines Freundes:','')); if(c.length!==5&&!chalFair(c)){ if(c) toast('Der Code hat 5 oder 6 Zeichen'); return; } META.chalLast=c; saveMeta(); chalStart(c); };
+    const b2=document.createElement('button'); b2.className='btn buy alt'; b2.textContent='Code'; b2.disabled=!B.length; b2.onclick=()=>{ const raw=prompt('Code deines Freundes (gern mit Geist):',''), gh=ghostParse(raw); const mg=String(raw||'').match(/([A-Za-z0-9]{5,6})\s*-\s*GEIST/i), c=chalClean(mg?mg[1]:raw); if(c.length!==5&&!chalFair(c)){ if(c) toast('Der Code hat 5 oder 6 Zeichen'); return; } META.chalLast=c; saveMeta(); ghostNext=gh; chalStart(c); };
     const b3=document.createElement('button'); b3.className='btn buy alt'; b3.textContent='Fair'; b3.disabled=!B.length; b3.onclick=()=>{ const c=chalNew(true); META.chalLast=c; saveMeta(); chalStart(c); };
     bx.append(b1,b3,b2); d.append(tx,bx); L.append(d); }
   for(const k of ['arena','rush']){ const M=MODES[k], d=document.createElement('div'); d.className='offer mode'+(B.length?'':' lock'); d.append(modeIcon(k));
@@ -4261,6 +4274,7 @@ function endRun(win){
   if(G.mode){ $('endT').textContent=G.mwin?'Geschafft!':'Ende'; $('endS').textContent=modeSub(); }
   const rows=[...(!win&&G.lastHit?[]:[['Gesamtzeit',fmt(G.tot)]]),['Kampfzeit',fmt(G.run)],['Gegner besiegt',G.kills],['Kristalle',G.gems],['Fähigkeiten',SK.reduce((a,s)=>a+S[s.id],0)],['Weitester Raum',Math.min(bb.room,N)+' / '+N]]; if(G.mode) rows.splice(5,1,...modeRows());
   if(bb.time) rows.push(['Bestzeit (Kampf)',fmt(bb.time)]);
+  if(G.ghost&&G.mode==='week'){ const n=Math.min((G.spl||[]).length,G.ghost.length); rows.push(['👻 Gegen den Geist',G.mwin&&G.ghost.length>=(G.mlen||12)?sgn(G.run-G.ghost[G.ghost.length-1]):(G.spl||[]).length>G.ghost.length?'weiter gekommen':(G.spl||[]).length<G.ghost.length?'Geist kam weiter':n?sgn(G.spl[n-1]-G.ghost[n-1]):'–']); }
   if(G.medNew) rows.push(['🏅 Medaille',MED[G.medNew]+' (neu!)']);
   if(G.rvB>0) rows.push(['🌙 Ausgeruht-Bonus','+'+G.rvB+' Kristalle']);
   rows.push(['Erfahrung','+'+xpG]);
@@ -6358,10 +6372,34 @@ function shareCard(){ const W=1080, H=1350, c=document.createElement('canvas'); 
   chips.forEach((t,i)=>{ rr(cx0,1258,cw[i],50,25,'rgba(0,0,0,.4)',0); txt(t,cx0+cw[i]/2,1284,30,'#fff','center',0); cx0+=cw[i]+14; });
   txt('Wie weit bist du?  gen1helles.github.io/sproessling',W/2,1328,26,'rgba(255,255,255,.75)','center',0);
   return c; }
-function doShare(){ if(state==='end'&&G&&G.chal){ sfx('click'); const t=chalText(); if(navigator.share) navigator.share({text:t}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('Ergebnis kopiert – schick es deinen Freunden!')).catch(()=>prompt('Kopieren:',t)); else prompt('Kopieren:',t); return; }
+// Duell-Karte (v1.9): Ergebnisbild nach Herausforderung/Wochenprobe. Vorbild Wordle: der Lauf als Kästchen-Reihe erzählt die Geschichte
+// (grün = ohne Treffer, gelb = leicht, orange = schwer, Totenkopf = hier gefallen), ohne die Räume zu verraten; Link nur klein, nicht aufdringlich.
+const rlogSq=v=>v<=0.001?'🟩':v<.25?'🟨':'🟧';
+function duelRow(){ const L=(G.rlog||[]).slice(0,G.mlen||12), n=G.mlen||12, out=L.map(rlogSq); if(!G.mwin&&out.length<n) out.push('💀'); while(out.length<n) out.push('⬛'); return out; }
+function duelText(){ const row=duelRow().join(''); const head=G.chal?'Sprössling-Duell '+G.chal+(G.fair?' (fair)':''):'Sprössling-Wochenprobe '+(G.wid||''); return head+'\n'+row+'\n'+(G.mwin?'Geschafft in '+fmt(G.run):'Raum '+Math.min(G.room+1,G.mlen||12)+(G.lastHit?' · 💀 '+srcName(G.lastHit):''))+(G.chal?'\nSchaffst du es besser? Unter Proben → Herausforderung → Code:\n'+ghostCode():'')+'\ngen1helles.github.io/sproessling'; }
+function duelCard(){ const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.lineJoin='round';
+  const bg=g.createRadialGradient(W/2,380,60,W/2,600,950); bg.addColorStop(0,'#5a3f9a'); bg.addColorStop(.55,'#2a2350'); bg.addColorStop(1,'#120f24'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const txt=(t,x,y,sz,col,al,sw)=>{ g.font='700 '+sz+'px Fredoka, ui-rounded, sans-serif'; g.textAlign=al||'center'; g.textBaseline='middle'; const lw=sw==null?sz*.22:sw; if(lw>0){ g.lineWidth=lw; g.strokeStyle=OUT; g.strokeText(t,x,y); } g.fillStyle=col||'#fff'; g.fillText(t,x,y); };
+  const rr=(x,y,w,h,r,f,st)=>{ g.beginPath(); g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h); if(f){ g.fillStyle=f; g.fill(); } if(st){ g.lineWidth=st; g.strokeStyle=OUT; g.stroke(); } };
+  txt(G.chal?'Duell':'Wochenprobe',W/2,96,104,'#fff'); if(G.chal){ rr(W/2-230,170,460,84,42,'#ffd23f',6); txt(G.chal,W/2,213,56,OUT,'center',0); if(G.fair) txt('fair · gleiche Ausrüstung',W/2,290,34,'#c9b8ff','center',0); }
+  // Held mit Waffe
+  g.fillStyle='rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(W/2,640,170,36,0,0,TAU); g.fill(); const hero=heroCanvas(400,320,4.8); g.drawImage(hero,W/2-200,340);
+  // Ergebnis
+  txt(G.mwin?'Geschafft!':'Raum '+Math.min(G.room+1,G.mlen||12)+' von '+(G.mlen||12),W/2,712,72,G.mwin?'#7fe06a':'#fff'); txt(G.mwin?'in '+fmt(G.run):(G.lastHit?'💀 '+srcName(G.lastHit):''),W/2,790,48,'#ffd23f');
+  // Raumleiste
+  const row=duelRow(), n=row.length, sz=Math.min(70,Math.floor(960/n)-10), x0=W/2-(n*(sz+10)-10)/2; row.forEach((q,i)=>{ const x=x0+i*(sz+10), y=850, col=q==='🟩'?'#5fd068':q==='🟨'?'#f3d23a':q==='🟧'?'#f39a3a':q==='💀'?'#e5413a':'rgba(255,255,255,.12)'; rr(x,y,sz,sz,12,col,q==='⬛'?0:5); if(q==='💀') txt('☠',x+sz/2,y+sz/2+2,sz*.6,'#fff','center',0); });
+  txt('grün = kein Treffer · gelb = leicht · orange = schwer',W/2,850+sz+40,28,'rgba(255,255,255,.7)','center',0);
+  // Fähigkeiten
+  const sk=SK.filter(k=>S[k.id]>0).slice(0,14), iw=96, gp=14, per=7; sk.forEach((k,i)=>{ const r=(i/per)|0, cI=i%per, nr=Math.min(per,sk.length-r*per), x=W/2-(nr*iw+(nr-1)*gp)/2+cI*(iw+gp), y=1010+r*(iw+gp); const ic=iconCanvas(k.id,k.cat,iw); g.drawImage(ic,x,y,iw,iw); if(S[k.id]>1){ g.fillStyle=OUT; g.beginPath(); g.arc(x+iw-12,y+iw-12,18,0,TAU); g.fill(); txt(''+S[k.id],x+iw-12,y+iw-11,24,'#fff','center',0); } });
+  txt(G.chal?'Schlägst du mich? Code unter Proben → Herausforderung':'Wie weit kommst du diese Woche?',W/2,1268,34,'#fff','center',0); txt('gen1helles.github.io/sproessling',W/2,1318,24,'rgba(255,255,255,.55)','center',0);
+  return c; }
+let shDuel=false;
+function doShare(){ if(state==='end'&&G&&(G.chal||G.mode==='week')){ sfx('click'); shDuel=true; $('sShare').hidden=false; $('bShGo').disabled=true; $('shImg').removeAttribute('src'); $('sShare').querySelector('h3').textContent=G.chal?'Duell-Karte':'Wochenprobe';
+    setTimeout(()=>{ let c; try{ c=duelCard(); }catch(e){ console.error(e); c=null; } if(!c){ $('bShGo').disabled=false; shBlob=null; return; } $('shImg').src=c.toDataURL('image/png'); c.toBlob(b=>{ shBlob=b; $('bShGo').disabled=false; },'image/png'); },30); return; }
+  shDuel=false; $('sShare').querySelector('h3').textContent='Dein Stand';
   sfx('click'); META.shareNew=0; saveMeta(); updShareDot(); $('sShare').hidden=false; $('bShGo').disabled=true; $('shImg').removeAttribute('src');
   setTimeout(()=>{ let c; try{ c=shareCard(); }catch(e){ console.error(e); c=null; } if(!c){ $('bShGo').disabled=false; shBlob=null; return; } $('shImg').src=c.toDataURL('image/png'); c.toBlob(b=>{ shBlob=b; $('bShGo').disabled=false; },'image/png'); },30); }
-function shareGo(){ sfx('click'); const t=shareText(); const f=shBlob?new File([shBlob],'sproessling-fortschritt.png',{type:'image/png'}):null;
+function shareGo(){ sfx('click'); const t=shDuel?duelText():shareText(); const f=shBlob?new File([shBlob],shDuel?'sproessling-duell.png':'sproessling-fortschritt.png',{type:'image/png'}):null;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:t}).catch(()=>{}); return; }
   if(f){ const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
   if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast(f?'Bild gespeichert, Text kopiert – schick beides deinen Freunden!':'Text kopiert – schick ihn deinen Freunden!')).catch(()=>{}); else if(navigator.share) navigator.share({text:t}).catch(()=>{}); }
@@ -6428,7 +6466,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={ports:()=>PORTS,damage,bossGates,endRun,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={ports:()=>PORTS,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
