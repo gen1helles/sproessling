@@ -343,7 +343,9 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 ### Ideen-Runden (eigener Ideen-Thread, ab 9.12.)
 Ein dauerhafter Thread sammelt Ideen: geplant Mi + So morgens, dazu auf Zuruf. Pro Runde Top 5 (je 1 Satz, Aufwand, Nutzen), keine Wiederholung, nichts Abgelehntes. Gebaut wird erst nach Lukas' Auswahl im Hauptthread. Status: offen / gewählt / abgelehnt.
 
-**Runde 1 (9.12.)** – alles offen
+**Hauptthread-Liste (9.12.)** – gewählt von Lukas, wird im Hauptthread gebaut: Verfluchte Geschenke (Händler/Pakt), Wandernder Rivale, Geheimräume hinter rissigen Wänden, Bosse mit Persönlichkeit (Sprechblasen), Geister-Lauf in der Herausforderung, Wochen-Duell-Karte, Finisher-Zeitlupe, Garten in der Lobby. Nicht gewählt: Run-Omen, Evolutionen, Kombo-Zähler mit Musik.
+
+**Runde 1 (9.12.)** – offen, außer Nr. 4 (geht im Geister-Lauf auf)
 1. **Kapitel-Medaillen:** je geschafftem Kapitel Bronze/Silber/Gold für Bestzeit und für Sieg mit viel Restleben, sichtbar an der Insel und im Teilen-Bild. Wiederspielwert für alte Kapitel, rein Können. Aufwand gering, Nutzen hoch.
 2. **Musterprobe:** neue Probe nur mit Ausweichen, Kugelmuster aller Bosse in steigender Dichte, Wertung = überlebte Zeit, teilbar. Aufwand mittel (Muster vorhanden), Nutzen hoch.
 3. **Verfluchte Truhe:** seltener Fund im Raum; wer sie öffnet, muss den nächsten Kampfraum mit höchstens 1 Treffer schaffen, dann Goldtruhe + Extra-Fähigkeit, sonst verfällt sie (Vorbild Dead Cells). Risiko über Können statt über Gegnerwerte. Aufwand gering–mittel, Nutzen mittel–hoch.
