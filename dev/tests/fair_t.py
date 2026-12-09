@@ -21,7 +21,7 @@ async def main():
         n1=await run(pg,'dev3','ABCDE'); n2=await run(pg,'dev9','ABCDE')
         assert not n1['fair'] and n1['hp']!=n2['hp'], (n1['hp'],n2['hp'])
         # Proben-Seite + Pop-up
-        await pg.evaluate("()=>{ const s=window.__spr; s.META.seen.chalfair=0; s.toMenu(); document.getElementById('t_modes').click(); }"); await pg.wait_for_timeout(1800)
+        await pg.evaluate("()=>{ const s=window.__spr; for(const k of ['cu1','rest','hard','fgift','rf','glut','risk','rival','garden','duel','cgift','med','chal']) s.META.seen[k]=1; s.META.seen.chalfair=0; s.toMenu(); document.getElementById('t_modes').click(); }"); await pg.wait_for_timeout(1800)
         pop=await pg.evaluate("!document.getElementById('sNews').hidden && document.getElementById('sNews').textContent.includes('Faire')")
         await pg.screenshot(path="fair_pop.png"); assert pop
         await pg.evaluate("()=>{ const b=document.getElementById('bNwOk'); if(b) b.click(); }"); await pg.wait_for_timeout(500)
