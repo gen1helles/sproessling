@@ -1755,7 +1755,7 @@ function bossGates(e){ const d=ED[e.type]; if(d&&d.gates) return d.gates; const 
 function bossGate(e,dmg){ if(e.gate>0){ if(Math.random()<.2) burst(e.x+rand(-e.r,e.r)*.7,e.y-e.z-e.r*rand(.2,1.1),['#ffe9a0','#fff6d0','#d8b860'],2,120,{size:.6}); return 0; }
   const gs=bossGates(e), k=e.ph||0, g=gs[k]; if(g==null) return dmg; const L=e.maxHp*g; if(e.hp-dmg>L) return dmg;
   e.ph=k+1; e.gate=GATE_T; e.rage=g<=.25; e.gw=g===.5?0:3; e.gwt=.35; ring(e.x,e.y-e.z,e.r,e.r*2.6,'#ffe27a',.45,7); burst(e.x,e.y-e.z-e.r*.5,['#ffe9a0','#ffd23f','#fff'],22,300,{size:1.2}); sfx('bell',{vol:.55,rate:1.5}); tone(880,.35,'sine',.05,1320); shake(.25);
-  if(g!==.5) banner(chap().bossN+(e.rage?' rast!':' wird stärker!'),'');
+  
   return Math.max(0,e.hp-L+1); }
 // Übergangs-Angriff an Toren ohne eigene Phase-2-Szene (75 % und 25 %): 3 versetzte Kugelringe während des Schilds
 function gateWaves(e,dt){ if(!(e.gw>0)) return; e.gwt-=dt; if(e.gwt>0) return; e.gwt=.6; e.gw--; ringBullets(e.x,e.y-e.z-10,e.rage?16:12,e.rage?125:110,e.dmg*.5,(3-e.gw)*.13+rand(0,.1)); sfx('dash',{vol:.25,rate:1.7,min:.05}); }
@@ -1992,7 +1992,7 @@ const BH={
       case 'cast':{ e.vx=e.vy=0; if(e.t<=0){ e.st='idle'; e.t=rand(.5,.8); } break; }
     } },
   boss7(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true;
-    if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.6}); tone(75,.9,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' bekommt Risse!','Die Grotte bebt'); G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; ring(e.x,e.y,10,170,'#e2b2ff',.5,8); burst(e.x,e.y-20,['#e2b2ff','#8ff4ff','#fff'],30,360,{size:1.4}); return; }
+    if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.6}); tone(75,.9,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; ring(e.x,e.y,10,170,'#e2b2ff',.5,8); burst(e.x,e.y-20,['#e2b2ff','#8ff4ff','#fff'],30,360,{size:1.4}); return; }
     switch(e.st){
       case 'idle':{ const d=dist(e,P), spd=ED.boss7.spd*(p2?1.2:1); e.face=P.x<e.x?-1:1; const a=Math.atan2(P.y-e.y,P.x-e.x);
         if(d>240){ e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { const b=a+Math.PI/2*(e.id%2?1:-1); e.vx=Math.cos(b)*spd*.7; e.vy=Math.sin(b)*spd*.7+(e.y>RH*.55?-spd*.5:0); }
@@ -2259,7 +2259,7 @@ const BH={
       case 'stun': case 'cast': case 'roar':{ e.vx=e.vy=0; e.alpha=1; if(e.t<=0){ e.st='idle'; e.t=p2?.55:.85; } break; }
     } },
   boss10(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.3; e.inv=1.3; e.vx=e.vy=0; e.alpha=1; sfx('bell',{vol:.8,rate:.55}); tone(65,1,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' erzürnt!','Die Wasserspeier erwachen'); G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; G.sw=G.sw.filter(s=>!s.free); ring(e.x,e.y,10,180,'#bfe4ef',.5,8); burst(e.x,e.y-20,['#bfe4ef','#fff','#7ad0ff'],30,360,{size:1.4});
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.3; e.inv=1.3; e.vx=e.vy=0; e.alpha=1; sfx('bell',{vol:.8,rate:.55}); tone(65,1,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; G.sw=G.sw.filter(s=>!s.free); ring(e.x,e.y,10,180,'#bfe4ef',.5,8); burst(e.x,e.y-20,['#bfe4ef','#fff','#7ad0ff'],30,360,{size:1.4});
       for(const sd of [-1,1]){ const f=freeNear(RW/2+sd*RW*.34,RH*.5); const m=mkEnemy('garg',f.x,f.y,0); m.spawnT=.8; m.t=2; G.en.push(m); } return; }
     switch(e.st){
       case 'idle':{ const spd=ED.boss10.spd*(p2?1.2:1), tx=clamp(P.x+Math.sin(G.time*.75)*100,80,RW-80), ty=RH*.27, dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, m=Math.min(1,dd/40); e.vx=dx/dd*spd*m; e.vy=dy/dd*spd*m; e.face=P.x<e.x?-1:1;
@@ -2279,7 +2279,7 @@ const BH={
       case 'stun': case 'cast': case 'roar':{ e.vx=e.vy=0; e.alpha=1; if(e.t<=0){ e.st='idle'; e.t=p2?.55:.85; } break; }
     } },
   boss9(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true;
-    if(!p2&&e.hp<e.maxHp*.5&&!['rise','aim','dive'].includes(e.st)){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.air=false; e.z=0; e.alpha=1; G.dark=0; sfx('bell',{vol:.8,rate:.6}); tone(70,.9,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' kreischt!','Die Nacht wird tiefer'); G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; ring(e.x,e.y,10,180,'#b9a8ff',.5,8); burst(e.x,e.y-20,['#b9a8ff','#fff6a0','#fff'],30,360,{size:1.4}); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&!['rise','aim','dive'].includes(e.st)){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.air=false; e.z=0; e.alpha=1; G.dark=0; sfx('bell',{vol:.8,rate:.6}); tone(70,.9,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; ring(e.x,e.y,10,180,'#b9a8ff',.5,8); burst(e.x,e.y-20,['#b9a8ff','#fff6a0','#fff'],30,360,{size:1.4}); return; }
     switch(e.st){
       case 'idle':{ const spd=ED.boss9.spd*(p2?1.2:1), tx=clamp(P.x+Math.sin(G.time*.8)*110,80,RW-80), ty=RH*.28, dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, m=Math.min(1,dd/40); e.vx=dx/dd*spd*m; e.vy=dy/dd*spd*m; e.face=P.x<e.x?-1:1;
         if(e.t<=0){ if(!e.seq.length) e.seq=(p2?['fan','dive','storm','eclipse','dive','wisps','fan']:['fan','dive','eclipse','fan','wisps']).sort(()=>Math.random()-.5);
@@ -2300,7 +2300,7 @@ const BH={
       case 'stun': case 'cast': case 'roar':{ e.vx=e.vy=0; if(e.t<=0){ e.st='idle'; e.t=p2?.55:.85; } break; }
     } },
   boss8(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='diveU'&&e.st!=='diveF'){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.z=0; sfx('bell',{vol:.8,rate:.6}); tone(75,.9,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' entflammt!','Die Sonne steht im Zenit'); G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; ring(e.x,e.y,10,180,'#ffd86a',.5,8); burst(e.x,e.y-20,['#ffd86a','#fff6c0','#ff9a3d'],30,360,{size:1.4}); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='diveU'&&e.st!=='diveF'){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.z=0; sfx('bell',{vol:.8,rate:.6}); tone(75,.9,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[]; G.bm=[]; ring(e.x,e.y,10,180,'#ffd86a',.5,8); burst(e.x,e.y-20,['#ffd86a','#fff6c0','#ff9a3d'],30,360,{size:1.4}); return; }
     switch(e.st){
       case 'idle':{ const spd=ED.boss8.spd*(p2?1.2:1), tx=clamp(P.x+Math.sin(G.time*.7)*90,80,RW-80), ty=RH*.3, dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, m=Math.min(1,dd/40); e.vx=dx/dd*spd*m; e.vy=dy/dd*spd*m; e.face=P.x<e.x?-1:1;
         if(e.t<=0){ if(!e.seq.length) e.seq=(p2?['rays','grid','dive','eclipse','cross','summon','orbs','pillars']:['rays','pillars','orbs','cross','dive','grid']).sort(()=>Math.random()-.5);
@@ -2342,7 +2342,7 @@ const BH={
     else if(e.st==='wind'){ e.vx=e.vy=0; if(e.t<=0){ for(let k=-1;k<=1;k++) bullet(e.x,e.y-6,e.fa+k*.28,160,e.dmg*.7); e.sq=1; e.st='idle'; e.t=rand(1.8,2.4); e.open=1.2; } } },
   brute(e,dt){ BH.colossus(e,dt); },
   boss6(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='diveO'&&e.st!=='diveI'){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.55}); tone(60,1,'sawtooth',.1,35); shake(.7); banner(chap().bossN+' erwacht ganz','Das Moor kocht'); G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; ring(e.x,e.y,10,170,'#8fe07a',.5,8); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='diveO'&&e.st!=='diveI'){ e.p2=true; e.st='roar'; e.t=1.2; e.inv=1.2; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.55}); tone(60,1,'sawtooth',.1,35); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; ring(e.x,e.y,10,170,'#8fe07a',.5,8); return; }
     switch(e.st){
       case 'idle':{ const d=dist(e,P), spd=ED.boss6.spd*(p2?1.25:1); e.face=P.x<e.x?-1:1; const a=Math.atan2(P.y-e.y,P.x-e.x);
         if(d>200){ e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { e.vx=Math.cos(a+1.4)*spd*.6; e.vy=Math.sin(a+1.4)*spd*.6; }
@@ -2372,7 +2372,7 @@ const BH={
       else e.bs=0; }
     else { e.bs=0; if(e.t<=0){ e.t=rand(2.2,2.8); ringBullets(e.x,e.y-20,8,120,e.dmg*.6,rand(0,1)); e.sq=1; tone(700,.15,'triangle',.04,400); } } },
   boss5(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.65}); tone(70,.9,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' wird wütend!','Der Himmel zerreißt'); G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; G.flashT=.25; ring(e.x,e.y,10,160,'#ffe66a',.5,8); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.65}); tone(70,.9,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; G.mk=[];G.bm=[]; G.flashT=.25; ring(e.x,e.y,10,160,'#ffe66a',.5,8); return; }
     switch(e.st){
       case 'idle':{ const d=dist(e,P); e.face=P.x<e.x?-1:1; const spd=ED.boss5.spd*(p2?1.25:1);
         if(d>220){ const a=Math.atan2(P.y-e.y,P.x-e.x); e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { const a=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/2*(e.id%2?1:-1); e.vx=Math.cos(a)*spd*.7; e.vy=Math.sin(a)*spd*.7+(e.y>RH*.55?-spd*.5:0); }
@@ -2392,7 +2392,7 @@ const BH={
       case 'cast': case 'roar':{ e.vx=e.vy=0; if(e.t<=0){ e.st='idle'; e.t=p2?.35:.6; } break; }
     } },
   boss4(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt;
-    if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.6}); tone(80,.9,'sawtooth',.1,40); shake(.7); banner(chap().bossN+' wird wütend!','Der Vulkan bricht aus'); G.bl=[]; G.ln=[]; ring(e.x,e.y,10,170,'#ff8a3d',.5,8); return; }
+    if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.6}); tone(80,.9,'sawtooth',.1,40); shake(.7);  G.bl=[]; G.ln=[]; ring(e.x,e.y,10,170,'#ff8a3d',.5,8); return; }
     switch(e.st){
       case 'idle':{ const d=dist(e,P), spd=ED.boss4.spd*(p2?1.25:1); e.face=P.x<e.x?-1:1;
         if(d>220){ const p=pathDir(e); e.vx=p.x*spd; e.vy=p.y*spd; } else if(d<140){ const a=Math.atan2(e.y-P.y,e.x-P.x); e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { const a=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/2; e.vx=Math.cos(a)*spd*.5; e.vy=Math.sin(a)*spd*.5; }
@@ -2429,7 +2429,7 @@ const BH={
     }
   },
   boss3(e,dt){ const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.7}); tone(90,.9,'sawtooth',.1,45); shake(.7); banner(chap().bossN+' wird wütend!','Der Sturm wird stärker'); G.bl=[]; G.ln=[]; ring(e.x,e.y,10,160,'#9fe4ff',.5,8); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='blinkO'&&e.st!=='blinkI'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; e.alpha=1; e.air=false; sfx('bell',{vol:.8,rate:.7}); tone(90,.9,'sawtooth',.1,45); shake(.7);  G.bl=[]; G.ln=[]; ring(e.x,e.y,10,160,'#9fe4ff',.5,8); return; }
     switch(e.st){
       case 'idle':{ const d=dist(e,P); e.face=P.x<e.x?-1:1; const spd=ED.boss3.spd*(p2?1.25:1);
         if(d>210){ const p=pathDir(e); e.vx=p.x*spd; e.vy=p.y*spd; } else if(d<140){ const a=Math.atan2(e.y-P.y,e.x-P.x)+Math.sin(G.time)*.6; e.vx=Math.cos(a)*spd; e.vy=Math.sin(a)*spd; } else { const a=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/2; e.vx=Math.cos(a)*spd*.6; e.vy=Math.sin(a)*spd*.6; }
@@ -2476,7 +2476,7 @@ const BH={
   elite(e,dt){ BH.charger(e,dt); },
   boss(e,dt){
     const p2=e.p2; e.t-=dt; if(e.inv>0) e.inv-=dt;
-    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='jump'&&!e.under&&e.st!=='dig'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.8}); tone(90,.9,'sawtooth',.1,45); shake(.7); banner(chap().bossN+' wird wütend!',''); G.bl=[]; ring(e.x,e.y,10,160,'#ff5a4a',.5,8); return; }
+    if(!p2&&e.hp<e.maxHp*.5&&e.st!=='jump'&&!e.under&&e.st!=='dig'){ e.p2=true; e.st='roar'; e.t=1.1; e.inv=1.1; e.vx=e.vy=0; sfx('bell',{vol:.8,rate:.8}); tone(90,.9,'sawtooth',.1,45); shake(.7);  G.bl=[]; ring(e.x,e.y,10,160,'#ff5a4a',.5,8); return; }
     switch(e.st){
       case 'idle':{
         const d=dist(e,P); if(d>150){ const p=pathDir(e); e.vx=p.x*ED.boss.spd*(p2?1.3:1); e.vy=p.y*ED.boss.spd*(p2?1.3:1);} else { e.vx=e.vy=0; }
@@ -3595,7 +3595,6 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
   if(beatenCh().length&&!META.seen.secret){ META.seen.secret=1; q.push({tag:'Gerücht',title:'Rissige Wände',text:'Wanderer erzählen von Wänden, die hohl klingen, wenn man darauf schießt. Wer genau hinsieht, entdeckt feine Risse … und vielleicht etwas dahinter.',ok:'Ich halte die Augen offen'}); }
   if(beatenCh().length&&!META.seen.duel){ META.seen.duel=1; q.push({tag:'Neu!',title:'Duell-Karte & Geister-Lauf',imgs:[[modeIcon('chal'),'']],text:'Nach einer Herausforderung teilst du jetzt eine Duell-Karte: Jeder Raum ist ein Kästchen, grün ohne Treffer, gelb leicht, orange schwer. Im Text steckt dein Geist mit deinen Zwischenzeiten. Fügt dein Freund ihn unter „Code“ ein, sieht er nach jedem Raum, ob er vor oder hinter dir liegt.',ok:'Duell an!'}); }
   if(beatenCh().length&&!META.seen.cgift){ META.seen.cgift=1; q.push({tag:'Neu!',title:'Verfluchte Geschenke',text:'Manchmal liegt nach einem Raum ein lila Geschenk mit Ketten herum. Darin steckt ein starker Segen für den ganzen Run, zum Beispiel +30 % Angriff. Der Haken: Erst musst du 3 Räume mit einem Fluch überstehen, etwa langsamer laufen oder keine Heilung. Vor Bossen taucht es nie auf. Du kannst es auch liegen lassen.',ok:'Mutig!'}); }
-  if(beatenCh().length&&!META.seen.gates){ META.seen.gates=1; q.push({tag:'Änderung',title:'Stärkere Bosse',text:'Bosse halten mehr aus und kämpfen in mehreren Phasen. Die Striche im Lebensbalken zeigen die Phasen. Erreichst du einen Strich, schützt sich der Boss kurz mit einem goldenen Schild und greift heftig an. Danach geht es mit neuen Angriffen weiter. Eine Phase kannst du nicht überspringen.',ok:'Bring es!'}); }
   if(beatenCh().length&&!META.seen.med){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
   rvTick(); if(beatenCh().length&&!META.seen.rest&&(META.rv||0)>=rvCap()*.5){ META.seen.rest=1; q.push({tag:'Neu!',title:'🌙 Ausgeruht',text:'Während du weg warst, hat sich dein Sprössling ausgeruht. Deine nächsten Runs bringen doppelte Kristalle, bis zu '+Math.floor(META.rv)+' extra. Der Vorrat füllt sich in jeder Pause wieder auf, ganz voll nach etwa einem Tag. Ein Dankeschön fürs Wiederkommen, Pausen kosten dich nie etwas.',ok:'Schön!'}); }
   if(META.restRef){ q.push({tag:'Änderung',title:'Erholung',text:'Erholung geht jetzt nur noch bis Stufe 5 (15 % Heilung pro Raum). Für deine Stufen darüber bekommst du '+META.restRef+' Kristalle zurück.',ok:'Alles klar'}); META.restRef=0; }
