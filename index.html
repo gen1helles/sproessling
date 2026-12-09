@@ -157,6 +157,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .hstats{display:flex;gap:10px;justify-content:center}.hstats span{background:#16232f;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:600}.hstats b{font-size:20px;margin-left:4px;color:#ffd23f}
 .allst{width:100%;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 12px}.allst summary{font-weight:700;cursor:pointer}.allst .stats{margin-top:6px}
 #bFuseAll{width:100%;margin:8px 0 2px}#bFuseAll[hidden]{display:none}
+.btn.revive{width:min(86vw,360px);font-size:22px;padding:14px 10px;margin:6px 0 10px;background:linear-gradient(#ffe27a,#ff9a3d);box-shadow:0 0 24px rgba(255,170,60,.55),0 5px 0 var(--ink)}.btn.revive[hidden]{display:none}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
 .btn.mini{min-width:0;min-height:38px;font-size:14px;padding:4px 10px}
 #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}#inv .hint{grid-column:1/-1;font-size:15px;opacity:.9;text-align:center}
@@ -385,6 +386,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="endWin" hidden><div class="ewRays"></div><div id="ewIsl"></div></div>
   <h2 class="t1" id="endT">Besiegt</h2>
   <p class="sub" id="endS"></p>
+  <button class="btn revive" id="bRevive" hidden></button>
   <p id="endMini" hidden></p>
   <button class="btn alt mini" id="bEndDet" hidden>Alle Werte ▾</button>
   <div class="panel" id="endPan"><div class="stats" id="endStats"></div><div class="endsk" id="endSk"></div></div>
@@ -1834,8 +1836,7 @@ function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null; if(
   if(P.hp<=0){ P.hp=0; die(); }
   return true;
 }
-function die(){ if(G.boss&&!G.boss.dead&&G.boss.hp<G.boss.maxHp*.3&&!((META.feather||0)>0&&!G.revived)) bossSay(G.boss,'n',.3);
-  if((META.feather||0)>0&&!G.revived){ META.feather--; saveMeta(); G.revived=true; P.hp=Math.round(P.maxHp*.5); P.inv=2.5; G.bl=[]; G.mk=[];G.bm=[]; G.ln=[]; ring(P.x,P.y,10,140,'#ffd23f',.6,8); burst(P.x,P.y,['#ffd23f','#ff8a3d','#fff'],36,380); shake(.5); sfx('bell',{vol:.8,rate:1.2}); banner('Phönixfeder!','Du stehst wieder auf'); vibe([30,40,60]); return; }
+function die(){ if(G.boss&&!G.boss.dead&&G.boss.hp<G.boss.maxHp*.3) bossSay(G.boss,'n',.3);
   P.dead=true; G.phase='dying'; G.pt=0; timeScale=.25; sfx('over',{vol:.8,rate:.8}); tone(300,.9,'triangle',.08,80);
   burst(P.x,P.y,['#ffd65c','#62d26f','#fff'],30,380,{k:'chunk'}); shake(.8);
 }
@@ -3910,6 +3911,7 @@ function fuseAllAsk(){ sfx('click'); const cl=META.items.map(o=>Object.assign({}
 function fuseAllGo(){ const res=fuseAllRun(META.items,(m,ms)=>fuseCore(m,ms)).filter(m=>META.items.includes(m)); saveMeta(); sfx('levelup',{vol:.6}); vibe([20,30,40]); lobbyTab('gear');
   setTimeout(()=>info({tag:'Fusion',title:res.length===1?'1 Gegenstand verbessert':res.length+' Gegenstände verbessert',imgs:res.slice().sort((a,b)=>b.r-a.r).slice(0,4).map(m=>[itemCanvas(m,72),RAR[m.r].n]),text:'Alle möglichen Fusionen sind erledigt.',ok:'Super!'}),250); }
 $('bFuseAll').onclick=fuseAllAsk;
+$('bRevive').onclick=featherRevive; for(const id of ['bEndChest','bAgain','bMenu']) $(id).addEventListener('click',()=>{ if(G) G.rvSnap=null; $('bRevive').hidden=true; },true);
 $('bFuseGo').onclick=doFuse; $('bFuseX').onclick=()=>{ sfx('click'); $('sFuse').hidden=true; if(fuseMain) openItem(fuseMain); };
 
 /* Truhen im Booster-Stil */
@@ -3956,7 +3958,7 @@ function showGems(n,jack){ const c=document.createElement('canvas'); c.width=c.h
   const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.append(gemTag('+'+n)); cm.append(d); $('chSpec').textContent=''; $('chQ').textContent=''; $('chCmp').hidden=true; $('chSet').textContent='';
   const card=$('chCard'); card.style.setProperty('--rc',jack?RAR[3].c:RAR[1].c); card.hidden=false; card.className='card2 fly r'+(jack?3:1); $('lGems').replaceChildren(gemTag(META.gems)); }
 function showFeather(){ $('chRar').hidden=false; $('chQ').hidden=false; $('chIcon').replaceChildren(supCanvas('feather',200)); $('chIcon').style.borderColor=RAR[4].c; $('chItName').textContent='Phönixfeder'; $('chRar').textContent='Legendär · Einmalig'; $('chRar').style.background=RAR[4].c;
-  const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.textContent='Du besitzt jetzt '+META.feather+' / 3'; cm.append(d); $('chSpec').textContent='Stehst einmal pro Run mit 50 % Leben wieder auf. Wird beim Tod automatisch verbraucht.'; $('chQ').textContent='Extrem selten!'; $('chCmp').hidden=true; $('chSet').textContent='';
+  const cm=$('chMain'); cm.innerHTML=''; const d=document.createElement('div'); d.textContent='Du besitzt jetzt '+META.feather+' / 3'; cm.append(d); $('chSpec').textContent='Stehst einmal pro Run mit 50 % Leben wieder auf. Nach dem Tod kannst du sie im Endbildschirm einsetzen, wenn du willst.'; $('chQ').textContent='Extrem selten!'; $('chCmp').hidden=true; $('chSet').textContent='';
   const card=$('chCard'); card.style.setProperty('--rc',RAR[4].c); card.hidden=false; card.className='card2 fly r4'; }
 function showCard(it){ const rar=it.r, d=ITEMS[it.k]; chItem=it; $('chIcon').replaceChildren(itemCanvas(it,200)); $('chIcon').style.borderColor=RAR[rar].c;
   $('chItName').textContent=d.n; $('chRar').hidden=true;
@@ -4420,7 +4422,12 @@ function renderModes(){ const L=$('modeList'); L.innerHTML=''; const B=beatenCh(
 }
 function shareText(){ const B=beatenCh(), mb=META.mb||{}; const top=B.length?CHAPTERS[B[B.length-1]].n:null;
   return 'Sprössling 🌱 Mein Stand: '+(top?B.length+(B.length===1?' Insel':' Inseln')+' befreit (zuletzt '+top+')':'gerade angefangen')+' · Abenteuerstufe '+(META.wl||1)+' · Spielzeit '+ptText()+(mb.arena?' · Wellenprobe: Runde '+mb.arena:'')+(mb.rushT?' · Hüterprobe: '+fmt(mb.rushT):'')+(META.wkp&&META.wkp.id===weekId()&&META.wkp.best?' · Wochenprobe KW '+isoWeek(new Date())+': '+(META.wkp.best===12?'geschafft'+(META.wkp.t?' in '+fmt(META.wkp.t):''):'Raum '+META.wkp.best+'/12'):'')+' – wie weit bist du? https://gen1helles.github.io/sproessling/'; }
+// Phönixfeder (v1.10, Lukas 9.12.): nicht mehr automatisch. Bei Tod mit Feder Schnappschuss von META/best vor dem Abrechnen; Knopf im Endbildschirm stellt ihn wieder her und setzt den Run fort.
+function featherRevive(){ const sn=G&&G.rvSnap; if(!sn||state!=='end') return; G.rvSnap=null; META=JSON.parse(sn.m); best=JSON.parse(sn.b); if(G.riv) G.riv.res=sn.rr;
+  META.feather=Math.max(0,(META.feather||0)-1); saveMeta(); store.set('best',best); G.revived=true; P.dead=false; P.hp=Math.round(P.maxHp*.5); P.inv=2.5; G.bl=[]; G.mk=[]; G.bm=[]; G.ln=[]; G.phase='fight'; G.pt=0; timeScale=1;
+  $('bRevive').hidden=true; state='play'; show(null); showHud(true); saveRun(); ring(P.x,P.y,10,140,'#ffd23f',.6,8); burst(P.x,P.y,['#ffd23f','#ff8a3d','#fff'],36,380); shake(.5); sfx('bell',{vol:.8,rate:1.2}); banner('Phönixfeder!','Du stehst wieder auf'); vibe([30,40,60]); }
 function endRun(win){
+  G.rvSnap=!win&&P.dead&&(META.feather||0)>0&&!G.revived?{m:JSON.stringify(META),b:JSON.stringify(best),rr:G.riv?G.riv.res:null}:null;
   if(!win&&G.riv&&!G.riv.res) rivLose();
   store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
   if(!G.mode&&win&&CH_I+1<CHAPTERS.length) META.chap=Math.max(META.chap||0,CH_I+1);
@@ -4472,7 +4479,7 @@ function endRun(win){
       winFanfare(); vibe([30,40,30,40,80]); } }
   $('rec').hidden=!(rec||G.mrec);
   { const shw=(win&&!G.mode&&!(bb.wins>1))||(G.mode&&G.mrec)||(G.mode==='week'&&win)||!!G.chal; $('endShare').hidden=!shw; if(shw){ META.shareNew=1; saveMeta(); } updShareDot(); }
-  { const gh=G.ghost&&G.mode==='week'?G.ghost:null, nA=achCheck({ghost:!!gh&&(((G.spl||[]).length>gh.length)||(!!G.mwin&&gh.length>=(G.mlen||12)&&G.run<gh[gh.length-1])),flaw:win&&!G.mode&&CH_I>=7&&P.hp>=P.maxHp-.5,nohit:G.nohitB,syn:SK.filter(q=>q.r==='X'&&S[q.id]).length,pacts:(G.pk||[]).filter(x=>x!=='abgelehnt').length}); if(nA.length) setTimeout(()=>{ info({tag:'Erfolg erreicht!',title:nA.map(a=>a.n).join(' · '),text:nA.map(a=>a.d).join(' ')+' Deine Belohnung ('+nA.reduce((x,a)=>x+(a.g||0),0)+' Kristalle) holst du im Reiter „Proben“ bei den Erfolgen ab.',ok:'Super!'}); },1500); } show('sEnd'); showHud(false); if(win) sfx('coins',{vol:.7});
+  { const gh=G.ghost&&G.mode==='week'?G.ghost:null, nA=achCheck({ghost:!!gh&&(((G.spl||[]).length>gh.length)||(!!G.mwin&&gh.length>=(G.mlen||12)&&G.run<gh[gh.length-1])),flaw:win&&!G.mode&&CH_I>=7&&P.hp>=P.maxHp-.5,nohit:G.nohitB,syn:SK.filter(q=>q.r==='X'&&S[q.id]).length,pacts:(G.pk||[]).filter(x=>x!=='abgelehnt').length}); if(nA.length) setTimeout(()=>{ info({tag:'Erfolg erreicht!',title:nA.map(a=>a.n).join(' · '),text:nA.map(a=>a.d).join(' ')+' Deine Belohnung ('+nA.reduce((x,a)=>x+(a.g||0),0)+' Kristalle) holst du im Reiter „Proben“ bei den Erfolgen ab.',ok:'Super!'}); },1500); } show('sEnd'); { const rb=$('bRevive'); rb.hidden=!G.rvSnap; if(G.rvSnap) rb.textContent='🪶 Wiederbeleben · '+META.feather+(META.feather===1?' Feder':' Federn'); }; showHud(false); if(win) sfx('coins',{vol:.7});
 }
 function winFanfare(){ if(!ac||muted) return; const T0=ac.currentTime+.25;
   const nt=(t,f,d,type,v,cut)=>{ const o=ac.createOscillator(), g=ac.createGain(), fl=ac.createBiquadFilter(); o.type=type; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=cut||3000; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.setValueAtTime(v,t+d*.6); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(fl); fl.connect(g); g.connect(master); o.start(t); o.stop(t+d+.05); };
