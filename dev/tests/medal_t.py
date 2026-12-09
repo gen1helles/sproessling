@@ -10,7 +10,7 @@ async def main():
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev8'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
         # Pop-up
-        await pg.evaluate("()=>{ const s=window.__spr; delete s.META.seen.med; document.querySelectorAll('.modal').forEach(m=>m.hidden=true); s.toMenu(); }"); await pg.wait_for_timeout(2500)
+        await pg.evaluate("()=>{ const s=window.__spr; window.__spr.clearNews(); for(const k of ['cgift','chal','chalfair','cu1','duel','fgift','gates','glut','hard','med','rest','rf','risk','secret','garden','rival']) s.META.seen[k]=1; delete s.META.seen.med; document.querySelectorAll('.modal').forEach(m=>m.hidden=true); s.toMenu(); }"); await pg.wait_for_timeout(2500)
         t=await pg.evaluate("document.getElementById('sNews').innerText"); print("Pop-up:", 'Medaillen' in t); ok&='Medaillen' in t
         await pg.screenshot(path=PRE+"_pop.png")
         await pg.evaluate("()=>document.querySelectorAll('.modal').forEach(m=>m.hidden=true)")

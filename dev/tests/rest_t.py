@@ -10,7 +10,7 @@ async def main():
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev8'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
         # 25 h Pause simulieren, Run-Schnitt 300
-        await pg.evaluate("()=>{ const s=window.__spr, M=s.META; M.rvAvg=300; M.rv=0; M.rvT=Date.now()-25*36e5; delete M.seen.rest; document.querySelectorAll('.modal').forEach(m=>m.hidden=true); s.toMenu(); }")
+        await pg.evaluate("()=>{ const s=window.__spr, M=s.META; M.rvAvg=300; M.rv=0; M.rvT=Date.now()-25*36e5; window.__spr.clearNews(); for(const k of ['cgift','chal','chalfair','cu1','duel','fgift','gates','glut','hard','med','rest','rf','risk','secret','garden','rival']) M.seen[k]=1; delete M.seen.rest; document.querySelectorAll('.modal').forEach(m=>m.hidden=true); s.toMenu(); }")
         await pg.wait_for_timeout(2500)
         r=await pg.evaluate("()=>({rv:window.__spr.META.rv, badge:!document.getElementById('lRv').hidden, pop:!document.getElementById('sNews').hidden, t:document.getElementById('sNews').innerText.slice(0,80)})")
         print("Nach Pause:",r); ok&= abs(r['rv']-300)<1 and r['badge'] and 'Ausgeruht' in r['t']
