@@ -287,7 +287,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.9.0</div>
+<div id="ver">v1.9.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -473,7 +473,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.9.0';
+const $=id=>document.getElementById(id), VER='v1.9.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -6043,9 +6043,9 @@ function updFlee(dt){ const W=G.fw; if(!W) return; const fight=G.phase==='fight'
     for(const e of G.en) e.lk=!!e.sleep&&G.gts.some(g=>!g.open&&e.y<g.y&&g.y<P.y); }
   W.t+=dt;
   if(!fight){ if(G.phase!=='dying') W.y=Math.min(RH+T*2.5,W.y+dt*150); return; }
-  if(W.t<2.2) return;
-  let v=W.boss?36:28+1.4*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6;
-  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*3.4);
+  if(W.t<(W.boss?2.2:3.5)) return;
+  let v=W.boss?36:20+1.6*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6;
+  let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*5);
   W.y=Math.max(lim,W.y-v*dt);
   if(!P.dead&&P.y+P.hr>W.y){ const dy=W.y-P.hr-P.y; moveCircle(P,0,Math.max(-8,dy),playerSolid); W.dmgT-=dt; if(W.dmgT<=0){ W.dmgT=.55; HSRC='fw'; hurt(11*cdm()); } } else W.dmgT=Math.min(W.dmgT,.15);
   for(const e of G.en){ if(e.dead||e.boss||e.mid||e.wallH||e.spawnT>0||e.y<W.y+6) continue; e.wT=(e.wT||0)-dt; if(e.wT<=0){ e.wT=.4; damage(e,e.maxHp*.34,{col:'#c07090',size:15}); } }
