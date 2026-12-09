@@ -99,7 +99,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .lpage[hidden]{display:none}
 #p_home{min-height:100%;justify-content:flex-start}#p_home .btn.alt#bCont{margin-top:auto;font-size:18px}#p_home #bCont:not([hidden])+.btn.play{margin-top:6px}#p_home .btn.play{margin-top:auto}#lobby{transition:background .4s}
 .chips span.twc{background:#1f5a3a;border-color:#7fe06a;color:#c8ffd0;cursor:pointer}
-.hardt{border:2px solid rgba(0,0,0,.5);border-radius:10px;background:#2a1830;color:#ffb3b3;font:700 13px Fredoka,sans-serif;padding:2px 10px;cursor:pointer}.hardt.on{background:#b8283a;color:#fff;box-shadow:0 0 14px #ff4a5a}
+.hardt{border:2px solid rgba(0,0,0,.5);border-radius:10px;background:#2a1830;color:#ffb3b3;font:700 13px Fredoka,sans-serif;padding:2px 10px;cursor:pointer}.hardt.glutb.on{background:#d2561e;box-shadow:0 0 14px #ff8a3a}#glList{display:grid;gap:6px;margin:8px 0}.glr{display:grid;grid-template-columns:1fr auto;text-align:left;border:3px solid var(--ink);border-radius:12px;background:#fff8ea;padding:6px 10px;font:600 13px Fredoka,sans-serif;color:var(--ink);cursor:pointer}.glr b{font-size:15px}.glr span{grid-column:1;opacity:.75}.glr em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;filter:grayscale(1);opacity:.4}.glr.on{background:#ffd9b8;border-color:#d2561e}.glr.on em{filter:none;opacity:1}.hardt.on{background:#b8283a;color:#fff;box-shadow:0 0 14px #ff4a5a}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:rgba(10,20,30,.45);border:2px solid rgba(0,0,0,.35);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:600}
 .ctitle{margin:4px 0 0;font-size:38px;line-height:1;paint-order:stroke;-webkit-text-stroke:9px var(--ink)}
 .csub{margin:0;font-size:20px;font-weight:600;color:#ffd23f;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
@@ -410,6 +410,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
     <div class="row"><button class="btn" id="bFuseGo">Fusionieren</button><button class="btn alt" id="bFuseX">Zurück</button></div>
   </div>
 </section>
+<section class="modal" id="sGlut" hidden><div class="mbox"><h3>🔥 Glut</h3><p class="q">Schalte Erschwernisse für dieses Kapitel zu. Jede Glut bringt +15 % Kristalle. Deine höchste geschaffte Glut wird gespeichert.</p><div id="glList"></div><p class="q" id="glSum"></p><div class="row"><button class="btn" id="bGlX">Fertig</button></div></div></section>
 <section class="modal" id="sRf" hidden>
   <div class="mbox">
     <h3>Umschmieden</h3>
@@ -1076,7 +1077,8 @@ function twBonus(ci){ if(chBest(ci).wins||((META.hard||{})[ci])) return 0; const
 function newRun(ci,mode){
   CH_I=ci||0; delete hudC.chT; C=chap().pal; const fair=!!(mode==='week'&&chalNext&&chalFair(chalNext)); FAIR=fair; if(fair){ const real=META; META=Object.assign({},real,FAIRM); try{ MS=metaStats(); } finally{ META=real; } } else MS=metaStats(); resetSkills(); for(const k of MS.start) S[k]=Math.max(S[k],1); eid=0;
   G={room:0,time:0,run:0,kills:0,gems:0,phase:'pre',pt:0,en:[],ar:[],bl:[],mk:[],ln:[],st:[],gm:[],fx:[],tx:[],bo:[],sched:[],spawns:[],orbA:0,doorT:0,banner:null,trans:null,hurtFx:0,gemCombo:0,gemLast:0,boss:null,chests:[],cfly:[],rerolls:fair?FAIRM.tal.reroll:tl('reroll'),fair,tot:0,pact:false,tw:twBonus(ci||0),mn:{},pb:{},pk:[],char:fair?'sprout':META.char||'sprout',hard:!!((META.hard||{})[ci||0]&&chBest(ci||0).wins),wpn:fair?'bow':eqWpn()};
-  if(mode){ G.mode=mode; G.hard=false; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.chal=chalNext; chalNext=null; G.wid=G.chal?100000+chalNum(G.chal):weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } }
+  G.glut=(!mode&&chBest(CH_I).wins&&(META.glut||{})[CH_I])?(META.glut[CH_I]||[]).slice():[];
+  if(mode){ G.mode=mode; G.hard=false; G.glut=[]; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.chal=chalNext; chalNext=null; G.wid=G.chal?100000+chalNum(G.chal):weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } }
   resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=!G.fair&&META.pet&&(META.pets||{})[META.pet]?{id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}:null;
   showHud(true); openPick(true);
 }
@@ -1153,7 +1155,7 @@ function spawnWave(){ G.waves--; G.waveN=(G.waveN||1)+1; const types=G.spawns.ma
     let ty=types[(Math.random()*types.length)|0]; if(ty==='garg'&&G.en.filter(o=>!o.dead&&o.type==='garg').length>=3){ const o2=types.filter(t=>t!=='garg'); ty=o2.length?o2[(Math.random()*o2.length)|0]:'charger'; } const e=mkEnemy(ty,f.x,f.y,k); e.spawnT=1.15+k*.06; e.waveE=true; G.en.push(e); }
   tone(180,.4,'sawtooth',.04,90); }
 function spawnRoom(){
-  G.hitB=false; G.phase='fight'; G.pt=0; G.waveN=1; G.waves=wavesFor()+(G.mut==='swarm'?1:0)+(G.risk?1:0);
+  G.hitB=false; G.phase='fight'; G.pt=0; G.waveN=1; G.waves=wavesFor()+(G.mut==='swarm'?1:0)+(G.risk?1:0)+(glutOn('crowd')&&wavesFor()>0?1:0);
   G.spawns.forEach((s,k)=>G.en.push(mkEnemy(s.type,s.x,s.y,k)));
   if(G.rt==='treasure'){ const f=freeNear(RW/2,T*3); G.en.push(mkEnemy('gbeetle',f.x,f.y,0)); const n=Math.round(7*chap().gem); for(const [px,py] of [[T*2.5,RH*.42],[RW-T*2.5,RH*.42],[RW/2,RH*.62]]) for(let k=0;k<n;k++) G.gm.push({x:px,y:py,vx:rand(-90,90),vy:rand(-90,90),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); }
   if(G.rt==='shop') G.shopN={x:RW/2,y:RH*.4,used:false};
@@ -1197,6 +1199,7 @@ function mkEnemy(type,x,y,k){
   if(type==='xbow'){ e.st='move'; e.t=rand(.6,1.4); }
   if(type==='garg'){ e.st='stone'; e.shell=true; e.t=rand(1.4,2.8); e.st0=0; }
   if(G.mode==='rush'&&e.boss){ e.hp*=.75; e.maxHp=e.hp; }
+  if(glutOn('tough')){ e.hp*=1.3; e.maxHp=e.hp; } if(glutOn('sharp')) e.dmg*=1.25;
   if(G.risk&&!e.boss){ e.hp*=1.5; e.maxHp=e.hp; e.dmg*=1.2; e.risk=true; }
   return e;
 }
@@ -1991,7 +1994,7 @@ function updEnemy(e,dt){ curE=e;
   if(e.sleep){ if(dist(e,P)<300||e.hp<e.maxHp){ e.sleep=false; for(const o of G.en) if(o.sleep&&dist(o,e)<170) o.sleep=false; } else { e.vx=e.vy=0; return; } }
   BH[e.type](e,dt);
   if(e.dead) return;
-  if(e.champ==='fast'){ e.vx*=1.4; e.vy*=1.4; }
+  if(e.champ==='fast'){ e.vx*=1.4; e.vy*=1.4; } if(glutOn('fast')){ e.vx*=1.2; e.vy*=1.2; }
   const sm=e.slow>0?.55:1;
   if(e.air){ e.hitWall=false; }
   else if(e.fly){ e.x=clamp(e.x+(e.vx*sm+e.kvx)*dt,16,RW-16); e.y=clamp(e.y+(e.vy*sm+e.kvy)*dt,16,RH-16); e.hitWall=false; }
@@ -2153,7 +2156,7 @@ function updGems(dt){
 }
 /* Heilherzen: selten, abhängig vom fehlenden Leben, höchstens eins pro Raum, nie in Bosskämpfen */
 function heartDrop(e){ if(e.boss||e.mid||e.type==='gbeetle'||G.mode==='rush'||G.hrtRoom||G.phase==='victory'||(G.boss&&!G.boss.dead)) return;
-  const miss=1-P.hp/P.maxHp; if(miss<.1) return; const p=(.01+.08*miss)*(G.hard?.6:1);
+  const miss=1-P.hp/P.maxHp; if(miss<.1||glutOn('heart')) return; const p=(.01+.08*miss)*(G.hard?.6:1);
   if(Math.random()<p){ G.hrtRoom=true; G.gm.push({h:1,x:e.x,y:e.y,vx:rand(-90,90),vy:rand(-90,90),z:4,vz:rand(180,260),ms:0,mag:false,t:0}); } }
 function collectHeart(){ G.hz=(G.hz||0)+1; heal(Math.max(10,P.maxHp*.1)); sfx('gem',{vol:.5,rate:.75,vary:0}); tone(520,.18,'sine',.08,880); burst(P.x,P.y-6,['#ff5a6a','#ffb0b8','#fff'],12,170,{size:.9}); }
 function collectGem(){
@@ -2191,7 +2194,7 @@ function phaseLogic(rdt){
     if(G.pact&&!G.camp&&G.room<NR()-1){ G.pact=false; const f=freeNear(RW/2+(Math.random()<.5?-1:1)*52,T*3.5); G.npc={x:f.x,y:f.y,t:0}; sfx('bell',{vol:.35,rate:.55}); }
     G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
     G.rdo=riskOffer(G.room); if(G.rdo){ terrDirty=true; if(G.npc){ const f=freeNear(RW/2,T*4.2); G.npc.x=f.x; G.npc.y=f.y; } setTimeout(()=>{ if(G.rdo) banner('Zwei Türen!','Rechts: Gefahr, dafür sichere Goldtruhe'); },900); }
-    const rh=MS.roomHeal+.07*(S.breath||0); if(rh&&G.room<NR()-1) heal(P.maxHp*rh);
+    const rh=glutOn('heart')?0:MS.roomHeal+.07*(S.breath||0); if(rh&&G.room<NR()-1) heal(P.maxHp*rh);
     for(const b of G.bl) burst(b.x,b.y,['#ff8fc0','#fff'],4,120); G.bl=[]; G.mk=[];G.bm=[]; G.sched=[]; G.ln=[]; G.st=[]; G.pz=[]; if(G.sw) G.sw=G.sw.filter(s=>!s.free);
   }
   if(G.camp&&G.phase==='clear'){ if(Math.hypot(P.x-RW/2,P.y-RH*.45)<74) G.campT=(G.campT||0)+rdt; else G.campT=0; }
@@ -2941,6 +2944,7 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
     q.push({tag:'Geschenk!',title:'Fusion',imgs:[[itemCanvas(L[0],70),'3 ×'],[itemCanvas({k,r:2},96),'→ '+RAR[2].n]],text:'Aus 3 gleichen Gegenständen derselben Seltenheit wird einer der nächsten Stufe – mit besseren Werten. Damit du es ausprobieren kannst, bekommst du 3 × '+ITEMS[k].n+' ('+RAR[1].n+') geschenkt.',ok:'Jetzt fusionieren',okFn:()=>{ newsQ=[]; META.fuseHint=0; saveMeta(); if(state==='menu') lobbyTab('gear'); },go:['Später',()=>{}]}); }
   if((META.wpns||[]).length>1&&!META.seen.rf){ META.seen.rf=1; const w=eqItem('bow')||{k:'long',r:2}, o=Object.keys(ITEMS).find(x=>ITEMS[x].slot==='bow'&&WT(x)!==WT(w.k)&&META.wpns.includes(WT(x)));
     q.push({tag:'Neu!',title:'Umschmieden',imgs:[[itemCanvas(Object.assign({},w),80),''],[itemCanvas(Object.assign({},w,{k:o}),80),'→ '+WPN[WT(o)].n]],text:'Probier andere Waffenarten aus, ohne von vorn anzufangen: Tippe in der Ausrüstung auf deine Waffe und dann auf „Umschmieden“. Seltenheit, Stufe und Zusatzwerte bleiben. Das erste Mal pro Waffenart ist gratis.',ok:'Super!'}); }
+  if(beatenCh().length&&!META.seen.glut){ META.seen.glut=1; q.push({tag:'Neu!',title:'🔥 Glut',text:'Bei geschafften Kapiteln findest du neben „Albtraum“ jetzt den Knopf „Glut“. Dort schaltest du Erschwernisse zu, etwa schnellere Gegner oder keine Heilherzen. Jede Glut bringt +15 % Kristalle, und deine höchste geschaffte Glut wird gespeichert. Ideal zum Messen mit Freunden!',ok:'Feuer frei!'}); }
   if(beatenCh().length&&!META.seen.risk){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
   const hadChal=!!META.seen.chal;
   if(beatenCh().length&&!META.seen.chal){ META.seen.chal=1; q.push({tag:'Neu!',title:'Herausforderung',imgs:[[modeIcon('chal'),'']],text:'Unter Proben startest du eine Herausforderung mit eigenem Code. Schick den Code deinen Freunden: Sie spielen exakt dieselben 12 Räume mit denselben Fähigkeiten. Wer kommt weiter oder ist schneller? Mit „Fair“ spielen alle sogar mit gleicher Ausrüstung.',ok:'Cool!'}); }
@@ -2969,13 +2973,14 @@ function renderHome(){
   ch.ms.forEach((m,k)=>{ const b=$(k?'msB':'msA'), key=selCh?'c'+(selCh+1)+'_'+m.room:m.room, got=META.ms[key], can=open&&(m.room>=N?bb.wins>0:bb.room>=m.room)&&!got;
     b.replaceChildren(chestCanvas(m.chest,96,!!got)); b.className='ms'+(can?' can':'')+(got?' got':''); b.style.left=(m.room/N*100)+'%';
     b.onclick=()=>{ if(!can){ toast(got?'Schon abgeholt':'Erreiche Raum '+m.room); return; } META.ms[key]=true; META.chests.push(m.chest); saveMeta(); openChests([m.chest],()=>lobbyTab('home')); }; });
-  const l=[]; if(bb.wins) l.push('Siege: '+bb.wins); if(bb.hwins) l.push('Albtraum-Siege: '+bb.hwins); if(bb.time) l.push('Bestzeit: '+fmt(bb.time)); $('bestLine').textContent=l.join(' · ');
+  const l=[]; if(bb.wins) l.push('Siege: '+bb.wins); if(bb.hwins) l.push('Albtraum-Siege: '+bb.hwins); if(bb.glut) l.push('Höchste Glut: '+bb.glut); if(bb.time) l.push('Bestzeit: '+fmt(bb.time)); $('bestLine').textContent=l.join(' · ');
   $('homeChests').hidden=!META.chests.length; $('homeChests').textContent=META.chests.length===1?'1 Truhe wartet':META.chests.length+' Truhen warten';
   $('bPlay').disabled=!open; $('bPlay').textContent=open?'Spielen':'Gesperrt'; $('bPlay').dataset.ok='';
   { const r=store.get('run',null), b=$('bCont'); b.hidden=!r; if(r){ b.textContent='▶ Fortsetzen · Kapitel '+(r.ci+1)+' · Raum '+(r.room+1)+'/'+CHAPTERS[r.ci].rooms.length; } }
   const CI=$('chInfo'); CI.innerHTML=''; for(const t of [ch.rooms[0].exp?'Expedition · '+(N-1)+' Gebiete':N+' Räume',ch.rooms[0].exp?'Boss am Ende':ch.path?'Weggabelung':(ch.camps.length?ch.camps.length+' Rastplätze':'kein Rastplatz'),'Gefahr ★ '+(selCh+1)]){ const q=document.createElement('span'); q.textContent=t; CI.append(q); }
   { const tb=open?twBonus(selCh):0; if(tb){ const q=document.createElement('span'); q.className='twc'; q.textContent='Rückenwind +'+Math.round(tb*100)+' %'; q.title='Nach mehreren gescheiterten Versuchen: mehr Schaden und Leben, bis du das Kapitel schaffst'; const twI={tag:'Rückenwind',title:'+'+Math.round(tb*100)+' % Schaden und Leben',text:'Du bist in diesem Kapitel schon öfter gescheitert. Bis zu deinem ersten Sieg hier bekommst du deshalb etwas Rückenwind. Er verschwindet, sobald du das Kapitel geschafft hast.'}; q.onclick=()=>info(twI); CI.append(q); if(state==='menu'&&tab==='home') infoOnce('tw',twI); } }
-  if(open&&bb.wins){ const on=!!(META.hard||{})[selCh], H=document.createElement('button'); H.className='hardt'+(on?' on':''); H.textContent=on?'Albtraum: an':'Albtraum: aus'; H.onclick=()=>{ META.hard=META.hard||{}; META.hard[selCh]=!on; saveMeta(); sfx(on?'close':'bell',{vol:.5,rate:on?1:.7}); if(!on&&!infoOnce('hard',{tag:'Neu: Albtraum',title:'Albtraum-Modus',text:'Gegner haben 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Gilt nur für dieses Kapitel und lässt sich jederzeit wieder ausschalten.',ok:'Los geht’s'})) toast('Albtraum an: härter, aber mehr Beute'); renderHome(); }; CI.append(H); }
+  if(open&&bb.wins){ const on=!!(META.hard||{})[selCh], H=document.createElement('button'); H.className='hardt'+(on?' on':''); H.textContent=on?'Albtraum: an':'Albtraum: aus'; H.onclick=()=>{ META.hard=META.hard||{}; META.hard[selCh]=!on; saveMeta(); sfx(on?'close':'bell',{vol:.5,rate:on?1:.7}); if(!on&&!infoOnce('hard',{tag:'Neu: Albtraum',title:'Albtraum-Modus',text:'Gegner haben 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Gilt nur für dieses Kapitel und lässt sich jederzeit wieder ausschalten.',ok:'Los geht’s'})) toast('Albtraum an: härter, aber mehr Beute'); renderHome(); }; CI.append(H);
+    const gp=glutPts((META.glut||{})[selCh]), GB=document.createElement('button'); GB.className='hardt glutb'+(gp?' on':''); GB.textContent='🔥 Glut '+gp; GB.onclick=()=>{ sfx('click'); openGlut(); }; CI.append(GB); }
   $('lobby').style.background=['radial-gradient(ellipse at 50% 32%,#5fae74,#24503d 58%,#122a20)','radial-gradient(ellipse at 50% 32%,#e09a58,#74402a 58%,#2a1a16)','radial-gradient(ellipse at 50% 32%,#7d9fd0,#2d3f66 58%,#141c32)','radial-gradient(ellipse at 50% 32%,#d0643a,#5a2424 58%,#1e1010)','radial-gradient(ellipse at 50% 32%,#8a86d8,#2e2c5a 58%,#111024)','radial-gradient(ellipse at 50% 32%,#6fa88a,#24463a 58%,#0c1a14)','','radial-gradient(ellipse at 50% 32%,#e3b45a,#3f6a3a 58%,#122414)','radial-gradient(ellipse at 50% 32%,#8a7ac8,#2e2850 58%,#100c20)','radial-gradient(ellipse at 50% 32%,#c87a5a,#3a2a38 58%,#121018)'][selCh]; if((META.hard||{})[selCh]&&chBest(selCh).wins) $('lobby').style.background='radial-gradient(ellipse at 50% 32%,#8a2a3a,#3a1020 58%,#14060a)';
 }
 $('chPrev').onclick=()=>{ if(selCh>0){ selCh--; sfx('click'); renderHome(); } };
@@ -3134,6 +3139,10 @@ function closeItem(){ $('sItem').hidden=true; }
 /* Umschmieden: Waffe in eine andere Waffe umbauen, Seltenheit/Stufe/Zusatzwerte bleiben. Erstes Mal je Waffenart gratis. */
 const rfCost=(it,k)=>((META.rf||{})[WT(k)]?60*(it.r+1):0);
 let rfIt=null, rfK=null;
+function openGlut(){ const ci=selCh; META.glut=META.glut||{}; const cur=META.glut[ci]=META.glut[ci]||[]; const L=$('glList'); L.innerHTML='';
+  for(const g of GLUT){ const on=cur.includes(g.id), b=document.createElement('button'); b.className='glr'+(on?' on':''); b.innerHTML='<b></b><span></span><em></em>'; b.children[0].textContent=g.n; b.children[1].textContent=g.d; b.children[2].textContent='🔥'.repeat(g.p);
+    b.onclick=()=>{ const i=cur.indexOf(g.id); if(i<0) cur.push(g.id); else cur.splice(i,1); saveMeta(); sfx(i<0?'bell':'close',{vol:.4,rate:i<0?1.4:1}); openGlut(); }; L.append(b); }
+  const p=glutPts(cur), bb=chBest(ci); $('glSum').textContent='Glut '+p+' · +'+Math.round(15*p)+' % Kristalle'+(bb.glut?' · Rekord: Glut '+bb.glut:''); $('sGlut').hidden=false; }
 function openRf(it){ rfIt=it; rfK=null; closeItem(); renderRf(); $('sRf').hidden=false; }
 function renderRf(){ const it=rfIt, L=$('rfList'); L.innerHTML='';
   for(const k of Object.keys(ITEMS)){ const d=ITEMS[k]; if(d.slot!=='bow'||WT(k)===WT(it.k)||!(META.wpns||['bow']).includes(WT(k))) continue;
@@ -3144,6 +3153,7 @@ function renderRf(){ const it=rfIt, L=$('rfList'); L.innerHTML='';
   g.replaceChildren(document.createTextNode(c?'Umschmieden ':'Umschmieden · gratis'),...(c?[gemTag(c)]:[])); g.disabled=META.gems<c; }
 $('bRfGo').onclick=()=>{ const it=rfIt, k=rfK; if(!it||!k) return; const c=rfCost(it,k); if(META.gems<c) return; META.gems-=c; META.rf=META.rf||{}; META.rf[WT(k)]=1; it.k=k; saveMeta(); sfx('levelup',{vol:.6}); vibe(25);
   $('sRf').hidden=true; $('lGems').replaceChildren(gemTag(META.gems)); renderGear(); openItem(it); toast(ITEMS[k].n+' geschmiedet'); };
+$('bGlX').onclick=()=>{ sfx('click'); $('sGlut').hidden=true; renderHome(); };
 $('bRfX').onclick=()=>{ sfx('click'); $('sRf').hidden=true; if(rfIt) openItem(rfIt); };
 let petSel=null;
 function openPetList(){ gearMode='pet'; lobbyTab('gear'); }
@@ -3390,7 +3400,7 @@ function devProfile(ch){ const w=ch-1, b={room:10,wins:w>=1?1:0,time:220,gems:0,
   for(let i=2;i<=CHAPTERS.length;i++) b['c'+i]=i<=w?{room:i>=2?20:10,wins:1,time:420}:{room:0,wins:0,time:0};
   const lw=Math.max(0,w), r=Math.min(4,[0,0,1,1,2,2,3,3,3,3][lw]||0), lv=Math.min(RMAX[r],1+lw);
   const M={intro:1,hint1:1,gems:4000+1500*lw,items:[],eq:{},tal:{},iid:0,boss1:lw>0,chests:[],ms:{},pity:0,wgift:1,chars:['sprout','wanderer'],cl:{sprout:1+lw,wanderer:1+lw},char:'sprout',
-    wpns:['bow','sickle','staff','blades'].slice(0,1+Math.min(3,lw)),weapon:'bow',sk:Object.keys(SK_TIER).filter(id=>SK_TIER[id]<=Math.min(2,lw-1)),wl:3+2*lw,xp:0,dev:ch,seen:{cu1:1,fgift:1,rf:1,chal:1,chalfair:1,mst:1,awk:1,awkm:1,risk:1},fb:[],chap:Math.min(CHAPTERS.length-1,lw),tw:{}};
+    wpns:['bow','sickle','staff','blades'].slice(0,1+Math.min(3,lw)),weapon:'bow',sk:Object.keys(SK_TIER).filter(id=>SK_TIER[id]<=Math.min(2,lw-1)),wl:3+2*lw,xp:0,dev:ch,seen:{cu1:1,fgift:1,rf:1,chal:1,chalfair:1,mst:1,awk:1,awkm:1,risk:1,glut:1},fb:[],chap:Math.min(CHAPTERS.length-1,lw),tw:{}};
   for(const t of TAL) if(t.id!=='vision'&&!t.mst) M.tal[t.id]=Math.min(t.max,Math.round(lw*t.max/10));
   const add=(k,eq)=>{ const it={id:++M.iid,k,r,l:lv,m:1,sub:[]}; M.items.push(it); if(eq) M.eq[ITEMS[k].slot]=it.id; };
   for(const sl of ['cloak','mask','charm','ring']){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot===sl); add(pick(ks),true); }
@@ -3417,7 +3427,7 @@ function rollPick0(first){
   let pool=SK.filter(s=>S[s.id]<s.max&&!(first&&(s.cat==='d'||s.r==='S'||s.r==='X'))&&!(s.r==='S'&&G.room<1)&&(!s.req||s.req.every(q=>S[q]>0))&&skUnl(s.id)&&okW(s)&&(!s.hero||s.hero===G.char)).map(s=>({s,w:RARW[s.r]*((s.r==='S'||s.r==='X')?1+.15*tl('vision'):1)}));
   if(!first&&P.hp<P.maxHp*.95) pool.push({s:HEAL,w:P.hp<P.maxHp*.5?16:4});
   const out=[];
-  const nC=3;
+  const nC=glutOn('few')?2:3;
   while(out.length<nC&&pool.length){ let sum=0; for(const p of pool) sum+=p.w; let r=Math.random()*sum, k=0; for(;k<pool.length-1;k++){ r-=pool[k].w; if(r<=0) break; }
     const s=pool[k].s; out.push(s); pool.splice(k,1); if(s.r==='S'||s.r==='X') pool=pool.filter(p=>p.s.r!==s.r); }
   if(!first){ const CORE=['atk','speed','crit','multi','diag','front'], has=out.some(s=>CORE.includes(s.id));
@@ -3554,7 +3564,7 @@ function fmt(t){ const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+Stri
 const FBQ=[{id:'diff',q:'Wie schwer war dieser Run?',o:['Zu leicht','Genau richtig','Zu schwer']},{id:'wpn',q:'Wie fühlt sich deine Waffe an?',o:['Super','Okay','Nervig']},{id:'build',q:'Wie gut war dein Build am Ende?',o:['Schwach','Normal','Übermächtig']},{id:'boss',q:'Wie war der letzte Boss oder Zwischenboss?',o:['Zu leicht','Gut','Zu schwer','Keinen gesehen']},{id:'fun',q:'Wie viel Spaß hat der Run gemacht?',o:['Wenig','Okay','Viel']}];
 function fbLog(win,reached){ META.fb=META.fb||[]; const sk=SK.filter(q=>S[q.id]).map(q=>q.id+(S[q.id]>1?S[q.id]:'')).join(' ');
   const dt=new Date(), by=!win&&G.lastHit?srcName(G.lastHit):!win&&G.boss&&!G.boss.dead?(G.boss.boss?chap().bossN:chap().midN):'';
-  META.fbN=(META.fbN||0)+1; const e={n:META.fbN,d:dt.getDate()+'.'+(dt.getMonth()+1)+'.',hero:G.char||'sprout',v:VER,ch:CH_I+1,r:reached,w:win?1:0,wp:G.wpn||'bow',t:Math.round(G.run),hp:Math.round(P.hp/P.maxHp*100),sk,pk:(G.pk||[]).join('/'),a:{},mo:G.mode||'',hd:G.hard?1:0,lv:META.wl||1,atk:Math.round(P.atk),mhp:Math.round(P.maxHp),hz:G.hz||0,gm:G.gems||0,by,ml:G.mlen||0}; META.fb.push(e); if(META.fb.length>80) META.fb.shift(); saveMeta();
+  META.fbN=(META.fbN||0)+1; const e={n:META.fbN,d:dt.getDate()+'.'+(dt.getMonth()+1)+'.',hero:G.char||'sprout',v:VER,ch:CH_I+1,r:reached,w:win?1:0,wp:G.wpn||'bow',t:Math.round(G.run),hp:Math.round(P.hp/P.maxHp*100),sk,pk:(G.pk||[]).join('/'),a:{},mo:G.mode||'',hd:G.hard?1:0,gl:glutPts(G.glut)||0,lv:META.wl||1,atk:Math.round(P.atk),mhp:Math.round(P.maxHp),hz:G.hz||0,gm:G.gems||0,by,ml:G.mlen||0}; META.fb.push(e); if(META.fb.length>80) META.fb.shift(); saveMeta();
   const box=$('endFb'); box.hidden=true; if(reached<3&&!win) return; const qs=FBQ.filter(q=>q.id!=='boss'||reached>=10||win); const q=qs[(META.fb.length+CH_I)%qs.length];
   box.innerHTML=''; const b=document.createElement('b'); b.textContent=q.q; const o=document.createElement('div'); o.className='fbo';
   for(const a of q.o){ const bt=document.createElement('button'); bt.textContent=a; bt.onclick=()=>{ e.a[q.id]=a; saveMeta(); box.innerHTML='<b>Danke! Gesammelt in Einstellungen → Feedback kopieren.</b>'; sfx('pick',{vol:.4}); }; o.append(bt); }
@@ -3563,7 +3573,7 @@ let fbLast=0;
 function fbText(){ const all=META.fb||[], sent=META.fbSent||0, nw=all.filter(e=>(e.n||0)>sent), use=nw.length?nw:all.slice(-15); fbLast=all.length?(all[all.length-1].n||0):0;
   const W={bow:'Bogen',sickle:'Sichel',staff:'Stab',blades:'Klingen'}, MO={arena:'Wellenprobe',rush:'Hüterprobe',week:'Wochenprobe'};
   const head='Sprössling-Feedback '+VER+' · '+(nw.length?use.length+' neue Runs':'keine neuen Runs, letzte '+use.length)+' · Stufe '+(META.wl||1)+' · '+beatenCh().length+' Inseln';
-  return head+'\n'+use.map(e=>{ const where=e.mo?(MO[e.mo]||e.mo)+' '+(e.mo==='arena'?'Runde '+e.r:e.r+'/'+(e.ml||'?')):'K'+e.ch+' R'+e.r+(e.hd?' (schwer)':'');
+  return head+'\n'+use.map(e=>{ const where=e.mo?(MO[e.mo]||e.mo)+' '+(e.mo==='arena'?'Runde '+e.r:e.r+'/'+(e.ml||'?')):'K'+e.ch+' R'+e.r+(e.hd?' (schwer)':'')+(e.gl?' (Glut '+e.gl+')':'');
     return (e.d?e.d+' ':'')+(e.v&&e.v!==VER?e.v+' ':'')+where+(e.w?' SIEG':' †'+(e.by?' '+e.by:''))+' · '+(W[e.wp]||e.wp)+(e.hero?' · '+(CHARS[e.hero]||{n:e.hero}).n:'')+' · '+Math.floor(e.t/60)+':'+String(e.t%60).padStart(2,'0')+(e.w?' · Leben '+e.hp+'%':'')
       +(e.atk?'\n  Werte: Angriff '+e.atk+' · Leben '+e.mhp+' · Stufe '+e.lv+(e.hz?' · Herzen '+e.hz:'')+' · Kristalle '+e.gm:'')
       +'\n  Skills: '+(e.sk||'–')+(e.pk?'\n  Pakt: '+e.pk:'')+(Object.keys(e.a||{}).length?'\n  Antworten: '+Object.entries(e.a).map(([k,v])=>k+'='+v).join(', '):''); }).join('\n'); }
@@ -3571,6 +3581,10 @@ const WRULES=[{k:'glass',n:'Glaskanone',d:'+50 % Schaden, aber −40 % Leben'},{
 const weekId=()=>Math.floor((Date.now()/864e5+3)/7);
 function isoWeek(d){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day); const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/864e5+1)/7); }
 /* Herausforderung: Wochenprobe-Format mit eigenem Code – Freunde spielen exakt dieselben Räume und Fähigkeits-Angebote */
+/* Glut (v1.8): optionale Erschwernisse in geschafften Kapiteln, je Glut +15 % Kristalle, höchste Glut je Kapitel */
+const GLUT=[{id:'fast',n:'Flinke Feinde',d:'Gegner sind 20 % schneller.',p:1},{id:'tough',n:'Harte Haut',d:'Gegner haben 30 % mehr Leben.',p:1},{id:'sharp',n:'Scharfe Klingen',d:'Gegner machen 25 % mehr Schaden.',p:1},
+  {id:'crowd',n:'Gedränge',d:'In jedem Kampfraum eine Welle mehr.',p:2},{id:'heart',n:'Kaltes Herz',d:'Keine Heilherzen, keine Heilung nach Räumen.',p:2},{id:'few',n:'Enge Wahl',d:'Nur 2 statt 3 Fähigkeiten zur Auswahl.',p:2}];
+const glutOn=k=>!!(G&&G.glut&&G.glut.includes(k)), glutPts=L=>(L||[]).reduce((a,k)=>a+((GLUT.find(g=>g.id===k)||{}).p||0),0);
 let chalNext=null; var FAIR=false; // true während eines fairen Herausforderungs-Laufs
 /* Fairer Vergleich (Code mit 6 Zeichen, beginnt mit F): alle spielen mit derselben Standard-Ausrüstung */
 const FAIRM={tal:{str:10,vit:10,agi:8,luck:5,rest:3,greed:0,reroll:1,vision:1},cl:{sprout:10},wl:15,char:'sprout',pet:null,pets:{},sk:[],
@@ -3701,7 +3715,7 @@ function shareText(){ const B=beatenCh(), mb=META.mb||{}; const top=B.length?CHA
 function endRun(win){
   store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
   if(!G.mode&&win&&CH_I+1<CHAPTERS.length) META.chap=Math.max(META.chap||0,CH_I+1);
-  const earned=Math.round(G.gems*(1+MS.greed)*(G.hard?1.75:1)); if(G.hard&&win){ G.chests.push(CH_I>=2?3:1); bb.hwins=(bb.hwins||0)+1; } best.total=(best.total||0)+earned; META.gems+=earned; if(reached>=3&&!G.mode){ G.chests.push(5); META.lastReach=reached; META.lastCh=CH_I; } META.chests.push(...G.chests);
+  const gp=glutPts(G.glut), earned=Math.round(G.gems*(1+MS.greed)*(G.hard?1.75:1)*(1+.15*gp)); if(win&&!G.mode&&gp>(bb.glut||0)){ bb.glut=gp; } if(G.hard&&win){ G.chests.push(CH_I>=2?3:1); bb.hwins=(bb.hwins||0)+1; } best.total=(best.total||0)+earned; META.gems+=earned; if(reached>=3&&!G.mode){ G.chests.push(5); META.lastReach=reached; META.lastCh=CH_I; } META.chests.push(...G.chests);
   const xp0=META.xp, lv0=META.wl, xpG=Math.round(G.kills+reached*4*(1+CH_I*.5)+(win?60*(CH_I+1):0)), ups=grantXp(xpG); saveMeta();
   if(reached>bb.room){ bb.room=reached; rec=true; }
   const newU=(G.discNew||[]).slice(); if(win&&!bb.wins&&!G.mode){ const L=lockedFor(Math.min(2,CH_I+1)); if(L.length){ const id=L[(Math.random()*L.length)|0]; META.sk.push(id); newU.push(id); } }
@@ -3713,8 +3727,8 @@ function endRun(win){
   if(G.gems>(best.gems||0)) best.gems=G.gems;
   store.set('best',best); saveMeta();
   $('endT').textContent=win?'Gewonnen!':'Besiegt';
-  $('endS').textContent=(G.hard?'Albtraum · ':'')+(win?(CH_I+1<CHAPTERS.length?chap().n+' ist befreit – Kapitel '+(CH_I+2)+' ist offen!':chap().n+' ist befreit.'):'Kapitel '+(CH_I+1)+' · Raum '+reached+' von '+N);
-  if(win&&!G.mode){ $('endS').innerHTML=''; $('endS').append(document.createTextNode((G.hard?'Albtraum · ':'')+chap().n+' ist befreit!')); if(CH_I+1<CHAPTERS.length){ const q=document.createElement('span'); q.className='ewOpen'; q.textContent='Kapitel '+(CH_I+2)+' ist offen'; $('endS').append(q); } }
+  $('endS').textContent=(G.hard?'Albtraum · ':'')+(glutPts(G.glut)?'Glut '+glutPts(G.glut)+' · ':'')+(win?(CH_I+1<CHAPTERS.length?chap().n+' ist befreit – Kapitel '+(CH_I+2)+' ist offen!':chap().n+' ist befreit.'):'Kapitel '+(CH_I+1)+' · Raum '+reached+' von '+N);
+  if(win&&!G.mode){ $('endS').innerHTML=''; $('endS').append(document.createTextNode((G.hard?'Albtraum · ':'')+(glutPts(G.glut)?'Glut '+glutPts(G.glut)+' · ':'')+chap().n+' ist befreit!')); if(CH_I+1<CHAPTERS.length){ const q=document.createElement('span'); q.className='ewOpen'; q.textContent='Kapitel '+(CH_I+2)+' ist offen'; $('endS').append(q); } }
   if(G.mode){ $('endT').textContent=G.mwin?'Geschafft!':'Ende'; $('endS').textContent=modeSub(); }
   const rows=[...(!win&&G.lastHit?[]:[['Gesamtzeit',fmt(G.tot)]]),['Kampfzeit',fmt(G.run)],['Gegner besiegt',G.kills],['Kristalle',G.gems],['Fähigkeiten',SK.reduce((a,s)=>a+S[s.id],0)],['Weitester Raum',Math.min(bb.room,N)+' / '+N]]; if(G.mode) rows.splice(5,1,...modeRows());
   if(bb.time) rows.push(['Bestzeit (Kampf)',fmt(bb.time)]);
@@ -5302,7 +5316,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
