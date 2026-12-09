@@ -13,7 +13,7 @@ async def main():
         await pg.evaluate("document.querySelector('.card').click()"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{ window.__god=setInterval(()=>{ const s=window.__spr; s.P.inv=5; },50); const s=window.__spr; s.loadRoom(4); }"); await pg.wait_for_timeout(1500)
         # Raum leeren, Zufall erzwingen
-        await pg.evaluate("()=>{ const s=window.__spr; Math.__r=Math.random; Math.random=()=>0.05; s.G.waves=0; for(const e of s.G.en) s.kill(e); }"); await pg.wait_for_timeout(400)
+        await pg.evaluate("()=>{ const s=window.__spr; Math.__r=Math.random; Math.random=()=>0.05; s.G.pactOk=false; s.G.waves=0; for(const e of s.G.en) s.kill(e); }"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{ Math.random=Math.__r; }")
         cg=await pg.evaluate("()=>window.__spr.G.cg"); print("Geschenk:",cg); ok&=bool(cg)
         # Fähigkeitswahl nach Raum abschließen
