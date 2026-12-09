@@ -221,6 +221,8 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **Grundsatz Kapitel-Schwierigkeit (Lukas, 9.12., gilt immer):** Ein neues Kapitel soll mindestens ca. 5 Anläufe brauchen, kein Durchrennen beim ersten Versuch. Schaffen durch Gegner lernen, bessere Werte/Waffen und nur ein bisschen Build-Glück. Gegner dürfen so hart treffen wie in K1 frisch, Gegnerleben kräftig steigern, damit OP-Builds nicht durch-one-shotten.
+
 - **Kapitel 11 und 12 (Sammel-Update 1.8):** Ziel je Kapitel ca. +25 % Leben / +20 % Schaden über dem vorigen Ende. K10-Ende: Leben 24,5, Schaden 9,67 (Faktoren). **K11:** Leben ×12 (+6,5 % pro Raum), Schaden ×7,4 (+2,4 % pro Raum), Kristalle ×8,4 → Ende (Raum 25) Leben 30,7, Schaden 11,66. **K12:** Leben ×16 (+10 % pro Raum), Schaden ×9 (+4 % pro Raum), Kristalle ×9,4 → letzter normaler Raum (Index 14) **Leben 38,4, Schaden 14,0**; im Bossraum Schaden 14,4. Bosse bekommen keine Kapitel-Leben-Skalierung: Mahlgor 128 000, Ysolde 155 000 (Morvan 105 000), Schaden-Grundwert 54. Zwischenbosse skalieren mit: Erzriese 4400 (effektiv ca. 94 000), Dornhirsch 4350 (ca. 118 000), Grundschaden 37. Basis für K13/K14. Geschätzt, nicht von Hand durchgespielt.
 
 - **Leitlinie (Lukas, 7.12.):** Einzelne Kapitel dürfen deutlich schwerer sein als andere („Bist du auch ewig bei K6 gehangen?“ schafft gemeinsame Geschichten). Grenze: Es darf nicht unfair wirken und man darf nicht das Gefühl haben, nur durch Glück weitergekommen zu sein. Deshalb gezielt einzelne Spitzen-Räume glätten statt ganze Kapitel abschwächen.
@@ -250,7 +252,7 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - **Ignar** (v1.3.7): war zweimal „relativ leicht“, auch nach der Stab-Anpassung. Jetzt +25 % Leben (34000 → 42500), Pause nach Angriffen 0,55 s statt 0,6 s, in Phase 2 0,25 s statt 0,4 s, und Zauber in Phase 2 ca. 23 % kürzer.
 - **Abpraller-Builds** (Analyse 6.12., nicht geändert): Gegen ein Einzelziel sind sie normal (Frontpfeil 1: ×1,4; Mehrfachschuss 3: ×2,05). In Gruppen skalieren sie stark: Abpraller 3 ergibt pro Pfeil 1+0,75+0,56+0,42 = ×2,73. Mit Front 1 + Diagonal 2 (6 Pfeile à 0,7) kommt man in Räumen mit vielen Gegnern auf ca. ×7 Gesamtschaden, Wandabpraller holen verfehlte Pfeile zurück. Umgesetzt v1.3.9 (Lukas' OK): Abpraller-Abfall 0,75 → 0,6 pro Sprung (Abpraller 3: ×2,18 statt ×2,73).
 
-- **K13/K14** (geschätzt, Sicherheit ca. 80 %, kein echter Durchlauf): ausgerichtet am K12-Ende (38,4 Leben / 14,0 Schaden). K13 hp 17,6 · hpr ,075 · dmg 10,5 · dmr ,026 → Ende ≈ 48 / 16,8. K14 hp 21,3 · hpr ,065 · dmg 12,1 · dmr ,024 → Ende ≈ 60 / 20,2. Bosse Ozryn 190 000, Nimbor 235 000 (Ysolde 155 000). Seitenfächer bewusst weit gestreut, damit sie lesbar bleiben.
+- **K13/K14** (geschätzt, Sicherheit ca. 80 %, kein echter Durchlauf): ausgerichtet am K12-Ende (38,4 Leben / 14,0 Schaden). K13 hp 17,6 · hpr ,075 · dmg 10,5 · dmr ,026 → Ende ≈ 48 / 16,8. K14 hp 21,3 · hpr ,065 · dmg 12,1 · dmr ,024 → Ende ≈ 60 / 20,2. Bosse Ozryn 190 000, Nimbor 235 000 (Ysolde 155 000). Seitenfächer bewusst weit gestreut, damit sie lesbar bleiben. Werte-Mauer-Check (9.12.): K13/K14 gelb, Treffer-Last mit MAX-Profil 1,02/1,23. Lukas: bleibt so – neue Kapitel sollen nicht leichter sein als K1 damals, Gegnerleben weiter kräftig steigern, damit OP-Builds nicht durch-one-shotten.
 ---
 
 ## 8. Feedback-Verlauf
