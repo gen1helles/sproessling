@@ -360,6 +360,9 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 - Kapitel 8 (Sonnentempel): Schwierigkeit, Lichtstrahlen lesbar und fair, Priester-Schilde nervig?, Jadeschlange und Aurion.
 - Kapitel 7 (Kristallgrotten): Schwierigkeit, Scheiben lesbar und fair, Drusen gut oder nervig, Drusenhüter und Prismara.
 
+### Play Store (Recherche 9.12.)
+- Konzept in `docs/play-store.md`: TWA über PWABuilder, assetlinks braucht Domain-Stamm (eigene Domain oder Repo `gen1helles.github.io`), 12 Tester × 14 Tage, Speicher erst Export-Code + Erinnerung, Cloud-Sync später, Geld nur über kosmetisches Unterstützer-Paket, keine Werbung. Wartet auf Lukas' Entscheidung (Dienstherr, Domain). Noch nichts gebaut.
+
 ### Beobachten (umgesetzt, aber noch nicht von Lukas bestätigt)
 - Umschmieden, Meister-Talente, Herausforderung: genutzt, verständlich, Kosten passend? (v1.4.3)
 - Wellenprobe ab ~R30 jetzt fordernd? Mehrfach-/Frontpfeil-Abzug spürbar, K5–K7 noch schaffbar? (v1.4.2)
