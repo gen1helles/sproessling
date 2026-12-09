@@ -221,6 +221,8 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
+- **Grundsatz Kapitel-Schwierigkeit (Lukas, 9.12., gilt immer):** Ein neues Kapitel soll mindestens ca. 5 Anläufe brauchen, kein Durchrennen beim ersten Versuch. Schaffen durch Gegner lernen, bessere Werte/Waffen und nur ein bisschen Build-Glück. Gegner dürfen so hart treffen wie in K1 frisch, Gegnerleben kräftig steigern, damit OP-Builds nicht durch-one-shotten.
+
 - **Kapitel 11 und 12 (Sammel-Update 1.8):** Ziel je Kapitel ca. +25 % Leben / +20 % Schaden über dem vorigen Ende. K10-Ende: Leben 24,5, Schaden 9,67 (Faktoren). **K11:** Leben ×12 (+6,5 % pro Raum), Schaden ×7,4 (+2,4 % pro Raum), Kristalle ×8,4 → Ende (Raum 25) Leben 30,7, Schaden 11,66. **K12:** Leben ×16 (+10 % pro Raum), Schaden ×9 (+4 % pro Raum), Kristalle ×9,4 → letzter normaler Raum (Index 14) **Leben 38,4, Schaden 14,0**; im Bossraum Schaden 14,4. Bosse bekommen keine Kapitel-Leben-Skalierung: Mahlgor 128 000, Ysolde 155 000 (Morvan 105 000), Schaden-Grundwert 54. Zwischenbosse skalieren mit: Erzriese 4400 (effektiv ca. 94 000), Dornhirsch 4350 (ca. 118 000), Grundschaden 37. Basis für K13/K14. Geschätzt, nicht von Hand durchgespielt.
 
 - **Leitlinie (Lukas, 7.12.):** Einzelne Kapitel dürfen deutlich schwerer sein als andere („Bist du auch ewig bei K6 gehangen?“ schafft gemeinsame Geschichten). Grenze: Es darf nicht unfair wirken und man darf nicht das Gefühl haben, nur durch Glück weitergekommen zu sein. Deshalb gezielt einzelne Spitzen-Räume glätten statt ganze Kapitel abschwächen.
