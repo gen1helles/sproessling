@@ -1404,8 +1404,8 @@ function secPick(){ const ch=chap(); if(G.mode||G.camp||G.exp||G.flee||ch.rooms[
   const L=[]; for(let r=2;r<ROWS-3;r++) for(let c=0;c<COLS;c++){ if(gAt(c,r)!==1) continue; const nb=[[1,0],[-1,0],[0,1]].filter(([dx,dy])=>gAt(c+dx,r+dy)===0).length; if(nb>=1&&r*T>RH*.15) L.push({c,r}); } if(!L.length) return;
   const q=L[(Math.random()*L.length)|0]; G.sec={c:q.c,r:q.r,hp:6,open:false,push:0}; G.secN=(G.secN||0)+1; }
 function secHit(x,y){ const s=G.sec; if(!s||s.open) return; if(Math.floor(x/T)!==s.c||Math.floor(y/T)!==s.r) return; s.hp--; burst(x,y,['#c9b8a0','#8a7e74','#fff'],6,160,{k:'chunk',size:.6}); tone(210+s.hp*25,.08,'square',.04,140); if(s.hp<=0) secOpen(); }
-function secOpen(){ const s=G.sec; s.open=true; grid[s.r][s.c]=0; terrDirty=true; calcFlow(); const x=s.c*T+T/2, y=s.r*T+T/2; burst(x,y,['#c9b8a0','#8a7e74','#ffe9a0'],26,320,{k:'chunk'}); shake(.3); sfx('boom',{vol:.5,rate:1.2}); sfx('bell',{vol:.45,rate:1.6}); banner('Ein Geheimgang!',G.phase==='fight'?'Erst den Raum säubern':'Hinein mit dir'); }
-function secretStart(){ G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',puz?'Merk dir die Reihenfolge':'Ein vergessener Schatz'); sfx('bell',{vol:.5,rate:1.3});
+function secOpen(){ const s=G.sec; s.open=true; grid[s.r][s.c]=0; terrDirty=true; calcFlow(); const x=s.c*T+T/2, y=s.r*T+T/2; burst(x,y,['#c9b8a0','#8a7e74','#ffe9a0'],26,320,{k:'chunk'}); shake(.3); sfx('boom',{vol:.5,rate:1.2}); sfx('bell',{vol:.45,rate:1.6}); banner('Ein Geheimgang!',''); }
+function secretStart(){ G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',''); sfx('bell',{vol:.5,rate:1.3});
   if(puz){ const pos=[[T*2.5,RH*.45],[RW/2,RH*.3],[RW-T*2.5,RH*.45],[RW/2,RH*.62]].sort(()=>Math.random()-.5).slice(0,3); G.pz3={pl:pos.map(([x,y])=>({x,y,on:0})),ord:[0,1,2].sort(()=>Math.random()-.5),step:0,show:-2.2,done:false}; }
   else { G.sch={x:RW/2,y:RH*.42,t:Math.random()<.4?1:0,open:false}; const n=Math.round(10*chap().gem); for(let k=0;k<n;k++) G.gm.push({x:RW/2,y:RH*.5,vx:rand(-120,120),vy:rand(-120,120),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); } }
 function secretLogic(dt){
@@ -1431,7 +1431,7 @@ function rivTry(){ if(G.rivR==null||G.rivR<0||G.room<G.rivR||G.riv||G.mode) retu
   let f=null; for(let k=0;k<24;k++){ const q=freeNear(rand(60,RW-60),rand(50,RH*.42)); if(Math.hypot(q.x-P.x,q.y-P.y)>230){ f=q; break; } } if(!f){ G.rivR=G.room+1; return; }
   G.rivR=-1; const r=rivMeta(), e=mkEnemy('rival',f.x,f.y,0); e.spawnT=1.3; G.en.push(e); G.riv={e,res:null,n:r.n}; r.met++; saveMeta();
   const say=r.met===1?'Ich bin '+r.n+'. Dein Schatten!':r.last==='flee'?'Letztes Mal war ich schneller!':r.last==='kill'?'Na, wieder aufgestanden?':r.last==='win'?'Diesmal nicht, Grünling!':'Da bist du ja wieder!';
-  G.say={e,text:say,t:-1.2,life:2.6}; banner(rivName(),r.met===1?'Ein Rivale! Besiege ihn, bevor er flieht':'Dein Rivale ist zurück · Siege '+r.w+'/3'); sfx('bell',{vol:.5,rate:.6}); tone(140,.5,'sawtooth',.05,70); }
+  G.say={e,text:say,t:-1.2,life:2.6}; banner(rivName(),r.met===1?'':'Dein Rivale ist zurück · Siege '+r.w+'/3'); sfx('bell',{vol:.5,rate:.6}); tone(140,.5,'sawtooth',.05,70); }
 function rivInit(e){ const r=rivMeta(); e.rk=r.rk; e.hp*=[1,1,1.3,1.6][r.rk]; e.maxHp=e.hp; e.dmg*=[1,1,1.12,1.25][r.rk]; e.wp=G.wpn||'bow'; e.st='move'; e.t=1.1; e.life=0; e.flee=r.rk>=3?24:21; e.blk=0; e.acc=0; e.lhp=e.hp; e.side=Math.random()<.5?-1:1; }
 function rivBH(e,dt){ e.life+=dt; e.t-=dt; if(e.blk>0) e.blk-=dt; const d=dist(e,P)||1, rg=e.rk>=3?.75:e.rk>=2?.88:1, spd=ED.rival.spd*(e.rk>=3?1.15:1);
   e.acc=Math.max(0,e.acc+(e.lhp-e.hp)-dt*e.maxHp*.06); e.lhp=e.hp;
@@ -1491,22 +1491,22 @@ function spawnRoom(){
   if(G.rt==='shop') G.shopN={x:RW/2,y:RH*.4,used:false};
   const boss=G.mode==='rush'||(G.mode!=='arena'&&G.room===NR()-1), mid=G.spawns.some(s=>s.type===chap().mid);
   if(G.mode) modeBanner(boss,mid);
-  else if(G.risk) banner('Gefahrenraum','Stärkere Gegner, eine Welle mehr');
+  else if(G.risk) banner('Gefahrenraum',CH_I<=1?'Stärkere Gegner, eine Welle mehr':'');
   else if(G.room===0&&CH_I>0) banner('Kapitel '+(CH_I+1),chap().n);
   else if(G.camp) banner('Rastplatz','Tritt ans Feuer, um zu rasten');
-  else if(G.rt==='curse') banner('Fluch: '+MUTS[G.mut].n,MUTS[G.mut].d+' · Lohn: 2 Fähigkeiten');
-  else if(G.rt==='elite') banner('Raum '+(G.room+1),'Gefahr! Der Elite-Gegner trägt eine Truhe');
-  else if(G.rt==='treasure') banner('Schatzkammer','Fang den Kristallkäfer!');
-  else if(G.rt==='shop') banner('Händler','Tausche Run-Kristalle gegen Stärke');
+  else if(G.rt==='curse') banner('Fluch: '+MUTS[G.mut].n,'Lohn: 2 Fähigkeiten');
+  else if(G.rt==='elite') banner('Raum '+(G.room+1),CH_I<=1?'Gefahr! Der Elite-Gegner trägt eine Truhe':'');
+  else if(G.rt==='treasure') banner('Schatzkammer',CH_I<=1?'Fang den Kristallkäfer!':'');
+  else if(G.rt==='shop') banner('Händler','');
   else if(G.exp) banner('Gebiet '+(G.room+1),'Finde und reinige die '+G.altars.length+' Altäre');
-  else banner(boss?chap().bossN:mid?chap().midN:'Raum '+(G.room+1), boss?chap().bossSub:mid?chap().midSub:hintK()!=null?hintK():(C.library&&G.room===0?'Fliegende Bücher feuern Seiten, die kurz innehalten':C.library&&G.room===1?'Tritt in ein Portal – auch deine Pfeile fliegen hindurch':C.library&&G.room===2?'Runenschreiber zeichnen Runen unter dich – bleib in Bewegung':C.library&&G.room===3?'Tintlinge tauchen ab und brechen unter dir hervor':C.sky&&G.room===0?'Harpyien stoßen entlang der roten Bahn herab':C.sky&&G.room===1?'Wind schiebt dich und feindliche Geschosse':C.sky&&G.room===2?'Drachlinge speien Feuer – halte Abstand':C.sky&&G.room===3?'Wolkenquallen saugen dich an und platzen dann':CH_I===8&&!G.h9i&&G.spawns.some(s=>s.type==='wisp')?(G.h9i=1,'Irrlichter springen und streuen Lichtkugeln'):CH_I===8&&!G.h9f&&G.spawns.some(s=>s.type==='wolf')?(G.h9f=1,'Schattenwölfe springen – achte auf die rote Bahn'):CH_I===0&&G.room===4?'Achtung: Panzerkäfer':CH_I===2&&G.room===1?'Eisgeister tauchen ab':CH_I===9&&G.room===1?'Wasserspeier sind aus Stein – triff sie im Flug':CH_I===9&&G.room===2?'Armbrüste zielen mit roter Linie – weich seitlich aus':CH_I===9&&G.room===3?'Speerfallen stechen aus dem Boden':CH_I===7&&G.room===0?'Sonnenaugen feuern Lichtstrahlen – Säulen schützen':CH_I===7&&G.room===1?'Jadeschlangen schnellen vor':CH_I===7&&G.room===2?'Priester schützen ihre Verbündeten':CH_I===7&&G.room===3?'Pfeilplatten schießen in vier Richtungen':CH_I===6&&G.room===1?'Splitterscheiben rutschen nur bis zur Markierung':CH_I===6&&G.room===2?'Drusen sind nur offen verwundbar':CH_I===6&&G.room===3?'Kristallsporne brechen aus dem Boden':CH_I===6&&G.room===4?'Splitterlinge zerspringen beim Tod':CH_I===4&&G.room===0?'Achtung: Blitze schlagen ein':CH_I===4&&G.room===1?'Blitzpfeiler spannen Lichtbögen':CH_I===2&&G.room===0?'Vorsicht: Eis ist rutschig':''));
+  else banner(boss?chap().bossN:mid?chap().midN:'Raum '+(G.room+1), boss?chap().bossSub:mid?chap().midSub:(CH_I===0&&G.room===4?'Achtung: Panzerkäfer':''));
   $('bossName').textContent=boss?chap().bossN:chap().midN||'';
   if(boss||mid){ sfx('bell',{vol:.7}); tone(110,.7,'sawtooth',.08,50); }
   if(boss&&!G.mode&&G.boss){ G.boss.spawnT=2.1; G.intro={t:0}; if(G.banner) G.banner.life=2.9; bossSay(G.boss,'i',2.9); }
   else if(boss&&G.boss) bossSay(G.boss,'i',.8);
   else if(!G.camp&&!G.flee&&G.rt!=='treasure'&&G.rt!=='shop'&&G.room>=2&&(G.beetles||0)<2&&!G.spawns.some(s=>s.type==='elite')&&Math.random()<.16){ G.beetles=(G.beetles||0)+1;
     let f=null; for(let k=0;k<20;k++){ const q=freeNear(rand(40,RW-40),rand(40,RH*.55)); if(Math.hypot(q.x-P.x,q.y-P.y)>200){ f=q; break; } }
-    if(f){ G.en.push(mkEnemy('gbeetle',f.x,f.y,G.spawns.length)); banner('Raum '+(G.room+1),'Ein Kristallkäfer! Fang ihn, bevor er flieht!'); setTimeout(()=>sfx('gem',{vol:.6,rate:1.5,vary:0}),500); } }
+    if(f){ G.en.push(mkEnemy('gbeetle',f.x,f.y,G.spawns.length)); banner('Raum '+(G.room+1),CH_I<=1?'Ein Kristallkäfer! Fang ihn, bevor er flieht!':''); setTimeout(()=>sfx('gem',{vol:.6,rate:1.5,vary:0}),500); } }
   rivTry();
 }
 function mkEnemy(type,x,y,k){
@@ -2266,7 +2266,7 @@ const BH={
         if(e.t<=0){ if(!e.seq.length) e.seq=(p2?['saws','wall','blink','bolts','gargs','wall','blink','saws']:['saws','wall','blink','bolts','saws']).sort(()=>Math.random()-.5);
           const q=e.seq.shift(); e.vx=e.vy=0;
           if(q==='saws'){ e.st='cast'; e.t=1; const n=Math.min(p2?3:2,4-G.sw.filter(s=>s.free).length), a0=Math.atan2(P.y-e.y,P.x-e.x); for(let k=0;k<n;k++){ const a=a0+(k-(n-1)/2)*.75, f=freeNear(e.x+Math.cos(a)*40,e.y+Math.sin(a)*40+20); G.sw.push({free:true,x:f.x,y:f.y,vx:Math.cos(a)*(p2?230:205),vy:Math.sin(a)*(p2?230:205),life:p2?7:6,w:.55,rot:0}); } tone(240,.5,'sawtooth',.05,520); }
-          if(q==='wall'){ e.st='wall'; e.k=p2?4:3; e.emit=.25; e.gx=clamp(P.x,80,RW-80); if(!G.h10w){ G.h10w=1; banner('Geisterwand','Finde die Lücke'); } tone(160,.8,'sine',.06,90); }
+          if(q==='wall'){ e.st='wall'; e.k=p2?4:3; e.emit=.25; e.gx=clamp(P.x,80,RW-80); if(!G.h10w){ G.h10w=1;  } tone(160,.8,'sine',.06,90); }
           if(q==='blink'){ e.st='blinkO'; e.t=.45; e.inv=1.2; let f=null; for(let k=0;k<14;k++){ const a=rand(0,TAU), rr=rand(150,220), c=freeNear(clamp(P.x+Math.cos(a)*rr,60,RW-60),clamp(P.y+Math.sin(a)*rr,60,RH-60)); if(Math.hypot(c.x-P.x,c.y-P.y)>130){ f=c; break; } } f=f||{x:RW/2,y:RH*.3}; e.tx=f.x; e.ty=f.y; G.mk.push({src:curE&&curE.type,x:f.x,y:f.y,r:58,t:0,dur:1.2,dmg:e.dmg*.6}); tone(500,.4,'sine',.05,250); }
           if(q==='bolts'){ e.st='aimB'; e.t=p2?.72:.85; e.k=p2?4:3; e.da=Math.atan2(P.y-e.y,P.x-e.x); tone(300,.3,'triangle',.04,520); }
           if(q==='gargs'){ e.st='cast'; e.t=.9; if(G.en.filter(o=>!o.dead&&o.type==='garg').length<3) for(const sd of [-1,1]){ const f=freeNear(RW/2+sd*RW*.34,RH*.55); const m=mkEnemy('garg',f.x,f.y,0); m.spawnT=.6; m.t=1.4; G.en.push(m); } tone(150,.5,'sawtooth',.06,90); }
@@ -2286,7 +2286,7 @@ const BH={
           const q=e.seq.shift(); e.vx=e.vy=0;
           if(q==='fan'){ e.st='flap'; e.t=.55; e.k=p2?3:2; tone(420,.3,'triangle',.05,640); }
           if(q==='dive'){ e.st='rise'; e.t=.5; e.k=p2?2:1; sfx('dash',{vol:.4,rate:.7}); }
-          if(q==='eclipse'){ G.dark=G.darkMax=p2?5.6:5; e.st='ecl'; e.t=G.dark-.4; e.emit=.9; tone(110,1.2,'sine',.08,60); banner('Mondfinsternis','Die Kugeln leuchten im Dunkeln'); }
+          if(q==='eclipse'){ G.dark=G.darkMax=p2?5.6:5; e.st='ecl'; e.t=G.dark-.4; e.emit=.9; tone(110,1.2,'sine',.08,60);  }
           if(q==='wisps'){ e.st='cast'; e.t=.9; if(G.en.filter(o=>!o.dead&&o.type==='wisp').length<3) for(const sd of [-1,1]){ const f=freeNear(RW/2+sd*RW*.32,RH*.55); const m=mkEnemy('wisp',f.x,f.y,0); m.spawnT=.6; m.t=1.2; G.en.push(m); } tone(700,.5,'sine',.05,1000); }
           if(q==='storm'){ e.st='storm'; e.t=2.8; e.emit=0; e.sa=rand(0,TAU); e.sd=Math.random()<.5?-1:1; tone(200,.8,'sawtooth',.05,400); }
         } break; }
@@ -2748,7 +2748,7 @@ function phaseLogic(rdt){
     if(G.curse&&!G.camp){ G.curse.left--; if(G.curse.left<=0) breakCurse(); else num(P.x,P.y-34,0,{s:'Fluch: noch '+G.curse.left+(G.curse.left===1?' Raum':' Räume'),col:'#c9a0ff',size:16}); }
     if(!G.npc&&cgOk()&&Math.random()<.2){ G.cgN=(G.cgN||0)+1; const f=freeNear(RW/2+(Math.random()<.5?-1:1)*60,T*3.6); G.cg={x:f.x,y:f.y}; sfx('bell',{vol:.3,rate:.8}); }
     G.phase='clear'; G.pt=0; sfx('clear',{vol:.55,vary:0}); if(!G.camp&&G.rt!=='shop') banner('Raum geschafft!',''); if(G.mode) modeClear(); if(G.rt) pathClear(); if(G.risk){ gotChest(1,{x:RW/2,y:RH*.4}); banner('Gefahr gemeistert!','Goldtruhe erbeutet'); }
-    G.rdo=riskOffer(G.room); if(G.rdo){ terrDirty=true; if(G.npc){ const f=freeNear(RW/2,T*4.2); G.npc.x=f.x; G.npc.y=f.y; } setTimeout(()=>{ if(G.rdo) banner('Zwei Türen!','Rechts: Gefahr, dafür sichere Goldtruhe'); },900); }
+    G.rdo=riskOffer(G.room); if(G.rdo){ terrDirty=true; if(G.npc){ const f=freeNear(RW/2,T*4.2); G.npc.x=f.x; G.npc.y=f.y; } setTimeout(()=>{ if(G.rdo) if(CH_I<=1) banner('Zwei Türen!','Rechts: Gefahr, dafür sichere Goldtruhe'); },900); }
     const rh=glutOn('heart')?0:MS.roomHeal+.07*(S.breath||0); if(rh&&G.room<NR()-1) heal(P.maxHp*rh);
     for(const b of G.bl) burst(b.x,b.y,['#ff8fc0','#fff'],4,120); G.bl=[]; G.mk=[];G.bm=[]; G.sched=[]; G.ln=[]; G.st=[]; G.pz=[]; if(G.sw) G.sw=G.sw.filter(s=>!s.free);
   }
@@ -3592,7 +3592,6 @@ function catchUp(){ META.seen=META.seen||{}; const q=[]; if(!META.seen.cu1){ MET
   if(beatenCh().length&&!META.seen.risk){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
   if((META.riv&&META.riv.met||META.rivDone)&&!META.seen.rival){ META.seen.rival=1; q.push({tag:'Neu!',title:'Dein Rivale',imgs:[[rivCanvas(),'']],text:'Ein Schattenspross mit deiner Waffe taucht ab und zu in Kapiteln auf. Besiege ihn, bevor er flieht! Entkommt er oder erwischt er dich, steigt er auf (höchstens 3 Sterne). Jeder Sieg bringt eine Goldtruhe, nach 3 Siegen gibt er auf und lässt eine Königstruhe da.',ok:'Den schnapp ich mir!'}); }
   if(beatenCh().length&&!META.seen.garden){ META.seen.garden=1; gardenSync(); q.push({tag:'Neu!',title:'Dein Garten',imgs:[[gardenCanvas(240,150,true),'']],text:'Links neben der Insel schwebt jetzt dein Garten. Jedes befreite Kapitel pflanzt seine eigene Pflanze, und jeder Run gießt ihn, auch wenn er schiefgeht. Tippe drauf, um ihn dir anzusehen.',ok:'Gießkanne raus!'}); }
-  if(beatenCh().length&&!META.seen.secret){ META.seen.secret=1; q.push({tag:'Gerücht',title:'Rissige Wände',text:'Wanderer erzählen von Wänden, die hohl klingen, wenn man darauf schießt. Wer genau hinsieht, entdeckt feine Risse … und vielleicht etwas dahinter.',ok:'Ich halte die Augen offen'}); }
   if(beatenCh().length&&!META.seen.duel){ META.seen.duel=1; q.push({tag:'Neu!',title:'Duell-Karte & Geister-Lauf',imgs:[[modeIcon('chal'),'']],text:'Nach einer Herausforderung teilst du jetzt eine Duell-Karte: Jeder Raum ist ein Kästchen, grün ohne Treffer, gelb leicht, orange schwer. Im Text steckt dein Geist mit deinen Zwischenzeiten. Fügt dein Freund ihn unter „Code“ ein, sieht er nach jedem Raum, ob er vor oder hinter dir liegt.',ok:'Duell an!'}); }
   if(beatenCh().length&&!META.seen.cgift){ META.seen.cgift=1; q.push({tag:'Neu!',title:'Verfluchte Geschenke',text:'Manchmal liegt nach einem Raum ein lila Geschenk mit Ketten herum. Darin steckt ein starker Segen für den ganzen Run, zum Beispiel +30 % Angriff. Der Haken: Erst musst du 3 Räume mit einem Fluch überstehen, etwa langsamer laufen oder keine Heilung. Vor Bossen taucht es nie auf. Du kannst es auch liegen lassen.',ok:'Mutig!'}); }
   if(beatenCh().length&&!META.seen.med){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
@@ -3608,14 +3607,15 @@ function lobbyTab(t){ tab=t; if(t!=='home') $('lobby').style.background=''; if(M
   rvTick(); $('lRv').hidden=(META.rv||0)<10; $('lRv').title='Ausgeruht: doppelte Kristalle bis +'+Math.floor(META.rv||0); $('lGems').replaceChildren(gemTag(META.gems)); ({home:renderHome,shop:renderShop,gear:renderGear,tal:renderTal,modes:renderModes})[t](); achCheck(); $('t_modes').classList.toggle('dot',achOpen()>0); $('t_gear').classList.toggle('dot',META.items.some(canFuse)); }
 let selCh=-1;
 function chBest(i){ if(i===0) return best; const k='c'+(i+1); if(!best[k]) best[k]={room:0,wins:0,time:0}; return best[k]; }
-function k7Info(){ if((META.seen||{}).k7||selCh!==6) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k7Info,1500); return; } infoOnce('k7',{tag:'Neues Kapitel',title:'Die Kristallgrotten',imgs:[[islandCanvas(220,150,6,true),'']],text:'Schleuderer werfen Kristallscheiben flach über den Boden. Die Scheiben rutschen nur bis zum markierten Kreuz – bleib außer Reichweite. Drusen sind nur offen richtig verwundbar, Splitterlinge zerspringen beim Tod in kleine Scheiben, und aus dem Boden brechen Kristallsporne.',ok:'Auf in die Tiefe!'}); }
-function k9Info(){ if((META.seen||{}).k9||selCh!==8) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k9Info,1500); return; } infoOnce('k9',{tag:'Neues Kapitel',title:'Der Zwielichtwald',imgs:[[islandCanvas(220,150,8,true),'']],text:'Hier wählst du selbst deinen Weg: Nach jedem Raum öffnen sich zwei oder drei Türen. Kampf, Gefahr (Elite mit Truhe), Fluch (eine Sonderregel, dafür zwei Fähigkeiten), Rast am Feuer, Schatzkammer oder Händler, der Run-Kristalle gegen Stärke tauscht. Schattenwölfe jagen im Rudel, Irrlichter springen umher.',ok:'Weg wählen!'}); }
-function k10Info(){ if((META.seen||{}).k10||selCh!==9) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k10Info,1500); return; } infoOnce('k10',{tag:'Neues Kapitel',title:'Die Rabenfeste',imgs:[[islandCanvas(220,150,9,true),'']],text:'Die längste Burg bisher: 30 Räume. Sägeblätter rasen auf Schienen hin und her – pass den Moment ab. Armbrustschützen zielen mit einer roten Linie und schießen sehr schnell. Wasserspeier sitzen als Stein herum, im Flug sind sie verwundbar. Speerfallen stechen aus dem Boden.',ok:'Auf in die Burg!'}); }
-function k8Info(){ if((META.seen||{}).k8||selCh!==7) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k8Info,1500); return; } infoOnce('k8',{tag:'Neues Kapitel',title:'Der Sonnentempel',imgs:[[islandCanvas(220,150,7,true),'']],text:'Sonnenaugen bündeln das Licht zu Strahlen – Säulen und Mauern halten sie auf. Priester legen goldene Schilde auf ihre Verbündeten, Jadeschlangen schnellen blitzschnell vor und Pfeilplatten schießen in vier Richtungen.',ok:'Ins Licht!'}); }
-function chInfoPop(ci){ const ch=CHAPTERS[ci], q=ch&&ch.info; if(!q||(META.seen||{})[q.k]||selCh!==ci) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(()=>chInfoPop(ci),1500); return; } infoOnce(q.k,{tag:'Neues Kapitel',title:q.title,imgs:[[islandCanvas(220,150,ci,true),'']],text:q.text,ok:q.ok}); }
+function k7Info(){ if((META.seen||{}).k7||selCh!==6) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k7Info,1500); return; } infoOnce('k7',{tag:'Neues Kapitel',title:'Die Kristallgrotten',imgs:[[islandCanvas(220,150,6,true),'']],text:chTeaser(6),ok:'Auf in die Tiefe!'}); }
+function k9Info(){ if((META.seen||{}).k9||selCh!==8) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k9Info,1500); return; } infoOnce('k9',{tag:'Neues Kapitel',title:'Der Zwielichtwald',imgs:[[islandCanvas(220,150,8,true),'']],text:chTeaser(8),ok:'Weg wählen!'}); }
+function k10Info(){ if((META.seen||{}).k10||selCh!==9) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k10Info,1500); return; } infoOnce('k10',{tag:'Neues Kapitel',title:'Die Rabenfeste',imgs:[[islandCanvas(220,150,9,true),'']],text:chTeaser(9),ok:'Auf in die Burg!'}); }
+function k8Info(){ if((META.seen||{}).k8||selCh!==7) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(k8Info,1500); return; } infoOnce('k8',{tag:'Neues Kapitel',title:'Der Sonnentempel',imgs:[[islandCanvas(220,150,7,true),'']],text:chTeaser(7),ok:'Ins Licht!'}); }
+function chTeaser(ci){ const n=NOTES.find(q=>q.ch&&q.ch.ci===ci); return n?n.ch.t:''; }
+function chInfoPop(ci){ const ch=CHAPTERS[ci], q=ch&&ch.info; if(!q||(META.seen||{})[q.k]||selCh!==ci) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(()=>chInfoPop(ci),1500); return; } infoOnce(q.k,{tag:'Neues Kapitel',title:q.title,imgs:[[islandCanvas(220,150,ci,true),'']],text:chTeaser(ci)||q.text,ok:q.ok}); }
 const K13I=['k13',PAL_L,'Die Arkane Bibliothek','Bücherregale, so weit das Auge reicht – und sie sind nicht leer. Fliegende Bücher feuern Seiten, die kurz innehalten und dann auf dich zuschießen. Runenschreiber zeichnen Fallen unter deine Füße, Tintlinge tauchen ab und brechen unter dir hervor. Portale verbinden die Gänge: Tritt hinein, und auch deine Pfeile fliegen hindurch.','Aufschlagen!'];
 const K14I=['k14',PAL_SKY,'Das Wolkenreich','Hoch über den Wolken schweben die letzten Inseln. In den Abgrund fällst du nicht, aber Geschosse fliegen darüber hinweg. Windfelder schieben dich und feindliche Kugeln zur Seite. Harpyien stoßen entlang einer roten Bahn herab, Wolkenquallen saugen dich an und Drachlinge speien Feuer auf kurze Distanz.','Abheben!'];
-function chNewInfo(key,pal,title,text,ok){ const ci=CHAPTERS.findIndex(c=>c.pal===pal); if((META.seen||{})[key]||selCh!==ci) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(()=>chNewInfo(key,pal,title,text,ok),1500); return; } infoOnce(key,{tag:'Neues Kapitel',title,imgs:[[islandCanvas(220,150,ci,true),'']],text,ok}); }
+function chNewInfo(key,pal,title,text,ok){ const ci=CHAPTERS.findIndex(c=>c.pal===pal); if((META.seen||{})[key]||selCh!==ci) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(()=>chNewInfo(key,pal,title,text,ok),1500); return; } infoOnce(key,{tag:'Neues Kapitel',title,imgs:[[islandCanvas(220,150,ci,true),'']],text:chTeaser(ci)||text,ok}); }
 function renderHome(){
   META.chap=Math.max(META.chap||0,best.wins?1:0,(best.c2&&best.c2.wins)?2:0,(best.c3&&best.c3.wins)?3:0,(best.c4&&best.c4.wins)?4:0,(best.c5&&best.c5.wins)?5:0,(best.c6&&best.c6.wins)?6:0,(best.c7&&best.c7.wins)?7:0,(best.c8&&best.c8.wins)?8:0,(best.c9&&best.c9.wins)?9:0,...CHAPTERS.map((_,i)=>best['c'+(i+1)]&&best['c'+(i+1)].wins?i+1:0)); if(selCh<0) selCh=Math.min(META.chap,CHAPTERS.length-1); selCh=Math.min(selCh,META.chap); const ch=CHAPTERS[selCh], bb=chBest(selCh), N=ch.rooms.length, open=selCh<=META.chap;
   $('lChap').textContent='Kapitel '+(selCh+1)+' · '+ch.n; $('chT').textContent='Kapitel '+(selCh+1); $('chN').textContent=ch.n; $('chPrev').disabled=selCh===0; $('chNext').disabled=selCh>=CHAPTERS.length-1;
@@ -5950,7 +5950,7 @@ function drawMinimap(){ const k=3, w=COLS*k, h=ROWS*k, x0=ox+VW*scale-w-6, y0=oy
   const left=G.altars.filter(a=>a.st<2).length; cx.font='700 12px Fredoka,sans-serif'; cx.textAlign='right'; cx.lineWidth=3; cx.strokeStyle=OUT; const tx=left?'Altäre: '+(G.altars.length-left)+'/'+G.altars.length:'Tor offen!'; cx.strokeText(tx,x0+w,y0+h+16); cx.fillStyle='#fff'; cx.fillText(tx,x0+w,y0+h+16); }
 function expLogic(dt){ if(!G.exp||G.phase!=='fight') return;
   const pc=Math.floor(P.x/T), pr=Math.floor(P.y/T); for(let r=pr-6;r<=pr+6;r++) for(let c=pc-6;c<=pc+6;c++){ if(c<0||r<0||c>=COLS||r>=ROWS) continue; const d=Math.hypot(c-pc,r-pr); const i=c+r*COLS; if(d<4.6) G.fog[i]=2; else if(d<6&&!G.fog[i]) G.fog[i]=1; }
-  if(!G.evt){ for(const a of G.altars){ if(a.st===0&&Math.hypot(P.x-a.x,P.y-a.y)<44){ a.st=1; G.evt={a,w:2+Math.min(2,G.room)}; banner('Altar erwacht','Halte durch!'); sfx('bell',{vol:.6,rate:.8}); tone(160,.6,'sawtooth',.06,80); expWave(a); break; } } }
+  if(!G.evt){ for(const a of G.altars){ if(a.st===0&&Math.hypot(P.x-a.x,P.y-a.y)<44){ a.st=1; G.evt={a,w:2+Math.min(2,G.room)}; banner('Altar erwacht',''); sfx('bell',{vol:.6,rate:.8}); tone(160,.6,'sawtooth',.06,80); expWave(a); break; } } }
   else { const al=G.en.filter(e=>e.evt&&!e.dead).length;
     if(al<=1&&G.evt.w>0&&!G.en.some(e=>e.evt&&e.spawnT>0)) expWave(G.evt.a);
     else if(al===0&&G.evt.w<=0){ const a=G.evt.a; a.st=2; G.evt=null; ring(a.x,a.y,10,140,'#7fe06a',.6,8); burst(a.x,a.y,['#7fe06a','#fff'],24,260); sfx('clear',{vol:.6}); heal(P.maxHp*.12);
@@ -5987,10 +5987,6 @@ const K11INIT={
  boss11:e=>{ e.tr=[]; e.ang=Math.PI/2; e.k=0; },
  stag:e=>{ e.k=0; }
 };
-function hintK(){ const r=G.room, s=G.spawns, has=t=>s.some(q=>q.type===t);
-  if(CH_I===10){ if(r===0) return 'Loren rasen über die Schienen – rotes Signal heißt: runter vom Gleis'; if(r===1) return 'Sprengfässer explodieren, wenn sie getroffen werden'; if(r===2) return 'Sprengmeister rollen Pulverfässchen'; if(r===3) return 'Stollenwühler graben sich unter dir aus'; if(r===6) return 'Auch senkrechte Gleise: achte auf beide Signale'; }
-  if(CH_I===11&&G.flee){ if(r===0) return 'Die Dornen wachsen nach – lauf nach oben!'; if(r===1) return 'Dornentore öffnen sich erst, wenn alle Gegner davor besiegt sind'; if(r===2&&has('vine')) return 'Würgeranken schlagen zu, wenn du zu nah kommst'; if(r===3) return 'Dornenhetzer springen – achte auf die rote Bahn'; }
-  return null; }
 
 /* Raum laden */
 function initK11(R){
@@ -6133,7 +6129,7 @@ Object.assign(BH,{
    case 'stun': case 'cast':{ e.vx=e.vy=0; if(e.t<=0){ e.st='idle'; e.t=half?.55:.85; } break; }
   } },
  boss12(e,dt){ e.t-=dt; if(e.inv>0) e.inv-=dt; e.fly=true; const p2=e.p2, D=e.dmg*.42, BX=e.x, BY=e.y-10;
-  if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='cast'; e.t=1.6; G.bl.length=0; banner('Ysolde','ruft die Dornenwand!'); shake(.6); tone(70,1.3,'sawtooth',.1,40); G.fw={y:RH+T*1.2,t:1.4,dmgT:0,lim:RH-T*3.4,boss:true}; return; }
+  if(!p2&&e.hp<e.maxHp*.5){ e.p2=true; e.st='cast'; e.t=1.6; G.bl.length=0;  shake(.6); tone(70,1.3,'sawtooth',.1,40); G.fw={y:RH+T*1.2,t:1.4,dmgT:0,lim:RH-T*3.4,boss:true}; return; }
   const sh=(a,v,o)=>{ bullet(BX,BY,a,v,D,9); const b=G.bl[G.bl.length-1]; if(o) Object.assign(b,o); return b; };
   switch(e.st){
    case 'idle':{ const spd=ED.boss12.spd*(p2?1.2:1), tx=clamp(RW/2+Math.sin(G.time*.6)*RW*.22,80,RW-80), ty=RH*(p2?.22:.24), dx=tx-e.x, dy=ty-e.y, dd=Math.hypot(dx,dy)||1, m=Math.min(1,dd/40); e.vx=dx/dd*spd*m; e.vy=dy/dd*spd*m; e.face=P.x<e.x?-1:1;

@@ -30,7 +30,7 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - Story nur als Mini-Intro beim ersten Start, nicht zwischendurch.
 - **Keine aktiven Helden-Fähigkeiten** per Extra-Taste (man soll mit Ausweichen beschäftigt sein). Stattdessen pro Held 1–2 passive Helden-Skills, die zufällig im Run auftauchen.
 - Kleine Versionsnummer immer sichtbar.
-- **Keine Erklär-Texte zu Boss-Phasen oder -Angriffen** (Lukas 9.12.): Spieler sollen Muster selbst herausfinden, das gehört zum Erfolgsgefühl. Phasenwechsel nur sichtbar machen (Animation, Schild, Aura, Sprechblase), keine Banner wie „wird wütend!“.
+- **Selbst herausfinden statt Text-Erklärungen** (Lukas 9.12.): Keine Erklärungen zu Boss-Phasen, Boss-Angriffen, neuen Gegnertypen, Raum-Mechaniken oder dazu, was hinter Türen/Wänden wartet – das Entdecken ist Teil des Spaßes. Ausnahme: grundlegende Hinweise in Kapitel 1 (und 2). Phasenwechsel nur sichtbar machen (Animation, Schild, Aura, Sprechblase). Kapitel-Pop-ups zeigen nur den Stimmungstext aus den Patch-Notes (`chTeaser`). Neue *Funktionen* (Menüs, Belohnungssysteme) bekommen weiter ein einmaliges Pop-up.
 - **Polish vor neuem Content.** Erst mal keine weiteren Extra-Features („sonst wird es zu überladen“), außer Lukas wünscht sie.
 - Musik ist nett, aber nicht wichtig. Wichtiger ist der Kampf-Sound.
 - Themen für neue Kapitel: nichts Kindliches. Früher vorgeschlagen und **abgelehnt**: Roboter, Tiefsee, Astronaut, Naschland.
@@ -286,6 +286,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 - Lukas (9.12., K9, Sichel/Wanderer): R12 † Mondwolf (Boss „Gut“), dann Sieg mit 100 % Leben in 6:17 (Spaß „Okay“) → K9 schwerer.
 - Lukas (9.12.): Schadens-Deckel für Bosse abgelehnt („fühlt man sich nicht verarscht?“, Recherche bestätigte das) → Phasen-Tore. Ab jetzt jeden Design-Vorschlag vorher gegen Theorie/Rückmeldungen im Internet prüfen und Quellen nennen.
 - Lukas (9.12., im K13/K14-Thread): keine Erklär-Texte vor/bei Boss-Phasen, gern animierter Übergang → alle Phasen-Banner entfernt.
+- Lukas (9.12.): auch sonst keine Text-Erklärungen in neuen Kapiteln (Angriffe, Gegnertypen, was hinter Türen wartet), außer Grundlagen in K1/K2 → Raum-Hinweise ab K3, Boss-Angriffs-Banner, Elite/Schatz/Händler/Fluch-Untertitel ab K3, Gerücht-Pop-up zu Geheimräumen und Rätsel-Hinweis entfernt; Kapitel-Pop-ups nur noch Stimmungstext.
 - Lukas (9.12.): Neues Kapitel soll mind. ca. 5 Anläufe brauchen, Gegner dürfen hart treffen wie K1, Gegnerleben vorrangig steigern (steht in 7 und CLAUDE.md).
 - Freund (bis 8.12., 12 Runs, Bogen, Stufe 23→30, viel gefarmt, „liebt das Spiel“): K8 viele Tode (R6–R23, 8 Tode), Sieg im 9. Versuch mit 37 % Leben. Wochenprobe 12/12 mit 79 %. Wellenprobe Runde 40 (Jadeschlange). **K9 im ersten Versuch mit 100 % Leben in 8:29** → K9 deutlich schwerer gemacht (v1.7.3). Teilen-Bild: 10. Insel überlappte die Rekord-Leiste → Raster für 10+ Inseln (v1.7.3).
 - Lukas (8.12., v1.7.1): Patch-Notes-Pop-up zu unübersichtlich (alles gleich groß, Details unnötig). Gewünscht: Kapitel groß ankündigen, darunter zwei Sätze, die Lust aufs Kapitel machen. Umgesetzt in v1.7.2. Außerdem: Spezial-Kapitel nie so nennen – sie sollen durch ihr Design hervorstechen, nicht durch den Namen.
