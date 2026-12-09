@@ -289,6 +289,8 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 8. Feedback-Verlauf
 
+- Lukas (9.12., 23 Uhr): Truhen- und Fusions-Animationen oft nicht 100 % flüssig → v1.10.1. Messung (Chromium, CPU ×6 gedrosselt, DPR 3): Königstruhen aus dem Endbildschirm vorher Ø 38,7 ms/Frame, 110 Frames > 34 ms; nachher Ø 20,2 ms, 6 Frames. Legendäre Fusion p95 50 → 33 ms. Ursachen: Spiel-Canvas zeichnete hinter der Truhe weiter, Schockwellen animierten width/height, Säule mit blur-Filter, Truhe änderte Größe per Transition, Karte/Konfetti/Bild im selben Frame gebaut. Regel: in Overlays nur transform/opacity animieren, keine filter-/Größen-Animationen.
+
 - Lukas (9.12., 22:53): Fusion Episch → Legendär soll „krass abgehen“, seltener einmaliger Moment → `legCharge`/`legBurst` in `fuseReveal` (nur bei Ziel Legendär, ca. 3 s länger, per Tipp beschleunigbar).
 
 - Lukas (9.12., 22:50): Phönixfeder soll nicht automatisch verbraucht werden, ohne Ja/Nein-Abfrage → großer Knopf im Endbildschirm. Umsetzung: `endRun` speichert bei Tod mit Feder einen Schnappschuss von META/best, `featherRevive()` stellt ihn wieder her (keine doppelte Beute), Run geht mit 50 % Leben weiter; Snapshot verfällt bei Nochmal/Lobby/Beute öffnen. Chancen: Königstruhe 3 % Feder (solange < 3) vs. 0,97 % legendärer Gegenstand; Goldtruhe 1,2 % Feder, 0 % legendär.
@@ -442,6 +444,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.10.1** Truhen- und Fusions-Animationen flüssiger (keine Layout-Animationen mehr, Spiel-Canvas pausiert hinter der Truhe, schwere Arbeit auf Folgeframes verteilt).
 - **1.10.0** (PR 27, Sammel-Update): Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm. Fusion Episch → Legendär mit eigener großer Animation (Dunkelheit, Aufladen mit Herzschlag, Weißblitz, Explosion, Goldregen).
   12 neue Erfolge (Halbe Welt, Himmelsstürmer, Makellos, Goldsammler, Glutherz, Sturmbrecher, Geheimniskrämer, Erzfeind, Schatzkammer, Waffenmeister, Geisterjäger, Wagemut).
 - **1.9.3** K12: Dornenwand ab Raum 4 fairer (langsamer, Hetzer aus der Wand später und seltener).
