@@ -32,6 +32,7 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - Kleine Versionsnummer immer sichtbar.
 - **Polish vor neuem Content.** Erst mal keine weiteren Extra-Features („sonst wird es zu überladen“), außer Lukas wünscht sie.
 - Musik ist nett, aber nicht wichtig. Wichtiger ist der Kampf-Sound.
+- **Schwierigkeit neuer Kapitel (Lukas, 9.12., gilt immer):** Ein neues Kapitel soll mind. ~5 Anläufe brauchen. Schaffen durch Gegner-Lernen, bessere Werte/Waffen und nur ein *bisschen* Build-Glück, nicht im ersten Versuch durchrennen. Nie leichter als K1 damals; Gegnerleben steigt vorrangig, damit OP-Builds nicht alles one-shotten. Prüfen mit `dev/tools/wandcheck.py` (vorab) und `dev/tools/anlaeufe.py` (echte Exporte).
 - Themen für neue Kapitel: nichts Kindliches. Früher vorgeschlagen und **abgelehnt**: Roboter, Tiefsee, Astronaut, Naschland.
 - Langfristiger Wunsch: Ausrüstung soll teilweise auch optisch am Helden sichtbar sein (nicht jedes Teil). Umgesetzt für Sprössling und Wanderer (v1.3.9), Steinling fehlt noch.
 - Vorbild-Gefühl aus Archero: flüssige Steuerung, Feedback bei jedem Schuss, Dopamin beim perfekten Build, Gegner-Abwechslung je Kapitel, indirekter Wettstreit mit Freunden.
@@ -110,6 +111,10 @@ bash dev/srv.sh          # Server auf Port 8765 (stirbt zwischen Antworten → v
 Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
 `ui_shots.py` (Menüs) · `ig.py` (im Spiel) · `win_t.py` (Siegesbildschirm) · `modes_t.py week|arena|rush` · `hard_test.py` · `chest_t.py`/`chests_v.py`/`ovf_t.py` (Truhen, Überlauf) · `items_t.py` · `enemies2_t.py` · `golem_t.py` · `hsk_t.py` (Helden-Skills) · `isl_t.py` (Inseln) · `intro_t.py` · `notes_t.py` (Patch-Notes) · `inst_t.py` · `save_t.py` (Sichern/Laden + Test-Codes, zwei Browser-Kontexte) · `meteor_t.py [präfix]` (Sternenfall-Optik in K1–K3) · `hrim_t.py` (Hrimgar Phase 2 friert nicht ein) · `ante_t.py [kapitel]` · `k7_t.py [räume]` (Kapitel 7: alle Räume, Zwischenboss, Boss beide Phasen) · `k8_t.py [räume]` (Kapitel 8, ebenso) · `k9_t.py` (Kapitel 9: Türwahl über 6 Räume, alle Raumarten und Flüche, Händler, Mondwolf, Strix beide Phasen, Finsternis und Sturzflug) · `k10_t.py` (Kapitel 10: alle 30 Räume laden, Säge-Schaden, Wasserspeier, Armbrust, Schwarzer Ritter, Morvan beide Phasen und alle Angriffe) · `k11_t.py` (Kapitel 11: alle Räume, Fass- und Lorenschaden, Erzriese, Mahlgor beide Phasen) · `k12_t.py` (Kapitel 12: Flucht, Wand, Tore, Ranke, Hetzer, alle Räume, Dornhirsch, Ysolde) (Boss-Vorraum + Intro, Screenshots) · `chtap_t.py` (Truhe per Tipp irgendwo) · `news_t.py` (Freischalt-Pop-up) · `info_t.py` (Albtraum-Info) · `cu_t.py` (Nachhol-Pop-ups) · `knorz_t.py` (Knorzbart hinter Felsen) · `fgift_t.py` (Verschmelz-Geschenk) · `look_t.py` (sichtbare Ausrüstung, Bilder) · `gvis_t.py` (Schalter sichtbare Ausrüstung) · `chfly_t.py` (Truhen-Flug zum HUD, Screenshots) · `pz_t.py` (Schneckenspuren verschwinden) · `fdot_t.py` (Verschmelz-Punkt) · `vael_t.py` (K5-Boss beide Phasen) · `reach_t.py` (Spawn in Felsnische, Wurzeln nur im Kampf) · `pact_t.py` (Dämon in der Wellenprobe) · `fzanim_t.py` (Fusions-Animation, Screenshots) · `meta2_t.py` (Umschmieden, Hinweis, Meister-Talente, Herausforderung) · `news2_t.py` (Update-Pop-ups). `risk_t.py` (Gefahren-Tür) · `death_t.py` (Todesanalyse) · `glut_t.py` (Glut) · `beam_t.py [präfix]` (K8-Strahlen Screenshots) · `awk_t.py` (erwachte Talente, Pop-up, Screenshots) · `garg_t.py` (Wasserspeier: max. 2 in der Luft, langsamer als Held) · `fair_t.py` (faire Herausforderung: zwei Profile → gleiche Werte/Angebote, Pop-up, Screenshots). Hinweis: Proben-Buttons in Reihenfolge Woche 0, Herausforderung 1–3 (Neu, Fair, Code), Welle 4, Hüter 5. · `pc_t.py [Breite Höhe]` / `pckey_t.py` (PC) · `mpk_t.py` (Musikpegel) · `scar_t.py` (Skarabäus + Herzen) · `share_t.py` · `shop_t.py` · `fb_t.py` (Feedback-Export).
 Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
+
+### Werte-Mauer-Check (`dev/tools/wandcheck.py`, ab 9.12.)
+Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wandcheck.py` und die Zeile(n) des Kapitels samt Ampel in den PR schreiben. Das Skript stellt für jedes Kapitel die Gegnerwerte am Kapitelende (Leben/Schaden-Faktor, Boss-Leben) gegen die Grundstärke des Spielers ohne Run-Fähigkeiten: DEVn-Profil (so testen die Threads) und MAX-Profil (alles ausgebaut = Decke des Fortschritts). **Kill-Last** = Gegnerleben / Grund-DPS, **Treffer-Last** = Gegnerschaden / Leben, beide relativ zu K1 mit DEV1. Ampel: gelb bei Sprung >30 % zum Vorkapitel oder MAX-Treffer-Last >1,3, rot bei MAX-Treffer-Last >1,6 oder MAX-Kill-Last >1. MAX-Treffer-Last um 1,0 ist gewollt (Lukas 9.12.). Außerdem gelb „zu leicht“, wenn Kill- und Treffer-Last unter dem Vorkapitel liegen (außer K6).
+`dev/tools/anlaeufe.py export.txt …`: zählt aus Feedback-Exporten die Anläufe bis zum ersten Sieg je Kapitel und die häufigsten Todesräume; <5 Anläufe = „zu leicht“, >25 = Spitzen prüfen. Bei jedem eingehenden Export laufen lassen und in Abschnitt 8 notieren. Grenzen: ohne Run-Fähigkeiten, Waffen-Spezial, Begleiter, Ausweichen; DEV-Profile wählen Ausrüstung zufällig (Mittel aus 40).
 
 ### Version erhöhen (alle drei Stellen!)
 1. `VER='vX.Y.Z'` in index.html
@@ -318,6 +323,13 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
 - Chrome-Icon nach Neuinstallation („App installieren“, nicht „Verknüpfung“) randlos?
 - K3 ab Raum 15 nach v1.3.4 flüssiger? Hrimgar jetzt ohne Freeze? (Lags im Headless-Test nicht messbar; Ursache auf dem Handy nur vermutet: Sound-Flut, Neuaufbau des Glyphen-Caches.)
 
+### Werte-Mauer (Analyse 9.12., Ideen-Thread)
+- Ergebnis `wandcheck.py` (v1.8.0): **Schaden ist keine Mauer.** Mit voll ausgebautem Profil liegt die Kill-Last in K12 bei ~0,2 (K1 frisch = 1); DPS DEV12 ~330 gegen MAX ~4400, der Großteil steckt in Ausrüstung (Legendär St. 40).
+- **Überleben wird die Mauer:** Gegnerschaden steigt ~×1,2 pro Kapitel, das Leben ist gedeckelt (MAX ~1550). MAX-Treffer-Last K12 ≈ 0,87 → K13 ≈ 1,0, K14 ≈ 1,25, K15 ≈ 1,5 (hochgerechnet). Ab ~K14 trifft jeder Fehler auch voll ausgebaute Spieler härter als ein frischer Spieler in K1 → „ein Fehler = tot“ ohne Ausweg über Fortschritt.
+- DEV-Profile stagnieren ab ~K9 (Talente/Seltenheit gedeckelt), Kill-/Treffer-Last steigen bis K12 auf ~2,5. Unklar, ob echte Spieler da drüber liegen → echte Feedback-Exporte (Stufe, Angriff, Leben) auswerten.
+- **Leitlinie Lukas (9.12.):** Gegner dürfen auch voll ausgebaute Spieler so hart treffen wie K1 frisch (Treffer-Last ≈ 1 ist ok); neue Kapitel sollen nicht leichter wirken als K1 damals. Gegnerleben weiter priorisiert steigern (ca. +25 %/Kapitel), damit man neue Kapitel nicht mit OP-Build durch-one-shottet. Gegnerschaden darf weiter steigen; beobachten, ob ab ~K15 (Treffer-Last ~1,5) „ein Fehler = tot“ unfair wirkt. Sicherheit der Hochrechnung ca. 65 %.
+- Nächste Schritte: Profile aus echten Exporten, danach Gegenprobe im Spiel (unverwundbarer Testlauf, Räum-Zeit je Raum mit festem Build) und Kristall-Ökonomie (Runs bis zum nötigen Profil).
+
 ### Ideen / später (nicht ohne Absprache bauen)
 - Gegnertyp „Schleuderer“ für künftige Kapitel (Lukas, 6.12.): wirft Geschosse, die wie normale aussehen, aber leicht anders (z. B. Steine/Klumpen). Sie fliegen nur eine feste Strecke und verschwinden dann. Wie in Archero. Kein Bogenwurf wie die Knallknolle.
 - Weitere Performance-Ideen, falls K3 noch ruckelt: Glyphen-Atlas statt vieler Einzel-Canvas, Gegner-Skins als vorgerenderte Sprites.
@@ -334,10 +346,37 @@ Boss-Tor (v1.3.7): Tor wird unter den Figuren gezeichnet, Lichtschleier im Tor �
   - **Abstieg:** Senkrechter Schacht, Kamera folgt, Ebenen mit Fallen und Gegnern, unten der Boss. Passung mittel, Aufwand mittel.
   - Claude-Favoriten: Weggabelung (nutzt vorhandene Räume), danach Flucht oder Brechender Boden, Titan als großes Finale.
 - Neuer Held (langfristig, Lukas): macht mehr Schaden, je weniger Leben er hat. Erst später.
+- Abgelehnt/zurückgestellt (nicht erneut vorschlagen): Fähigkeit verbannen (Glück bleibt), Startvorteil kaufen, Relikte und Monster-Kodex (vorerst nicht). Kapitel-Themen Roboter, Tiefsee, Astronaut, Naschland.
 - Performance-Pass für Firefox mobil (Lukas, 6.12.: ganz nach hinten).
 - Echtes Breitbild-Layout am PC (Menüs nebeneinander) – aktuell bewusst nicht.
 - Letzten Treffer normaler Gegner im Feedback erfassen.
 - Teilen-Bild kann in der Claude-App am PC nicht gespeichert werden (Artifact erlaubt keine Downloads); auf GitHub Pages und am Handy geht es.
+
+### Ideen-Runden (eigener Ideen-Thread, ab 9.12.)
+Ein dauerhafter Thread sammelt Ideen: geplant Mi + So morgens, dazu auf Zuruf. Pro Runde Top 5 (je 1 Satz, Aufwand, Nutzen), keine Wiederholung, nichts Abgelehntes. Gebaut wird erst nach Lukas' Auswahl im Hauptthread. Status: offen / gewählt / abgelehnt.
+**Regel (Lukas, 9.12.):** Jede Idee vor dem Vorschlagen gegen Game-Design-Theorie und Spieler-Rückmeldungen aus dem Internet prüfen (Quellen nennen, Für/Wider). Lieber 3 gründlich geprüfte als 5 schnelle.
+
+**Nachprüfung der gewählten Ideen (9.12.):**
+- *Ausgeruht-Bonus:* gestützt. WoW hatte erst eine Abzugs-Regel für lange Sitzungen, die Spieler hassten, und dann bei gleicher Mathematik einen Ruhe-Bonus, der gut ankam ([Psychology of Games](https://www.psychologyofgames.com/2010/03/framing-and-world-of-warcrafts-rest-system/)). Verbesserung: kein „erster Run doppelt“ (ein früher Tod würde ihn verschwenden), sondern ein **Ruhe-Vorrat** wie in WoW. Er füllt sich während der Pause bis max. ca. eine Run-Ladung und verdoppelt Kristalle, bis er leer ist. Immer als Bonus formulieren, nie als Abzug.
+- *Kapitel-Medaillen:* gestützt, Hauptrisiko sind die Schwellen. Die Neon-White-Entwickler setzten sie anfangs zu streng, weil sie selbst zu gut waren, und rechneten dann aus „fehlerhaften“ Profi-Läufen realistische Zeiten; die Profi-Zeiten wurden geheime Zusatz-Medaillen ([TheGamer](https://www.thegamer.com/neon-white-devs-fair-medal-times/)). Für Sprössling deshalb Schwellen aus echten Siegzeiten der Exporte ableiten (Bronze = Sieg, Silber ≈ Median-Zeit, Gold ≈ beste Freundes-Zeiten), keine Claude-Schätzung.
+- *K15 Gezeiten:* gestützt mit Auflagen. Wasser-Abschnitte frustrieren, wenn Wasser nur einschränkt (langsamer, Waffen schwächer), schlecht lesbar ist oder Fehler sofort töten ([Analyse](https://uliwitness.github.io/why-underwater-levels-suck-so-often)). Für Sprössling daher: Die Flut muss auch Vorteile bringen (z. B. spült Gegnergeschosse weg oder legt bei Ebbe Schätze und Abkürzungen frei; Gegner im Wasser auch langsamer), das Wasser muss klar lesbar sein (Ankündigung, Pegelanzeige), und es gibt keinen Sofort-Tod, nur Schaden und Verlangsamung.
+
+**Hauptthread-Liste (9.12.)** – gewählt von Lukas, wird im Hauptthread gebaut: Verfluchte Geschenke (Händler/Pakt), Wandernder Rivale, Geheimräume hinter rissigen Wänden, Bosse mit Persönlichkeit (Sprechblasen), Geister-Lauf in der Herausforderung, Wochen-Duell-Karte, Finisher-Zeitlupe, Garten in der Lobby. Nicht gewählt: Run-Omen, Evolutionen, Kombo-Zähler mit Musik.
+
+**Runde 1 (9.12.)** – gewählt: Nr. 1 und Nr. 5 (Lukas: „super“ / „spannend“). Nicht gewählt: 2, 3. Nr. 4 geht im Geister-Lauf auf.
+1. **Kapitel-Medaillen:** je geschafftem Kapitel Bronze/Silber/Gold für Bestzeit und für Sieg mit viel Restleben, sichtbar an der Insel und im Teilen-Bild. Wiederspielwert für alte Kapitel, rein Können. Aufwand gering, Nutzen hoch.
+2. **Musterprobe:** neue Probe nur mit Ausweichen, Kugelmuster aller Bosse in steigender Dichte, Wertung = überlebte Zeit, teilbar. Aufwand mittel (Muster vorhanden), Nutzen hoch.
+3. **Verfluchte Truhe:** seltener Fund im Raum; wer sie öffnet, muss den nächsten Kampfraum mit höchstens 1 Treffer schaffen, dann Goldtruhe + Extra-Fähigkeit, sonst verfällt sie (Vorbild Dead Cells). Risiko über Können statt über Gegnerwerte. Aufwand gering–mittel, Nutzen mittel–hoch.
+4. **Geister-Zeiten in der Herausforderung:** Ergebnis des Freundes einfügen, im Lauf zeigt jeder Raum „+0:12 / −0:05“ gegen seine Zeit. Wettstreit live statt nur am Ende. Aufwand mittel, Nutzen hoch.
+5. **K15-Format „Gezeiten“ (Schiffsfriedhof an der Küste):** Flut steigt und fällt im Takt mit Vorwarnung, tiefe Bereiche werden Wasser (langsam, Schaden), nur Wracks und Felsen bleiben sicher. Neues Positionsspiel, nicht Tiefsee. Aufwand mittel–hoch, Nutzen hoch.
+
+**Runde 2 (9.12., Archero-Analyse: was motiviert, ohne Gier)** – gewählt: Nr. 3 (Ausgeruht-Bonus, baut der Hauptthread) und Nr. 5 (Werte-Mauer-Check, macht der Ideen-Thread als Mess-Werkzeug). Nicht gewählt: 1, 2, 4.
+Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidungen, sichtbaren Fortschritt auch bei Niederlagen und Vergleich mit Freunden. Nicht übernehmen: Energie, Serien/FOMO-Events, Battle Pass, Kauf-Pop-ups, viele Währungen, Kapitel als reine Werte-Mauer.
+1. **„Fast geschafft“-Ende:** Bei Niederlage zeigt der Endbildschirm Fortschritt statt nur Tod: neuer Raumrekord, „2 Räume weiter als letztes Mal“, Balken zur nächsten Heldenstufe. Aufwand gering, Nutzen hoch.
+2. **Nächstes Ziel in der Lobby:** eine Zeile mit dem nächsten erreichbaren Ziel (z. B. „noch 340 Kristalle bis Kraft 21“, „Bestwert K11: Raum 18/25“). Aufwand gering, Nutzen mittel–hoch.
+3. **Ausgeruht-Bonus:** Nach mind. 20 Std. Pause bringt der erste Run doppelte Kristalle. Belohnt Zurückkommen, bestraft aber kein Fehlen (Gegenteil von Daily-Login). Aufwand gering, Nutzen mittel.
+4. **Skill-Rhythmus prüfen:** In den ersten 2–3 Räumen schnelle Fähigkeitswahlen (früher Machtrausch), danach seltener, dafür größere Sprünge. Erst messen, dann ggf. anpassen. Aufwand gering, Nutzen mittel (unsicher).
+5. **Wand-Check gegen Grind:** Für jedes Kapitel prüfen, ob es mit normalem Fortschritt (ohne Farmen) und gutem Spiel schaffbar ist; sonst wird +25 %/Kapitel später zur Archero-Werte-Mauer. Aufwand mittel (Testläufe mit DEV-Profilen), Nutzen hoch.
 
 ---
 
