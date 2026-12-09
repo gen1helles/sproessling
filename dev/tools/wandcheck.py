@@ -40,6 +40,8 @@ async def main():
             mk = (ehp / mx['dps']) / (b0[2] / b0[5]['dps']); mt = (edm / mx['hp']) / (b0[3] / b0[5]['hp'])
             amp = 'grün'
             if prev and (kl > prev[0] * 1.3 or tl > prev[1] * 1.3): amp = 'gelb'; warn.append(f"K{k}: Sprung >30 % gegenüber K{k-1}")
+            # Leitlinie Lukas 9.12.: jedes neue Kapitel eine neue Herausforderung (mind. ~5 Anläufe) → nie leichter als das Vorkapitel.
+            if prev and k != 6 and (kl < prev[0] * 0.97 and tl < prev[1] * 0.97): amp = 'gelb'; warn.append(f"K{k}: zu leicht – Kill- und Treffer-Last unter K{k-1}")
             # Leitlinie Lukas 9.12.: Treffer-Last um 1 (so hart wie K1 frisch) ist gewollt; neue Kapitel nicht leichter als K1.
             if mt > 1.3: amp = 'rot' if mt > 1.6 else 'gelb'; warn.append(f"K{k}: selbst mit MAX-Profil Treffer-Last {mt:.2f} (deutlich härter als K1 frisch)")
             if mk > 1.0: amp = 'rot'; warn.append(f"K{k}: selbst mit MAX-Profil Kill-Last {mk:.2f}")

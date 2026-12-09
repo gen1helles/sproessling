@@ -32,6 +32,7 @@ Das Repo ist die einzige Quelle der Wahrheit. Gearbeitet wird direkt im geklonte
 - Kleine Versionsnummer immer sichtbar.
 - **Polish vor neuem Content.** Erst mal keine weiteren Extra-Features („sonst wird es zu überladen“), außer Lukas wünscht sie.
 - Musik ist nett, aber nicht wichtig. Wichtiger ist der Kampf-Sound.
+- **Schwierigkeit neuer Kapitel (Lukas, 9.12., gilt immer):** Ein neues Kapitel soll mind. ~5 Anläufe brauchen. Schaffen durch Gegner-Lernen, bessere Werte/Waffen und nur ein *bisschen* Build-Glück, nicht im ersten Versuch durchrennen. Nie leichter als K1 damals; Gegnerleben steigt vorrangig, damit OP-Builds nicht alles one-shotten. Prüfen mit `dev/tools/wandcheck.py` (vorab) und `dev/tools/anlaeufe.py` (echte Exporte).
 - Themen für neue Kapitel: nichts Kindliches. Früher vorgeschlagen und **abgelehnt**: Roboter, Tiefsee, Astronaut, Naschland.
 - Langfristiger Wunsch: Ausrüstung soll teilweise auch optisch am Helden sichtbar sein (nicht jedes Teil). Umgesetzt für Sprössling und Wanderer (v1.3.9), Steinling fehlt noch.
 - Vorbild-Gefühl aus Archero: flüssige Steuerung, Feedback bei jedem Schuss, Dopamin beim perfekten Build, Gegner-Abwechslung je Kapitel, indirekter Wettstreit mit Freunden.
@@ -112,7 +113,8 @@ Immer: `err.py` (Konsolenfehler beim Start). Danach je nach Thema, z. B.:
 Viele Tests nutzen `window.prompt=()=>'dev4'` + Klick auf `#bCode`, um ein DEV-Profil zu laden.
 
 ### Werte-Mauer-Check (`dev/tools/wandcheck.py`, ab 9.12.)
-Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wandcheck.py` und die Zeile(n) des Kapitels samt Ampel in den PR schreiben. Das Skript stellt für jedes Kapitel die Gegnerwerte am Kapitelende (Leben/Schaden-Faktor, Boss-Leben) gegen die Grundstärke des Spielers ohne Run-Fähigkeiten: DEVn-Profil (so testen die Threads) und MAX-Profil (alles ausgebaut = Decke des Fortschritts). **Kill-Last** = Gegnerleben / Grund-DPS, **Treffer-Last** = Gegnerschaden / Leben, beide relativ zu K1 mit DEV1. Ampel: gelb bei Sprung >30 % zum Vorkapitel oder MAX-Treffer-Last >1,3, rot bei MAX-Treffer-Last >1,6 oder MAX-Kill-Last >1. MAX-Treffer-Last um 1,0 ist gewollt (Lukas 9.12.). Grenzen: ohne Run-Fähigkeiten, Waffen-Spezial, Begleiter, Ausweichen; DEV-Profile wählen Ausrüstung zufällig (Mittel aus 40).
+Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wandcheck.py` und die Zeile(n) des Kapitels samt Ampel in den PR schreiben. Das Skript stellt für jedes Kapitel die Gegnerwerte am Kapitelende (Leben/Schaden-Faktor, Boss-Leben) gegen die Grundstärke des Spielers ohne Run-Fähigkeiten: DEVn-Profil (so testen die Threads) und MAX-Profil (alles ausgebaut = Decke des Fortschritts). **Kill-Last** = Gegnerleben / Grund-DPS, **Treffer-Last** = Gegnerschaden / Leben, beide relativ zu K1 mit DEV1. Ampel: gelb bei Sprung >30 % zum Vorkapitel oder MAX-Treffer-Last >1,3, rot bei MAX-Treffer-Last >1,6 oder MAX-Kill-Last >1. MAX-Treffer-Last um 1,0 ist gewollt (Lukas 9.12.). Außerdem gelb „zu leicht“, wenn Kill- und Treffer-Last unter dem Vorkapitel liegen (außer K6).
+`dev/tools/anlaeufe.py export.txt …`: zählt aus Feedback-Exporten die Anläufe bis zum ersten Sieg je Kapitel und die häufigsten Todesräume; <5 Anläufe = „zu leicht“, >25 = Spitzen prüfen. Bei jedem eingehenden Export laufen lassen und in Abschnitt 8 notieren. Grenzen: ohne Run-Fähigkeiten, Waffen-Spezial, Begleiter, Ausweichen; DEV-Profile wählen Ausrüstung zufällig (Mittel aus 40).
 
 ### Version erhöhen (alle drei Stellen!)
 1. `VER='vX.Y.Z'` in index.html
