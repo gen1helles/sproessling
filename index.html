@@ -158,6 +158,27 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .allst{width:100%;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 12px}.allst summary{font-weight:700;cursor:pointer}.allst .stats{margin-top:6px}
 #bFuseAll{width:100%;margin:8px 0 2px}#bFuseAll[hidden]{display:none}
 .btn.revive{width:min(86vw,360px);font-size:22px;padding:14px 10px;margin:6px 0 10px;background:linear-gradient(#ffe27a,#ff9a3d);box-shadow:0 0 24px rgba(255,170,60,.55),0 5px 0 var(--ink)}.btn.revive[hidden]{display:none}
+#legFx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+#legFx .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% var(--cy),rgba(40,20,0,.2) 0,rgba(0,0,0,.92) 50%);opacity:0;transition:opacity .7s}
+#legFx.on .vig{opacity:1}
+#legFx .orb{position:absolute;left:50%;top:var(--cy);width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 30%,rgba(255,150,40,.55) 52%,rgba(255,120,20,0) 72%);transform:scale(var(--s,.6));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#legFx .orb.beat{animation:legBeat .32s ease-out}
+@keyframes legBeat{0%{filter:brightness(1)}35%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+#legFx .in{position:absolute;left:50%;top:var(--cy);width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px #ffb020;opacity:0;animation:legIn .75s ease-in forwards}
+@keyframes legIn{0%{transform:translate(var(--x),var(--y));opacity:0}25%{opacity:1}100%{transform:translate(0,0);opacity:.2}}
+#legFx .ring{position:absolute;left:50%;top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #ffd23f;box-shadow:0 0 30px #ffb020;animation:legRing .9s ease-out forwards}
+@keyframes legRing{from{transform:scale(.3);opacity:1}to{transform:scale(22);opacity:0}}
+#legFx .white{position:absolute;inset:0;background:#fff6d6;opacity:0}
+#legFx .white.go{animation:legWhite 1s ease-out forwards}
+@keyframes legWhite{0%{opacity:0}18%{opacity:1}40%{opacity:1}100%{opacity:0}}
+#legFx .ember{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px #ff9a3d;animation:legEmber linear forwards}
+@keyframes legEmber{to{transform:translate(var(--dx),-112vh) scale(.4);opacity:0}}
+.legshake{animation:legShake .09s linear infinite}
+@keyframes legShake{0%{translate:0 0}25%{translate:var(--a) calc(var(--a)*-1)}50%{translate:calc(var(--a)*-1) var(--a)}75%{translate:var(--a) var(--a)}100%{translate:0 0}}
+#chStamp.leg{font-size:50px;color:#ffd23f;filter:drop-shadow(0 0 16px #ffb020) drop-shadow(0 0 42px #ff7a1a)}
+#chStamp.leg.go{animation:stamp .6s cubic-bezier(.2,1.7,.4,1) both,legGlow 1.4s ease-in-out .6s infinite}
+@keyframes legGlow{50%{filter:drop-shadow(0 0 26px #ffe27a) drop-shadow(0 0 64px #ff9a3d)}}
+.rays.on.leg{opacity:.6;animation:spin 5s linear infinite}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
 .btn.mini{min-width:0;min-height:38px;font-size:14px;padding:4px 10px}
 #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}#inv .hint{grid-column:1/-1;font-size:15px;opacity:.9;text-align:center}
@@ -3982,6 +4003,7 @@ async function fuseReveal(it,oldR,back){
   tri.classList.add('go'); for(const w of tri.children) w.style.transform='translate(0,0) scale(.55)'; $('sChest').classList.add('dim');
   for(let q=0;q<7;q++) setTimeout(()=>{ tone(300*Math.pow(1.13,q),.12,'triangle',.05); if(q%2) sfx('gem',{vol:.3,rate:1+q*.08,vary:0}); },q*150);
   await wait(1100);
+  const leg=it.r>=4; let fx=null; if(leg) fx=await legCharge(st,tri);
   tri.remove(); $('sChest').classList.remove('dim');
   const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2;
   st.style.setProperty('--rc',nc); $('chImg').replaceChildren(itemCanvas(it,240)); st.className='stage open lv'+Math.min(4,it.r+1)+' fzpop';
@@ -3990,10 +4012,27 @@ async function fuseReveal(it,oldR,back){
   { const notes=[523,659,784,1047,1319]; for(let q=0;q<Math.min(5,it.r+2);q++) setTimeout(()=>tone(notes[q],.26,'triangle',.07),100+q*85); }
   { const Pl=$('chPillar'); Pl.style.setProperty('--rc',nc); Pl.style.setProperty('--ph',cy+'px'); Pl.className=''; void Pl.offsetWidth; Pl.className='go'; }
   { const Sh=$('chShock'); Sh.innerHTML=''; Sh.style.setProperty('--sy',cy+'px'); Sh.style.setProperty('--rc',nc); for(let q=0;q<(it.r>=3?3:2);q++){ const i=document.createElement('i'); i.style.animationDelay=(q*.16)+'s'; Sh.append(i); } }
-  { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className='go',200); }
-  $('chRays').className='rays on'; $('chRays').style.setProperty('--rc',nc);
-  confetti(nc, it.r>=3?44:30); await wait(650);
+  { const St=$('chStamp'); St.textContent=RAR[it.r].n.toUpperCase()+'!'; St.style.setProperty('--rc',nc); St.className=''; void St.offsetWidth; setTimeout(()=>St.className=leg?'go leg':'go',200); }
+  $('chRays').className='rays on'+(leg?' leg':''); $('chRays').style.setProperty('--rc',nc);
+  confetti(nc, leg?90:it.r>=3?44:30); if(leg) legBurst(fx,cy); await wait(leg?1100:650);
   showCard(it); await wait(350); $('bChNext').hidden=false; $('bChNext').textContent='Weiter'; eqBtn(it); chestBusy=false; }
+// Episch → Legendär (Lukas 9.12.: „soll krass abgehen“): Dunkelheit, Funken saugen sich in eine pulsierende Kugel, Herzschlag + Beben werden stärker, Weißblitz, dann Explosion mit Ringen, Goldregen und aufsteigender Glut.
+async function legCharge(st,tri){ const sr=st.getBoundingClientRect(), cy=sr.top+sr.height/2, fx=document.createElement('div'); fx.id='legFx'; fx.style.setProperty('--cy',cy+'px'); fx.innerHTML='<div class="vig"></div><div class="orb"></div><div class="white"></div>'; document.body.append(fx);
+  const orb=fx.querySelector('.orb'), bw=$('sChest').querySelector('.bwrap'); void fx.offsetWidth; fx.classList.add('on'); tri.style.opacity='.35'; vibe(20);
+  for(let b=0;b<5;b++){ const k=b/4; orb.style.setProperty('--s',(.6+k*1.1).toFixed(2)); orb.classList.remove('beat'); void orb.offsetWidth; orb.classList.add('beat');
+    tone(55+b*6,.3,'sine',.16+.03*b,40); tone(196*Math.pow(1.19,b),.5,'sawtooth',.03+.01*b,196*Math.pow(1.19,b)*1.5); if(b>=2) sfx('gem',{vol:.25+.08*b,rate:.7+b*.15,vary:0}); vibe(25+15*b);
+    bw.style.setProperty('--a',(1+b*1.6).toFixed(1)+'px'); bw.classList.add('legshake');
+    for(let q=0;q<10+b*4;q++){ const p=document.createElement('i'); p.className='in'; const a=Math.random()*TAU, d=160+Math.random()*220; p.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;animation-delay:'+(Math.random()*.25)+'s'; fx.append(p); setTimeout(()=>p.remove(),1100); }
+    await wait(chSkip?60:Math.round(560-b*70)); }
+  tone(80,1.2,'sawtooth',.06,880); tone(120,1.2,'square',.03,1400); await wait(chSkip?60:420);
+  fx.querySelector('.white').classList.add('go'); bw.classList.remove('legshake'); orb.remove(); await wait(chSkip?60:200); return fx; }
+function legBurst(fx,cy){ if(!fx) return; const bw=$('sChest').querySelector('.bwrap'); fx.classList.remove('on'); sfx('bell',{vol:.9,rate:1.1}); setTimeout(()=>sfx('bell',{vol:.7,rate:1.5}),220); sfx('coins',{vol:.7}); setTimeout(()=>sfx('coins',{vol:.6,rate:1.2}),400); vibe([60,40,90,40,140]);
+  { const ch=[262,330,392,523,659,784,1047,1319,1568]; ch.forEach((f,q)=>setTimeout(()=>tone(f,.9-q*.05,'triangle',.07),q*70)); setTimeout(()=>{ for(const f of [523,659,784,1047]) tone(f,1.6,'triangle',.05); },700); }
+  for(let q=0;q<5;q++) setTimeout(()=>{ const r=document.createElement('i'); r.className='ring'; fx.append(r); setTimeout(()=>r.remove(),950); },q*140);
+  bw.style.setProperty('--a','7px'); bw.classList.add('legshake'); setTimeout(()=>bw.classList.remove('legshake'),520);
+  setTimeout(()=>confetti('#ffd23f',70),500); setTimeout(()=>confetti('#ff9a3d',60),1000);
+  for(let q=0;q<46;q++){ const e=document.createElement('i'); e.className='ember'; e.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+((Math.random()-.5)*120)+'px;animation-duration:'+(2.4+Math.random()*2.6)+'s;animation-delay:'+(Math.random()*2.2)+'s'; fx.append(e); }
+  setTimeout(()=>fx.remove(),7500); }
 function confetti(col,n){ const box=$('chConf'); box.innerHTML=''; const sr=$('chStage').getBoundingClientRect(); box.style.top=(sr.top+sr.height/2)+'px'; for(let i=0;i<n;i++){ const s=document.createElement('i'); const a=Math.random()*TAU, d=120+Math.random()*180;
   s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d-60)+'px;background:'+(i%3?col:'#fff')+';animation-delay:'+(Math.random()*.15)+'s'; box.append(s); } }
 $('chStage').onclick=()=>{ if(chestBusy){ chSkip=true; return; } petMode?petOpen():openChestNow(); };

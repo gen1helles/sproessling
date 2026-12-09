@@ -289,6 +289,8 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 8. Feedback-Verlauf
 
+- Lukas (9.12., 22:53): Fusion Episch → Legendär soll „krass abgehen“, seltener einmaliger Moment → `legCharge`/`legBurst` in `fuseReveal` (nur bei Ziel Legendär, ca. 3 s länger, per Tipp beschleunigbar).
+
 - Lukas (9.12., 22:50): Phönixfeder soll nicht automatisch verbraucht werden, ohne Ja/Nein-Abfrage → großer Knopf im Endbildschirm. Umsetzung: `endRun` speichert bei Tod mit Feder einen Schnappschuss von META/best, `featherRevive()` stellt ihn wieder her (keine doppelte Beute), Run geht mit 50 % Leben weiter; Snapshot verfällt bei Nochmal/Lobby/Beute öffnen. Chancen: Königstruhe 3 % Feder (solange < 3) vs. 0,97 % legendärer Gegenstand; Goldtruhe 1,2 % Feder, 0 % legendär.
 
 - Lukas (9.12., 22:45): Spielzeit-Zähler, gern rückwirkend → `META.pt` zählt echte aktive Zeit (sichtbar, Eingabe in den letzten 2 min oder im Run), `META.ptEst` = Runs × Ø-Dauer der letzten (bis 80) Runs × 1,25 einmalig als Startwert, Anzeige mit „ca.“ solange pt < 3 × Schätzung (Genauigkeit ±30 %, geschätzt). Button „Alles fusionieren“: Ketten erlaubt, angelegte Teile nur als Hauptteil, Material = niedrigste Stufen, keine Joker, Bestätigung mit Vorschau. Beides + Erfolge erst mit dem nächsten großen Update (Lukas).
@@ -440,7 +442,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
-- **(nächstes großes Update, Branch claude/achievements-…, PR 27)** Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm.
+- **(nächstes großes Update, Branch claude/achievements-…, PR 27)** Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm. Fusion Episch → Legendär mit eigener großer Animation (Dunkelheit, Aufladen mit Herzschlag, Weißblitz, Explosion, Goldregen).
 - **1.9.4** 12 neue Erfolge (Halbe Welt, Himmelsstürmer, Makellos, Goldsammler, Glutherz, Sturmbrecher, Geheimniskrämer, Erzfeind, Schatzkammer, Waffenmeister, Geisterjäger, Wagemut).
 - **1.9.3** K12: Dornenwand ab Raum 4 fairer (langsamer, Hetzer aus der Wand später und seltener).
 - **1.9.2** Info-Pop-ups kommen nach und nach statt alle auf einmal (max. 2 pro Lobby-Besuch, Patch-Notes gekürzt). Aktuelle Werte (Leben, Schaden, Angriffe/s, Krit, Ausweichen, Laufen, Geschoss-Schutz, Schild) bei der Fähigkeitenwahl und ausführlicher im Pause-Menü.
