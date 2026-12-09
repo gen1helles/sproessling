@@ -442,8 +442,8 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
-- **(nächstes großes Update, Branch claude/achievements-…, PR 27)** Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm. Fusion Episch → Legendär mit eigener großer Animation (Dunkelheit, Aufladen mit Herzschlag, Weißblitz, Explosion, Goldregen).
-- **1.9.4** 12 neue Erfolge (Halbe Welt, Himmelsstürmer, Makellos, Goldsammler, Glutherz, Sturmbrecher, Geheimniskrämer, Erzfeind, Schatzkammer, Waffenmeister, Geisterjäger, Wagemut).
+- **1.10.0** (PR 27, Sammel-Update): Spielzeit-Zähler (Einstellungen + Teilen-Text, Startwert geschätzt), Button „Alles fusionieren“. Phönixfeder nicht mehr automatisch: Knopf „Wiederbeleben“ im Endbildschirm. Fusion Episch → Legendär mit eigener großer Animation (Dunkelheit, Aufladen mit Herzschlag, Weißblitz, Explosion, Goldregen).
+  12 neue Erfolge (Halbe Welt, Himmelsstürmer, Makellos, Goldsammler, Glutherz, Sturmbrecher, Geheimniskrämer, Erzfeind, Schatzkammer, Waffenmeister, Geisterjäger, Wagemut).
 - **1.9.3** K12: Dornenwand ab Raum 4 fairer (langsamer, Hetzer aus der Wand später und seltener).
 - **1.9.2** Info-Pop-ups kommen nach und nach statt alle auf einmal (max. 2 pro Lobby-Besuch, Patch-Notes gekürzt). Aktuelle Werte (Leben, Schaden, Angriffe/s, Krit, Ausweichen, Laufen, Geschoss-Schutz, Schild) bei der Fähigkeitenwahl und ausführlicher im Pause-Menü.
 - **1.9.1** K12: Dornenwand in den ersten Räumen langsamer, mehr Platz vor geschlossenen Toren.
