@@ -179,6 +179,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 #chStamp.leg{font-size:50px;color:#ffd23f;filter:drop-shadow(0 0 18px #ff9a2a)}
 .rays.on.leg{opacity:.6;animation:spin 5s linear infinite}
 #chImg,#chStamp,#fzTrio,#fzTrio span,.card2.fly,.card2.flip{will-change:transform}#chConf i,#chRain i{will-change:transform,opacity}
+.kwk{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
 .colh{display:flex;align-items:center;justify-content:space-between;width:100%}.colh h3{margin:0;font-size:22px;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
 .btn.mini{min-width:0;min-height:38px;font-size:14px;padding:4px 10px}
 #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}#inv .hint{grid-column:1/-1;font-size:15px;opacity:.9;text-align:center}
@@ -311,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.10.3</div>
+<div id="ver">v1.10.4</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -499,7 +500,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.10.3';
+const $=id=>document.getElementById(id), VER='v1.10.4';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -3711,6 +3712,8 @@ function weekOffers(){ const w=weekNo(), r=mulberry(w*7919+13); const keys=Objec
   let k2=keys[(r()*keys.length)|0]; if(k2===k1) k2=keys[(keys.indexOf(k1)+5)%keys.length]; o.push({t:'item',k:k2,r:2,price:240});
   const extra=[{t:'joker',n:1,price:340},{t:'chest',c:1,price:170},{t:'pet',price:70}]; o.push(extra[(r()*extra.length)|0]); return o; }
 let forgeSlot='bow';
+// Königstruhe im Shop: Wochenvorrat (Lukas 10.12.: 600 Kristalle unbegrenzt war zu billig gegen die Einnahmen späterer Kapitel). Woche wie Wochenprobe (weekId).
+const KING_WK=10, kingLeft=()=>KING_WK-((META.kw&&META.kw.id===weekId())?META.kw.n:0);
 function renderShop(){
   META.cos=META.cos||{own:['red'],scarf:'red'}; if(!META.wk||META.wk.w!==weekNo()) META.wk={w:weekNo(),b:[]};
   { const I=$('forgeIc'); I.replaceChildren(chestCanvas(4,128,false)); I.style.cssText='flex:none;width:84px'; const FS=$('forgeSl'); FS.innerHTML=''; for(const s2 of SLOTS){ const b=document.createElement('button'); b.textContent=s2.n; b.className=forgeSlot===s2.id?'on':''; b.onclick=()=>{ sfx('click'); forgeSlot=s2.id; renderShop(); }; FS.append(b); }
@@ -3744,8 +3747,9 @@ function renderShop(){
   for(const t of [2,3]){ const C=CHESTS[t], d=document.createElement('div'); d.className='offer o'+t;
     d.append(chestCanvas(t,180,false)); const tx=document.createElement('div'); tx.innerHTML='<b></b><span class="odds"></span>'; tx.children[0].textContent=C.n;
     tx.children[1].innerHTML=oddsHTML(C.odds,C.odds.map((o,i)=>RAR[i].c));
-    d.append(tx); const b=document.createElement('button'); b.className='btn buy'; b.append(gemTag(C.price)); b.disabled=META.gems<C.price;
-    b.onclick=()=>{ if(META.gems<C.price) return; META.gems-=C.price; META.chests.push(t); saveMeta(); sfx('coins',{vol:.6}); openChests([t],()=>lobbyTab('shop'),true); };
+    const kl=t===3?kingLeft():99; if(t===3){ const w=document.createElement('span'); w.className='kwk'; const days=Math.ceil(7-((Date.now()/864e5+3)%7)); w.textContent=kl>0?'Noch '+kl+' von '+KING_WK+' diese Woche':'Ausverkauft · neue in '+days+(days===1?' Tag':' Tagen'); tx.append(w); }
+    d.append(tx); const b=document.createElement('button'); b.className='btn buy'; if(kl<=0) b.textContent='Ausverkauft'; else b.append(gemTag(C.price)); b.disabled=META.gems<C.price||kl<=0;
+    b.onclick=()=>{ if(META.gems<C.price||(t===3&&kingLeft()<=0)) return; META.gems-=C.price; if(t===3){ const wid=weekId(); if(!META.kw||META.kw.id!==wid) META.kw={id:wid,n:0}; META.kw.n++; } META.chests.push(t); saveMeta(); sfx('coins',{vol:.6}); openChests([t],()=>lobbyTab('shop'),true); };
     d.append(b); L.append(d); }
   const left=10-META.pity; $('pityF').style.width=(META.pity*10)+'%'; $('pityT').textContent='Episch oder besser garantiert in spätestens '+left+(left===1?' Truhe':' Truhen');
   $('shopChests').hidden=!META.chests.length; $('shopChests').textContent=META.chests.length===1?'1 ungeöffnete Truhe öffnen':META.chests.length+' ungeöffnete Truhen öffnen';

@@ -289,6 +289,8 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 
 ## 8. Feedback-Verlauf
 
+- Lukas (10.12., 1 Uhr): kauft fast nur Königstruhen (600, unbegrenzt), um schnell legendäre Ausrüstung zu bekommen. Analyse: K11-Sieg 14.185 Kristalle ≈ 23 Königstruhen; Einnahmen steigen je Kapitel (gem-Faktor 1 → 11,8), Shop-Preise fest → Inflation. Entscheidung Lukas: Wochenvorrat 10 Königstruhen (v1.10.4). Shop-Gesamtprüfung + neue Kaufideen angefragt.
+
 - Lukas (9.12., 23:25): legendäre Fusion schön, aber im letzten Abschnitt nicht flüssig → v1.10.3.
 
 - Lukas (9.12., 23:20): sah nach Update noch 1.10.0 (Browser-Cache von GitHub Pages, bis 10 min) → 1.10.2 lädt die Spieldatei immer frisch. Dabei gefunden: Icons fehlten seit 1.9.2. Regel: im Repo-Wurzelordner nie `rm *.png`; Tests schreiben Screenshots dorthin, `.gitignore` fängt sie ab.
@@ -448,6 +450,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.10.4** Königstruhe im Shop: Wochenvorrat 10 Stück (Preis 600 bleibt), Anzeige „Noch X von 10“ bzw. „Ausverkauft · neue in N Tagen“. Tagesangebot-Königstruhe zählt nicht mit.
 - **1.10.3** Legendäre Fusion im Explosions-Teil flüssiger (Strahlen-Ebene kleiner, Glut ohne box-shadow, weniger Konfetti/Ringe, ein statt zwei Glow-Filter). Messung CPU ×6/DPR 3, 5–8 s: 86 → 147 Frames, lange Frames 18 → 4.
 - **1.10.2** Spieldatei wird beim Start immer frisch geladen (Service Worker fragt index.html mit no-cache nach, offline weiter aus dem Cache). Reparatur: App-Icons und thumb.png wiederhergestellt (versehentlich in 1.9.2 gelöscht → Service-Worker-Installation schlug seitdem fehl), Test-Screenshots aus dem Repo entfernt, `.gitignore` für Screenshots im Wurzelordner.
 - **1.10.1** Truhen- und Fusions-Animationen flüssiger (keine Layout-Animationen mehr, Spiel-Canvas pausiert hinter der Truhe, schwere Arbeit auf Folgeframes verteilt).
