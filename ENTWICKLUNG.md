@@ -81,7 +81,8 @@ Speicher · Audio · Musik · Räume · Fähigkeiten · Spielzustand · Eingabe 
 - **Helden:** Sprössling (Start), Wanderer (2500), Steinling (4000), je mit passivem Helden-Skill und eigenen Run-Skills.
 - **Waffen:** Bogen, Sichel, Stab, Klingen (über Kapitelsiege freigeschaltet).
 - **Ausrüstung:** 5 Plätze, 5 Seltenheiten, Verschmelzen (3 gleiche → nächste Stufe), Sets, Joker-Splitter.
-- **Laden:** Tagesangebot, Kristall-/Königstruhe (mit Pity), Schmiedetruhe, Wöchentlicher Händler, Begleiter-Ruf, Schals, Verbrauchsgüter. Item-Bilder antippen = Vorschau.
+- **Laden:** Tagesangebot, Kristall-/Königstruhe (mit Pity), Schmiedetruhe, Wöchentlicher Händler, Aussehen (Hüte/Auren/Spuren/Schals), Verbrauchsgüter. Item-Bilder antippen = Vorschau. Seit 1.12 kein Begleiter-Ruf mehr (Begleiter nur übers Nest im Weltenbaum).
+- **Weltenbaum** (ab 1.12, frei ab Kapitel 10): Bauprojekte rund um den Baum, siehe Abschnitt 6 „Weltenbaum“.
 - **Musik:** prozedural per WebAudio (`MTH`, `musSet`, `musWatch`, `musBoss`), eigenes Thema je Kapitel + Lobby, eigener Boss-Track. Schalter „Musik: an/leise/aus“.
 - **PC-Modus** (`body.pc`, nur Querformat + Maus): Menüs als mittige, vergrößerte Spalte (`--uiz`), HUD über dem Spielfeld, Tastatur (WASD/Pfeile, Esc, 1–3, Enter/Leertaste, F), größeres Feld bei Tastatursteuerung.
 - **Teilen:** `shareCard()` erzeugt ein Bild (1080×1350) mit Held, Ausrüstung, Inseln, Rekorden; `doShare()`/`shareGo()`.
@@ -133,7 +134,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.9.0)
+## 6. Stand (v1.12.0)
 
 - **Kapitel 11 Erzklüfte (Sammel-Update 1.8, normales Kapitel, 25 Räume):** Bergwerk-Thema (Palette `PAL_E`, Flag `C.mine`, Erzboden, Stützbalken, Grubenlampen, Staub). Rastplätze Raum 9 und 19, Zwischenboss Raum 13, Boss Raum 25 mit Vorraum, Meilensteine 13/25. Daten in `ROOMS11`, eigener Block vor `let CH_I=0;`; Logik/Zeichnen im Block vor `/* ---------- HUD ---------- */` (`initK11`, `updK11`, `drawK11G`, `drawK11O`). Kapitel werden per `CHAPTERS.splice(10,0,…)` eingehängt (MTH bei 11, ISL/ANTE_C bei 10).
   - **Neue Raumformen:** Lorenbahnen (`-` waagrecht, `|` senkrecht → `trk`): Signal + rote Bahn 1 s (ab Raum 15 0,85 s), dann rast eine Lore durch (16 × Kapitel-Schaden, Gegner −35 %). Sprengfässer (`X` → Grid 5, blockt Laufen): Schuss zündet, 0,7 s Lunte mit rotem Kreis, Explosion Radius 82 (14 × Kapitel-Schaden), Kettenreaktion; trifft auch Gegner.
@@ -242,6 +243,24 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 - **Garten in der Lobby** (Hades-Hub): Mini-Garten links an der Insel (`.gmini`), jede befreite Insel pflanzt eine eigene Pflanze (`GPN`, `META.gd`), jeder zweite Run lässt eine wachsen (`gardenWater`, 3 Stufen), Gold-Medaille lässt funkeln. Info `gardenInfo`, Pop-up `seen.garden`.
 - **Wandernder Rivale** (Nemesis-System aus Shadow of Mordor; Gegenbeispiel Mozû in PC Gamer „F**k this one particular orc“: levelt immer mit → Frust; Thanatos in Hades: optional, Verlieren kostet nichts): Schattenspross mit eigenem Namen (`RIV_N1/N2`), Rang 1–3 (`RIV_T`, Schalfarbe, Sterne), benutzt die Waffe des Spielers (Bogen-Fächer, Sichel-Rückkehrscheiben, Stab-Bogenkugeln, Klingen-Sprint mit Warnbahn). Nur in Kapiteln nach dem ersten Sieg, in ca. jedem 3. Run (`G.rivR`, `META.rivMiss`, spätestens nach 3 Runs), nie in Boss-, Zwischenboss-, Elite- oder Sonderräumen. Weicht bei viel Schaden kurz aus (`blink`). Flieht nach 21 s (Rang 3: 24 s) → Rang +1; erwischt er dich → Rang +1; Sieg → Goldtruhe, Rang −1; nach 3 Siegen gibt er auf (Königstruhe), später kommt ein neuer. Sprechblase je nach letztem Ausgang. `META.riv`, Funktionen `rivTry/rivBH/rivAttack/rivFlee/rivWin/rivLose/rivDraw`. Pop-up `seen.rival` nach der ersten Begegnung.
 - **Lobby-Hintergrund** für K11 (Erz) und K12 (Dorn) ergänzt.
+
+### Weltenbaum (1.12.0, 10.12., Ideen-Thread, Branch `claude/project-thread-svo6k0`)
+Langzeitziel nach Lukas' Wahl (Sonderrunde Langzeitmotivation, Vorbilder Stardew-Gemeinschaftszentrum und Hades-Hausverwalter, Quellen in 9). Lukas-Vorgaben: sehr liebevoll und ästhetisch (nie wie der alte Garten), ersetzt den Garten, Bauen nur mit Kapitel-Material + Können-Siegeln (nie Kristalle), Begleiter nur noch übers Nest, frei ab Kapitel 10, großes Intro mit 3 Bildern. Ziel: 4–8 Wochen bis zur Krone.
+- **Freischaltung:** `wbOpen()` = `META.chap>=9` (Kapitel 10 erreicht, also K9 geschafft). Knopf `.wbBtn` links oben an der Insel (zeigt den aktuellen Baum, rotes „!“ wenn etwas baubar ist, `wbCanAny`).
+- **Erster Besuch:** `catchUp` startet das Intro (`seen.wb`, `wbIntroOpen`, 3 animierte Bilder `WBINTRO`/`WBIS` im bestehenden `#sIntro`, `inSet='wb'`) und überspringt alle anderen Pop-ups und die Patch-Notes (`wbPend`). Danach öffnet die Szene, Geschenk: 10 Material je geschafftem Kapitel (`wbGift`, einmalig `META.wb.gift`).
+- **Material** (`MAT`, eins pro Kapitel, Index = Kapitel): Moosfaser, Glutglas, Frostkristall, Magmastein, Sturmfeder, Nebeltau, Prismasplitter, Sonnengold, Mondblatt, Burgstein, Erzbrocken, Dornenrose, Runenseite, Wolkenwolle. Gezeichnet in `matDraw`/`matCanvas`. **Neues Kapitel → MAT-Eintrag ergänzen** (sonst gibt es dort kein Material) und mit jedem Kapitel-Update eine neue Bauinsel (Lukas 10.12.).
+- **Beute** (`wbDrop` in `endRun`, nur Kapitel-Runs, nicht Proben): 1 + Räume/6 + 2 bei Sieg + 1 Albtraum + 1 Glut + 1/2 durch die Quelle. Kapitel-Sieg mit 25 Räumen = 7 (+2). Anzeige in der Beute-Zeile (`.wbDrop`) und in „Alle Werte“.
+- **Projekte** (`WBP`, Stufen `L` mit Kosten `c:[[kapitel,anzahl]]`, Siegel `s`, Belohnung `r`), Stand `META.wb.p`, Vorrat `META.wb.m`:
+  - **Nest** (Begleiter): 1 Brüten (`wbHatch`: 15 Material vom größten Vorrat → `rollPet`, alte Pity), 2 Pilzling Pip (Selten, Sporenwolke 45 % im Umkreis + Gift), 3 Warmes Nest (Brüten 10, Episch spätestens nach 10), 4 Lichtfee Lumi (Episch, heilt 2 % Leben alle 10 s), 5 Sternkitz Nova (Legendär, 3 Sternschnuppen à 70 % alle 4 s). Neue Begleiter (`nest:1` in `PETS`) erst im Brut-Pool, wenn erbaut.
+  - **Quelle** (Material): Tausch 4:1 → 3:1 → 2:1 (`wbSwap`, bezahlt vom größten Vorrat), Stufe 2 und 4 je +1 Material pro Run.
+  - **Sternwarte** (Sternzeichen, `SIGNS`, `signApply` am Ende von `recalc`, `G.sign` in `resetPlayer`, nicht in fairen Herausforderungen): Falke +20 % Angriff/−15 % Leben, Schildkröte +25 % Leben/−12 % Angriffstempo, Fuchs +15 % Laufen +6 % Ausweichen/−10 % Angriff, Eule +10 % Krit +30 % Krit-Schaden/−12 % Leben, Komet +25 % Angriffstempo +10 % Laufen/−20 % Leben. Rein seitlich (Lukas: keine reinen Werte). Chip „✦ Name“ auf der Startseite.
+  - **Schneiderei** (Aussehen, nicht kaufbar, `wb:1` in HATS/AURAS/TRAILS, im Laden „aus dem Weltenbaum“): Eichelkappe, Glühwürmchen-Spur, Falter-Aura, Blattgeweih, Goldlaub-Spur.
+  - **Krone** (erst wenn alle vier auf 5, 3 Stufen): Blütenmeer + Aura Weltenlicht, Goldfrüchte + 3.000 Kristalle, Weltenkrone (Hut) mit großer Feier (Fanfare, Konfetti).
+- **Kosten** pro Projekt ~16/30/45/65/90 Material (gesamt ~250), Krone 80/115/150 → **~1.330 Material**. Bei ~7–8 pro Sieg ca. 170–190 Runs (Schätzung, ~50 % sicher; Stellschraube: Kosten in `WBP` oder Formel in `wbDrop`). Spätere Stufen brauchen Material aus K11–K14 → Anreiz, weiterzukommen; frühe Stufen nur K1–K10 → Anreiz, alte Kapitel wieder zu spielen.
+- **Können-Siegel** (werden geprüft, nicht verbraucht, `wbSealOk`): ab Stufe 2 Silber-Medaille, Stufe 3 Glut 2–3, Stufe 4 Albtraum-Sieg, Stufe 5 Gold-Medaille bzw. K12 geschafft; je Projekt andere Kapitel. Krone: Silber K10, Albtraum K10, K13 geschafft.
+- **Szene** (`#sWB`, `WBS.scene` = Entwurf 2 aus `/mnt/project-files/weltenbaum/`, logisch 360×640, Leben des Baums = gebaute Stufen/20, Krone 1–3 schaltet Blüten/Früchte/Glanz zu): eigene rAF-Schleife `wbFrame` (max. ~20 Bilder/s, Auflösung max. 1,5×, Leuchtpunkte als gecachte Sprites `haloSpr`). Namensschilder mit Stufen-Punkten (`wbLabel`), Antippen öffnet das Panel (`wbPanel`: Belohnung, Kosten mit Vorrat, Siegel, „Bauen“, dazu Brüten/Tausch/Sternzeichen/Laden-Link). Beutel `wbBag`. Bau-Animation `wbBuild`/`wbFxDraw`: Hammerschläge, Staubwolke, Wackeln, Blitz, Strahlen, Funken, dann Pop-up mit der Belohnung.
+- **Erfolge:** Erster Spatenstich (1 Stufe), Baumeister (10), Krone der Welt (Krone fertig).
+- Test `dev/tests/wb_t.py` (alles von Freischaltung bis Krone, Brüten, Tausch, Beute, Sternzeichen, Laden; Screenshots in `dev/shots/`, nicht im Repo). Test-Zugang `window.__wbE(code)` (eval im Spiel-Scope).
 
 ## 7. Balancing-Entscheidungen (mit Begründung)
 
@@ -368,6 +387,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 ## 9. Offen
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
+- **Weltenbaum (1.12):** Gefällt die Szene auf dem Handy, läuft sie flüssig? Tempo: fühlt sich der Ausbau nach 4–8 Wochen an (zu schnell/zäh)? Siegel zu hart oder zu leicht? Sternzeichen: wird eins klar bevorzugt? Neue Begleiter (Pilzling, Lichtfee, Sternkitz) zu stark/schwach? Brüten (15 Material) passend? Freunde unter Kapitel 10: vermissen sie Begleiter?
 - **Sammel-Update 1.9:** Bosse mit Phasen-Toren (Dauer, Schild verständlich, Raserei fair?), K8/K9 jetzt fordernd? Rivale (zu oft/zu selten, zu stark?), Geheimräume gefunden?, Verfluchte Geschenke genommen?, Medaillen-Schwellen erreichbar?, Ausgeruht-Bonus bemerkt?, Garten, Duell-Karte/Geister-Lauf mit Freund ausprobiert?
 - Kapitel 13 (Arkane Bibliothek) und 14 (Wolkenreich), sobald live: Portale und Wind verständlich und fair? Seitenfächer und Runen lesbar? Ozryn, Nimbor, Foliant, Sturmgreif. Schwierigkeitssprung spürbar, aber fair?
 - Kapitel 12 (Dornenreich): Flucht vor der Dornenwand spannend oder stressig? Wandtempo, Tore verständlich? Ysolde als Kugelmuster-Boss: lesbar, fair, genug Lücken?
@@ -462,6 +482,7 @@ Nicht empfohlen: Prestige/Zurücksetzen (s. o.), neue Werte-Kategorien ohne Ende
 
 ## 10. Versionen (Kurzfassung)
 
+- **1.12.0** Weltenbaum (ab Kapitel 10): Szene mit Nest, Quelle, Sternwarte, Schneiderei (je 5 Stufen) und Krone (3 Stufen), 14 Kapitel-Materialien als Run-Beute, Können-Siegel, Intro mit 3 Bildern, Startgeschenk. Neue Begleiter Pilzling Pip, Lichtfee Lumi, Sternkitz Nova; Begleiter-Ruf aus dem Laden (Tages-/Wochenangebot) entfernt, Brüten im Nest. 5 Sternzeichen, 7 Weltenbaum-Stücke fürs Aussehen, 3 Erfolge. Test wb_t.py, cos_t.py angepasst (20 Angebote).
 - **1.10.4** Königstruhe im Shop: Wochenvorrat 10 Stück (Preis 600 bleibt), Anzeige „Noch X von 10“ bzw. „Ausverkauft · neue in N Tagen“. Tagesangebot-Königstruhe zählt nicht mit.
 - **1.10.5** Shop wächst mit dem Fortschritt (hiCh = höchstes geschafftes Kapitel): Kristalltruhe ab K7 ohne Gewöhnlich (76/22/2) für 300 und 20 pro Woche (META.kw.c); Wochenangebot ab K8 gezieltes Episch-Item 4000 + Selten 600; Tagesangebot: Item ab K10 Episch (2800), Kristalltruhe ab K7 190. Test dev/tests/shopscale_t.py.
 - **1.11.0** Aussehen im Laden: 5 Hüte (1.500–8.000), 4 Auren (2.500–10.000, vordere/hintere Hälfte um den Helden), 4 Spuren hinter Geschossen (2.500–5.000); rein optisch, feste Preise, nochmal antippen legt ab (META.cos.hat/aura/trail, Besitz META.cos.ow2). Pop-up cos2 ab 3 geschafften Kapiteln. Preise für Truhen und Item-Angebote ×(1+0,15×höchstes geschafftes Kapitel) (pf/sp); Begleiter, Joker, Aussehen fest. Wochen-Episch Basis 3.000, Tages-Episch 2.100. Tests cos_t.py, shopscale_t.py.
