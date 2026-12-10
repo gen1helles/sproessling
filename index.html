@@ -107,7 +107,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:rgba(10,20,30,.45);border:2px solid rgba(0,0,0,.35);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:600}
 .ctitle{margin:4px 0 0;font-size:38px;line-height:1;paint-order:stroke;-webkit-text-stroke:9px var(--ink)}
 .csub{margin:0;font-size:20px;font-weight:600;color:#ffd23f;paint-order:stroke;-webkit-text-stroke:6px var(--ink)}
-#island .gmini{position:absolute;left:0;bottom:2%;width:30%;padding:0;border:0;background:none;z-index:3;cursor:pointer;animation:float 5s ease-in-out infinite reverse}#island .gmini canvas{width:100%;height:auto}
+
 #island .chmed{position:absolute;right:2%;top:0;width:64px;height:64px;padding:0;border:0;background:none;z-index:3;cursor:pointer;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}#island .chmed canvas{width:64px;height:64px}
 #island{position:relative;width:min(98vw,460px);aspect-ratio:320/220;animation:float 4s ease-in-out infinite}#island canvas{width:100%;height:100%;display:block}#island #islFx{position:absolute;inset:0;pointer-events:none}
 #island.reveal canvas:not(#islFx){animation:irev 1.8s cubic-bezier(.2,.9,.3,1) both}@keyframes irev{0%{filter:brightness(0) saturate(0);transform:scale(.82)}45%{filter:brightness(2.2) saturate(.6);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.0</div>
+<div id="ver">v1.11.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.0';
+const $=id=>document.getElementById(id), VER='v1.11.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1228,7 +1228,7 @@ const SK=[
  {id:'bl_wide',wpn:'blades',r:'B',n:'Weiter Schwung',d:l=>'Hiebe reichen '+(20*l)+' % weiter'+(l>1?' (bisher 20 %).':'.'),max:2,cat:'a'},
  {id:'bl_wave',wpn:'blades',r:'A',n:'Klingenwelle',d:l=>'Jeder '+(l===1?'3.':'2.')+' Hieb schleudert eine Welle nach vorn, die durch Gegner fliegt (80 % Schaden).',max:2,cat:'a'},
  {id:'bl_spin',wpn:'blades',r:'S',n:'Wirbelschlag',d:()=>'Jeder 6. Angriff ist ein Rundumschlag mit 30 % mehr Reichweite und 60 % mehr Schaden.',max:1,cat:'a'},
- {id:'bl_parry',wpn:'blades',r:'S',n:'Parade',d:()=>'Zerschlagene Geschosse fliegen als Klingen zurück.',max:1,cat:'a'},
+ {id:'bl_parry',wpn:'blades',r:'S',n:'Parade',d:()=>'Jeder Hieb zerschlägt bis zu 2 Geschosse, und sie fliegen als Klingen zurück.',max:1,cat:'a'},
  {id:'syn_thermo',r:'X',req:['fire','ice'],n:'Thermoschock',d:()=>'+40 % Schaden gegen brennende oder verlangsamte Gegner. Brennende Gegner explodieren beim Tod.',max:1,cat:'x'},
  {id:'syn_storm',r:'X',req:['bolt','rico'],n:'Gewittersturm',d:()=>'Blitze springen auf 3 Gegner mehr und können kritisch treffen.',max:1,cat:'x'},
  {id:'syn_hail',r:'X',req:['multi','front'],n:'Pfeilhagel',d:()=>'Jede 4. Salve feuert zusätzlich einen Ring aus 10 Pfeilen.',max:1,cat:'x'},
@@ -1255,7 +1255,7 @@ const MINOR=[{id:'m_atk',n:'Schärfen',d:'+5 % Schaden.',ic:'atk',cat:'s'},{id:'
  {id:'m_crit',n:'Fokus',d:'+2 % Krit-Chance.',ic:'crit',cat:'s'},{id:'m_heal',n:'Verschnaufen',d:'Heilt 25 % deines Lebens.',ic:'heal',cat:'d'},{id:'m_move',n:'Leichter Schritt',d:'+5 % Lauftempo.',ic:'move',cat:'d'},{id:'m_gem',n:'Kristallfund',d:'Sofort Kristalle.',ic:'gem',cat:'e'}];
 const gemBonus=()=>Math.max(50,Math.round(30*chap().gem*(1+G.room*.06)));
 const WPN={bow:{n:'Bogen',dm:1,sp:1,d:'Ausgewogen: schnelle Pfeile mit großer Reichweite.',ch:-1},sickle:{n:'Sichel',dm:1.05,sp:.7,d:'Fliegt bis kurz hinter das Ziel und kehrt zurück – trifft doppelt und durchdringt alles. Mittlere Reichweite, starker Rückstoß.',ch:0},
- staff:{n:'Stab',dm:.78,sp:1,d:'Zielsuchende Zauberkugeln mit kleinem Flächenschaden. Trifft fast immer.',ch:1},blades:{n:'Klingen',dm:.9,sp:1.35,d:'Schnelle Hiebe im Nahkampf. Zerschlagen Geschosse und heilen leicht. +20 Leben.',ch:2}};
+ staff:{n:'Stab',dm:.78,sp:1,d:'Zielsuchende Zauberkugeln mit kleinem Flächenschaden. Trifft fast immer.',ch:1},blades:{n:'Klingen',dm:.9,sp:1.35,d:'Schnelle Hiebe im Nahkampf, auch im Laufen. Jeder Hieb zerschlägt ein nahes Geschoss und heilt leicht. +20 Leben.',ch:2}};
 const WP=()=>WPN[(G&&G.wpn)||'bow']||WPN.bow;
 const eqWpn=()=>{ const it=(typeof META!=='undefined'&&META&&META.items)?META.items.find(i=>i.id===META.eq.bow):null; return it?WT(it.k):'bow'; };
 const NOWPN={rico:['sickle','staff','blades'],wall:['sickle','staff','blades'],pierce:['sickle','staff','blades']};
@@ -1710,7 +1710,8 @@ function fire(){
 function spawnVolley(){
   P.vc=(P.vc||0)+1; P.fc=MS.critN>0&&P.vc%MS.critN===0;
   const a=P.aim, dmg=arrowDmg(), ca=Math.cos(a), sa=Math.sin(a), nF=1+S.front, W=G.wpn||'bow'; const shoot=(x,y,an,d,xs)=>W==='blades'?slash(an,d):mkArrow(x,y,an,d,{w:true,xs}); G.vh=new Set();
-  if(W==='blades'){ P.bc=(P.bc||0)+1; if(S.bl_spin&&P.bc%6===0){ slash(a,dmg*nF*1.6,true); shake(.12); } else slash(a,dmg*nF); if(S.bl_wave&&P.bc%(S.bl_wave>=2?2:3)===0){ mkArrow(P.x+ca*14,P.y+sa*14,a,dmg*.8,{wave:true,tc:'#fff8e6'}); const A=G.ar[G.ar.length-1]; A.wave=true; A.pierce=3; A.vx*=.75; A.vy*=.75; A.spd*=.75; A.life=.5; A.rico=0; A.bw=0; } } else for(let i=0;i<nF;i++){ const off=(i-(nF-1)/2)*10; shoot(P.x+ca*12-sa*off,P.y+sa*12+ca*off,a,dmg); }
+  if(W==='blades'){ P.bc=(P.bc||0)+1; const bF=S.front?.7*nF:1, tid=P.target?P.target.id:null; P.bk=(tid!=null&&tid===P.bkT)?(P.bk||0)+1:1; P.bkT=tid; const fin=P.bk%3===0; // Kombo-Finisher (v1.11.1): 3. Hieb in Folge aufs selbe Ziel
+    if(S.bl_spin&&P.bc%6===0){ slash(a,dmg*bF*1.6,true); shake(.12); } else slash(a,dmg*bF*(fin?1.6:1),false,fin); if(S.bl_wave&&P.bc%(S.bl_wave>=2?2:3)===0){ mkArrow(P.x+ca*14,P.y+sa*14,a,dmg*.8,{wave:true,tc:'#fff8e6'}); const A=G.ar[G.ar.length-1]; A.wave=true; A.pierce=3; A.vx*=.75; A.vy*=.75; A.spd*=.75; A.life=.5; A.rico=0; A.bw=0; } } else for(let i=0;i<nF;i++){ const off=(i-(nF-1)/2)*10; shoot(P.x+ca*12-sa*off,P.y+sa*12+ca*off,a,dmg); }
   if(S.diag>=1){ shoot(P.x,P.y,a-.55,dmg,1); shoot(P.x,P.y,a+.55,dmg,1); }
   if(S.diag>=2){ shoot(P.x,P.y,a-.28,dmg,1); shoot(P.x,P.y,a+.28,dmg,1); }
   if(S.side>=1){ shoot(P.x,P.y,a-Math.PI/2,dmg,1); shoot(P.x,P.y,a+Math.PI/2,dmg,1); }
@@ -1728,13 +1729,19 @@ function wT(t){ const w=(G&&G.wpn)||'bow'; if(w==='bow'||typeof t!=='string') re
   return t.replace(/([A-Za-zÄÖÜäöüß-]*)pfeile\b/g,(m,a)=>a+pl.toLowerCase()).replace(/([A-Za-zÄÖÜäöüß-]*)pfeil\b/g,(m,a)=>a+sg.toLowerCase()).replace(/Pfeile\b/g,pl).replace(/Pfeil\b/g,sg).replace(/-klinge/g,'-Klinge').replace(/-kugel/g,'-Kugel').replace(/-sichel/g,'-Sichel').replace(/Schuss\b/g,w==='blades'?'Hieb':'Wurf'); }
 const BLD={front:l=>'Hiebe treffen härter (×'+(.7*(l+1)).toFixed(1).replace('.',',')+' Schaden).',multi:l=>'Jeder Angriff schlägt '+(l+1)+'× zu'+(l>1?' (bisher '+l+'×).':'.'),diag:l=>l===1?'Zusätzliche Hiebe schräg zur Seite – größerer Schlagbereich.':'Noch mehr Schräghiebe – fast ein Halbkreis.',side:l=>l<2?'Zusätzliche Hiebe nach links und rechts.':'Zusätzlich ein Hieb nach hinten.',split:l=>'Besiegte Gegner zerplatzen in '+(2+2*l)+' Klingensplitter.'};
 function skD(s,l){ if(G&&G.wpn==='blades'&&BLD[s.id]) return BLD[s.id](l); return wT(typeof s.d==='function'?s.d(l):s.d); }
-function slash(a,dmg,spin){ const R=78*(1+.2*(S.bl_wide||0))*(spin?1.3:1), half=spin?Math.PI:1.05; G.sl=G.sl||[]; G.sl.push({a,t:0,R,h:half}); let hits=0;
+function slash(a,dmg,spin,fin){ const R=78*(1+.2*(S.bl_wide||0))*(spin?1.3:fin?1.15:1), half=spin?Math.PI:1.05; G.sl=G.sl||[]; G.sl.push({a,t:0,R,h:half,fin}); let hits=0; const pc=!!P.pCrit;
   for(const e of G.en){ if(!targetable(e)||G.vh.has(e.id)) continue; const dx=e.x-P.x, dy=e.y-P.y, d=Math.hypot(dx,dy); if(d>R+e.r||!los(P.x,P.y,e.x,e.y,shotSolidT)) continue; const da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI); if(da>half&&d>e.r+14) continue;
     if(e.type==='guard'&&e.fa!=null&&e.st!=='wind'&&!(e.open>0)&&Math.abs(((Math.atan2(-dy,-dx)-e.fa+Math.PI*3)%TAU)-Math.PI)<.75){ burst(e.x,e.y,['#ffb13b','#fff'],5,200,{k:'spark'}); continue; }
-    G.vh.add(e.id); applyHit(e,{dmg,dx,dy,kbm:1.15,sec:hits>0}); hits++; }
-  if(hits) heal(Math.min(4,dmg*.02*hits),true);
-  for(let j=G.bl.length-1;j>=0;j--){ const b=G.bl[j], dx=b.x-P.x, dy=b.y-P.y, d=Math.hypot(dx,dy); if(d>R) continue; if(Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)>half) continue;
-    G.bl.splice(j,1); burst(b.x,b.y,['#fff','#ffe066'],4,160,{k:'spark'}); if(S.bl_parry) mkArrow(b.x,b.y,Math.atan2(dy,dx),dmg*.8,{split:true,tc:'#ffd23f'}); } }
+    G.vh.add(e.id); applyHit(e,{dmg,dx,dy,kbm:fin?2.4:1.15,sec:hits>0,fc:pc}); hits++; }
+  if(hits) heal(Math.min(4,dmg*.02*hits),true); if(hits&&pc) P.pCrit=false;
+  if(fin&&hits){ stop(.07,true); shake(.1); tone(180,.12,'square',.05,90); noise(.09,.08,1800,'lowpass'); }
+  // Geschosse zerschlagen (v1.11.1, Lukas 10.12.: Klingen zu stark): pro Hieb nur die nächsten 1 (Parade 2) im Bogen, nicht mehr alle
+  const cut=[]; for(const b of G.bl){ const dx=b.x-P.x, dy=b.y-P.y, d=Math.hypot(dx,dy); if(d>R) continue; if(Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)>half) continue; cut.push([d,b]); }
+  cut.sort((x,y)=>x[0]-y[0]); for(const [d,b] of cut.slice(0,S.bl_parry?2:1)){ const dx=b.x-P.x, dy=b.y-P.y, j=G.bl.indexOf(b); if(j<0) continue;
+    G.bl.splice(j,1); burst(b.x,b.y,['#fff','#ffe066'],4,160,{k:'spark'});
+    if(d<28+(b.r||7)){ P.pCrit=true; ring(b.x,b.y,4,38,'#ffffff',.22,4); burst(b.x,b.y,['#fff','#7fe8ff'],8,240,{k:'spark'}); tone(1500,.08,'triangle',.05,2400); // Perfekte Parade (v1.11.1): ganz knapp zerschlagen → Zeitlupe + sicherer Krit
+      if(!(G.time-(P.ppT||-9)<1.2)){ P.ppT=G.time; timeScale=.35; G.slowT=.2; } }
+    if(S.bl_parry) mkArrow(b.x,b.y,Math.atan2(dy,dx),dmg*.8,{split:true,tc:'#ffd23f'}); } }
 function mkArrow(x,y,a,dmg,o={}){
   if(G.ar.length>220) return;
   const tc=S.fire?'#ff8a3d':S.ice?'#7fe8ff':S.bolt?'#ffe94a':'#ffffff';
@@ -2596,7 +2603,7 @@ function updatePlayer(dt){
   if(G.char==='sprout'&&!P.moving&&G.phase==='fight'&&!P.dead&&G.en.some(e=>!e.dead&&!e.sleep&&e.type!=='gbeetle')){ P.stillT=(P.stillT||0)+dt; if(P.stillT>(S.h_roots?.4:1)&&P.hp<P.maxHp){ heal(P.maxHp*(.5+.03*(chLv('sprout')-1))/100*dt*(S.h_roots?2:1),true); if(Math.random()<dt*3) part({x:P.x+rand(-10,10),y:P.y+8,vx:rand(-8,8),vy:-30,r:rand(2,3.5),col:'#8ef07a',life:.6,drag:2}); } } else P.stillT=0;
   if(P.moving){ P.look=Math.atan2(iv.y,iv.x); P.walkT+=dt*iv.m;
     if(Math.random()<dt*9) part({x:P.x+rand(-5,5),y:P.y+P.r*.8,vx:-P.vx*.1,vy:-12,r:rand(3,5),R:1.5,col:'#eef6dc',life:.35,k:'smoke',drag:3}); }
-  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving&&!(G.wpn==='blades'&&P.bReach)?1.35:1)); }
+  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving?(G.wpn==='blades'&&P.bReach?.8:1.35):1)); }
   P.target=null;
   if(G.wpn==='blades'){ if(G.phase==='fight'){ const t=findTarget(); if(t){ P.target=t; const want=Math.atan2(t.y-P.y,t.x-P.x); if(!P.moving) P.look=want;
       P.bReach=dist(t,P)<=78*(1+.2*(S.bl_wide||0))+t.r+4; if(P.bReach){ P.aim=want; if(P.charge>=P.interval){ const snap=P.charge>=P.interval*1.3; fire(); P.charge-=P.interval; if(snap){ ring(P.x,P.y,6,26,'#ffe066',.18,3); tone(1200,.04,'triangle',.03,1700); } } } } else P.bReach=false; } }
@@ -3564,37 +3571,6 @@ let tab='home';
 function toMenu(){ state='menu'; FAIR=false; MS=metaStats(); P.gear=gearLook(); show('lobby'); showHud(false); lobbyTab(tab); $('ewRain').innerHTML=''; if(META.news&&META.news.length){ const n=META.news.splice(0); saveMeta(); newsQ=n.filter(x=>typeof x==='object'); n.filter(x=>typeof x==='string').forEach((t,i)=>setTimeout(()=>toast(t),3800+i*3200)); if(newsQ.length) setTimeout(newsNext,450); } catchUp(); }
 let newsQ=[], newsGo=null, newsOk=null;
 // Großes Info-Fenster zum Wegklicken: {tag, title, imgs:[[canvas,label]], text, go:[label,fn]}
-// Garten (v1.9): kleine Garten-Insel neben der Kapitel-Insel. Jedes befreite Kapitel pflanzt seine Pflanze, jeder Run (auch verlorene) gießt:
-// alle 2 Runs wächst eine Pflanze eine Stufe (bis 3). Gold-Medaille = funkelnde Pflanze. Vorbild Hades-Hub: nach jedem Run etwas, worauf man sich freut.
-const GPN=['Moosbäumchen','Glutkaktus','Frostblume','Feuerlilie','Pusteblume','Moorkolben','Kristallknospe','Sonnenblume','Leuchtpilz','Rabenrose','Erzsprössling','Dornrose','Blätterbuch','Wolkenbaum'];
-function gardenSync(){ META.gd=META.gd||{}; for(const ci of beatenCh()) if(!META.gd[ci]) META.gd[ci]=1; }
-function gardenWater(){ gardenSync(); META.gdW=(META.gdW||0)+1; if(META.gdW%2) return null; const L=Object.keys(META.gd).map(Number).filter(k=>META.gd[k]<3).sort((a,b)=>b-a); if(!L.length) return null; const k=L[0]; META.gd[k]++; return k; }
-function drawPlant(g,x,y,s,ci,st,t){ const h=s*(st===1?.5:st===2?.75:1), sw=Math.sin((t||0)*1.6+ci)*h*.04; g.save(); g.translate(x,y); g.lineJoin='round'; g.lineCap='round'; g.strokeStyle=OUT; g.lineWidth=Math.max(1,s*.028);
-  const stem=(c,hh)=>{ g.strokeStyle='#3a7a3a'; g.lineWidth=Math.max(2,s*.08); g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(sw,-hh*.5,sw*2,-hh); g.stroke(); g.strokeStyle=OUT; g.lineWidth=Math.max(1,s*.028); };
-  const blob=(cx1,cy1,r,c)=>{ g.fillStyle=c; g.beginPath(); g.arc(cx1,cy1,r,0,TAU); g.fill(); g.stroke(); };
-  switch(ci){
-   case 0: g.fillStyle='#7a5a3a'; g.fillRect(-h*.06,-h*.55,h*.12,h*.55); g.strokeRect(-h*.06,-h*.55,h*.12,h*.55); blob(sw,-h*.7,h*.32,'#5fae54'); blob(sw-h*.18,-h*.62,h*.2,'#6fc060'); break;
-   case 1: g.fillStyle='#4aa060'; g.beginPath(); g.roundRect?g.roundRect(-h*.13,-h,h*.26,h,h*.13):g.rect(-h*.13,-h,h*.26,h); g.fill(); g.stroke(); g.beginPath(); g.roundRect?g.roundRect(h*.1,-h*.65,h*.2,h*.12,h*.06):0; g.fill(); g.stroke(); if(st>1) blob(sw,-h,h*.09,'#ff7a5a'); break;
-   case 2: stem(0,h*.7); for(let k=0;k<6;k++){ const a=k*TAU/6; g.fillStyle='#bfe8ff'; g.beginPath(); g.ellipse(sw*2+Math.cos(a)*h*.14,-h*.75+Math.sin(a)*h*.14,h*.12,h*.06,a,0,TAU); g.fill(); g.stroke(); } blob(sw*2,-h*.75,h*.07,'#fff'); break;
-   case 3: stem(0,h*.65); for(let k=0;k<5;k++){ const a=-Math.PI/2+(k-2)*.45; g.fillStyle=k%2?'#ffb13b':'#ff5a2b'; g.beginPath(); g.ellipse(sw*2+Math.cos(a)*h*.15,-h*.7+Math.sin(a)*h*.15,h*.15,h*.07,a,0,TAU); g.fill(); g.stroke(); } break;
-   case 4: stem(0,h*.8); g.fillStyle='rgba(255,255,255,.95)'; g.beginPath(); g.arc(sw*2,-h*.85,h*.2,0,TAU); g.fill(); g.stroke(); for(let k=0;k<8;k++){ const a=k*TAU/8; g.beginPath(); g.moveTo(sw*2,-h*.85); g.lineTo(sw*2+Math.cos(a)*h*.18,-h*.85+Math.sin(a)*h*.18); g.stroke(); } break;
-   case 5: for(const o of [-.15,0,.15]){ g.strokeStyle='#5a8a3a'; g.lineWidth=Math.max(2,s*.07); g.beginPath(); g.moveTo(o*h,0); g.lineTo(o*h+sw,-h*.85); g.stroke(); } g.strokeStyle=OUT; g.lineWidth=Math.max(1,s*.028); g.fillStyle='#7a4a2a'; g.beginPath(); g.roundRect?g.roundRect(sw-h*.06,-h*.95,h*.12,h*.3,h*.06):0; g.fill(); g.stroke(); break;
-   case 6: for(const [o,hh,c] of [[-.14,.6,'#c39cff'],[.12,.8,'#e2b2ff'],[0,1,'#9a6aff']]){ g.fillStyle=c; g.beginPath(); g.moveTo(o*h-h*.08,0); g.lineTo(o*h,-hh*h); g.lineTo(o*h+h*.08,0); g.closePath(); g.fill(); g.stroke(); } break;
-   case 7: stem(0,h*.8); for(let k=0;k<10;k++){ const a=k*TAU/10; g.fillStyle='#ffd23f'; g.beginPath(); g.ellipse(sw*2+Math.cos(a)*h*.18,-h*.85+Math.sin(a)*h*.18,h*.12,h*.05,a,0,TAU); g.fill(); g.stroke(); } blob(sw*2,-h*.85,h*.11,'#7a4a1a'); break;
-   case 8: g.fillStyle='#e8e0d0'; g.fillRect(-h*.06,-h*.45,h*.12,h*.45); g.strokeRect(-h*.06,-h*.45,h*.12,h*.45); g.fillStyle='#7fe8ff'; g.beginPath(); g.ellipse(sw,-h*.5,h*.3,h*.18,0,Math.PI,0); g.closePath(); g.fill(); g.stroke(); g.fillStyle='rgba(127,232,255,.25)'; g.beginPath(); g.arc(sw,-h*.55,h*.45,0,TAU); g.fill(); break;
-   case 9: stem(0,h*.75); blob(sw*2,-h*.8,h*.16,'#5a1a2a'); blob(sw*2+h*.06,-h*.84,h*.08,'#8a2a3a'); break;
-   case 10: stem(0,h*.6); for(const [o,yy] of [[-.12,.55],[.12,.68],[0,.85]]) blob(sw*2+o*h,-yy*h,h*.1,'#ffcf45'); break;
-   case 11: stem(0,h*.75); g.fillStyle='#3a7a3a'; for(const yy of [.3,.5]){ g.beginPath(); g.moveTo(sw,-yy*h); g.lineTo(sw+h*.1,-yy*h-h*.04); g.lineTo(sw,-yy*h-h*.06); g.fill(); } blob(sw*2,-h*.8,h*.15,'#ff6a9a'); blob(sw*2,-h*.82,h*.07,'#ffb0c8'); break;
-   case 12: stem(0,h*.55); g.fillStyle='#8a6ad8'; g.beginPath(); g.moveTo(sw*2,-h*.6); g.lineTo(sw*2-h*.28,-h*.78); g.lineTo(sw*2-h*.26,-h*.98); g.lineTo(sw*2,-h*.82); g.lineTo(sw*2+h*.26,-h*.98); g.lineTo(sw*2+h*.28,-h*.78); g.closePath(); g.fill(); g.stroke(); break;
-   default: g.fillStyle='#8a6a4a'; g.fillRect(-h*.05,-h*.5,h*.1,h*.5); g.strokeRect(-h*.05,-h*.5,h*.1,h*.5); blob(sw-h*.14,-h*.62,h*.18,'#fff'); blob(sw+h*.14,-h*.62,h*.18,'#fff'); blob(sw,-h*.78,h*.22,'#f4f8ff'); }
-  g.restore(); }
-function gardenCanvas(w,h,big){ const c=document.createElement('canvas'); c.width=w*2; c.height=h*2; const g=c.getContext('2d'); g.scale(2,2); gardenDraw(g,w,h,big,0); if(big){ c.style.width=w+'px'; c.style.maxWidth='100%'; c.classList.add('wide'); } return c; }
-function gardenDraw(g,w,h,big,t){ g.clearRect(0,0,w,h); const cy=h*.62; g.lineJoin='round';
-  g.fillStyle='#6a4a32'; g.strokeStyle=OUT; g.lineWidth=big?4:2.5; g.beginPath(); g.moveTo(w*.06,cy); g.quadraticCurveTo(w*.5,h*1.08,w*.94,cy); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle='#5fae54'; g.beginPath(); g.ellipse(w/2,cy,w*.46,h*.12,0,0,TAU); g.fill(); g.stroke(); g.fillStyle='#7a5638'; g.beginPath(); g.ellipse(w/2,cy+1,w*.36,h*.07,0,0,TAU); g.fill();
-  const P2=Object.keys(META.gd||{}).map(Number).sort((a,b)=>a-b); const n=Math.max(1,P2.length); if(!P2.length){ g.fillStyle='rgba(255,255,255,.7)'; g.font='700 '+(big?16:9)+'px Fredoka, ui-rounded, sans-serif'; g.textAlign='center'; g.fillText(big?'Noch leer':'',w/2,cy-4); }
-  P2.forEach((ci,i)=>{ const x=w*.5+(i-(n-1)/2)*Math.min(w*.62/Math.max(1,n-1),w*.17), yy=cy+(i%2?-2:2)*(big?1.5:.6), sz=big?h*.48:h*.5; drawPlant(g,x,yy,sz,ci,META.gd[ci],t); if(chBest(ci).med===3&&META.gd[ci]>=2){ g.fillStyle='rgba(255,226,122,.9)'; for(let k=0;k<2;k++){ const a=(t||0)*2+k*Math.PI+ci; g.beginPath(); g.arc(x+Math.cos(a)*sz*.25,yy-sz*.7+Math.sin(a)*sz*.2,big?2.4:1.4,0,TAU); g.fill(); } } }); }
-function gardenInfo(){ gardenSync(); const n=Object.keys(META.gd).length, full=Object.values(META.gd).filter(v=>v>=3).length; info({tag:'Dein Garten',title:n?n+(n===1?' Pflanze':' Pflanzen'):'Noch leer',imgs:[[gardenCanvas(280,170,true),'']],text:(n?Object.keys(META.gd).map(Number).sort((a,b)=>a-b).map(k=>GPN[k]+' ('+['','Keimling','wächst','blüht'][META.gd[k]]+')').join(', ')+'. ':'')+'Jedes befreite Kapitel pflanzt eine neue Pflanze. Jeder Run gießt den Garten, egal wie er ausgeht. Gold-Medaillen lassen Pflanzen funkeln.',ok:'Schön!'}); }
 // Kapitel-Medaillen (v1.9): Bronze = geschafft, Silber = Kampfzeit ≤ 26 s pro Raum und ≥ 25 % Leben, Gold = ≤ 18 s pro Raum und ≥ 50 % Leben.
 // Schwellen bewusst großzügig (Neon-White-Erfahrung: Entwickler setzen sie sonst zu streng); mit echten Siegzeiten aus Feedback-Exporten nachjustieren.
 const MED=['','Bronze','Silber','Gold'], MEDC=['','#d08a4a','#cfd8e2','#ffd23f'];
@@ -3629,7 +3605,6 @@ function catchUp(){ META.seen=META.seen||{}; const q=[], CAP=newsQ.length?1:2;
   if(beatenCh().length&&!META.seen.glut&&q.length<CAP){ META.seen.glut=1; q.push({tag:'Neu!',title:'🔥 Glut',text:'Bei geschafften Kapiteln findest du neben „Albtraum“ jetzt den Knopf „Glut“. Dort schaltest du Erschwernisse zu, etwa schnellere Gegner oder keine Heilherzen. Jede Glut bringt +15 % Kristalle, und deine höchste geschaffte Glut wird gespeichert. Ideal zum Messen mit Freunden!',ok:'Feuer frei!'}); }
   if(beatenCh().length&&!META.seen.risk&&q.length<CAP){ META.seen.risk=1; q.push({tag:'Neu!',title:'Gefahren-Tür',imgs:[[chestCanvas(1,120),'']],text:'In Kapiteln gibt es nach manchen Räumen zwei Türen. Links geht es normal weiter. Rechts wartet ein härterer Raum mit stärkeren Gegnern und einer Welle mehr. Wer ihn schafft, bekommt sicher eine Goldtruhe.',ok:'Riskiere ich!'}); }
   if((META.riv&&META.riv.met||META.rivDone)&&!META.seen.rival&&q.length<CAP){ META.seen.rival=1; q.push({tag:'Neu!',title:'Dein Rivale',imgs:[[rivCanvas(),'']],text:'Ein Schattenspross mit deiner Waffe taucht ab und zu in Kapiteln auf. Besiege ihn, bevor er flieht! Entkommt er oder erwischt er dich, steigt er auf (höchstens 3 Sterne). Jeder Sieg bringt eine Goldtruhe, nach 3 Siegen gibt er auf und lässt eine Königstruhe da.',ok:'Den schnapp ich mir!'}); }
-  if(beatenCh().length&&!META.seen.garden&&q.length<CAP){ META.seen.garden=1; gardenSync(); q.push({tag:'Neu!',title:'Dein Garten',imgs:[[gardenCanvas(240,150,true),'']],text:'Links neben der Insel schwebt jetzt dein Garten. Jedes befreite Kapitel pflanzt seine eigene Pflanze, und jeder Run gießt ihn, auch wenn er schiefgeht. Tippe drauf, um ihn dir anzusehen.',ok:'Gießkanne raus!'}); }
   if(beatenCh().length&&!META.seen.duel&&q.length<CAP){ META.seen.duel=1; q.push({tag:'Neu!',title:'Duell-Karte & Geister-Lauf',imgs:[[modeIcon('chal'),'']],text:'Nach einer Herausforderung teilst du jetzt eine Duell-Karte: Jeder Raum ist ein Kästchen, grün ohne Treffer, gelb leicht, orange schwer. Im Text steckt dein Geist mit deinen Zwischenzeiten. Fügt dein Freund ihn unter „Code“ ein, sieht er nach jedem Raum, ob er vor oder hinter dir liegt.',ok:'Duell an!'}); }
   if(beatenCh().length&&!META.seen.cgift&&q.length<CAP){ META.seen.cgift=1; q.push({tag:'Neu!',title:'Verfluchte Geschenke',text:'Manchmal liegt nach einem Raum ein lila Geschenk mit Ketten herum. Darin steckt ein starker Segen für den ganzen Run, zum Beispiel +30 % Angriff. Der Haken: Erst musst du 3 Räume mit einem Fluch überstehen, etwa langsamer laufen oder keine Heilung. Vor Bossen taucht es nie auf. Du kannst es auch liegen lassen.',ok:'Mutig!'}); }
   if(beatenCh().length&&!META.seen.med&&q.length<CAP){ META.seen.med=1; q.push({tag:'Neu!',title:'Kapitel-Medaillen',imgs:[[medalCanvas(1,64),''],[medalCanvas(2,64),''],[medalCanvas(3,64),'']],text:'Jedes geschaffte Kapitel hat jetzt eine Medaille. Bronze gibt es fürs Schaffen, Silber und Gold für schnelle Siege mit viel Restleben. Tippe auf die Medaille an der Insel, um die Zeiten zu sehen. Deine Medaillen erscheinen auch im Teilen-Bild.',ok:'Auf zu Gold!'}); }
@@ -3656,7 +3631,7 @@ function chNewInfo(key,pal,title,text,ok){ const ci=CHAPTERS.findIndex(c=>c.pal=
 function renderHome(){
   META.chap=Math.max(META.chap||0,best.wins?1:0,(best.c2&&best.c2.wins)?2:0,(best.c3&&best.c3.wins)?3:0,(best.c4&&best.c4.wins)?4:0,(best.c5&&best.c5.wins)?5:0,(best.c6&&best.c6.wins)?6:0,(best.c7&&best.c7.wins)?7:0,(best.c8&&best.c8.wins)?8:0,(best.c9&&best.c9.wins)?9:0,...CHAPTERS.map((_,i)=>best['c'+(i+1)]&&best['c'+(i+1)].wins?i+1:0)); if(selCh<0) selCh=Math.min(META.chap,CHAPTERS.length-1); selCh=Math.min(selCh,META.chap); const ch=CHAPTERS[selCh], bb=chBest(selCh), N=ch.rooms.length, open=selCh<=META.chap;
   $('lChap').textContent='Kapitel '+(selCh+1)+' · '+ch.n; $('chT').textContent='Kapitel '+(selCh+1); $('chN').textContent=ch.n; $('chPrev').disabled=selCh===0; $('chNext').disabled=selCh>=CHAPTERS.length-1;
-  $('island').classList.remove('reveal'); const isl=islandCanvas(640,440,selCh); if(!open) isl.className='locked'; if(open&&bb.wins&&!bb.med){ bb.med=1; store.set('best',best); } $('island').replaceChildren(isl); if(beatenCh().length){ gardenSync(); const gb=document.createElement('button'); gb.className='gmini'; gb.setAttribute('aria-label','Garten'); gb.append(gardenCanvas(120,80,false)); gb.onclick=()=>{ sfx('click'); gardenInfo(); }; $('island').append(gb); }
+  $('island').classList.remove('reveal'); const isl=islandCanvas(640,440,selCh); if(!open) isl.className='locked'; if(open&&bb.wins&&!bb.med){ bb.med=1; store.set('best',best); } $('island').replaceChildren(isl);
   if(open&&bb.wins){ const mb=document.createElement('button'); mb.className='chmed'; mb.append(medalCanvas(bb.med||1,64)); mb.onclick=()=>{ sfx('click'); medInfo(selCh); }; $('island').append(mb); } islFxStart(selCh,!open);
   if(open&&selCh>(META.seenIsl??Math.max(0,(META.chap||0)-1))){ META.seenIsl=selCh; saveMeta(); islReveal(ch.n); }
   if(open&&selCh===6&&!(META.seen||{}).k7) setTimeout(k7Info,2300);
@@ -4518,7 +4493,6 @@ function endRun(win){
   if(bb.time) rows.push(['Bestzeit (Kampf)',fmt(bb.time)]);
   if(G.ghost&&G.mode==='week'){ const n=Math.min((G.spl||[]).length,G.ghost.length); rows.push(['👻 Gegen den Geist',G.mwin&&G.ghost.length>=(G.mlen||12)?sgn(G.run-G.ghost[G.ghost.length-1]):(G.spl||[]).length>G.ghost.length?'weiter gekommen':(G.spl||[]).length<G.ghost.length?'Geist kam weiter':n?sgn(G.spl[n-1]-G.ghost[n-1]):'–']); }
   if(G.riv&&G.riv.txt) rows.push(['👤 Rivale',G.riv.txt]);
-  { const gw=gardenWater(); saveMeta(); if(gw!=null) rows.push(['🌱 Garten',GPN[gw]+' wächst']); }
   if(G.medNew) rows.push(['🏅 Medaille',MED[G.medNew]+' (neu!)']);
   if(G.rvB>0) rows.push(['🌙 Ausgeruht-Bonus','+'+G.rvB+' Kristalle']);
   rows.push(['Erfahrung','+'+xpG]);
@@ -5709,7 +5683,7 @@ function drawSpecialShots(){
   for(const a of G.ar){ if(a.boom){ cx.save(); cx.translate(a.x,a.y); for(let k=2;k>=0;k--){ cx.save(); cx.rotate(a.rot-k*.55); cx.globalAlpha=k?.18/k:1; if(k){ cx.strokeStyle='#fff'; cx.lineWidth=6; cx.beginPath(); cx.arc(0,0,20,-2.4,-.2); cx.stroke(); } else { cx.translate(-10,6); sickleFull(cx,.9,sc); } cx.restore(); } cx.restore(); }
     else if(a.wave){ const an=Math.atan2(a.vy,a.vx); cx.save(); cx.translate(a.x,a.y); cx.rotate(an); cx.globalAlpha=Math.min(1,a.life*3); cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.arc(-14,0,17,1,-1,true); cx.closePath(); cx.fill(); cx.strokeStyle='rgba(255,210,90,.9)'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.stroke(); cx.restore(); }
     else if(a.orb){ cx.fillStyle='rgba(180,140,255,.35)'; cx.beginPath(); cx.arc(a.x,a.y,13,0,TAU); cx.fill(); circ(a.x,a.y,7.5,'#b48cff',2.5); circ(a.x-2,a.y-2,2.6,'#fff',0); } }
-  if(G.sl) for(const q of G.sl){ const p=q.t/.16, hh=q.h||1.05, a0=q.a-hh, a1=q.a+hh; cx.save(); cx.globalAlpha=(1-p)*.85; cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.arc(P.x,P.y,q.R*(.45+p*.3),a1,a0,true); cx.closePath(); cx.fill(); cx.strokeStyle='rgba(255,210,90,.9)'; cx.lineWidth=3; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.stroke(); cx.restore(); } }
+  if(G.sl) for(const q of G.sl){ const p=q.t/.16, hh=q.h||1.05, a0=q.a-hh, a1=q.a+hh; cx.save(); cx.globalAlpha=(1-p)*.85; cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.arc(P.x,P.y,q.R*(.45+p*.3),a1,a0,true); cx.closePath(); cx.fill(); cx.strokeStyle=q.fin?'rgba(255,170,40,1)':'rgba(255,210,90,.9)'; cx.lineWidth=q.fin?6:3; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.stroke(); cx.restore(); } }
 function cosIcon(key,id){ const c=document.createElement('canvas'); c.width=c.height=112; const t=1.2;
   withCtx(c,()=>{ if(key==='trail') cx.setTransform(1.45,0,0,1.45,74,56); else cx.setTransform(2.6,0,0,2.6,56,key==='hat'?62:40); cx.lineJoin='round'; cx.lineCap='round';
     if(key==='hat'){ cx.globalAlpha=.25; circ(0,9,9,'#ffd65c',0); cx.globalAlpha=1; drawHat(id,0,t); }
@@ -6747,7 +6721,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={slash:(a,d)=>{ G.vh=new Set(); slash(a,d); },clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
