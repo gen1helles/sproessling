@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.0</div>
+<div id="ver">v1.11.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.0';
+const $=id=>document.getElementById(id), VER='v1.11.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1228,7 +1228,7 @@ const SK=[
  {id:'bl_wide',wpn:'blades',r:'B',n:'Weiter Schwung',d:l=>'Hiebe reichen '+(20*l)+' % weiter'+(l>1?' (bisher 20 %).':'.'),max:2,cat:'a'},
  {id:'bl_wave',wpn:'blades',r:'A',n:'Klingenwelle',d:l=>'Jeder '+(l===1?'3.':'2.')+' Hieb schleudert eine Welle nach vorn, die durch Gegner fliegt (80 % Schaden).',max:2,cat:'a'},
  {id:'bl_spin',wpn:'blades',r:'S',n:'Wirbelschlag',d:()=>'Jeder 6. Angriff ist ein Rundumschlag mit 30 % mehr Reichweite und 60 % mehr Schaden.',max:1,cat:'a'},
- {id:'bl_parry',wpn:'blades',r:'S',n:'Parade',d:()=>'Zerschlagene Geschosse fliegen als Klingen zurück.',max:1,cat:'a'},
+ {id:'bl_parry',wpn:'blades',r:'S',n:'Parade',d:()=>'Jeder Hieb zerschlägt bis zu 2 Geschosse, und sie fliegen als Klingen zurück.',max:1,cat:'a'},
  {id:'syn_thermo',r:'X',req:['fire','ice'],n:'Thermoschock',d:()=>'+40 % Schaden gegen brennende oder verlangsamte Gegner. Brennende Gegner explodieren beim Tod.',max:1,cat:'x'},
  {id:'syn_storm',r:'X',req:['bolt','rico'],n:'Gewittersturm',d:()=>'Blitze springen auf 3 Gegner mehr und können kritisch treffen.',max:1,cat:'x'},
  {id:'syn_hail',r:'X',req:['multi','front'],n:'Pfeilhagel',d:()=>'Jede 4. Salve feuert zusätzlich einen Ring aus 10 Pfeilen.',max:1,cat:'x'},
@@ -1255,7 +1255,7 @@ const MINOR=[{id:'m_atk',n:'Schärfen',d:'+5 % Schaden.',ic:'atk',cat:'s'},{id:'
  {id:'m_crit',n:'Fokus',d:'+2 % Krit-Chance.',ic:'crit',cat:'s'},{id:'m_heal',n:'Verschnaufen',d:'Heilt 25 % deines Lebens.',ic:'heal',cat:'d'},{id:'m_move',n:'Leichter Schritt',d:'+5 % Lauftempo.',ic:'move',cat:'d'},{id:'m_gem',n:'Kristallfund',d:'Sofort Kristalle.',ic:'gem',cat:'e'}];
 const gemBonus=()=>Math.max(50,Math.round(30*chap().gem*(1+G.room*.06)));
 const WPN={bow:{n:'Bogen',dm:1,sp:1,d:'Ausgewogen: schnelle Pfeile mit großer Reichweite.',ch:-1},sickle:{n:'Sichel',dm:1.05,sp:.7,d:'Fliegt bis kurz hinter das Ziel und kehrt zurück – trifft doppelt und durchdringt alles. Mittlere Reichweite, starker Rückstoß.',ch:0},
- staff:{n:'Stab',dm:.78,sp:1,d:'Zielsuchende Zauberkugeln mit kleinem Flächenschaden. Trifft fast immer.',ch:1},blades:{n:'Klingen',dm:.9,sp:1.35,d:'Schnelle Hiebe im Nahkampf. Zerschlagen Geschosse und heilen leicht. +20 Leben.',ch:2}};
+ staff:{n:'Stab',dm:.78,sp:1,d:'Zielsuchende Zauberkugeln mit kleinem Flächenschaden. Trifft fast immer.',ch:1},blades:{n:'Klingen',dm:.9,sp:1.35,d:'Schnelle Hiebe im Nahkampf, auch im Laufen. Jeder Hieb zerschlägt ein nahes Geschoss und heilt leicht. +20 Leben.',ch:2}};
 const WP=()=>WPN[(G&&G.wpn)||'bow']||WPN.bow;
 const eqWpn=()=>{ const it=(typeof META!=='undefined'&&META&&META.items)?META.items.find(i=>i.id===META.eq.bow):null; return it?WT(it.k):'bow'; };
 const NOWPN={rico:['sickle','staff','blades'],wall:['sickle','staff','blades'],pierce:['sickle','staff','blades']};
@@ -1710,7 +1710,7 @@ function fire(){
 function spawnVolley(){
   P.vc=(P.vc||0)+1; P.fc=MS.critN>0&&P.vc%MS.critN===0;
   const a=P.aim, dmg=arrowDmg(), ca=Math.cos(a), sa=Math.sin(a), nF=1+S.front, W=G.wpn||'bow'; const shoot=(x,y,an,d,xs)=>W==='blades'?slash(an,d):mkArrow(x,y,an,d,{w:true,xs}); G.vh=new Set();
-  if(W==='blades'){ P.bc=(P.bc||0)+1; if(S.bl_spin&&P.bc%6===0){ slash(a,dmg*nF*1.6,true); shake(.12); } else slash(a,dmg*nF); if(S.bl_wave&&P.bc%(S.bl_wave>=2?2:3)===0){ mkArrow(P.x+ca*14,P.y+sa*14,a,dmg*.8,{wave:true,tc:'#fff8e6'}); const A=G.ar[G.ar.length-1]; A.wave=true; A.pierce=3; A.vx*=.75; A.vy*=.75; A.spd*=.75; A.life=.5; A.rico=0; A.bw=0; } } else for(let i=0;i<nF;i++){ const off=(i-(nF-1)/2)*10; shoot(P.x+ca*12-sa*off,P.y+sa*12+ca*off,a,dmg); }
+  if(W==='blades'){ P.bc=(P.bc||0)+1; const bF=S.front?.7*nF:1; if(S.bl_spin&&P.bc%6===0){ slash(a,dmg*bF*1.6,true); shake(.12); } else slash(a,dmg*bF); if(S.bl_wave&&P.bc%(S.bl_wave>=2?2:3)===0){ mkArrow(P.x+ca*14,P.y+sa*14,a,dmg*.8,{wave:true,tc:'#fff8e6'}); const A=G.ar[G.ar.length-1]; A.wave=true; A.pierce=3; A.vx*=.75; A.vy*=.75; A.spd*=.75; A.life=.5; A.rico=0; A.bw=0; } } else for(let i=0;i<nF;i++){ const off=(i-(nF-1)/2)*10; shoot(P.x+ca*12-sa*off,P.y+sa*12+ca*off,a,dmg); }
   if(S.diag>=1){ shoot(P.x,P.y,a-.55,dmg,1); shoot(P.x,P.y,a+.55,dmg,1); }
   if(S.diag>=2){ shoot(P.x,P.y,a-.28,dmg,1); shoot(P.x,P.y,a+.28,dmg,1); }
   if(S.side>=1){ shoot(P.x,P.y,a-Math.PI/2,dmg,1); shoot(P.x,P.y,a+Math.PI/2,dmg,1); }
@@ -1733,7 +1733,9 @@ function slash(a,dmg,spin){ const R=78*(1+.2*(S.bl_wide||0))*(spin?1.3:1), half=
     if(e.type==='guard'&&e.fa!=null&&e.st!=='wind'&&!(e.open>0)&&Math.abs(((Math.atan2(-dy,-dx)-e.fa+Math.PI*3)%TAU)-Math.PI)<.75){ burst(e.x,e.y,['#ffb13b','#fff'],5,200,{k:'spark'}); continue; }
     G.vh.add(e.id); applyHit(e,{dmg,dx,dy,kbm:1.15,sec:hits>0}); hits++; }
   if(hits) heal(Math.min(4,dmg*.02*hits),true);
-  for(let j=G.bl.length-1;j>=0;j--){ const b=G.bl[j], dx=b.x-P.x, dy=b.y-P.y, d=Math.hypot(dx,dy); if(d>R) continue; if(Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)>half) continue;
+  // Geschosse zerschlagen (v1.11.1, Lukas 10.12.: Klingen zu stark): pro Hieb nur die nächsten 1 (Parade 2) im Bogen, nicht mehr alle
+  const cut=[]; for(const b of G.bl){ const dx=b.x-P.x, dy=b.y-P.y, d=Math.hypot(dx,dy); if(d>R) continue; if(Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)>half) continue; cut.push([d,b]); }
+  cut.sort((x,y)=>x[0]-y[0]); for(const [d,b] of cut.slice(0,S.bl_parry?2:1)){ const dx=b.x-P.x, dy=b.y-P.y, j=G.bl.indexOf(b); if(j<0) continue;
     G.bl.splice(j,1); burst(b.x,b.y,['#fff','#ffe066'],4,160,{k:'spark'}); if(S.bl_parry) mkArrow(b.x,b.y,Math.atan2(dy,dx),dmg*.8,{split:true,tc:'#ffd23f'}); } }
 function mkArrow(x,y,a,dmg,o={}){
   if(G.ar.length>220) return;
@@ -2596,7 +2598,7 @@ function updatePlayer(dt){
   if(G.char==='sprout'&&!P.moving&&G.phase==='fight'&&!P.dead&&G.en.some(e=>!e.dead&&!e.sleep&&e.type!=='gbeetle')){ P.stillT=(P.stillT||0)+dt; if(P.stillT>(S.h_roots?.4:1)&&P.hp<P.maxHp){ heal(P.maxHp*(.5+.03*(chLv('sprout')-1))/100*dt*(S.h_roots?2:1),true); if(Math.random()<dt*3) part({x:P.x+rand(-10,10),y:P.y+8,vx:rand(-8,8),vy:-30,r:rand(2,3.5),col:'#8ef07a',life:.6,drag:2}); } } else P.stillT=0;
   if(P.moving){ P.look=Math.atan2(iv.y,iv.x); P.walkT+=dt*iv.m;
     if(Math.random()<dt*9) part({x:P.x+rand(-5,5),y:P.y+P.r*.8,vx:-P.vx*.1,vy:-12,r:rand(3,5),R:1.5,col:'#eef6dc',life:.35,k:'smoke',drag:3}); }
-  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving&&!(G.wpn==='blades'&&P.bReach)?1.35:1)); }
+  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving?(G.wpn==='blades'&&P.bReach?.8:1.35):1)); }
   P.target=null;
   if(G.wpn==='blades'){ if(G.phase==='fight'){ const t=findTarget(); if(t){ P.target=t; const want=Math.atan2(t.y-P.y,t.x-P.x); if(!P.moving) P.look=want;
       P.bReach=dist(t,P)<=78*(1+.2*(S.bl_wide||0))+t.r+4; if(P.bReach){ P.aim=want; if(P.charge>=P.interval){ const snap=P.charge>=P.interval*1.3; fire(); P.charge-=P.interval; if(snap){ ring(P.x,P.y,6,26,'#ffe066',.18,3); tone(1200,.04,'triangle',.03,1700); } } } } else P.bReach=false; } }
@@ -6747,7 +6749,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={slash:(a,d)=>{ G.vh=new Set(); slash(a,d); },clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
