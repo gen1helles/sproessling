@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.10.4</div>
+<div id="ver">v1.10.5</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -500,7 +500,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.10.4';
+const $=id=>document.getElementById(id), VER='v1.10.5';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -3690,7 +3690,9 @@ const weekNo=()=>Math.floor((Date.now()/864e5+3)/7);
 function dayNo(){ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5); }
 function dayOffer(){ const r=mulberry(dayNo()*131+7), L=[{t:'chest',c:2,old:150,price:95,w:3},{t:'chest',c:1,old:170,price:110,w:2},{t:'item',r:2,old:240,price:150,w:2},{t:'pet',old:100,price:60,w:2},{t:'chest',c:3,old:600,price:450,w:1}];
   let x=r()*L.reduce((a,o)=>a+o.w,0), o=L[0]; for(const q of L){ x-=q.w; if(x<0){ o=q; break; } }
-  if(o.t==='item'){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot!=='bow'||(META.wpns||['bow']).includes(WT(k))); o=Object.assign({},o,{k:ks[(r()*ks.length)|0]}); } return o; }
+  if(o.t==='item'){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot!=='bow'||(META.wpns||['bow']).includes(WT(k))); o=Object.assign({},o,{k:ks[(r()*ks.length)|0]}); }
+  // wächst mit (Lukas 10.12.): Item ab K10 Episch, Kristalltruhe ab K7 zum neuen Preis
+  const h=hiCh(); if(o.t==='item'&&h>=10) o=Object.assign({},o,{r:3,old:4000,price:2800}); else if(o.t==='chest'&&o.c===2&&h>=7) o=Object.assign({},o,{old:300,price:190}); return o; }
 function renderDay(){ const DL=$('dayList'); DL.innerHTML=''; const dn=dayNo(), done=(META.day||{}).d===dn&&META.day.b, o=dayOffer();
   const ms=864e5-((Date.now()-new Date().getTimezoneOffset()*6e4)%864e5), h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4); $('dayT').textContent='Ein Kauf pro Tag · neues Angebot in '+(h?h+' Std ':'')+m+' Min';
   const d=document.createElement('div'); d.className='offer deal'; let ic,title,sub;
@@ -3710,10 +3712,16 @@ function previewItem(k,r){ const it={k,r,l:1,m:1,sub:[],pv:true}; openItem(it); 
 function weekOffers(){ const w=weekNo(), r=mulberry(w*7919+13); const keys=Object.keys(ITEMS); const o=[];
   const k1=keys[(r()*keys.length)|0]; o.push({t:'item',k:k1,r:1,price:90});
   let k2=keys[(r()*keys.length)|0]; if(k2===k1) k2=keys[(keys.indexOf(k1)+5)%keys.length]; o.push({t:'item',k:k2,r:2,price:240});
+  if(hiCh()>=8){ o[0]={t:'item',k:k1,r:3,price:4000}; o[1].price=600; } // ab K8: 1 gezieltes Episch-Item pro Woche
   const extra=[{t:'joker',n:1,price:340},{t:'chest',c:1,price:170},{t:'pet',price:70}]; o.push(extra[(r()*extra.length)|0]); return o; }
 let forgeSlot='bow';
 // Königstruhe im Shop: Wochenvorrat (Lukas 10.12.: 600 Kristalle unbegrenzt war zu billig gegen die Einnahmen späterer Kapitel). Woche wie Wochenprobe (weekId).
 const KING_WK=10, kingLeft=()=>KING_WK-((META.kw&&META.kw.id===weekId())?META.kw.n:0);
+// Shop wächst mit dem Fortschritt (Lukas 10.12.): hiCh = höchstes geschafftes Kapitel (1-basiert). Kristalltruhe ab K7 ohne Gewöhnlich + Wochenvorrat 20.
+const CRY_WK=20, cryLeft=()=>CRY_WK-((META.kw&&META.kw.id===weekId())?(META.kw.c||0):0);
+function hiCh(){ const b=beatenCh(); return b.length?b[b.length-1]+1:0; }
+const chestOdds=t=>t===2&&hiCh()>=7?[0,76,22,2,0]:CHESTS[t].odds, chestPrice=t=>t===2&&hiCh()>=7?300:CHESTS[t].price;
+const shopLeft=t=>t===3?kingLeft():t===2?cryLeft():99;
 function renderShop(){
   META.cos=META.cos||{own:['red'],scarf:'red'}; if(!META.wk||META.wk.w!==weekNo()) META.wk={w:weekNo(),b:[]};
   { const I=$('forgeIc'); I.replaceChildren(chestCanvas(4,128,false)); I.style.cssText='flex:none;width:84px'; const FS=$('forgeSl'); FS.innerHTML=''; for(const s2 of SLOTS){ const b=document.createElement('button'); b.textContent=s2.n; b.className=forgeSlot===s2.id?'on':''; b.onclick=()=>{ sfx('click'); forgeSlot=s2.id; renderShop(); }; FS.append(b); }
@@ -3746,10 +3754,10 @@ function renderShop(){
   const L=$('shopList'); L.innerHTML='';
   for(const t of [2,3]){ const C=CHESTS[t], d=document.createElement('div'); d.className='offer o'+t;
     d.append(chestCanvas(t,180,false)); const tx=document.createElement('div'); tx.innerHTML='<b></b><span class="odds"></span>'; tx.children[0].textContent=C.n;
-    tx.children[1].innerHTML=oddsHTML(C.odds,C.odds.map((o,i)=>RAR[i].c));
-    const kl=t===3?kingLeft():99; if(t===3){ const w=document.createElement('span'); w.className='kwk'; const days=Math.ceil(7-((Date.now()/864e5+3)%7)); w.textContent=kl>0?'Noch '+kl+' von '+KING_WK+' diese Woche':'Ausverkauft · neue in '+days+(days===1?' Tag':' Tagen'); tx.append(w); }
-    d.append(tx); const b=document.createElement('button'); b.className='btn buy'; if(kl<=0) b.textContent='Ausverkauft'; else b.append(gemTag(C.price)); b.disabled=META.gems<C.price||kl<=0;
-    b.onclick=()=>{ if(META.gems<C.price||(t===3&&kingLeft()<=0)) return; META.gems-=C.price; if(t===3){ const wid=weekId(); if(!META.kw||META.kw.id!==wid) META.kw={id:wid,n:0}; META.kw.n++; } META.chests.push(t); saveMeta(); sfx('coins',{vol:.6}); openChests([t],()=>lobbyTab('shop'),true); };
+    const od=chestOdds(t), pr=chestPrice(t); tx.children[1].innerHTML=oddsHTML(od,od.map((o,i)=>RAR[i].c));
+    const kl=shopLeft(t), cap=t===3?KING_WK:CRY_WK; { const w=document.createElement('span'); w.className='kwk'; const days=Math.ceil(7-((Date.now()/864e5+3)%7)); w.textContent=kl>0?'Noch '+kl+' von '+cap+' diese Woche':'Ausverkauft · neue in '+days+(days===1?' Tag':' Tagen'); tx.append(w); }
+    d.append(tx); const b=document.createElement('button'); b.className='btn buy'; if(kl<=0) b.textContent='Ausverkauft'; else b.append(gemTag(pr)); b.disabled=META.gems<pr||kl<=0;
+    b.onclick=()=>{ if(META.gems<pr||shopLeft(t)<=0) return; META.gems-=pr; { const wid=weekId(); if(!META.kw||META.kw.id!==wid) META.kw={id:wid,n:0,c:0}; if(t===3) META.kw.n++; else META.kw.c=(META.kw.c||0)+1; } META.chests.push(t); saveMeta(); sfx('coins',{vol:.6}); openChests([t],()=>lobbyTab('shop'),true); };
     d.append(b); L.append(d); }
   const left=10-META.pity; $('pityF').style.width=(META.pity*10)+'%'; $('pityT').textContent='Episch oder besser garantiert in spätestens '+left+(left===1?' Truhe':' Truhen');
   $('shopChests').hidden=!META.chests.length; $('shopChests').textContent=META.chests.length===1?'1 ungeöffnete Truhe öffnen':META.chests.length+' ungeöffnete Truhen öffnen';
@@ -3953,7 +3961,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)), nextFrame=()=>new Promise(r=>re
 async function openChestNow(){
   if(chestBusy||!chestQ.length||!$('chCard').hidden) return; chestBusy=true; $('chHint').hidden=true;
   const t=chestQ.shift(); const i=META.chests.indexOf(t); if(i>=0) META.chests.splice(i,1);
-  let rar=rollRar(CHESTS[t].odds);
+  let rar=rollRar(chestOdds(t));
   if(chestShop){ if(rar>=3) META.pity=0; else if(META.pity>=9){ rar=Math.random()<.85?3:4; META.pity=0; } else META.pity++; }
   let gemsR=0; if(t===5&&Math.random()<.45){ const base=Math.round(30+12*(META.lastReach||5)*(1+.4*(META.lastCh||0))); gemsR=Math.random()<.1?base*4:base; rar=gemsR>base?3:1; META.gems+=gemsR; }
   const fea=!gemsR&&(t===1||t===3)&&(META.feather||0)<3&&Math.random()<(t===3?.03:.012); if(fea){ rar=4; META.feather=(META.feather||0)+1; }
