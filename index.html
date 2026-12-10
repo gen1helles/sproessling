@@ -225,6 +225,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 #island .wbBtn{position:absolute;left:1%;top:-2px;width:76px;padding:0;border:0;background:none;z-index:3;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
 .wbBtn canvas{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:#1a1428;box-shadow:0 0 14px rgba(255,220,120,.45)}.wbBtn span{margin-top:-8px;font:700 11px Fredoka,sans-serif;color:var(--ink);background:#ffd23f;border:2px solid var(--ink);border-radius:8px;padding:0 6px;white-space:nowrap}
 .wbBtn.dot::after{content:'!';position:absolute;right:4px;top:0;width:20px;height:20px;border-radius:50%;background:#ff5a4a;border:2.5px solid var(--ink);color:#fff;font:700 13px/17px Fredoka,sans-serif;text-align:center;animation:wbDot 1.4s ease-in-out infinite}@keyframes wbDot{50%{transform:translateY(-3px)}}
+.chips span.matChip{display:inline-flex;align-items:center;gap:4px;padding-left:3px}.chips span.matChip canvas{width:22px;height:22px}
 .wbDrop{display:inline-flex;align-items:center;gap:2px;font:700 18px Fredoka,sans-serif;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:0 8px 0 2px}.wbDrop canvas{width:40px;height:40px}.chips span.sgChip{background:rgba(40,30,80,.6);border-color:#b48cff;color:#e8dcff}.cos.wbc{background:#f3ecfb}.cos .wbl{font:600 10px Fredoka,sans-serif;color:#7a5aa8;text-align:center;line-height:1.15}
 /* Hohe Handys (Lukas 10.12.): Startseite wächst mit. --hk (Schrift/Breite, durch die Bildschirmbreite begrenzt) und --hv (Höhen/Abstände), beide 1 … 1,3, gesetzt in homeFit() */
 #p_home{gap:calc(12px*var(--hv,1))}#p_home .chsel{margin-top:calc((var(--hv,1) - 1)*16px)}#p_home .ctitle{font-size:calc(38px*var(--hk,1))}#p_home .csub{font-size:calc(20px*var(--hk,1))}#p_home .chsel .arr{width:calc(44px*var(--hk,1));height:calc(44px*var(--hk,1))}
@@ -341,7 +342,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.13.0</div>
+<div id="ver">v1.13.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -531,7 +532,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.13.0';
+const $=id=>document.getElementById(id), VER='v1.13.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -3786,6 +3787,7 @@ function renderHome(){
   $('bPlay').disabled=!open; $('bPlay').textContent=open?'Spielen':'Gesperrt'; $('bPlay').dataset.ok='';
   { const r=store.get('run',null), b=$('bCont'); b.hidden=!r; if(r){ b.textContent='▶ Fortsetzen · Kapitel '+(r.ci+1)+' · Raum '+(r.room+1)+'/'+CHAPTERS[r.ci].rooms.length; } }
   const CI=$('chInfo'); CI.innerHTML=''; for(const t of [ch.rooms[0].exp?'Expedition · '+(N-1)+' Gebiete':N+' Räume',ch.rooms[0].exp?'Boss am Ende':ch.path?'Weggabelung':ch.flee?'Flucht · '+(ch.camps.length?ch.camps.length+' Rastplätze':''):(ch.camps.length?ch.camps.length+' Rastplätze':'kein Rastplatz'),'Gefahr ★ '+(selCh+1)]){ const q=document.createElement('span'); q.textContent=t; CI.append(q); }
+  if(wbOpen()&&MAT[selCh]){ const q=document.createElement('span'); q.className='matChip'; q.append(matCanvas(selCh,44),document.createTextNode(MAT[selCh].n)); q.title='Material für den Weltenbaum'; CI.append(q); }
   { const ai=open&&aspFor(eqWpn()), as=ai&&ASPS.find(q=>q.id===ai); if(as){ const q=document.createElement('span'); q.className='sgChip'; q.textContent='✦ '+as.n; q.title=as.d; CI.append(q); } }
   { const tb=open?twBonus(selCh):0; if(tb){ const q=document.createElement('span'); q.className='twc'; q.textContent='Rückenwind +'+Math.round(tb*100)+' %'; q.title='Nach mehreren gescheiterten Versuchen: mehr Schaden und Leben, bis du das Kapitel schaffst'; const twI={tag:'Rückenwind',title:'+'+Math.round(tb*100)+' % Schaden und Leben',text:'Du bist in diesem Kapitel schon öfter gescheitert. Bis zu deinem ersten Sieg hier bekommst du deshalb etwas Rückenwind. Er verschwindet, sobald du das Kapitel geschafft hast.'}; q.onclick=()=>info(twI); CI.append(q); if(state==='menu'&&tab==='home') infoOnce('tw',twI); } }
   if(open&&bb.wins){ const on=!!(META.hard||{})[selCh], H=document.createElement('button'); H.className='hardt'+(on?' on':''); H.textContent=on?'Albtraum: an':'Albtraum: aus'; H.onclick=()=>{ META.hard=META.hard||{}; META.hard[selCh]=!on; saveMeta(); sfx(on?'close':'bell',{vol:.5,rate:on?1:.7}); if(!on&&!infoOnce('hard',{tag:'Neu: Albtraum',title:'Albtraum-Modus',text:'Gegner haben 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Gilt nur für dieses Kapitel und lässt sich jederzeit wieder ausschalten.',ok:'Los geht’s'})) toast('Albtraum an: härter, aber mehr Beute'); renderHome(); }; CI.append(H);
@@ -7766,8 +7768,15 @@ function wbDrop(win,reached){ if(G.mode||!wbOpen()||!MAT[CH_I]) return 0; /* neu
   // Lukas 10.12.: geschaffte Kapitel auf normal geben nur wenig; volle Menge in neuen Kapiteln, gute Menge auf Albtraum und mit Glut
   const bb=chBest(CH_I), fresh=((bb.wins||0)-(win?1:0))<=0, gp=glutPts(G.glut), base=1+Math.floor(reached/6)+(win?2:0);
   const mul=fresh?1:Math.max(.25,(G.hard?1.25:0)+.25*gp), n=Math.max(1,Math.round(base*mul))+(sp>=3?1:0); w.m[CH_I]=(w.m[CH_I]||0)+n; META.st=META.st||{}; META.st.mat=(META.st.mat||0)+n; return n; }
-// Startgeschenk beim Freischalten: 10 Material aus jedem geschafften Kapitel
-function wbGift(){ const w=wbS(); if(w.gift) return 0; w.gift=1; let n=0; for(const ci of beatenCh()){ w.m[ci]=(w.m[ci]||0)+10; n++; } saveMeta(); return n; }
+function wbGift(){ const w=wbS(); if(w.gift) return 0; w.gift=1; saveMeta(); return 0; } // Lukas 10.12.: kein Startmaterial, alles wird erspielt
+// v1.13.1 (Lukas 10.12.): Weltenbaum-Neustart für alle – Gebautes zurück, Belohnungen daraus weg, Material auf null
+if(META.wb&&!META.wbR1){ const w=META.wb;
+  for(const id of [...WB_ORD,'crown']){ const lv=(w.p||{})[id]||0; for(let i=0;i<lv;i++){ const r=WBP[id].L[i]&&WBP[id].L[i].r; if(!r) continue;
+    if(r.t==='gems') META.gems=Math.max(0,META.gems-r.n);
+    if(r.t==='cos'&&META.cos){ const uid=r.k+':'+r.id; META.cos.ow2=(META.cos.ow2||[]).filter(u=>u!==uid); if(META.cos[r.k]===r.id) META.cos[r.k]=null; } } }
+  for(const p of PETS) if(p.nest&&META.pets&&META.pets[p.id]){ delete META.pets[p.id]; if(META.psh) delete META.psh[p.id]; if(META.pet===p.id) META.pet=null; }
+  w.m={}; w.p={nest:0,spring:0,obs:0,tail:0,crown:0}; w.asp={}; w.gift=1; META.wbR1=1; META.wbRN=1; store.set('meta',META); }
+if(!META.wbR1) META.wbR1=1;
 
 /* ---------- Weltenbaum: Material-Symbole ---------- */
 function matDraw(g,ci,t){ const m=MAT[ci], O=OUT; g.lineJoin='round'; g.lineCap='round';
@@ -7829,7 +7838,7 @@ function wbFxDraw(g,f,t){ const e=t-f.t0, [x,y]=f.pos;
 function wbHit(px,py){ const lx=(px-wbOX)/wbK, ly=(py-wbOY)/wbK; let best=null, bd=1e9;
   for(const id of WB_ORD){ const [x,y]=WBP[id].pos, d=Math.hypot(lx-x,(ly-(y-14))*1.1); if(d<54&&d<bd){ bd=d; best=id; } }
   if(!best&&Math.hypot(lx-180,(ly-215)*.9)<115) best='crown'; if(!best&&Math.abs(lx-180)<45&&Math.abs(ly-92)<16) best='crown'; return best; }
-function wbOpenScene(){ if(!wbOpen()) return; wbS(); $('sWB').hidden=false; wbSel=null; wbFx=null; wbDisp=null; $('wbPan').hidden=true; $('wbBag').hidden=true; wbT0=performance.now(); if(!wbRaf) wbRaf=requestAnimationFrame(wbFrame); sfx('open',{vol:.5}); wbHint(); }
+function wbOpenScene(){ if(!wbOpen()) return; wbS(); if(META.wbRN){ META.wbRN=0; saveMeta(); setTimeout(()=>info({tag:'Weltenbaum',title:'Ein neuer Anfang',text:'Der Weltenbaum beginnt von vorn. Sein Material holst du dir jetzt selbst aus den Kapiteln – welches es wo gibt, steht bei jedem Kapitel.'}),400); } $('sWB').hidden=false; wbSel=null; wbFx=null; wbDisp=null; $('wbPan').hidden=true; $('wbBag').hidden=true; wbT0=performance.now(); if(!wbRaf) wbRaf=requestAnimationFrame(wbFrame); sfx('open',{vol:.5}); wbHint(); }
 function wbClose(){ $('sWB').hidden=true; if(wbRaf) cancelAnimationFrame(wbRaf); wbRaf=0; if(state==='menu') lobbyTab(tab); }
 function wbHint(){ const h=$('wbHint'), any=WB_ORD.some(k=>wbLv(k)>0); h.hidden=!!wbSel; h.textContent=any?'Tippe ein Bauwerk an':'Tippe einen Bauplatz an, um zu bauen'; }
 function wbCostRow(ci,n){ const d=document.createElement('div'), h=wbHas(ci), ok=h>=n, lockC=ci>(META.chap||0); d.className='wbCost'+(ok?' ok':''); d.append(matCanvas(ci,64,lockC)); const s=document.createElement('span'); s.innerHTML='<b></b><i></i>'; s.children[0].textContent=Math.min(h,n)+' / '+n; s.children[1].textContent=MAT[ci].n+' · K'+(ci+1); d.append(s); return d; }
