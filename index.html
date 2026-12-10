@@ -226,7 +226,8 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .wbBtn canvas{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:#1a1428;box-shadow:0 0 14px rgba(255,220,120,.45)}.wbBtn span{margin-top:-8px;font:700 11px Fredoka,sans-serif;color:var(--ink);background:#ffd23f;border:2px solid var(--ink);border-radius:8px;padding:0 6px;white-space:nowrap}
 .wbBtn.dot::after{content:'!';position:absolute;right:4px;top:0;width:20px;height:20px;border-radius:50%;background:#ff5a4a;border:2.5px solid var(--ink);color:#fff;font:700 13px/17px Fredoka,sans-serif;text-align:center;animation:wbDot 1.4s ease-in-out infinite}@keyframes wbDot{50%{transform:translateY(-3px)}}
 .chips span.matChip{display:inline-flex;align-items:center;gap:4px;padding-left:3px}.chips span.matChip canvas{width:22px;height:22px}
-.wbDrop{display:inline-flex;align-items:center;gap:2px;font:700 18px Fredoka,sans-serif;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:0 8px 0 2px}.wbDrop canvas{width:40px;height:40px}.chips span.sgChip{background:rgba(40,30,80,.6);border-color:#b48cff;color:#e8dcff}.cos.wbc{background:#f3ecfb}.cos .wbl{font:600 10px Fredoka,sans-serif;color:#7a5aa8;text-align:center;line-height:1.15}
+.wbDrop{display:inline-flex;align-items:center;gap:2px;font:700 18px Fredoka,sans-serif;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:0 8px 0 2px}.wbDrop canvas{width:40px;height:40px}
+.wbDrop em.wbFl{font:700 12px Fredoka,sans-serif;font-style:normal;color:#2b2135;background:linear-gradient(#fff6c8,#ffd23f);border:2px solid #2b2135;border-radius:8px;padding:0 5px;margin-left:4px;animation:pop .5s .6s both}.chips span.sgChip{background:rgba(40,30,80,.6);border-color:#b48cff;color:#e8dcff}.cos.wbc{background:#f3ecfb}.cos .wbl{font:600 10px Fredoka,sans-serif;color:#7a5aa8;text-align:center;line-height:1.15}
 /* Hohe Handys (Lukas 10.12.): Startseite wächst mit. --hk (Schrift/Breite, durch die Bildschirmbreite begrenzt) und --hv (Höhen/Abstände), beide 1 … 1,3, gesetzt in homeFit() */
 #p_home{gap:calc(12px*var(--hv,1))}#p_home .chsel{margin-top:calc((var(--hv,1) - 1)*16px)}#p_home .ctitle{font-size:calc(38px*var(--hk,1))}#p_home .csub{font-size:calc(20px*var(--hk,1))}#p_home .chsel .arr{width:calc(44px*var(--hk,1));height:calc(44px*var(--hk,1))}
 #p_home #island{width:min(calc(98vw*var(--hk,1)),100vw,calc(460px*var(--hk,1)));margin:calc((var(--hv,1) - 1)*20px) 0}#p_home .prog{width:min(calc(84vw*var(--hk,1)),86vw,calc(320px*var(--hk,1)));height:calc(56px*var(--hv,1))}#p_home .pbar{height:calc(16px*var(--hk,1))}#p_home .ms{width:calc(52px*var(--hk,1));height:calc(52px*var(--hk,1));top:calc((var(--hv,1) - var(--hk,1))*26px)}#p_home .ms canvas{width:100%;height:100%}
@@ -342,7 +343,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.13.1</div>
+<div id="ver">v1.13.2</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -532,7 +533,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.13.1';
+const $=id=>document.getElementById(id), VER='v1.13.2';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1968,7 +1969,7 @@ function hurt(d,proj){ const src=HSRC||(curE&&curE.type)||'trap'; HSRC=null; if(
   const dg=MS.dodge+[0,.1,.18][S.dodge||0]+(P.cdodge||0);
   if(dg&&Math.random()<dg){ P.inv=.35; if(S.h_shade){ P.shT=2; ring(P.x,P.y,8,40,'#9a7cff',.3,4); } if(S.syn_phantom){ P.phT=2; ring(P.x,P.y,8,50,'#c9a0ff',.35,5); } num(P.x,P.y-18,0,{s:'Ausgewichen',col:'#c9d2ff',size:16}); sfx('dash',{vol:.3,rate:1.6,min:.1}); return false; }
   if(P.shield>0){ P.shield--; P.inv=.6; if(G.char==='golem'&&S.h_quake){ for(const e of G.en) if(!e.dead&&e.spawnT<=0&&Math.hypot(e.x-P.x,e.y-P.y)<120) damage(e,P.atk*1.6,{}); ring(P.x,P.y,10,120,'#c9b48a',.45,8); shake(.35); } ring(P.x,P.y,10,34,'#7fe8ff',.35,5); num(P.x,P.y-18,0,{s:'Geblockt',col:'#7fe8ff',size:16}); sfx('freeze',{vol:.5}); return false; }
-  G.hitB=true;
+  G.hitB=true; if(G.boss&&!G.boss.dead&&G.room>=NR()-1) G.bossHit=1;
   if(proj) d*=1-MS.projRed;
   d=Math.round(d); G.dmgBy=G.dmgBy||{}; G.dmgBy[src]=(G.dmgBy[src]||0)+Math.min(d,Math.max(0,P.hp)); G.lastHit=src; G.rdmg=(G.rdmg||0)+d/P.maxHp; P.hp-=d; P.inv=.9; P.sq=1; G.hurtFx=1;
   shake(.5); stop(.085,true); sfx('hurt',{vol:.7}); tone(200,.18,'square',.05,90); vibe(45);
@@ -4655,14 +4656,14 @@ function endRun(win){
   if(G.riv&&G.riv.txt) rows.push(['👤 Rivale',G.riv.txt]);
   if(G.medNew) rows.push(['🏅 Medaille',MED[G.medNew]+' (neu!)']);
   if(G.rvB>0) rows.push(['🌙 Ausgeruht-Bonus','+'+G.rvB+' Kristalle']);
-  if(G.wbN) rows.push(['🌳 '+MAT[CH_I].n,'+'+G.wbN]);
+  if(G.wbN) rows.push(['🌳 '+MAT[CH_I].n,'+'+G.wbN+(G.wbFl?' (Makellos +'+G.wbFl+')':'')]);
   rows.push(['Erfahrung','+'+xpG]);
   const st=$('endStats'); st.innerHTML=''; for(const [a,b] of rows){ const x=document.createElement('span'); x.textContent=a; const y=document.createElement('span'); y.textContent=b; st.append(x,y); }
   if(!win&&G.lastHit){ const L=Object.entries(G.dmgBy||{}).sort((a,b)=>b[1]-a[1]), tot=L.reduce((a,x)=>a+x[1],0)||1, d=document.createElement('div'); d.className='death'; d.textContent='💀 '+srcName(G.lastHit)+' · Schaden: '+L.slice(0,3).map(([k,v])=>srcName(k)+' '+Math.round(v/tot*100)+' %').join(', '); st.append(d); }
   { const E=$('endSk'); E.innerHTML=''; for(const sk of SK){ if(!S[sk.id]) continue; const q=document.createElement('span'); q.title=sk.n; q.append(iconCanvas(sk.id,sk.cat,68)); if(S[sk.id]>1){ const m=document.createElement('em'); m.textContent=S[sk.id]; q.append(m); } E.append(q); }
     for(const b of PBOON) if((G.pb||{})[b.k]){ const q=document.createElement('span'); q.className='pk'; q.title='Pakt: '+b.n; q.append(iconCanvas(b.ic,b.cat,68)); E.append(q); } E.hidden=!E.children.length; }
   fbLog(win,reached);
-  const rw=$('endRew'); rw.innerHTML=''; const gl=document.createElement('b'); gl.textContent='Beute: '; rw.append(gl,gemTag('+'+(earned+(G.rvB||0)))); if(G.wbN){ const q=document.createElement('span'); q.className='wbDrop'; q.title=MAT[CH_I].n; q.append(matCanvas(CH_I,96)); const e=document.createElement('b'); e.textContent='+'+G.wbN; q.append(e); rw.append(q); }
+  const rw=$('endRew'); rw.innerHTML=''; const gl=document.createElement('b'); gl.textContent='Beute: '; rw.append(gl,gemTag('+'+(earned+(G.rvB||0)))); if(G.wbN){ const q=document.createElement('span'); q.className='wbDrop'; q.title=MAT[CH_I].n; q.append(matCanvas(CH_I,96)); const e=document.createElement('b'); e.textContent='+'+G.wbN; q.append(e); if(G.wbFl){ const f=document.createElement('em'); f.className='wbFl'; f.textContent='Makellos!'; q.append(f); } rw.append(q); }
   for(const t of G.chests) rw.append(chestCanvas(t,112,false));
   if(!G.chests.length){ const n=document.createElement('span'); n.className='dim'; n.textContent='· keine Truhe diesmal'; rw.append(n); }
   META.news=META.news||[]; if(newW){ META.news.push({t:'wpn',it:Object.assign({},newW)}); META.seen=META.seen||{}; META.seen['w_'+WT(newW.k)]=1; }
@@ -7767,7 +7768,9 @@ function wbHatchCost(){ return wbLv('nest')>=3?10:15; }
 function wbDrop(win,reached){ if(G.mode||!wbOpen()||!MAT[CH_I]) return 0; /* neues Kapitel → Eintrag in MAT ergänzen! */ const w=wbS(), sp=wbLv('spring');
   // Lukas 10.12.: geschaffte Kapitel auf normal geben nur wenig; volle Menge in neuen Kapiteln, gute Menge auf Albtraum und mit Glut
   const bb=chBest(CH_I), fresh=((bb.wins||0)-(win?1:0))<=0, gp=glutPts(G.glut), base=1+Math.floor(reached/6)+(win?2:0);
-  const mul=fresh?1:Math.max(.25,(G.hard?1.25:0)+.25*gp), n=Math.max(1,Math.round(base*mul))+(sp>=3?1:0); w.m[CH_I]=(w.m[CH_I]||0)+n; META.st=META.st||{}; META.st.mat=(META.st.mat||0)+n; return n; }
+  const mul=fresh?1:Math.max(.25,(G.hard?1.25:0)+.25*gp), n0=Math.max(1,Math.round(base*mul))+(sp>=3?1:0); G.wbFl=win&&!G.bossHit?Math.max(3,Math.round(n0*.5)):0; /* Makellos: Endboss ohne Treffer → +50 %, mind. 3 */ const n=n0+G.wbFl; w.m[CH_I]=(w.m[CH_I]||0)+n; META.st=META.st||{}; META.st.mat=(META.st.mat||0)+n; return n; }
+function wbBack(){ /* Lukas 13.2 (Freundes-Feedback): einmalige Nachzahlung für Albtraum-Siege und Glut-Rekorde vor dem Neustart, max. 20 pro Kapitel */
+  if(META.wbBack) return 0; META.wbBack=1; const w=wbS(); let n=0; for(let i=0;i<CHAPTERS.length;i++){ if(!MAT[i]) continue; const b=chBest(i), a=Math.min(20,(b.hwins?12:0)+Math.min(8,2*(b.glut||0))); if(a>0){ w.m[i]=(w.m[i]||0)+a; n+=a; } } saveMeta(); return n; }
 function wbGift(){ const w=wbS(); if(w.gift) return 0; w.gift=1; saveMeta(); return 0; } // Lukas 10.12.: kein Startmaterial, alles wird erspielt
 // v1.13.1 (Lukas 10.12.): Weltenbaum-Neustart für alle – Gebautes zurück, Belohnungen daraus weg, Material auf null
 if(META.wb&&!META.wbR1){ const w=META.wb;
@@ -7838,7 +7841,7 @@ function wbFxDraw(g,f,t){ const e=t-f.t0, [x,y]=f.pos;
 function wbHit(px,py){ const lx=(px-wbOX)/wbK, ly=(py-wbOY)/wbK; let best=null, bd=1e9;
   for(const id of WB_ORD){ const [x,y]=WBP[id].pos, d=Math.hypot(lx-x,(ly-(y-14))*1.1); if(d<54&&d<bd){ bd=d; best=id; } }
   if(!best&&Math.hypot(lx-180,(ly-215)*.9)<115) best='crown'; if(!best&&Math.abs(lx-180)<45&&Math.abs(ly-92)<16) best='crown'; return best; }
-function wbOpenScene(){ if(!wbOpen()) return; wbS(); if(META.wbRN){ META.wbRN=0; saveMeta(); setTimeout(()=>info({tag:'Weltenbaum',title:'Ein neuer Anfang',text:'Der Weltenbaum beginnt von vorn. Sein Material holst du dir jetzt selbst aus den Kapiteln – welches es wo gibt, steht bei jedem Kapitel.'}),400); } $('sWB').hidden=false; wbSel=null; wbFx=null; wbDisp=null; $('wbPan').hidden=true; $('wbBag').hidden=true; wbT0=performance.now(); if(!wbRaf) wbRaf=requestAnimationFrame(wbFrame); sfx('open',{vol:.5}); wbHint(); }
+function wbOpenScene(){ if(!wbOpen()) return; wbS(); const bk=wbBack(), bt=bk?'Für deine Albtraum-Siege und Glut-Rekorde schenkt dir der Baum einmalig '+bk+' Material aus den passenden Kapiteln.':''; if(META.wbRN){ META.wbRN=0; saveMeta(); setTimeout(()=>info({tag:'Weltenbaum',title:'Ein neuer Anfang',text:'Der Weltenbaum beginnt von vorn. Sein Material holst du dir jetzt selbst aus den Kapiteln – welches es wo gibt, steht bei jedem Kapitel.'+(bt?' '+bt:'')}),400); } else if(bk) setTimeout(()=>info({tag:'Weltenbaum',title:'Der Baum erinnert sich',text:bt}),400); $('sWB').hidden=false; wbSel=null; wbFx=null; wbDisp=null; $('wbPan').hidden=true; $('wbBag').hidden=true; wbT0=performance.now(); if(!wbRaf) wbRaf=requestAnimationFrame(wbFrame); sfx('open',{vol:.5}); wbHint(); }
 function wbClose(){ $('sWB').hidden=true; if(wbRaf) cancelAnimationFrame(wbRaf); wbRaf=0; if(state==='menu') lobbyTab(tab); }
 function wbHint(){ const h=$('wbHint'), any=WB_ORD.some(k=>wbLv(k)>0); h.hidden=!!wbSel; h.textContent=any?'Tippe ein Bauwerk an':'Tippe einen Bauplatz an, um zu bauen'; }
 function wbCostRow(ci,n){ const d=document.createElement('div'), h=wbHas(ci), ok=h>=n, lockC=ci>(META.chap||0); d.className='wbCost'+(ok?' ok':''); d.append(matCanvas(ci,64,lockC)); const s=document.createElement('span'); s.innerHTML='<b></b><i></i>'; s.children[0].textContent=Math.min(h,n)+' / '+n; s.children[1].textContent=MAT[ci].n+' · K'+(ci+1); d.append(s); return d; }
