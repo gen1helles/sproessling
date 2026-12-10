@@ -87,8 +87,8 @@ async def main():
         await E(pg,"()=>{ show(null); state='play'; G.en=[]; G.phase='door'; G.qs={x:P.x+70,y:P.y-30,k:'ghost'}; }"); await pg.wait_for_timeout(900); await pg.screenshot(path=sp('spring_room'))
         r=await E(pg,"()=>{ let n=0; for(let i=0;i<400;i++){ G.qsN=0; G.qs=null; G.cg=null; G.npc=null; G.room=5; if(qsOk()) n++; } return [n, wbLv('spring')] }"); print("qsOk (von 400, Quelle-Stufe):",r); ok&= r[0]==400
         await pg.wait_for_timeout(400)
-        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg normal (geschafft, Quelle +1):",r); ok&= r[0]==r[1] and r[1]==3 and r[2]
-        r=await E(pg,"()=>{ const n=[]; for(const [h,gl,w0] of [[1,[],1],[0,['fast','tough'],1],[0,[],0]]){ state='menu'; window.__spr.newRun(2); G.hard=h; G.glut=gl; chBest(2).wins=w0; G.room=19; META.wb.m={}; window.__spr.endRun(true); n.push(G.wbN); } chBest(2).wins=1; return n }"); print("Albtraum / Glut 2 / Erstsieg:",r); ok&= r==[9,4,7]
+        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; G.bossHit=1; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg normal (geschafft, Quelle +1):",r); ok&= r[0]==r[1] and r[1]==3 and r[2]
+        r=await E(pg,"()=>{ const n=[]; for(const [h,gl,w0] of [[1,[],1],[0,['fast','tough'],1],[0,[],0]]){ state='menu'; window.__spr.newRun(2); G.hard=h; G.glut=gl; chBest(2).wins=w0; G.room=19; G.bossHit=1; META.wb.m={}; window.__spr.endRun(true); n.push(G.wbN); } chBest(2).wins=1; return n }"); print("Albtraum / Glut 2 / Erstsieg:",r); ok&= r==[9,4,7]
         await pg.wait_for_timeout(2200); await pg.screenshot(path=sp('end'))
         await E(pg,"()=>{ window.__spr.clearNews(); document.querySelectorAll('.modal').forEach(m=>m.hidden=true); toMenu(); window.__spr.lobbyTab('shop'); document.getElementById('cosHat').scrollIntoView(); }"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=sp('shop_cos'))
