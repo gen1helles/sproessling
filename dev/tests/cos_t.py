@@ -10,7 +10,7 @@ async def main():
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev12'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
         await pg.evaluate("()=>{ const s=window.__spr; s.clearNews(); document.querySelectorAll('.modal').forEach(m=>m.hidden=true); s.META.gems=99999; s.lobbyTab('shop'); }"); await pg.wait_for_timeout(500)
-        n=await pg.evaluate("()=>document.querySelectorAll('#cosHat .cos,#cosAura .cos,#cosTrail .cos').length"); print("Angebote:",n); ok&= n==13
+        n=await pg.evaluate("()=>document.querySelectorAll('#cosHat .cos,#cosAura .cos,#cosTrail .cos').length"); print("Angebote:",n); ok&= n==20  # v1.12: +7 Weltenbaum-Stücke
         g0=await pg.evaluate("()=>window.__spr.META.gems")
         await pg.evaluate("()=>document.querySelector('#cosHat .cos').click()"); await pg.wait_for_timeout(200)
         r=await pg.evaluate("()=>{ const M=window.__spr.META; return [M.gems, M.cos.hat, M.cos.ow2.join()] }"); print("Kauf:",g0,r); ok&= r[0]==g0-1500 and r[1]=='flower'
