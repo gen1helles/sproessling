@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.4</div>
+<div id="ver">v1.11.5</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.4';
+const $=id=>document.getElementById(id), VER='v1.11.5';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1026,7 +1026,7 @@ CHAPTERS.splice(10,0,
   skin:{blob:{col:'#8a7a6a',skin:'gem'},shooter:{col:'#c98a3a',skin:'eye'},charger:{col:'#5a4a3e',skin:'boar'},mortar:{col:'#7a6050',skin:'urn'},jumper:{col:'#7a6a5a'},elite:{col:'#3a2e28'},golem:{col:'#9a8a7a'},bat:{col:'#3a2e2a'},guard:{col:'#2e2622'},wraith:{col:'#ffd9a0'},slinger:{col:'#8a6a4a'},mite:{col:'#ffb060'}},camps:[8,18],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'orebrute',midN:'Erzriese',midSub:'Wächter der Stollen',
   bg:'radial-gradient(ellipse at 50% 32%,#c08a4a,#3a2a20 58%,#120c0a)',ante:'#ffb050',info:{k:'k11',title:'Die Erzklüfte',ok:'Glück auf!',text:'Loren rasen über die Schienen – wenn das Signal rot blinkt, geh runter vom Gleis. Sprengfässer explodieren, sobald sie getroffen werden, auch von Gegnern. Sprengmeister rollen Pulverfässchen, Stollenwühler graben sich unter dir aus.'}},
- {n:'Dornenreich',rooms:ROOMS12,hp:16,hpr:.1,dmg:9,dmr:.04,gem:9.4,boss:'boss12',bossN:'Ysolde',bossSub:'Die Dornenkönigin',pal:PAL_N,flee:true,
+ {n:'Dornenreich',rooms:ROOMS12,hp:18,hpr:.1,dmg:9,dmr:.04,gem:9.4,boss:'boss12',bossN:'Ysolde',bossSub:'Die Dornenkönigin',pal:PAL_N,flee:true,
   skin:{blob:{col:'#6a7a4a',skin:'leaf'},shooter:{col:'#b04a6a',skin:'eye'},charger:{col:'#4a3a40',skin:'boar'},jumper:{col:'#5a6a3a'},elite:{col:'#2a1e24'},golem:{col:'#6a5a5e'},bat:{col:'#3a2a32'},guard:{col:'#2a2228'},wraith:{col:'#ffc0d0'},slinger:{col:'#7a4a5a'},mite:{col:'#ff7a9a'},xbow:{col:'#4a3a44'},wisp:{col:'#ff9ab8'}},camps:[4,11],
   ms:[{room:8,chest:1},{room:16,chest:3}],mid:'stag',midN:'Dornhirsch',midSub:'Wächter des Dornenpfads',
   bg:'radial-gradient(ellipse at 50% 32%,#b04a6a,#2e2228 58%,#0e080c)',ante:'#ff7a9a',info:{k:'k12',title:'Das Dornenreich',ok:'Lauf!',text:'Hier wartet niemand auf dich: Von unten wächst eine Dornenwand nach, du musst nach oben. Dornentore öffnen sich erst, wenn alle Gegner davor besiegt sind – also schnell und mutig sein. Würgeranken schlagen zu, wenn du zu nah kommst, Dornenhetzer springen dich an.'}});
