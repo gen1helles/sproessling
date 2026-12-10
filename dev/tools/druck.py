@@ -1,7 +1,7 @@
 # Ausweich-Druck messen: ein einfacher Ausweich-Bot spielt Räume eines Kapitels mit festen Endgame-Werten.
 # Misst je Raum: Schaden in max. Leben (1,0 = einmal komplett tot) und Räumzeit.
 # Aufruf: bash dev/srv.sh && python3 dev/tools/druck.py <Kapitelnummer> [Raumliste z. B. 1,4,8] [atk] [hp]
-# Grenzen: Bot sieht Kugeln, Bodenmarker und Nahkämpfer, aber keine Strahlen/Sägen/Loren. Er ist schlechter als
+# Grenzen: Bot sieht Kugeln, Bodenmarker, Nahkämpfer, Sporenwolken und Myzelfäden (K16), aber keine Strahlen/Sägen/Loren. Er ist schlechter als
 # ein guter Mensch beim Lesen von Mustern, aber perfekt im Reagieren. Nur als Vergleich zwischen Kapiteln nutzen.
 import asyncio, sys
 from playwright.async_api import async_playwright
@@ -20,6 +20,8 @@ BOT = r"""
    for(const t of [.08,.16,.26,.38]){ const px=P.x+dx*sp*t, py=P.y+dy*sp*t; if(window.__ms&&window.__ms(px+dx*14,py+dy*14)){ s+=50; ok=false; break; }
     for(const b of G.bl){ if(6-(b.life||6)<RT) continue; const bx=b.x+b.vx*t, by=b.y+b.vy*t, d=Math.hypot(bx-px,by-py); const R=(b.r||7)+(P.hr||12)+6; if(d<R) s+=30*(1-t); else if(d<R+18) s+=3*(1-t); }
     for(const m of G.mk){ const left=(m.dur||1)-(m.t||0); if(left<t+.15&&Math.hypot(m.x-px,m.y-py)<(m.r||30)+(P.hr||12)+4) s+=25; }
+    for(const c of (G.sc||[])) if(Math.hypot(c.x-px,c.y-py)<c.r*.85+(P.hr||12)) s+=15*(1-t);
+    for(const h of (G.th||[])){ if(h.t<h.warn-.45||h.t>h.life) continue; const dx=h.x1-h.x0, dy=h.y1-h.y0, L=dx*dx+dy*dy||1, q=Math.max(0,Math.min(1,((px-h.x0)*dx+(py-h.y0)*dy)/L)); if(Math.hypot(px-h.x0-dx*q,py-h.y0-dy*q)<10+(P.hr||12)) s+=20*(1-t); }
     for(const e of en){ const d=Math.hypot(e.x-px,e.y-py); if(d<e.r+(P.hr||12)+30) s+=e.boss?25:12; } }
    if(dx===0&&dy===0) s-=1.2; // stehen = schießen
    // Wunschabstand zum nächsten Gegner
