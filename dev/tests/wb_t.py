@@ -77,7 +77,8 @@ async def main():
         # Material-Beute im Run + Sternzeichen
         r=await E(pg,"()=>{ META.wb.sign=null; window.__spr.newRun(2); const a0=P.atk, h0=P.maxHp; state='menu'; META.wb.sign='falke'; window.__spr.newRun(2); return [P.atk/a0, P.maxHp/h0, G.sign] }"); print("Falke (Angriff×, Leben×):",r); ok&= abs(r[0]-1.2)<.01 and abs(r[1]-.85)<.02 and r[2]=='falke'
         await pg.wait_for_timeout(400)
-        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg:",r); ok&= r[0]==r[1] and r[1]>=7 and r[2]
+        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg normal (geschafft, Quelle +2):",r); ok&= r[0]==r[1] and r[1]==4 and r[2]
+        r=await E(pg,"()=>{ const n=[]; for(const [h,gl,w0] of [[1,[],1],[0,['fast','tough'],1],[0,[],0]]){ state='menu'; window.__spr.newRun(2); G.hard=h; G.glut=gl; chBest(2).wins=w0; G.room=19; META.wb.m={}; window.__spr.endRun(true); n.push(G.wbN); } chBest(2).wins=1; return n }"); print("Albtraum / Glut 2 / Erstsieg:",r); ok&= r==[10,5,8]
         await pg.wait_for_timeout(2200); await pg.screenshot(path=sp('end'))
         await E(pg,"()=>{ window.__spr.clearNews(); document.querySelectorAll('.modal').forEach(m=>m.hidden=true); toMenu(); window.__spr.lobbyTab('shop'); document.getElementById('cosHat').scrollIntoView(); }"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=sp('shop_cos'))

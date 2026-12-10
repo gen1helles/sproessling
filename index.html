@@ -226,6 +226,11 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .wbBtn canvas{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:#1a1428;box-shadow:0 0 14px rgba(255,220,120,.45)}.wbBtn span{margin-top:-8px;font:700 11px Fredoka,sans-serif;color:var(--ink);background:#ffd23f;border:2px solid var(--ink);border-radius:8px;padding:0 6px;white-space:nowrap}
 .wbBtn.dot::after{content:'!';position:absolute;right:4px;top:0;width:20px;height:20px;border-radius:50%;background:#ff5a4a;border:2.5px solid var(--ink);color:#fff;font:700 13px/17px Fredoka,sans-serif;text-align:center;animation:wbDot 1.4s ease-in-out infinite}@keyframes wbDot{50%{transform:translateY(-3px)}}
 .wbDrop{display:inline-flex;align-items:center;gap:2px;font:700 18px Fredoka,sans-serif;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:0 8px 0 2px}.wbDrop canvas{width:40px;height:40px}.chips span.sgChip{background:rgba(40,30,80,.6);border-color:#b48cff;color:#e8dcff}.cos.wbc{background:#f3ecfb}.cos .wbl{font:600 10px Fredoka,sans-serif;color:#7a5aa8;text-align:center;line-height:1.15}
+/* Hohe Handys (Lukas 10.12.): Startseite wächst mit. --hk (Schrift/Breite, durch die Bildschirmbreite begrenzt) und --hv (Höhen/Abstände), beide 1 … 1,3, gesetzt in homeFit() */
+#p_home{gap:calc(12px*var(--hv,1))}#p_home .chsel{margin-top:calc((var(--hv,1) - 1)*16px)}#p_home .ctitle{font-size:calc(38px*var(--hk,1))}#p_home .csub{font-size:calc(20px*var(--hk,1))}#p_home .chsel .arr{width:calc(44px*var(--hk,1));height:calc(44px*var(--hk,1))}
+#p_home #island{width:min(calc(98vw*var(--hk,1)),100vw,calc(460px*var(--hk,1)));margin:calc((var(--hv,1) - 1)*20px) 0}#p_home .prog{width:min(calc(84vw*var(--hk,1)),86vw,calc(320px*var(--hk,1)));height:calc(56px*var(--hv,1))}#p_home .pbar{height:calc(16px*var(--hk,1))}#p_home .ms{width:calc(52px*var(--hk,1));height:calc(52px*var(--hk,1));top:calc((var(--hv,1) - var(--hk,1))*26px)}#p_home .ms canvas{width:100%;height:100%}
+#p_home .chips{gap:calc(6px*var(--hk,1))}#p_home .chips span{font-size:calc(13px*var(--hk,1));padding:calc(2px*var(--hv,1)) calc(10px*var(--hk,1))}#p_home .ptext{font-size:calc(16px*var(--hk,1))}#p_home .ptext.dim{font-size:calc(14px*var(--hk,1))}#p_home .btn.alt{font-size:calc(18px*var(--hk,1));min-height:calc(48px*var(--hv,1))}
+#p_home .btn.play{font-size:calc(30px*var(--hk,1));min-height:calc(72px*var(--hv,1));min-width:min(calc(80vw*var(--hk,1)),88vw,calc(300px*var(--hk,1)))}#island .chmed{width:calc(64px*var(--hk,1));height:calc(64px*var(--hk,1))}#island .chmed canvas{width:100%;height:100%}#island .wbBtn{transform:scale(var(--hk,1));transform-origin:0 0}
 #sIntro.wbi #inT{min-height:4.2em}#sIntro{background:radial-gradient(ellipse at 50% 35%,#1d3348,#0b1018 75%);z-index:40}.intro{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(94vw,440px)}
 #inC{width:100%;border-radius:22px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink),0 0 40px rgba(255,220,120,.12);transition:opacity .35s}
 #inT{margin:0;min-height:5.2em;font-size:19px;font-weight:600;line-height:1.4;text-align:center;color:#fff6e0;paint-order:stroke;-webkit-text-stroke:4px rgba(0,0,0,.45);transition:opacity .35s}
@@ -3675,7 +3680,7 @@ function renderHome(){
   META.chap=Math.max(META.chap||0,best.wins?1:0,(best.c2&&best.c2.wins)?2:0,(best.c3&&best.c3.wins)?3:0,(best.c4&&best.c4.wins)?4:0,(best.c5&&best.c5.wins)?5:0,(best.c6&&best.c6.wins)?6:0,(best.c7&&best.c7.wins)?7:0,(best.c8&&best.c8.wins)?8:0,(best.c9&&best.c9.wins)?9:0,...CHAPTERS.map((_,i)=>best['c'+(i+1)]&&best['c'+(i+1)].wins?i+1:0)); if(selCh<0) selCh=Math.min(META.chap,CHAPTERS.length-1); selCh=Math.min(selCh,META.chap); const ch=CHAPTERS[selCh], bb=chBest(selCh), N=ch.rooms.length, open=selCh<=META.chap;
   $('lChap').textContent='Kapitel '+(selCh+1)+' · '+ch.n; $('chT').textContent='Kapitel '+(selCh+1); $('chN').textContent=ch.n; $('chPrev').disabled=selCh===0; $('chNext').disabled=selCh>=CHAPTERS.length-1;
   $('island').classList.remove('reveal'); const isl=islandCanvas(640,440,selCh); if(!open) isl.className='locked'; if(open&&bb.wins&&!bb.med){ bb.med=1; store.set('best',best); } $('island').replaceChildren(isl);
-  if(open&&bb.wins){ const mb=document.createElement('button'); mb.className='chmed'; mb.append(medalCanvas(bb.med||1,64)); mb.onclick=()=>{ sfx('click'); medInfo(selCh); }; $('island').append(mb); } islFxStart(selCh,!open); if(wbOpen()) $('island').append(wbLobbyBtn());
+  if(open&&bb.wins){ const mb=document.createElement('button'); mb.className='chmed'; mb.append(medalCanvas(bb.med||1,64)); mb.onclick=()=>{ sfx('click'); medInfo(selCh); }; $('island').append(mb); } islFxStart(selCh,!open); if(wbOpen()) $('island').append(wbLobbyBtn()); requestAnimationFrame(homeFit);
   if(open&&selCh>(META.seenIsl??Math.max(0,(META.chap||0)-1))){ META.seenIsl=selCh; saveMeta(); islReveal(ch.n); }
   if(open&&selCh===6&&!(META.seen||{}).k7) setTimeout(k7Info,2300);
   if(open&&selCh===7&&!(META.seen||{}).k8) setTimeout(k8Info,2300);
@@ -4619,6 +4624,11 @@ function resize(){
   terrDirty=true;
 }
 addEventListener('resize',resize);
+function homeFit(){ const w=innerWidth, h=innerHeight, off=document.body.classList.contains('pc')||w>560, R=document.documentElement.style; let hv=off?1:Math.max(1,Math.min(1.3,(h/w)/1.78));
+  const set=()=>{ R.setProperty('--hv',hv.toFixed(3)); R.setProperty('--hk',Math.max(1,Math.min(hv,w/325)).toFixed(3)); }; set();
+  // passt es nicht (z. B. mit Truhen-Knopf), stufenweise kleiner, bis nichts mehr scrollt
+  const m=document.querySelector('.lmain'); if(!off&&m&&!$('p_home').hidden) for(let i=0;i<8&&hv>1&&m.scrollHeight>m.clientHeight+1;i++){ hv=Math.max(1,hv-.04); set(); } }
+homeFit(); addEventListener('resize',homeFit);
 
 function mulberry(a){ return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 let C=PAL_F;
@@ -7087,7 +7097,9 @@ function wbSwapK(){ const l=wbLv('spring'); return l>=5?2:l>=3?3:l>=1?4:0; }
 function wbHatchCost(){ return wbLv('nest')>=3?10:15; }
 // Material-Beute nach Kapitel-Runs (nicht in Proben)
 function wbDrop(win,reached){ if(G.mode||!wbOpen()||!MAT[CH_I]) return 0; /* neues Kapitel → Eintrag in MAT ergänzen! */ const w=wbS(), sp=wbLv('spring');
-  const n=1+Math.floor(reached/6)+(win?2:0)+(G.hard?1:0)+(glutPts(G.glut)?1:0)+(sp>=2?1:0)+(sp>=4?1:0); w.m[CH_I]=(w.m[CH_I]||0)+n; META.st=META.st||{}; META.st.mat=(META.st.mat||0)+n; return n; }
+  // Lukas 10.12.: geschaffte Kapitel auf normal geben nur wenig; volle Menge in neuen Kapiteln, gute Menge auf Albtraum und mit Glut
+  const bb=chBest(CH_I), fresh=((bb.wins||0)-(win?1:0))<=0, gp=glutPts(G.glut), base=1+Math.floor(reached/6)+(win?2:0);
+  const mul=fresh?1:Math.max(.25,(G.hard?1.25:0)+.25*gp), n=Math.max(1,Math.round(base*mul))+(sp>=2?1:0)+(sp>=4?1:0); w.m[CH_I]=(w.m[CH_I]||0)+n; META.st=META.st||{}; META.st.mat=(META.st.mat||0)+n; return n; }
 // Startgeschenk beim Freischalten: 10 Material aus jedem geschafften Kapitel
 function wbGift(){ const w=wbS(); if(w.gift) return 0; w.gift=1; let n=0; for(const ci of beatenCh()){ w.m[ci]=(w.m[ci]||0)+10; n++; } saveMeta(); return n; }
 
@@ -7173,7 +7185,7 @@ function wbPanel(){ if(!WBP[wbSel]) return; const id=wbSel, P0=WBP[id], lv=wbLv(
       q.onclick=()=>{ wbS().sign=s.id; saveMeta(); sfx('pick',{vol:.6}); wbPanel(); }; gr.append(q); } d.append(gr); pan.append(d); }
   if(id==='tail'&&lv>=1){ const d=document.createElement('div'); d.className='wbAct'; d.innerHTML='<div><b>Deine Stücke</b><span>Anziehen kannst du sie im Laden unter „Aussehen“.</span></div>'; const b=document.createElement('button'); b.className='btn buy'; b.textContent='Zum Laden'; b.onclick=()=>{ wbClose(); lobbyTab('shop'); setTimeout(()=>{ const h=$('cosHat'); if(h) h.scrollIntoView({block:'center',behavior:'smooth'}); },60); }; d.append(b); pan.append(d); }
 }
-function wbBag(){ const B=$('wbBag'); if(!B.hidden){ B.hidden=true; return; } $('wbPan').hidden=true; wbSel=null; wbHint(); B.innerHTML='<h3>Beutel</h3><p>Material bekommst du in Kapitel-Runs: mehr, je weiter du kommst, und extra bei Sieg, Albtraum oder Glut.</p>'; const gr=document.createElement('div'); gr.className='wbBagG';
+function wbBag(){ const B=$('wbBag'); if(!B.hidden){ B.hidden=true; return; } $('wbPan').hidden=true; wbSel=null; wbHint(); B.innerHTML='<h3>Beutel</h3><p>Material gibt es in Kapitel-Runs: viel in Kapiteln, die du noch nicht geschafft hast, und auf Albtraum oder mit Glut. Geschaffte Kapitel auf normal geben nur wenig.</p>'; const gr=document.createElement('div'); gr.className='wbBagG';
   MAT.forEach((m,ci)=>{ const lk=ci>(META.chap||0), d=document.createElement('div'); d.className='wbBi'+(lk?' lk':''); d.append(matCanvas(ci,64,lk)); const s=document.createElement('span'); s.innerHTML='<b></b><i></i>'; s.children[0].textContent=lk?'?':wbHas(ci); s.children[1].textContent=(lk?'???':m.n)+' · K'+(ci+1); d.append(s); gr.append(d); }); B.append(gr); B.hidden=false; sfx('open',{vol:.4}); }
 function wbTake(n){ const w=wbS(); for(let i=0;i<n;i++){ let bi=-1, bv=0; for(const k in w.m){ if(w.m[k]>bv){ bv=w.m[k]; bi=k; } } if(bi<0||bv<1) return false; w.m[bi]--; } return true; }
 function wbSwap(ci){ const k=wbSwapK(), w=wbS(), tot=Object.entries(w.m).reduce((a,[q,v])=>a+(+q===ci?0:Math.floor(v)),0); if(tot<k){ toast('Zu wenig Material zum Tauschen'); return; }
