@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.6</div>
+<div id="ver">v1.11.7</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.6';
+const $=id=>document.getElementById(id), VER='v1.11.7';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1222,7 +1222,7 @@ const SK=[
  {id:'eorb_ice',r:'A',n:'Frostkugel',d:l=>l===1?'Eine Frostkugel kreist um dich (55 % Schaden), verlangsamt und friert manchmal ein.':'Zwei Frostkugeln (bisher eine).',max:2,cat:'e'},
  {id:'eorb_bolt',r:'A',n:'Blitzkugel',d:l=>l===1?'Eine Blitzkugel kreist um dich (50 % Schaden), Treffer springen als Blitz auf 2 Gegner.':'Zwei Blitzkugeln (bisher eine).',max:2,cat:'e'},
  {id:'sk_far',wpn:'sickle',r:'A',n:'Weiter Wurf',d:()=>'Sicheln fliegen 30 % weiter und treffen breiter.',max:1,cat:'a'},
- {id:'sk_ret',wpn:'sickle',r:'S',n:'Rückschwung',d:()=>'Auf dem Rückweg macht die Sichel 35 % mehr Schaden.',max:1,cat:'a'},
+ {id:'sk_ret',wpn:'sickle',r:'S',n:'Rückschwung',d:()=>'Auf dem Rückweg macht die Sichel 35 % mehr Schaden (88 % statt 65 %).',max:1,cat:'a'},
  {id:'st_big',wpn:'staff',r:'A',n:'Großer Funke',d:()=>'Explosionen der Zauberkugeln sind 45 % größer.',max:1,cat:'a'},
  {id:'st_chain',wpn:'staff',r:'S',n:'Funkenregen',d:()=>'Explosionen schleudern 3 kleine Funken auf Gegner in der Nähe.',max:1,cat:'a'},
  {id:'bl_wide',wpn:'blades',r:'B',n:'Weiter Schwung',d:l=>'Hiebe reichen '+(20*l)+' % weiter'+(l>1?' (bisher 20 %).':'.'),max:2,cat:'a'},
@@ -1254,7 +1254,7 @@ let discId=null;
 const MINOR=[{id:'m_atk',n:'Schärfen',d:'+5 % Schaden.',ic:'atk',cat:'s'},{id:'m_as',n:'Sehne spannen',d:'+4 % Angriffstempo.',ic:'speed',cat:'s'},{id:'m_hp',n:'Zähigkeit',d:'+15 max. Leben, sofort +15 Leben.',ic:'hp',cat:'d'},
  {id:'m_crit',n:'Fokus',d:'+2 % Krit-Chance.',ic:'crit',cat:'s'},{id:'m_heal',n:'Verschnaufen',d:'Heilt 25 % deines Lebens.',ic:'heal',cat:'d'},{id:'m_move',n:'Leichter Schritt',d:'+5 % Lauftempo.',ic:'move',cat:'d'},{id:'m_gem',n:'Kristallfund',d:'Sofort Kristalle.',ic:'gem',cat:'e'}];
 const gemBonus=()=>Math.max(50,Math.round(30*chap().gem*(1+G.room*.06)));
-const WPN={bow:{n:'Bogen',dm:1,sp:1,d:'Ausgewogen: schnelle Pfeile mit großer Reichweite.',ch:-1},sickle:{n:'Sichel',dm:1.05,sp:.7,d:'Fliegt bis kurz hinter das Ziel und kehrt zurück – trifft doppelt und durchdringt alles. Mittlere Reichweite, starker Rückstoß.',ch:0},
+const WPN={bow:{n:'Bogen',dm:1,sp:1,d:'Ausgewogen: schnelle Pfeile mit großer Reichweite.',ch:-1},sickle:{n:'Sichel',dm:1.05,sp:.7,d:'Fliegt bis kurz hinter das Ziel und kehrt zurück – trifft hin und zurück (zurück etwas schwächer) und durchdringt alles. Mittlere Reichweite, starker Rückstoß.',ch:0},
  staff:{n:'Stab',dm:.78,sp:1,d:'Zielsuchende Zauberkugeln mit kleinem Flächenschaden. Trifft fast immer.',ch:1},blades:{n:'Klingen',dm:.9,sp:1.35,d:'Schnelle Hiebe im Nahkampf, auch im Laufen. Jeder Hieb zerschlägt ein nahes Geschoss und heilt leicht. +20 Leben.',ch:2}};
 const WP=()=>WPN[(G&&G.wpn)||'bow']||WPN.bow;
 const eqWpn=()=>{ const it=(typeof META!=='undefined'&&META&&META.items)?META.items.find(i=>i.id===META.eq.bow):null; return it?WT(it.k):'bow'; };
@@ -2644,7 +2644,7 @@ function updArrows(dt){
         if((e.x-a.x)**2+(e.y-a.y)**2<rr*rr){
           if(e.type==='guard'&&e.fa!=null&&e.st!=='wind'&&!(e.open>0)&&Math.abs(((Math.atan2(-a.vy,-a.vx)-e.fa+Math.PI*3)%TAU)-Math.PI)<.75){ burst(a.x,a.y,['#ffb13b','#fff'],5,200,{k:'spark'}); sfx('freeze',{vol:.25,rate:1.8,min:.05}); if(a.boom&&a.out){ a.out=false; a.hit.clear(); break; } dead=true; break; }
           if(a.orb){ orbBoom(a,e); dead=true; break; }
-          a.hit.add(e.id); applyHit(e,{kbm:a.boom?1.5:1,dmg:a.dmg*(a.boom&&!a.out&&S.sk_ret?1.35:1),dx:a.vx,dy:a.vy,sec:a.split||a.bounced||a.echo,fc:a.fc,split:a.split,echo:a.echo,pf:a.pf,pi:a.pi});
+          a.hit.add(e.id); applyHit(e,{kbm:a.boom?1.5:1,dmg:a.dmg*(a.boom&&!a.out?(S.sk_ret?.88:.65):1), /* v1.11.7: Rückweg 65 % (Lukas 10.12.: Sichel zu stark) */dx:a.vx,dy:a.vy,sec:a.split||a.bounced||a.echo,fc:a.fc,split:a.split,echo:a.echo,pf:a.pf,pi:a.pi});
           if(a.pierce>0){ a.pierce--; if(!a.boom) a.dmg*=.88; }
           else if(a.rico>0){ const n=nearestEnemy(a.x,a.y,280,a.hit); if(n){ a.rico--; a.bounced=true; a.dmg*=.6; const ang=Math.atan2(n.y-a.y,n.x-a.x); a.vx=Math.cos(ang)*a.spd; a.vy=Math.sin(ang)*a.spd; a.life=Math.max(a.life,.8); } else dead=true; }
           else dead=true;
