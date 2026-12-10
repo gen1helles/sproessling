@@ -1,4 +1,4 @@
-# Weltenbaum (v1.12): Freischaltung ab K10, Intro, Szene, Bauen aller Stufen, Belohnungen, Brüten, Tausch, Material-Beute, Sternzeichen.
+# Weltenbaum (v1.12): Freischaltung ab K10, Intro, Szene, Bauen aller Stufen, Belohnungen, Brüten, Tausch, Material-Beute, Waffen-Aspekte, Quellen im Run.
 # Aufruf: python3 dev/tests/wb_t.py [präfix]   (Server: bash dev/srv.sh). Screenshots landen in dev/shots/ (nicht im Repo-Root!).
 import asyncio, sys, os
 from playwright.async_api import async_playwright
@@ -65,8 +65,8 @@ async def main():
         await E(pg,"()=>{ wbSel='obs'; wbPanel(); }"); await pg.wait_for_timeout(300); await pg.screenshot(path=sp('panel_obs'))
         await E(pg,"()=>{ wbSel='spring'; wbPanel(); }"); await pg.wait_for_timeout(300); await pg.screenshot(path=sp('panel_spring'))
         await E(pg,"()=>wbBag()"); await pg.wait_for_timeout(300); await pg.screenshot(path=sp('bag'))
-        # Tausch 2:1
-        r=await E(pg,"()=>{ META.wb.m={0:10,1:3}; const a=wbHas(5); wbSwap(5); return [wbHas(5)-a, wbHas(0), wbHas(1)] }"); print("Tausch:",r); ok&= r==[1,8,3]
+        # Tausch 3:1
+        r=await E(pg,"()=>{ META.wb.m={0:10,1:3}; const a=wbHas(5); wbSwap(5); return [wbHas(5)-a, wbHas(0), wbHas(1)] }"); print("Tausch:",r); ok&= r==[1,7,3]
         # Brüten kostet Material, keine Kristalle
         r=await E(pg,"()=>{ META.wb.m={0:30}; const g=META.gems, n=Object.values(META.pets).reduce((a,v)=>a+v,0)+Object.values(META.psh||{}).reduce((a,v)=>a+v,0); wbHatch(); return [META.gems-g, wbHas(0), !document.getElementById('sChest').hidden] }"); print("Brüten (Kristalle, Rest, Ei offen):",r); ok&= r[0]>=0 and r[1]==20 and r[2]
         await pg.screenshot(path=sp('hatch'))
@@ -74,11 +74,20 @@ async def main():
         r=await E(pg,"()=>!document.getElementById('sWB').hidden"); print("zurück in der Szene:",r); ok&= r
         await E(pg,"()=>wbClose()"); await pg.wait_for_timeout(300)
         await pg.screenshot(path=sp('lobby'))
-        # Material-Beute im Run + Sternzeichen
-        r=await E(pg,"()=>{ META.wb.sign=null; window.__spr.newRun(2); const a0=P.atk, h0=P.maxHp; state='menu'; META.wb.sign='falke'; window.__spr.newRun(2); return [P.atk/a0, P.maxHp/h0, G.sign] }"); print("Falke (Angriff×, Leben×):",r); ok&= abs(r[0]-1.2)<.01 and abs(r[1]-.85)<.02 and r[2]=='falke'
+        # Waffen-Aspekte: Kometenbogen (Bogen), Sonnenstab (Stab)
+        r=await E(pg,"()=>{ META.wb.asp={}; META.eq=META.eq||{}; window.__spr.newRun(2); const w=G.wpn, a0=P.atk; state='menu'; META.wb.asp[w]=w==='bow'?'bcomet':w==='staff'?'ssun':w==='sickle'?'smoon':'bshadow'; window.__spr.newRun(2); return [w, G.asp, P.atk/a0, ASPS.length] }"); print("Aspekt (Waffe, Aspekt, Angriff×, Anzahl):",r); ok&= r[1]=={'bow':'bcomet','staff':'ssun','sickle':'smoon','blades':'bshadow'}.get(r[0]) and r[3]==5
+        # Quellen im Run
+        r=await E(pg,"()=>{ G.room=4; G.gems=200; const out=[]; for(const k of ['heal','wish','ghost']){ G.qs={x:P.x+40,y:P.y,k}; openPick('spring'); out.push([...document.querySelectorAll('#cards .card b')].map(b=>b.textContent).join('|')); } return out }"); print("Quell-Karten:",r); ok&= 'Quellsegen' in r[0] and 'Wunsch' in r[1] and 'Opfer' in r[2] and 'Lebenstropfen' in r[0]
+        await pg.wait_for_timeout(700); await pg.screenshot(path=sp('spring_pick'))
+        await E(pg,"()=>{ window.__C=(id,x)=>{ pickLock=0; state='pick'; choose(Object.assign({id},x||{}),document.createElement('div')); }; G.qs={x:P.x,y:P.y,k:'heal'}; window.__a=P.atk; __C('q_bless'); }"); await pg.wait_for_timeout(700)
+        await E(pg,"()=>{ window.__b=P.atk/__a; G.qs={x:P.x,y:P.y,k:'heal'}; __C('q_rev'); }"); await pg.wait_for_timeout(700)
+        await E(pg,"()=>{ G.phase='fight'; MS.dodge=0; P.cdodge=0; S.dodge=0; P.inv=0; P.shield=0; hurt(P.maxHp*5); window.__alive=state!=='dead'&&P.hp>0; window.__hp=Math.round(P.hp/P.maxHp*100); window.__g=G.gems; G.qs={x:P.x,y:P.y,k:'wish'}; __C('q_wish',{cost:50}); }"); await pg.wait_for_timeout(800)
+        r=await E(pg,"()=>[__b, __alive, __hp, __g-G.gems, state]"); print("Segen×, Tropfen rettet, Leben %, Wunschkosten, state:",r); ok&= abs(r[0]-1.08)<.01 and r[1] and r[2]==30 and r[3]==50 and r[4]=='pick'
+        await E(pg,"()=>{ show(null); state='play'; G.en=[]; G.phase='door'; G.qs={x:P.x+70,y:P.y-30,k:'ghost'}; }"); await pg.wait_for_timeout(900); await pg.screenshot(path=sp('spring_room'))
+        r=await E(pg,"()=>{ let n=0; for(let i=0;i<400;i++){ G.qsN=0; G.qs=null; G.cg=null; G.npc=null; G.room=5; if(qsOk()) n++; } return [n, wbLv('spring')] }"); print("qsOk (von 400, Quelle-Stufe):",r); ok&= r[0]==400
         await pg.wait_for_timeout(400)
-        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg normal (geschafft, Quelle +2):",r); ok&= r[0]==r[1] and r[1]==4 and r[2]
-        r=await E(pg,"()=>{ const n=[]; for(const [h,gl,w0] of [[1,[],1],[0,['fast','tough'],1],[0,[],0]]){ state='menu'; window.__spr.newRun(2); G.hard=h; G.glut=gl; chBest(2).wins=w0; G.room=19; META.wb.m={}; window.__spr.endRun(true); n.push(G.wbN); } chBest(2).wins=1; return n }"); print("Albtraum / Glut 2 / Erstsieg:",r); ok&= r==[10,5,8]
+        r=await E(pg,"()=>{ META.wb.m={}; G.room=11; window.__spr.endRun(true); return [META.wb.m[2]||0, G.wbN, !!document.querySelector('#endRew .wbDrop')] }"); print("Beute K3-Sieg normal (geschafft, Quelle +1):",r); ok&= r[0]==r[1] and r[1]==3 and r[2]
+        r=await E(pg,"()=>{ const n=[]; for(const [h,gl,w0] of [[1,[],1],[0,['fast','tough'],1],[0,[],0]]){ state='menu'; window.__spr.newRun(2); G.hard=h; G.glut=gl; chBest(2).wins=w0; G.room=19; META.wb.m={}; window.__spr.endRun(true); n.push(G.wbN); } chBest(2).wins=1; return n }"); print("Albtraum / Glut 2 / Erstsieg:",r); ok&= r==[9,4,7]
         await pg.wait_for_timeout(2200); await pg.screenshot(path=sp('end'))
         await E(pg,"()=>{ window.__spr.clearNews(); document.querySelectorAll('.modal').forEach(m=>m.hidden=true); toMenu(); window.__spr.lobbyTab('shop'); document.getElementById('cosHat').scrollIntoView(); }"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=sp('shop_cos'))
