@@ -1547,6 +1547,7 @@ function mkEnemy(type,x,y,k){
     vx:0,vy:0,kvx:0,kvy:0,st:'idle',t:rand(.4,1.2),spawnT:.55+k*.07+(d.boss?.7:0),flash:0,sq:0,hitT:0,
     burn:0,burnT:0,burnDps:0,slow:0,frozen:0,z:0,air:false,face:1,wa:rand(0,TAU),orbCd:0,inv:0,hop:0,seq:[],p2:false,sa:0,emit:0};
   if(type==='shooter'){ e.st='move'; }
+  if(ch.lead&&!d.boss) e.ld=e.id%2?ch.lead:0;
   if(e.boss||type===ch.mid){ G.boss=e; e.t=1.2; if(!e.boss) e.mid=true; }
   if(type==='wraith'){ e.t=rand(.8,1.8); e.alpha=1; }
   if(!e.boss&&!e.mid&&!['elite','gbeetle','shard','wraith','pylon','geode','idol','wisp','garg','vine','rival'].includes(type)&&(CH_I>0||G.hard)&&G.room>=2&&Math.random()<(CH_I===1?.06:.1)*(G.hard?2:1)){ e.champ=pick(['armor','fast','burst']); e.hp*=1.8; e.maxHp=e.hp; e.r=Math.round(e.r*1.2); e.dmg*=1.15; }
@@ -1622,6 +1623,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 function readInput(){
+  if(window.__bot){ window.__ms=window.__ms||((x,y)=>moveSolid(Math.floor(x/T),Math.floor(y/T))); return window.__bot(); } // Test-Hook (dev/tools/druck.py)
   if(inp.active){
     const dx=inp.x-inp.ox, dy=inp.y-inp.oy, d=Math.hypot(dx,dy);
     if(d>6){ const m=Math.min(1,(d-6)/14); return {x:dx/d*m,y:dy/d*m,m}; }
@@ -1899,7 +1901,12 @@ function trail(e,n){ const L=e.tr||(e.tr=[]); const l=L[L.length-1]; if(!l){ L.p
 var curE=null, HSRC=null;
 const ENN={blob:'Schleimer',shooter:'Schütze',charger:'Stürmer',jumper:'Springer',mortar:'Werfer',elite:'Elite',whirl:'Wirbler',scarab:'Skarabäus',wraith:'Geist',golem:'Golem',shard:'Splitter',colossus:'Koloss',snail:'Schnecke',bat:'Fledermaus',guard:'Wächter',brute:'Brecher',spark:'Funke',pylon:'Pylon',slinger:'Schleuderer',geode:'Druse',mite:'Splitterling',idol:'Sonnenauge',priest:'Priester',serpent:'Jadeschlange',wolf:'Schattenwolf',wisp:'Irrlicht',xbow:'Armbrustschütze',garg:'Wasserspeier',gbeetle:'Goldkäfer',trap:'Fallen',saw:'Sägeblätter',sapper:'Sprengmeister',mole:'Stollenwühler',vine:'Würgeranke',hound:'Dornenhetzer',keg:'Sprengfässer',cart:'Loren',rock:'Felsbrocken',fw:'Dornenwand',tome:'Fliegendes Buch',inkling:'Tintling',scribe:'Runenschreiber',harpy:'Harpyie',jelly:'Wolkenqualle',drake:'Drachling',tornado:'Wirbelsturm'};
 function srcName(k){ if(ENN[k]) return ENN[k]; const c=CHAPTERS.find(q=>q.boss===k)||null; if(c) return c.bossN; const m=CHAPTERS.find(q=>q.mid===k); if(m) return m.midN; return 'Gegner'; }
-function bullet(x,y,a,spd,dmg,r,bn){ G.bl.push({src:curE&&curE.type,x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,dmg,r:r||7,life:6,bn:(bn||0)+(mirOn()?1:0)}); }
+// Ab K15 (Kapitel-Werte lead/bs): Jeder zweite normale Gegner zielt vorausschauend dorthin, wo der Held hinläuft (Fächer werden mitgedreht),
+// Gegnerkugeln fliegen schneller. Grund: K13 mit 100 % Leben – wer nur auf die aktuelle Position zielt, verfehlt jeden, der ständig läuft.
+const adiff=(a,b)=>((a-b+Math.PI*3)%TAU)-Math.PI;
+function leadA(x,y,a,spd){ const ch=chap(), e=curE; if(!ch.lead||!e||e.boss||e.mid||!e.ld||G.mode==='rush') return a; const d0=Math.atan2(P.y-y,P.x-x); if(Math.abs(adiff(a,d0))>.7) return a;
+  const tt=Math.min(1.1,Math.hypot(P.x-x,P.y-y)/spd), lx=clamp(P.x+(P.vx||0)*tt*e.ld,20,RW-20), ly=clamp(P.y+(P.vy||0)*tt*e.ld,20,RH-20); return a+adiff(Math.atan2(ly-y,lx-x),d0); }
+function bullet(x,y,a,spd,dmg,r,bn){ const ch=chap(); if(ch.lead&&curE&&!curE.boss){ a=leadA(x,y,a,spd); spd*=ch.bs||1; } G.bl.push({src:curE&&curE.type,x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,dmg,r:r||7,life:6,bn:(bn||0)+(mirOn()?1:0)}); }
 function ringBullets(x,y,n,spd,dmg,off){ for(let i=0;i<n;i++) bullet(x,y,(off||0)+i*TAU/n,spd,dmg); }
 function explode(m){
   if(m.safe) return;
