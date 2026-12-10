@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.2</div>
+<div id="ver">v1.11.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.2';
+const $=id=>document.getElementById(id), VER='v1.11.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1104,7 +1104,7 @@ function auGrid(e,p2){ const sx=110, sy=150, d=e.dmg*.75, mk=(x,y,a,w)=>beam({x,
   const ox=rand(24,24+sx-40), oy=rand(70,70+sy-60);
   if(!p2){ V(ox,.95); H(oy,1.75); } else { V(ox,1.05); H(oy,1.05); V(ox+sx/2,2.15); H(oy+sy/2,2.15); } }
 const idolA=(e,k)=>{ const n=e.n||1; return n===2?e.da+(k?(e.sd||1)*.36:0):e.da+(k-(n-1)/2)*.34; };
-function reachFix(e){ if(e.boss||e.type==='pylon'||e.type==='idol'||e.type==='wisp') return; const c0=clamp(Math.floor(e.x/T),0,COLS-1), r0=clamp(Math.floor(e.y/T),0,ROWS-1); if(flow[c0+r0*COLS]>=0) return; if(!flow.some(v=>v>=0)) return;
+function reachFix(e){ if(G.flee) return; /* v1.11.3: geschlossene Dornentore zählten als Wand → alle Gegner der oberen Abschnitte landeten im untersten */ if(e.boss||e.type==='pylon'||e.type==='idol'||e.type==='wisp') return; const c0=clamp(Math.floor(e.x/T),0,COLS-1), r0=clamp(Math.floor(e.y/T),0,ROWS-1); if(flow[c0+r0*COLS]>=0) return; if(!flow.some(v=>v>=0)) return;
   const seen=new Uint8Array(COLS*ROWS), q=[c0+r0*COLS]; seen[q[0]]=1; let h=0;
   while(h<q.length){ const i=q[h++], c=i%COLS, r=(i/COLS)|0; if(flow[i]>=0&&!moveSolid(c,r)){ e.x=c*T+T/2; e.y=r*T+T/2; return; }
     for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nc=c+dc, nr=r+dr; if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue; const j=nc+nr*COLS; if(!seen[j]){ seen[j]=1; q.push(j); } } } }
@@ -6162,7 +6162,7 @@ function updFlee(dt){ const W=G.fw; if(!W) return; const fight=G.phase==='fight'
   W.t+=dt;
   if(!fight){ if(G.phase!=='dying') W.y=Math.min(RH+T*2.5,W.y+dt*150); return; }
   if(W.t<(W.boss?2.2:3.5)) return;
-  const er=G.room<=5?3:G.room===6?1.5:0; // v1.11.2 (Lukas 10.12.): R1–5 waren keine Gefahr mehr → etwas schneller, bremst weniger
+  const er=G.room<=3?5:G.room<=5?3:G.room===6?1.5:0; // v1.11.2 (Lukas 10.12.): R1–5 waren keine Gefahr mehr → etwas schneller, bremst weniger
   let v=W.boss?36:20+1.1*Math.min(G.room,16)+er; if(!W.boss&&W.y-P.y>540) v*=2.6; else if(!W.boss&&W.y-P.y<T*3) v*=G.room<=5?.6:.45;
   let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*6.5);
   W.y=Math.max(lim,W.y-v*dt);
