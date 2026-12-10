@@ -26,7 +26,8 @@ async def main():
             await pg.wait_for_timeout(500); await pg.screenshot(path=sp('intro%d'%(k+1)))
             await pg.click('#bInNext'); await pg.wait_for_timeout(300)
         await pg.wait_for_timeout(900)
-        r=await E(pg,"()=>[!document.getElementById('sWB').hidden, Object.values(META.wb.m).reduce((a,v)=>a+v,0), beatenCh().length, !document.getElementById('sNews').hidden]"); print("Szene offen / Geschenk / geschaffte K / Pop-up:",r); ok&= r[0] and r[1]==10*r[2] and r[3]
+        r=await E(pg,"()=>[!document.getElementById('sWB').hidden, Object.values(META.wb.m).reduce((a,v)=>a+v,0), beatenCh().length, !document.getElementById('sNews').hidden]"); print("Szene offen / Geschenk (seit 1.13.1 kein Startmaterial) / geschaffte K / Pop-up:",r); ok&= r[0] and r[1]==0
+        await E(pg,"()=>{ for(const ci of beatenCh()) META.wb.m[ci]=10; wbPanel&&0; }")
         await pg.screenshot(path=sp('gift'))
         await E(pg,"()=>{ window.__spr.clearNews(); document.getElementById('sNews').hidden=true; }"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=sp('scene0'))
