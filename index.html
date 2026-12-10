@@ -139,7 +139,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .offer .sd{display:block;font-size:13px;font-weight:600;line-height:1.25}#supList{display:flex;flex-direction:column;gap:10px;width:100%}
 .offer.forge{flex-wrap:wrap}.offer.forge .fslots{flex:1 0 100%;justify-content:center;margin:0 0 2px}.fslots{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.fslots button{font:600 13px Fredoka,sans-serif;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:2px 6px;cursor:pointer}.fslots button.on{background:#ffd23f}
 .pbtns{display:flex;flex-direction:column;gap:6px}.pbtns .btn.buy{white-space:nowrap;font-size:15px;padding:4px 10px;min-height:42px}#wkList{display:flex;flex-direction:column;gap:10px;width:100%}
-.cosg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.cos{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font:600 12px Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.cos i{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);display:block}.cos.on{background:#fff3b0;box-shadow:0 0 0 3px #ffd23f,0 3px 0 var(--ink)}
+.cosg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.cos{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffaf0;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font:600 12px Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.cos>i{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);display:block}.cosh{font:700 15px Fredoka,sans-serif;color:#fff;margin:10px 0 6px;align-self:flex-start;text-shadow:0 2px 0 var(--ink)}.cos canvas{width:56px;height:56px;display:block}.cos.on{background:#fff3b0;box-shadow:0 0 0 3px #ffd23f,0 3px 0 var(--ink)}
 .offer div{flex:1}.offer b{font-size:19px;display:block}.odds{display:flex;flex-direction:column;gap:4px;margin-top:5px}.obar{display:flex;height:10px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}.obar i{display:block;height:100%}.obar i+i{border-left:1.5px solid var(--ink)}.oleg{display:flex;gap:7px;font-size:12px;font-weight:700;white-space:nowrap;align-items:center}.oleg u{text-decoration:none;display:flex;align-items:center;gap:2px}.oleg i{display:inline-block;width:8px;height:8px;border-radius:3px;border:1.5px solid var(--ink)}.oleg u:last-child{opacity:.6;margin-left:-4px}
 .btn.buy{min-width:0;min-height:48px;padding:4px 12px;font-size:17px}
 .pity{width:100%}.pity p{margin:6px 0 0;font-size:14px;text-align:center;font-weight:600}.pity .pbar i{background:linear-gradient(#d3a6ff,#9b5ce8)}
@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.10.5</div>
+<div id="ver">v1.11.0</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -343,8 +343,11 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
       <div id="wkList"></div>
       <h2 class="ptitle sub">Begleiter-Ruf</h2>
       <div class="offer o3"><div id="petIc"></div><div><b>Begleiter-Ei</b><span class="odds" id="petOdds"></span><span class="sd" id="petPity"></span></div><div class="pbtns"><button class="btn buy" id="bPet1"></button><button class="btn buy" id="bPet10"></button></div></div>
-      <h2 class="ptitle sub">Schals</h2>
-      <div class="cosg" id="cosList"></div>
+      <h2 class="ptitle sub">Aussehen</h2><p class="note">Nur zur Zierde. Nochmal antippen legt es ab.</p>
+      <h3 class="cosh">Hüte</h3><div class="cosg" id="cosHat"></div>
+      <h3 class="cosh">Auren</h3><div class="cosg" id="cosAura"></div>
+      <h3 class="cosh">Spuren</h3><div class="cosg" id="cosTrail"></div>
+      <h3 class="cosh">Schals</h3><div class="cosg" id="cosList"></div>
       <h2 class="ptitle sub">Vorräte</h2>
       <div id="supList"></div>
       <button class="btn alt" id="shopChests" hidden></button>
@@ -500,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.10.5';
+const $=id=>document.getElementById(id), VER='v1.11.0';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -3617,6 +3620,7 @@ function catchUp(){ META.seen=META.seen||{}; const q=[], CAP=newsQ.length?1:2;
   if(!META.seen.cu1){ let all=1;
   for(const w of (META.wpns||[])){ if(w==='bow'||META.seen['w_'+w]) continue; if(q.length>=CAP){ all=0; break; } META.seen['w_'+w]=1; const own=(META.items||[]).find(it=>ITEMS[it.k]&&WT(it.k)===w), k=own?own.k:Object.keys(ITEMS).find(x=>ITEMS[x].slot==='bow'&&WT(x)===w); if(k) q.push({t:'wpn',it:own||{k,r:1}}); }
   if(all) META.seen.cu1=1; }
+  if(beatenCh().length>=3&&!META.seen.cos2&&q.length<CAP){ META.seen.cos2=1; q.push({tag:'Neu im Laden!',title:'Hüte, Auren und Spuren',text:'Im Laden unter „Aussehen“ kannst du deinen Helden jetzt schmücken: Hüte, Auren am Boden und Spuren hinter deinen Geschossen. Alles nur zur Zierde, ganz ohne Einfluss auf deine Stärke.',ok:'Schick!'}); }
   if(beatenCh().length&&!META.seen.hard&&q.length<CAP){ META.seen.hard=1; q.push({tag:'Gut zu wissen',title:'Albtraum-Modus',text:'Geschaffte Kapitel kannst du im Abenteuer-Reiter auf „Albtraum“ stellen. Gegner haben dann 60 % mehr Leben und machen 35 % mehr Schaden. Dafür gibt es 75 % mehr Beute und beim Sieg eine Extratruhe. Jederzeit wieder abschaltbar.',ok:'Verstanden'}); }
   if(beatenCh().length&&!META.seen.fgift&&q.length<CAP){ META.seen.fgift=1; const sl=pick(['cloak','mask','charm','ring']), k=pick(Object.keys(ITEMS).filter(x=>ITEMS[x].slot===sl)); const L=[0,1,2].map(()=>{ const it=newItem(1,sl); it.k=k; return it; });
     q.push({tag:'Geschenk!',title:'Fusion',imgs:[[itemCanvas(L[0],70),'3 ×'],[itemCanvas({k,r:2},96),'→ '+RAR[2].n]],text:'Aus 3 gleichen Gegenständen derselben Seltenheit wird einer der nächsten Stufe – mit besseren Werten. Damit du es ausprobieren kannst, bekommst du 3 × '+ITEMS[k].n+' ('+RAR[1].n+') geschenkt.',ok:'Jetzt fusionieren',okFn:()=>{ newsQ=[]; META.fuseHint=0; saveMeta(); if(state==='menu') lobbyTab('gear'); },go:['Später',()=>{}]}); }
@@ -3685,6 +3689,10 @@ function supCanvas(id,px){ const c=document.createElement('canvas'); c.width=c.h
     g.save(); g.translate(32,34); g.rotate(-.6); g.beginPath(); g.moveTo(0,-24); g.quadraticCurveTo(14,-6,4,20); g.lineTo(-4,20); g.quadraticCurveTo(-14,-6,0,-24); g.fillStyle='#ffd23f'; g.fill(); g.strokeStyle=OUT; g.lineWidth=3; g.stroke(); g.beginPath(); g.moveTo(0,-20); g.lineTo(0,26); g.strokeStyle='#c2410c'; g.lineWidth=2.5; g.stroke(); g.restore(); }
   else { g.save(); g.translate(32,32); for(const [a,col] of [[0,'#ff9ad5'],[2.1,'#ffd23f'],[4.2,'#7fe8ff']]){ g.save(); g.rotate(a); g.beginPath(); g.moveTo(0,-26); g.lineTo(10,-4); g.lineTo(0,2); g.lineTo(-10,-4); g.closePath(); g.fillStyle=col; g.fill(); g.strokeStyle=OUT; g.lineWidth=2.5; g.stroke(); g.restore(); } g.restore(); }
   return c; }
+// Aussehen (v1.11, Lukas 10.12.): rein optisch, feste Preise als Kristall-Senke fürs späte Spiel.
+const HATS=[{id:'flower',n:'Blütenkranz',p:1500},{id:'cap',n:'Pilzkappe',p:2000},{id:'witch',n:'Zauberhut',p:3000},{id:'crown',n:'Goldkrone',p:6000},{id:'halo',n:'Heiligenschein',p:8000}];
+const AURAS=[{id:'leaf',n:'Blätterwirbel',p:2500},{id:'frost',n:'Frostkreis',p:4000},{id:'ember',n:'Glutfunken',p:4000},{id:'star',n:'Sternenkranz',p:10000}];
+const TRAILS=[{id:'spark',n:'Funkenspur',p:2500},{id:'petal',n:'Blütenspur',p:3000},{id:'shadow',n:'Schattenspur',p:3500},{id:'rainbow',n:'Regenbogen',p:5000}];
 const COS=[{id:'red',n:'Wanderrot',c:'#c8463d',p:0},{id:'blue',n:'Gletscherblau',c:'#3f8fd8',p:200},{id:'gold',n:'Wüstengold',c:'#e0a43a',p:200},{id:'violet',n:'Schattenviolett',c:'#8a5ad8',p:300},{id:'white',n:'Schneeweiß',c:'#e8eef5',p:300},{id:'ember',n:'Glutorange',c:'#ff7a2b',p:400},{id:'jade',n:'Jadegrün',c:'#2fb88a',p:400},{id:'night',n:'Mitternacht',c:'#2a2a48',p:500}];
 const weekNo=()=>Math.floor((Date.now()/864e5+3)/7);
 function dayNo(){ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5); }
@@ -3692,7 +3700,7 @@ function dayOffer(){ const r=mulberry(dayNo()*131+7), L=[{t:'chest',c:2,old:150,
   let x=r()*L.reduce((a,o)=>a+o.w,0), o=L[0]; for(const q of L){ x-=q.w; if(x<0){ o=q; break; } }
   if(o.t==='item'){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot!=='bow'||(META.wpns||['bow']).includes(WT(k))); o=Object.assign({},o,{k:ks[(r()*ks.length)|0]}); }
   // wächst mit (Lukas 10.12.): Item ab K10 Episch, Kristalltruhe ab K7 zum neuen Preis
-  const h=hiCh(); if(o.t==='item'&&h>=10) o=Object.assign({},o,{r:3,old:4000,price:2800}); else if(o.t==='chest'&&o.c===2&&h>=7) o=Object.assign({},o,{old:300,price:190}); return o; }
+  const h=hiCh(); if(o.t==='item'&&h>=10) o=Object.assign({},o,{r:3,old:3000,price:2100}); else if(o.t==='chest'&&o.c===2&&h>=7) o=Object.assign({},o,{old:300,price:190}); if(o.t!=='pet') o=Object.assign({},o,{old:sp(o.old),price:sp(o.price)}); return o; }
 function renderDay(){ const DL=$('dayList'); DL.innerHTML=''; const dn=dayNo(), done=(META.day||{}).d===dn&&META.day.b, o=dayOffer();
   const ms=864e5-((Date.now()-new Date().getTimezoneOffset()*6e4)%864e5), h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4); $('dayT').textContent='Ein Kauf pro Tag · neues Angebot in '+(h?h+' Std ':'')+m+' Min';
   const d=document.createElement('div'); d.className='offer deal'; let ic,title,sub;
@@ -3712,20 +3720,22 @@ function previewItem(k,r){ const it={k,r,l:1,m:1,sub:[],pv:true}; openItem(it); 
 function weekOffers(){ const w=weekNo(), r=mulberry(w*7919+13); const keys=Object.keys(ITEMS); const o=[];
   const k1=keys[(r()*keys.length)|0]; o.push({t:'item',k:k1,r:1,price:90});
   let k2=keys[(r()*keys.length)|0]; if(k2===k1) k2=keys[(keys.indexOf(k1)+5)%keys.length]; o.push({t:'item',k:k2,r:2,price:240});
-  if(hiCh()>=8){ o[0]={t:'item',k:k1,r:3,price:4000}; o[1].price=600; } // ab K8: 1 gezieltes Episch-Item pro Woche
-  const extra=[{t:'joker',n:1,price:340},{t:'chest',c:1,price:170},{t:'pet',price:70}]; o.push(extra[(r()*extra.length)|0]); return o; }
+  if(hiCh()>=8){ o[0]={t:'item',k:k1,r:3,price:3000}; o[1].price=450; } // ab K8: 1 gezieltes Episch-Item pro Woche
+  const extra=[{t:'joker',n:1,price:340},{t:'chest',c:1,price:170},{t:'pet',price:70}]; o.push(extra[(r()*extra.length)|0]); for(const q of o) if(q.t==='item'||q.t==='chest') q.price=sp(q.price); return o; }
 let forgeSlot='bow';
 // Königstruhe im Shop: Wochenvorrat (Lukas 10.12.: 600 Kristalle unbegrenzt war zu billig gegen die Einnahmen späterer Kapitel). Woche wie Wochenprobe (weekId).
 const KING_WK=10, kingLeft=()=>KING_WK-((META.kw&&META.kw.id===weekId())?META.kw.n:0);
 // Shop wächst mit dem Fortschritt (Lukas 10.12.): hiCh = höchstes geschafftes Kapitel (1-basiert). Kristalltruhe ab K7 ohne Gewöhnlich + Wochenvorrat 20.
 const CRY_WK=20, cryLeft=()=>CRY_WK-((META.kw&&META.kw.id===weekId())?(META.kw.c||0):0);
 function hiCh(){ const b=beatenCh(); return b.length?b[b.length-1]+1:0; }
-const chestOdds=t=>t===2&&hiCh()>=7?[0,76,22,2,0]:CHESTS[t].odds, chestPrice=t=>t===2&&hiCh()>=7?300:CHESTS[t].price;
+// Preise wachsen mit (Lukas 10.12.): ×(1+0,15×hiCh) für Truhen und Items; Begleiter, Joker, Aussehen fest.
+const pf=()=>1+.15*hiCh(), sp=v=>Math.round(v*pf()/5)*5;
+const chestOdds=t=>t===2&&hiCh()>=7?[0,76,22,2,0]:CHESTS[t].odds, chestPrice=t=>sp(t===2&&hiCh()>=7?300:CHESTS[t].price);
 const shopLeft=t=>t===3?kingLeft():t===2?cryLeft():99;
 function renderShop(){
   META.cos=META.cos||{own:['red'],scarf:'red'}; if(!META.wk||META.wk.w!==weekNo()) META.wk={w:weekNo(),b:[]};
   { const I=$('forgeIc'); I.replaceChildren(chestCanvas(4,128,false)); I.style.cssText='flex:none;width:84px'; const FS=$('forgeSl'); FS.innerHTML=''; for(const s2 of SLOTS){ const b=document.createElement('button'); b.textContent=s2.n; b.className=forgeSlot===s2.id?'on':''; b.onclick=()=>{ sfx('click'); forgeSlot=s2.id; renderShop(); }; FS.append(b); }
-    const C=CHESTS[4], b=$('bForge'); b.replaceChildren(gemTag(C.price)); b.disabled=META.gems<C.price; b.onclick=()=>{ if(META.gems<C.price) return; META.gems-=C.price; saveMeta(); chestSlot=forgeSlot; sfx('coins',{vol:.6}); openChests([4],()=>{ chestSlot=null; lobbyTab('shop'); },true); }; }
+    const C=CHESTS[4], fp=chestPrice(4), b=$('bForge'); b.replaceChildren(gemTag(fp)); b.disabled=META.gems<fp; b.onclick=()=>{ if(META.gems<fp) return; META.gems-=fp; saveMeta(); chestSlot=forgeSlot; sfx('coins',{vol:.6}); openChests([4],()=>{ chestSlot=null; lobbyTab('shop'); },true); }; }
   renderDay();
   { const WL=$('wkList'); WL.innerHTML=''; const days=7-((Date.now()/864e5+3)%7); $('wkT').textContent='Neue Angebote in '+Math.ceil(days)+(Math.ceil(days)===1?' Tag':' Tagen');
     weekOffers().forEach((o,i)=>{ const done=META.wk.b.includes(i), d=document.createElement('div'); d.className='offer'; let ic,title,sub;
@@ -3748,6 +3758,11 @@ function renderShop(){
       if(!own) b.append(gemTag(c.p)); else if(on){ const q=document.createElement('span'); q.textContent='getragen'; b.append(q); }
       b.onclick=()=>{ if(own){ META.cos.scarf=c.id; saveMeta(); sfx('pick',{vol:.5}); renderShop(); return; } if(META.gems<c.p){ toast('Zu wenig Kristalle'); return; } META.gems-=c.p; META.cos.own.push(c.id); META.cos.scarf=c.id; saveMeta(); sfx('coins',{vol:.6}); toast(c.n+' freigeschaltet'); lobbyTab('shop'); };
       CL.append(b); } }
+  for(const [el,L,key] of [['cosHat',HATS,'hat'],['cosAura',AURAS,'aura'],['cosTrail',TRAILS,'trail']]){ const G2=$(el); G2.innerHTML=''; META.cos.ow2=META.cos.ow2||[];
+    for(const c of L){ const uid=key+':'+c.id, own=META.cos.ow2.includes(uid), on=META.cos[key]===c.id, b=document.createElement('button'); b.className='cos'+(on?' on':''); b.append(cosIcon(key,c.id)); const n=document.createElement('span'); n.textContent=c.n; b.append(n);
+      if(!own) b.append(gemTag(c.p)); else if(on){ const q=document.createElement('span'); q.textContent='getragen'; b.append(q); }
+      b.onclick=()=>{ if(own){ META.cos[key]=on?null:c.id; saveMeta(); sfx('pick',{vol:.5}); renderShop(); return; } if(META.gems<c.p){ toast('Zu wenig Kristalle'); return; } META.gems-=c.p; META.cos.ow2.push(uid); META.cos[key]=c.id; saveMeta(); sfx('coins',{vol:.6}); toast(c.n+' freigeschaltet'); lobbyTab('shop'); };
+      G2.append(b); } }
   const SL=$('supList'); SL.innerHTML='';
   for(const u of SUP){ const own=META[u.id]||0, d=document.createElement('div'); d.className='offer'; d.append(supCanvas(u.id,128)); const tx=document.createElement('div'); tx.innerHTML='<b></b><span class="sd"></span>'; tx.children[0].textContent=u.n+' ('+own+'/'+u.max+')'; tx.children[1].textContent=u.d; d.append(tx);
     const b=document.createElement('button'); b.className='btn buy'; b.append(gemTag(u.price)); b.disabled=META.gems<u.price||own>=u.max; b.onclick=()=>{ if(META.gems<u.price||own>=u.max) return; META.gems-=u.price; META[u.id]=own+1; saveMeta(); sfx('coins',{vol:.6}); lobbyTab('shop'); toast(u.n+' gekauft'); }; d.append(b); SL.append(d); }
@@ -4814,12 +4829,28 @@ function eyes(x,y,sp,lx,ly,s,fl){
   for(const k of [-1,1]){ ell(x+k*sp+lx,y+ly,2.7*s,3.9*s,fl?'#fff':OUT,0); if(!fl) circ(x+k*sp+lx-1*s,y+ly-1.4*s,1.1*s,'#fff',0); }
 }
 
+function star5(x,y,r,a){ cx.beginPath(); for(let i=0;i<10;i++){ const rr=i%2?r*.45:r, q=a+i*Math.PI/5-Math.PI/2; cx.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr); } cx.closePath(); }
+function drawHat(id,y,t){ if(!id) return; cx.save(); cx.translate(0,y); cx.lineJoin='round'; cx.strokeStyle=OUT;
+  if(id==='crown'){ cx.beginPath(); cx.moveTo(-9,2); cx.lineTo(-10,-8); cx.lineTo(-5,-3); cx.lineTo(0,-11); cx.lineTo(5,-3); cx.lineTo(10,-8); cx.lineTo(9,2); cx.closePath(); cx.fillStyle='#ffc83a'; cx.fill(); cx.lineWidth=2.4; cx.stroke(); cx.fillStyle='rgba(255,255,255,.45)'; cx.fillRect(-8,-1,16,1.6);
+    for(const [x,c] of [[-5,'#ff5a6a'],[0,'#5ad2ff'],[5,'#62e07a']]){ circ(x,-1+(x?0:-1),1.8,c,1.2); } }
+  else if(id==='witch'){ cx.beginPath(); cx.ellipse(0,1,13,3.6,0,0,TAU); cx.fillStyle='#4a2f7a'; cx.fill(); cx.lineWidth=2.4; cx.stroke(); cx.beginPath(); cx.moveTo(-7,0); cx.quadraticCurveTo(-3,-12,4+Math.sin(t*2)*1.5,-20); cx.quadraticCurveTo(3,-10,7,0); cx.closePath(); cx.fillStyle='#5d3c96'; cx.fill(); cx.stroke(); cx.fillStyle='#ffd23f'; cx.fillRect(-6.5,-3.2,13,2.4); star5(1,-9,2.4,0); cx.fill(); }
+  else if(id==='flower'){ cx.lineWidth=2.6; cx.strokeStyle='#3f8a3e'; cx.beginPath(); cx.ellipse(0,0,11,3.5,0,Math.PI,TAU); cx.stroke(); for(const [x,c] of [[-9,'#ff8ab3'],[-4.5,'#fff3c0'],[0,'#ff8ab3'],[4.5,'#c9a0ff'],[9,'#fff3c0']]){ const yy=-Math.sqrt(Math.max(0,1-x*x/121))*3.5; cx.fillStyle=c; for(let k=0;k<5;k++){ const a=k*TAU/5; cx.beginPath(); cx.arc(x+Math.cos(a)*1.7,yy+Math.sin(a)*1.7,1.5,0,TAU); cx.fill(); } circ(x,yy,1,'#ffb020',0); } }
+  else if(id==='cap'){ cx.beginPath(); cx.moveTo(-12,1); cx.quadraticCurveTo(-11,-11,0,-11); cx.quadraticCurveTo(11,-11,12,1); cx.quadraticCurveTo(0,4,-12,1); cx.closePath(); cx.fillStyle='#e0453a'; cx.fill(); cx.lineWidth=2.4; cx.stroke(); for(const [x,yy,r] of [[-5,-6,2.2],[3,-8,1.8],[7,-3,1.6],[-1,-2.5,1.4]]) circ(x,yy,r,'#fff4e6',0); }
+  else if(id==='halo'){ const b=Math.sin(t*2.4)*1.2; cx.globalAlpha*=.35; cx.lineWidth=6; cx.strokeStyle='#fff3a0'; cx.beginPath(); cx.ellipse(0,-7+b,10,3,0,0,TAU); cx.stroke(); cx.globalAlpha/=.35; cx.lineWidth=2.4; cx.strokeStyle='#ffd23f'; cx.stroke(); }
+  cx.restore(); }
+function drawAura(id,t,fr){ if(!id) return; cx.save(); const RX=29, RY=10, Y=11, F=y=>(y>=Y)===!!fr; // fr: vordere Hälfte (vor dem Helden) statt hintere
+  if(id==='leaf'){ for(let k=0;k<6;k++){ const a=t*1.6+k*TAU/6, y=Y+Math.sin(a)*RY; if(F(y)) ell(Math.cos(a)*RX,y-4,4.2,2.1,k%2?'#62d26f':'#8fe07a',1.5,a+1.2); } }
+  else if(id==='frost'){ cx.globalAlpha=.6; cx.lineWidth=2.4; cx.strokeStyle='#9fe8ff'; cx.beginPath(); cx.ellipse(0,Y,RX,RY,0,fr?0:Math.PI,fr?Math.PI:TAU); cx.stroke(); cx.globalAlpha=1; for(let k=0;k<7;k++){ const a=-t*.8+k*TAU/7, x=Math.cos(a)*RX, y=Y+Math.sin(a)*RY; if(!F(y)) continue; cx.fillStyle='#e6fbff'; cx.strokeStyle='#5ab8e0'; cx.lineWidth=1; cx.beginPath(); cx.moveTo(x,y-5); cx.lineTo(x+2,y); cx.lineTo(x,y+2); cx.lineTo(x-2,y); cx.closePath(); cx.fill(); cx.stroke(); } }
+  else if(id==='ember'){ for(let k=0;k<10;k++){ const ph=(t*.7+k/10)%1, a=k*2.4, x=Math.cos(a)*(RX-4)+Math.sin(t*3+k)*2, y0=Y+Math.sin(a)*RY; if(!F(y0)) continue; cx.globalAlpha=Math.sin(ph*Math.PI)*.95; circ(x,y0-ph*34,2.8-ph*1.4,k%2?'#ffb020':'#ff6a3a',0); } }
+  else if(id==='star'){ if(!fr){ cx.globalAlpha=.3; ell(0,Y,RX,RY,'#ffe27a',0); cx.globalAlpha=1; } cx.fillStyle='#ffd23f'; cx.strokeStyle=OUT; cx.lineWidth=1.3; for(let k=0;k<5;k++){ const a=t*1.1+k*TAU/5, y=Y+Math.sin(a)*RY; if(!F(y)) continue; star5(Math.cos(a)*RX,y-3,4.2,a); cx.fill(); cx.stroke(); } }
+  cx.restore(); }
 function gearLook(){
   const L={cloak:'#35505f',dark:'#243844',scarf:((META.cos&&COS.find(c=>c.id===META.cos.scarf))||{c:'#c8463d'}).c,eyes:'#ffcf5a',mask:null,fur:false,runes:false,thorns:false,wisps:false,bow:{r:13,col:'#7a4a2c',k:null},charm:null};
   const vis=META.gearVis!==false; const c=vis&&eqItem('cloak'); if(c){ const m={ranger:['#4a7d45','#2f5a2e'],shadow:['#2b2440','#1a1528'],rune:['#2c4f96','#1d3468'],bramble:['#7a5230','#553820']}[c.k]; L.cloak=m[0]; L.dark=m[1]; L.ck=c.k; if(c.k==='shadow'&&!eqItem('mask')) L.eyes='#c9a0ff'; L.fur=c.k==='ranger'; L.runes=c.k==='rune'; L.thorns=c.k==='bramble'; L.wisps=c.k==='shadow'; if(c.k==='ranger') L.scarf='#8a5a3a'; }
   const k=vis&&eqItem('mask'); if(k){ L.mask=k.k; if(k.k==='horn') L.eyes='#ff6a4a'; if(k.k==='visor') L.eyes='#7fe8ff'; }
   const b=eqItem('bow'); if(b) L.bow={r:b.k==='long'?16:13,col:ITEMS[b.k].col,k:b.k};
   const ch=vis&&eqItem('charm'); if(ch) L.charm=ITEMS[ch.k].col;
+  const cs=META.cos||{}; L.hat=cs.hat||null; L.aura=cs.aura||null; L.trail=cs.trail||null;
   return L;
 }
 function glowEye(x,y,col,rx,ry){ cx.globalAlpha*=.3; ell(x,y,rx*1.55,ry*1.7,col,0); cx.globalAlpha/=.3; ell(x,y,rx,ry,col,0); }
@@ -4855,7 +4886,7 @@ function drawSprout(noBar){
   const la=P.look, f=Math.cos(la)<0?-1:1, lx=Math.cos(la)*3, ly=Math.sin(la)*2.2;
   const bowA=P.target?P.aim:P.look, back=Math.sin(bowA)<-.3;
   const sw=Math.sin(t*7+P.walkT*6)*(P.moving?2.4:.8), y0=bob-2-P.recoil*1.5;
-  if(back) drawBow(bowA,L);
+  drawAura(L.aura,t); if(back) drawBow(bowA,L);
   ell(-6,11+walk*2.5,4.8,3.6,'#7a4a2d',2.5); ell(6,11-walk*2.5,4.8,3.6,'#7a4a2d',2.5);
   cx.save(); cx.translate(0,y0); cx.scale(sx,sy);
   if(L.ck) sproutCape(L,sw,t);
@@ -4865,9 +4896,10 @@ function drawSprout(noBar){
   ell(-4,-24,6,3.4,'#62d26f',2.5,-.5+swy); ell(9,-24,6.5,3.6,'#62d26f',2.5,.45+swy);
   eyes(0,-3,5.2,lx,ly,1,false); ell(-9+lx*.5,2,3.2,2,'rgba(255,120,120,.55)',0); ell(9+lx*.5,2,3.2,2,'rgba(255,120,120,.55)',0);
   if(L.ck) sproutPoncho(L,t); if(L.mask) sproutMask(L.mask,t);
+  drawHat(L.hat,-15.5,t);
   cx.restore();
   if(L.charm) sproutCharm(L.charm,t);
-  if(!back) drawBow(bowA,L);
+  drawAura(L.aura,t,1); if(!back) drawBow(bowA,L);
   cx.restore();
   if(noBar) return;
   const w=34; cx.fillStyle=OUT; rrect(cx,P.x-w/2-2,P.y-40,w+4,8,4); cx.fill();
@@ -4881,7 +4913,7 @@ function drawStoneHero(noBar){
   const sq=(P.sq||0)*.12, sx=1+sq, sy=1-sq+(P.moving?0:Math.sin(t*2.2)*.015);
   const la=P.look, lx=Math.cos(la)*2.6, ly=Math.sin(la)*1.6;
   const bowA=P.target?P.aim:P.look, back=Math.sin(bowA)<-.3, y0=bob-1-P.recoil*1.2;
-  if(back) drawBow(bowA,L);
+  drawAura(L.aura,t); if(back) drawBow(bowA,L);
   for(const sg of [-1,1]){ cx.fillStyle='#6d717b'; cx.strokeStyle=OUT; cx.lineWidth=2.6; rrect(cx,sg*7-5,8+(sg<0?walk:-walk)*2.2,10,7,3); cx.fill(); cx.stroke(); }
   cx.save(); cx.translate(0,y0); cx.scale(sx,sy);
   const body=()=>{ cx.beginPath(); cx.moveTo(-13,9); cx.lineTo(-16,-1); cx.lineTo(-13,-11); cx.lineTo(-5,-16); cx.lineTo(6,-16); cx.lineTo(14,-10); cx.lineTo(16,0); cx.lineTo(13,10); cx.quadraticCurveTo(0,14,-13,9); cx.closePath(); };
@@ -4895,8 +4927,9 @@ function drawStoneHero(noBar){
   cx.fillStyle='rgba(255,190,60,.3)'; for(const ex of [-5,5]){ cx.beginPath(); cx.ellipse(ex+lx,ly,4.2,3.2,0,0,TAU); cx.fill(); }
   cx.fillStyle='#ffcf4a'; cx.strokeStyle='#2a2230'; cx.lineWidth=1.4; for(const ex of [-5,5]){ cx.beginPath(); cx.ellipse(ex+lx*1.1,ly,2.4,2,0,0,TAU); cx.fill(); cx.stroke(); }
   cx.strokeStyle='#5d626c'; cx.lineWidth=2.4; for(const ex of [-5,5]){ cx.beginPath(); cx.moveTo(ex-3.5+lx,-3.6+ly); cx.lineTo(ex+3.5+lx,-3.2+ly+(ex<0?.8:-.8)*0); cx.stroke(); }
+  drawHat(L.hat,-16,t);
   cx.restore();
-  if(!back) drawBow(bowA,L);
+  drawAura(L.aura,t,1); if(!back) drawBow(bowA,L);
   cx.restore();
   if(noBar) return;
   const w=34; cx.fillStyle=OUT; rrect(cx,P.x-w/2-2,P.y-40,w+4,8,4); cx.fill();
@@ -4914,7 +4947,7 @@ function drawPlayer(noBar){
   const sw=Math.sin(G.time*7+P.walkT*6)*(P.moving?2.4:.8), y0=bob-P.recoil*1.2;
   cx.beginPath(); cx.moveTo(-3*f,-7+y0); cx.quadraticCurveTo(-11*f,-4+sw+y0,-18*f,-6+sw*1.6+y0); cx.lineTo(-17*f,-1.5+sw*1.6+y0); cx.quadraticCurveTo(-10*f,1+sw+y0,-2*f,-3+y0); cx.closePath();
   cx.fillStyle=L.scarf; cx.fill(); cx.lineWidth=2.2; cx.strokeStyle=OUT; cx.stroke();
-  if(back) drawBow(bowA,L);
+  drawAura(L.aura,G?G.time:0); if(back) drawBow(bowA,L);
   ell(-4.5,11+walk*2.2,4,3,'#2a2230',2); ell(4.5,11-walk*2.2,4,3,'#2a2230',2);
   cx.save(); cx.translate(0,y0); cx.scale(1+sq,1-sq);
   const cp=()=>{ cx.beginPath(); cx.moveTo(-7,-10); cx.bezierCurveTo(-10.5,-2,-13,6,-12.5,10); cx.quadraticCurveTo(-6.3,13,0,11); cx.quadraticCurveTo(6.3,13,12.5,10); cx.bezierCurveTo(13,6,10.5,-2,7,-10); cx.closePath(); };
@@ -4951,8 +4984,9 @@ function drawPlayer(noBar){
     glowEye(-2.7,-14.3,L.eyes,.9,.7); glowEye(2.7,-14.3,L.eyes,.9,.7);
     if(m==='bone'){ cx.strokeStyle='#b8382f'; cx.lineWidth=1.5; cx.beginPath(); cx.moveTo(-3.4,-18.8); cx.lineTo(-2.9,-9.6); cx.stroke(); }
     cx.restore(); }
+  drawHat(L.hat,-24.5,G?G.time:0);
   cx.restore();
-  if(!back) drawBow(bowA,L);
+  drawAura(L.aura,G?G.time:0,1); if(!back) drawBow(bowA,L);
   cx.restore();
   if(noBar) return;
   const w=34; cx.fillStyle=OUT; rrect(cx,P.x-w/2-2,P.y-42,w+4,8,4); cx.fill();
@@ -5676,8 +5710,21 @@ function drawSpecialShots(){
     else if(a.wave){ const an=Math.atan2(a.vy,a.vx); cx.save(); cx.translate(a.x,a.y); cx.rotate(an); cx.globalAlpha=Math.min(1,a.life*3); cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.arc(-14,0,17,1,-1,true); cx.closePath(); cx.fill(); cx.strokeStyle='rgba(255,210,90,.9)'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.stroke(); cx.restore(); }
     else if(a.orb){ cx.fillStyle='rgba(180,140,255,.35)'; cx.beginPath(); cx.arc(a.x,a.y,13,0,TAU); cx.fill(); circ(a.x,a.y,7.5,'#b48cff',2.5); circ(a.x-2,a.y-2,2.6,'#fff',0); } }
   if(G.sl) for(const q of G.sl){ const p=q.t/.16, hh=q.h||1.05, a0=q.a-hh, a1=q.a+hh; cx.save(); cx.globalAlpha=(1-p)*.85; cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.arc(P.x,P.y,q.R*(.45+p*.3),a1,a0,true); cx.closePath(); cx.fill(); cx.strokeStyle='rgba(255,210,90,.9)'; cx.lineWidth=3; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.stroke(); cx.restore(); } }
+function cosIcon(key,id){ const c=document.createElement('canvas'); c.width=c.height=112; const t=1.2;
+  withCtx(c,()=>{ if(key==='trail') cx.setTransform(1.45,0,0,1.45,74,56); else cx.setTransform(2.6,0,0,2.6,56,key==='hat'?62:40); cx.lineJoin='round'; cx.lineCap='round';
+    if(key==='hat'){ cx.globalAlpha=.25; circ(0,9,9,'#ffd65c',0); cx.globalAlpha=1; drawHat(id,0,t); }
+    else if(key==='aura'){ cx.scale(.8,.8); drawAura(id,t,0); circ(0,4,9,'#ffd65c',2.2); drawAura(id,t,1); }
+    else { const sv=G, sp0=P.gear; G={ar:[{x:12,y:0,vx:1,vy:0}],time:t}; P.gear={trail:id}; cx.translate(-6,0); drawTrails(); G=sv; P.gear=sp0; cx.strokeStyle=OUT; cx.lineWidth=4.5; cx.beginPath(); cx.moveTo(-2,0); cx.lineTo(16,0); cx.stroke(); cx.strokeStyle='#fff8e6'; cx.lineWidth=2.2; cx.stroke(); cx.fillStyle='#ffd23f'; cx.beginPath(); cx.moveTo(22,0); cx.lineTo(15,-4); cx.lineTo(15,4); cx.closePath(); cx.fill(); cx.lineWidth=1.6; cx.strokeStyle=OUT; cx.stroke(); } });
+  return c; }
+function drawTrails(){ const id=P.gear&&P.gear.trail; if(!id||!G.ar.length) return; const t=G.time; cx.save(); cx.lineCap='round';
+  for(const a of G.ar){ if(a.boom) continue; const l=Math.hypot(a.vx,a.vy)||1, ux=a.vx/l, uy=a.vy/l;
+    if(id==='rainbow'){ cx.globalAlpha=.55; cx.lineWidth=2.6; ['#ff5a6a','#ffd23f','#5ad2ff'].forEach((c,i)=>{ const o=(i-1)*2.6; cx.strokeStyle=c; cx.beginPath(); cx.moveTo(a.x-ux*14-uy*o,a.y-uy*14+ux*o); cx.lineTo(a.x-ux*62-uy*o,a.y-uy*62+ux*o); cx.stroke(); }); }
+    else if(id==='shadow'){ cx.globalAlpha=.28; cx.strokeStyle='#5a3a9a'; cx.lineWidth=9; cx.beginPath(); cx.moveTo(a.x-ux*12,a.y-uy*12); cx.lineTo(a.x-ux*66,a.y-uy*66); cx.stroke(); cx.globalAlpha=.4; cx.strokeStyle='#b48cff'; cx.lineWidth=3; cx.stroke(); }
+    else if(id==='spark'){ cx.fillStyle='#ffe27a'; for(let k=1;k<=5;k++){ const d=10+k*10, w=Math.sin(t*30+k*2+a.x*.1)*4; cx.globalAlpha=.9-k*.15; cx.beginPath(); cx.arc(a.x-ux*d-uy*w,a.y-uy*d+ux*w,2.6-k*.3,0,TAU); cx.fill(); } }
+    else if(id==='petal'){ cx.fillStyle='#ff9cc2'; for(let k=1;k<=4;k++){ const d=10+k*13, w=Math.sin(t*8+k*1.7)*5; cx.globalAlpha=.85-k*.15; cx.beginPath(); cx.ellipse(a.x-ux*d-uy*w,a.y-uy*d+ux*w,3.2,1.8,t*5+k,0,TAU); cx.fill(); } } }
+  cx.restore(); }
 function drawArrows(){
-  drawSpecialShots(); const A=G.ar.filter(a=>!a.boom&&!a.orb&&!a.wave); if(!A.length) return; const tc=A[0].tc;
+  drawTrails(); drawSpecialShots(); const A=G.ar.filter(a=>!a.boom&&!a.orb&&!a.wave); if(!A.length) return; const tc=A[0].tc;
   cx.lineCap='round'; cx.lineJoin='round';
   for(const a of A){ const l=Math.hypot(a.vx,a.vy)||1; a.ux=a.vx/l; a.uy=a.vy/l; }
   cx.globalAlpha=.35; cx.strokeStyle=tc; cx.lineWidth=4; cx.beginPath();
@@ -6640,7 +6687,7 @@ function shareGo(){ sfx('click'); const t=shDuel?duelText():shareText(); const f
 $('bShGo').onclick=shareGo; $('bShX').onclick=()=>{ sfx('close',{vol:.4}); $('sShare').hidden=true; };
 function updShareDot(){ $('bShareTop').classList.toggle('new',!!META.shareNew); }
 $('bShare').onclick=$('bShareTop').onclick=$('bEndShare').onclick=doShare; updShareDot();
-const NOTES=[{v:'1.10',l:['12 neue Erfolge','Alles fusionieren mit einem Knopf','Die Phönixfeder setzt du jetzt selbst ein, wenn du stirbst','Legendäre Fusionen sind ein echtes Spektakel','Deine Spielzeit steht in den Einstellungen']},{v:'1.9',ch:{ci:12,n:'Die Arkane Bibliothek',t:'Bücher flattern durch endlose Regale, und Portale verbinden die Säle. Ozryn, der Archivar, hat dein letztes Kapitel schon geschrieben.'},l:[]},{v:'1.9',ch:{ci:13,n:'Das Wolkenreich',t:'Hoch über den Inseln reißt dich der Wind zum Abgrund. Über allem kreist Nimbor, der Wolkendrache.'},l:[]},{v:'1.9',l:['Bosse kämpfen in mehreren Phasen und haben neue Angriffe','Ein Rivale mit deiner Waffe taucht ab und zu auf','Geheimräume hinter rissigen Wänden','Verfluchte Geschenke: starker Segen, kurzer Fluch','Medaillen für jedes Kapitel','Ausgeruht-Bonus nach einer Pause','Dein eigener Garten neben der Insel','Duell-Karte und Geister-Lauf in der Herausforderung','Der Dämon kommt seltener']},{v:'1.8',ch:{ci:10,n:'Die Erzklüfte',t:'Tief im Berg rasen Loren durch die Stollen und Sprengfässer warten auf einen Funken. Unten gräbt Mahlgor, der Tiefenwurm.'},l:[]},{v:'1.8',ch:{ci:11,n:'Das Dornenreich',t:'Die Dornen wachsen dir nach, also lauf, kämpf dich durch die Tore und bleib nie stehen. Am Ende wartet die Dornenkönigin mit einem Sturm aus Blüten.'},l:[]},{v:'1.8',l:['Glut: Erschwernisse für geschaffte Kapitel, mehr Beute und ein Rekord zum Vergleichen','Gefahren-Tür: riskanter Raum mit sicherer Goldtruhe','Erwachte Talente: noch mehr Stufen nach dem Maximum','Nach einer Niederlage siehst du, was dich erwischt hat','Wasserspeier fairer, Sonnenstrahlen besser sichtbar','Kristallgrotten und Hüterprobe schwerer']},{v:'1.7',ch:{ci:9,n:'Die Rabenfeste',t:'Hoch über den Wolken thront die Rabenfeste, und Morvan, der Geisterkönig, duldet keine Eindringlinge. Sägeblätter kreischen durch die Gänge, Armbrüste zielen aus jedem Winkel – schaffst du alle 30 Räume?'},l:['Neues Kapitel 10: die Rabenfeste mit 30 Räumen','Sägeblätter auf Schienen, Speerfallen und Burggräben','Armbrustschützen und Wasserspeier','Der Schwarze Ritter und Morvan, der Geisterkönig','Eigene Musik und eine neue Insel']},{v:'1.6',ch:{ci:8,n:'Der Zwielichtwald',t:'Im Zwielichtwald teilt sich jeder Pfad – und du entscheidest, wohin er führt. Schatz, Fluch oder Gefahr: Wähle klug, bevor dich die Eule Strix im Mondlicht findet.'},l:['Neues Kapitel 9: der Zwielichtwald','Nach jedem Raum wählst du deinen Weg: Kampf, Gefahr, Fluch, Rast, Schatz oder Händler','Flüche bringen Sonderregeln wie Finsternis – und zwei Fähigkeiten','Schattenwölfe jagen im Rudel, Irrlichter springen umher','Ein neuer Zwischenboss, ein neuer Endboss und eigene Musik']},{v:'1.5',ch:{ci:7,n:'Der Sonnentempel',t:'Tief im Dschungel erwacht ein vergessener Tempel, in dem das Sonnenlicht selbst zur Waffe wird. Weiche den Strahlen aus und stell dich Aurion, dem Herz des Tempels.'},l:['Neues Kapitel 8: der Sonnentempel','Sonnenaugen feuern Lichtstrahlen – geh hinter Säulen in Deckung','Priester schützen ihre Verbündeten mit goldenen Schilden','Jadeschlangen, Pfeilplatten und eine neue Zwischenbossin','Ein neuer Endboss und eigene Musik']},{v:'1.4',ch:{ci:6,n:'Die Kristallgrotten',t:'Unter der Erde funkelt es in allen Farben – doch die Kristalle sind scharf und die Grotten lebendig. Folge dem Leuchten bis zu Prismara, wenn du dich traust.'},l:['Neues Kapitel 7: die Kristallgrotten','Neue Gegner, die Kristallscheiben über den Boden schleudern','Drusen, Splitterlinge und ein neuer Zwischenboss','Ein neuer Endboss wartet in der Tiefe','Eigene Musik für die Grotten']},{v:'1.3',l:['Teile deinen Fortschritt als Bild – wer von euch ist weiter?','Gegner lassen manchmal ein Heilherz fallen','Tagesangebot im Laden','Items im Laden antippen zeigt ihre Werte','Musik, mit eigener Bossmusik','Am PC: größere Darstellung und Tastenkürzel']},{v:'1.2',l:['Neuer Reiter „Proben“: Wochenprobe (jede Woche neu, für alle gleich), Wellenprobe und Hüterprobe','Erfolge mit Kristall-Belohnungen','Neuer Held: der Steinling','Jeder Held hat eigene Fähigkeiten, die im Run auftauchen können','Fortschritt mit Freunden teilen']}];
+const NOTES=[{v:'1.11',l:['Neu im Laden: Hüte, Auren und Spuren für deinen Helden','Königstruhen und Kristalltruhen gibt es jetzt als Wochenvorrat','Die Angebote im Laden wachsen mit deinem Fortschritt']},{v:'1.10',l:['12 neue Erfolge','Alles fusionieren mit einem Knopf','Die Phönixfeder setzt du jetzt selbst ein, wenn du stirbst','Legendäre Fusionen sind ein echtes Spektakel','Deine Spielzeit steht in den Einstellungen']},{v:'1.9',ch:{ci:12,n:'Die Arkane Bibliothek',t:'Bücher flattern durch endlose Regale, und Portale verbinden die Säle. Ozryn, der Archivar, hat dein letztes Kapitel schon geschrieben.'},l:[]},{v:'1.9',ch:{ci:13,n:'Das Wolkenreich',t:'Hoch über den Inseln reißt dich der Wind zum Abgrund. Über allem kreist Nimbor, der Wolkendrache.'},l:[]},{v:'1.9',l:['Bosse kämpfen in mehreren Phasen und haben neue Angriffe','Ein Rivale mit deiner Waffe taucht ab und zu auf','Geheimräume hinter rissigen Wänden','Verfluchte Geschenke: starker Segen, kurzer Fluch','Medaillen für jedes Kapitel','Ausgeruht-Bonus nach einer Pause','Dein eigener Garten neben der Insel','Duell-Karte und Geister-Lauf in der Herausforderung','Der Dämon kommt seltener']},{v:'1.8',ch:{ci:10,n:'Die Erzklüfte',t:'Tief im Berg rasen Loren durch die Stollen und Sprengfässer warten auf einen Funken. Unten gräbt Mahlgor, der Tiefenwurm.'},l:[]},{v:'1.8',ch:{ci:11,n:'Das Dornenreich',t:'Die Dornen wachsen dir nach, also lauf, kämpf dich durch die Tore und bleib nie stehen. Am Ende wartet die Dornenkönigin mit einem Sturm aus Blüten.'},l:[]},{v:'1.8',l:['Glut: Erschwernisse für geschaffte Kapitel, mehr Beute und ein Rekord zum Vergleichen','Gefahren-Tür: riskanter Raum mit sicherer Goldtruhe','Erwachte Talente: noch mehr Stufen nach dem Maximum','Nach einer Niederlage siehst du, was dich erwischt hat','Wasserspeier fairer, Sonnenstrahlen besser sichtbar','Kristallgrotten und Hüterprobe schwerer']},{v:'1.7',ch:{ci:9,n:'Die Rabenfeste',t:'Hoch über den Wolken thront die Rabenfeste, und Morvan, der Geisterkönig, duldet keine Eindringlinge. Sägeblätter kreischen durch die Gänge, Armbrüste zielen aus jedem Winkel – schaffst du alle 30 Räume?'},l:['Neues Kapitel 10: die Rabenfeste mit 30 Räumen','Sägeblätter auf Schienen, Speerfallen und Burggräben','Armbrustschützen und Wasserspeier','Der Schwarze Ritter und Morvan, der Geisterkönig','Eigene Musik und eine neue Insel']},{v:'1.6',ch:{ci:8,n:'Der Zwielichtwald',t:'Im Zwielichtwald teilt sich jeder Pfad – und du entscheidest, wohin er führt. Schatz, Fluch oder Gefahr: Wähle klug, bevor dich die Eule Strix im Mondlicht findet.'},l:['Neues Kapitel 9: der Zwielichtwald','Nach jedem Raum wählst du deinen Weg: Kampf, Gefahr, Fluch, Rast, Schatz oder Händler','Flüche bringen Sonderregeln wie Finsternis – und zwei Fähigkeiten','Schattenwölfe jagen im Rudel, Irrlichter springen umher','Ein neuer Zwischenboss, ein neuer Endboss und eigene Musik']},{v:'1.5',ch:{ci:7,n:'Der Sonnentempel',t:'Tief im Dschungel erwacht ein vergessener Tempel, in dem das Sonnenlicht selbst zur Waffe wird. Weiche den Strahlen aus und stell dich Aurion, dem Herz des Tempels.'},l:['Neues Kapitel 8: der Sonnentempel','Sonnenaugen feuern Lichtstrahlen – geh hinter Säulen in Deckung','Priester schützen ihre Verbündeten mit goldenen Schilden','Jadeschlangen, Pfeilplatten und eine neue Zwischenbossin','Ein neuer Endboss und eigene Musik']},{v:'1.4',ch:{ci:6,n:'Die Kristallgrotten',t:'Unter der Erde funkelt es in allen Farben – doch die Kristalle sind scharf und die Grotten lebendig. Folge dem Leuchten bis zu Prismara, wenn du dich traust.'},l:['Neues Kapitel 7: die Kristallgrotten','Neue Gegner, die Kristallscheiben über den Boden schleudern','Drusen, Splitterlinge und ein neuer Zwischenboss','Ein neuer Endboss wartet in der Tiefe','Eigene Musik für die Grotten']},{v:'1.3',l:['Teile deinen Fortschritt als Bild – wer von euch ist weiter?','Gegner lassen manchmal ein Heilherz fallen','Tagesangebot im Laden','Items im Laden antippen zeigt ihre Werte','Musik, mit eigener Bossmusik','Am PC: größere Darstellung und Tastenkürzel']},{v:'1.2',l:['Neuer Reiter „Proben“: Wochenprobe (jede Woche neu, für alle gleich), Wellenprobe und Hüterprobe','Erfolge mit Kristall-Belohnungen','Neuer Held: der Steinling','Jeder Held hat eigene Fähigkeiten, die im Run auftauchen können','Fortschritt mit Freunden teilen']}];
 function notesCheck(){ const seen=META.seenV||'1.0'; const vn=v=>v.split('.').map(Number).reduce((a,b)=>a*100+b,0); const L=NOTES.filter(n=>vn(n.v)>vn(seen)); if(!L.length){ return; }
   $('nsT').textContent='Neu in Version '+NOTES[0].v; const U=$('nsL'), Cc=$('nsC'); U.innerHTML=''; Cc.innerHTML=''; const chs=L.filter(n=>n.ch).slice(0,3); Cc.classList.toggle('multi',chs.length>1);
   for(const n of chs){ const d=document.createElement('div'); d.className='nsCh'; const tg=document.createElement('div'); tg.className='nwTag'; tg.textContent='Neues Kapitel '+(n.ch.ci+1); const h=document.createElement('h3'); h.textContent=n.ch.n; const p=document.createElement('p'); p.textContent=n.ch.t; d.append(tg,h,islandCanvas(440,300,n.ch.ci,true),p); Cc.append(d); }

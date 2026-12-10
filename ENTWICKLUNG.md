@@ -290,7 +290,7 @@ Alle neuen Funktionen haben ein einmaliges Pop-up in `catchUp()` (Flags in `META
 ## 8. Feedback-Verlauf
 
 - Lukas (10.12., 1 Uhr): kauft fast nur Königstruhen (600, unbegrenzt), um schnell legendäre Ausrüstung zu bekommen. Analyse: K11-Sieg 14.185 Kristalle ≈ 23 Königstruhen; Einnahmen steigen je Kapitel (gem-Faktor 1 → 11,8), Shop-Preise fest → Inflation. Entscheidung Lukas: Wochenvorrat 10 Königstruhen (v1.10.4). Shop-Gesamtprüfung + neue Kaufideen angefragt.
-- Lukas (10.12.): Shop-Vorschläge 1–5 gewählt (Episch-Wochenangebot, Kristalltruhe aufwerten + zusätzlich begrenzen, Tagesangebot wächst mit, Joker bleibt, Kosmetik). Umgesetzt in v1.10.5: 1–3. Offen: 5 Kosmetik (Hüte/Spuren/Auren 1–10k, nicht P2W). Garten-Deko (6) nicht gewählt. Spielzeit-Schätzung ~4 Std „könnte hinkommen“; Truhen/Fusion laufen besser.
+- Lukas (10.12.): Shop-Vorschläge 1–5 gewählt (Episch-Wochenangebot, Kristalltruhe aufwerten + zusätzlich begrenzen, Tagesangebot wächst mit, Joker bleibt, Kosmetik). Umgesetzt in v1.10.5: 1–3. Offen: 5 Kosmetik (Hüte/Spuren/Auren 1–10k, nicht P2W). Garten-Deko (6) nicht gewählt. Lukas 10.12.: Preise sollen mit den Kapiteln steigen (Items + Truhen) → Faktor 1+0,15×Kapitel, in v1.11.0 mit Kosmetik live. Feedback offen: Preise zu steil/flach? Kosmetik-Auswahl? Spielzeit-Schätzung ~4 Std „könnte hinkommen“; Truhen/Fusion laufen besser.
 
 - Lukas (9.12., 23:25): legendäre Fusion schön, aber im letzten Abschnitt nicht flüssig → v1.10.3.
 
@@ -453,6 +453,7 @@ Leitlinie daraus: Archero motiviert durch kurze Runs, häufige kleine Entscheidu
 
 - **1.10.4** Königstruhe im Shop: Wochenvorrat 10 Stück (Preis 600 bleibt), Anzeige „Noch X von 10“ bzw. „Ausverkauft · neue in N Tagen“. Tagesangebot-Königstruhe zählt nicht mit.
 - **1.10.5** Shop wächst mit dem Fortschritt (hiCh = höchstes geschafftes Kapitel): Kristalltruhe ab K7 ohne Gewöhnlich (76/22/2) für 300 und 20 pro Woche (META.kw.c); Wochenangebot ab K8 gezieltes Episch-Item 4000 + Selten 600; Tagesangebot: Item ab K10 Episch (2800), Kristalltruhe ab K7 190. Test dev/tests/shopscale_t.py.
+- **1.11.0** Aussehen im Laden: 5 Hüte (1.500–8.000), 4 Auren (2.500–10.000, vordere/hintere Hälfte um den Helden), 4 Spuren hinter Geschossen (2.500–5.000); rein optisch, feste Preise, nochmal antippen legt ab (META.cos.hat/aura/trail, Besitz META.cos.ow2). Pop-up cos2 ab 3 geschafften Kapiteln. Preise für Truhen und Item-Angebote ×(1+0,15×höchstes geschafftes Kapitel) (pf/sp); Begleiter, Joker, Aussehen fest. Wochen-Episch Basis 3.000, Tages-Episch 2.100. Tests cos_t.py, shopscale_t.py.
 - **1.10.3** Legendäre Fusion im Explosions-Teil flüssiger (Strahlen-Ebene kleiner, Glut ohne box-shadow, weniger Konfetti/Ringe, ein statt zwei Glow-Filter). Messung CPU ×6/DPR 3, 5–8 s: 86 → 147 Frames, lange Frames 18 → 4.
 - **1.10.2** Spieldatei wird beim Start immer frisch geladen (Service Worker fragt index.html mit no-cache nach, offline weiter aus dem Cache). Reparatur: App-Icons und thumb.png wiederhergestellt (versehentlich in 1.9.2 gelöscht → Service-Worker-Installation schlug seitdem fehl), Test-Screenshots aus dem Repo entfernt, `.gitignore` für Screenshots im Wurzelordner.
 - **1.10.1** Truhen- und Fusions-Animationen flüssiger (keine Layout-Animationen mehr, Spiel-Canvas pausiert hinter der Truhe, schwere Arbeit auf Folgeframes verteilt).
