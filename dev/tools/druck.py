@@ -45,7 +45,7 @@ async def main():
         tot = 0
         print(f"K{K} ({await pg.evaluate(f'window.__spr.CHAPTERS[{ci}].n')}), Angriff {ATK}, Leben {HP}")
         for i in rooms:
-            await pg.evaluate(f"window.__spr.loadRoom({i})"); await pg.wait_for_timeout(300)
+            await pg.evaluate(f"window.__spr.loadRoom({i})"); await pg.wait_for_timeout(300); await pg.evaluate("window.__spr.G.dmgBy={}")
             await pg.evaluate(f"""()=>{{ const s=window.__spr; const P=s.P; const sk={{multi:1,front:1,diag:2,fire:1,ice:1,speed:2,crit:3,dodge:1}}; for(const k in sk) s.S[k]=sk[k];
               clearInterval(window.__keep); window.__keep=setInterval(()=>{{ P.atk={ATK}; P.maxHp={HP}; if(P.hp<1e8) P.hp=1e9; document.querySelectorAll('.modal').forEach(m=>{{ if(m.id==='sPick'&&!m.hidden){{ const c=m.querySelector('.card'); c&&c.click(); }} }}); }},50); }}""")
             t0 = await pg.evaluate("window.__spr.G.time")
@@ -57,7 +57,8 @@ async def main():
             dt = await pg.evaluate("window.__spr.G.time") - t0
             dm = await pg.evaluate("window.__spr.G.rdmg||0")
             tot += dm
-            print(f"  Raum {i+1:2d}: Schaden {dm:5.2f} × max. Leben, Zeit {dt:5.1f} s{'' if done else ' (nicht geräumt)'}")
+            by = await pg.evaluate("()=>{const G=window.__spr.G,P=window.__spr.P; const o={}; for(const k in G.dmgBy||{}) o[k]=+(G.dmgBy[k]/P.maxHp).toFixed(2); const b=G.en.find(e=>(e.boss||e.mid)&&!e.dead); return [o, b?Math.round(100*b.hp/b.maxHp):null, G.en.filter(e=>!e.dead).map(e=>e.type+':'+Math.round(100*e.hp/e.maxHp)+'%')]}")
+            print(f"  Raum {i+1:2d}: Schaden {dm:5.2f} × max. Leben, Zeit {dt:5.1f} s{'' if done else ' (nicht geräumt)'}{'' if by[1] is None else f', Boss-Rest {by[1]} %'}  {by[0]}{'' if done else '  übrig '+str(by[2])}")
         print(f"  Summe {tot:.2f} × max. Leben über {len(rooms)} Räume, Ø {tot/len(rooms):.2f}")
         print("ERR", errs[:4]); await b.close()
 asyncio.run(main())
