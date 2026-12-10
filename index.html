@@ -312,7 +312,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.11.1</div>
+<div id="ver">v1.11.2</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -503,7 +503,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.11.1';
+const $=id=>document.getElementById(id), VER='v1.11.2';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1433,7 +1433,7 @@ const SECRET={rn:13,rows:["####...####","#.........#","#..o...o..#","#.........#
 function secPick(){ const ch=chap(); if(G.mode||G.camp||G.exp||G.flee||ch.rooms[0].exp||G.rt||G.room<2||G.room>=NR()-1||(G.secN||0)>=2||G.spawns.some(s=>s.type===ch.mid||s.type==='elite')) return; if(Math.random()>.13) return;
   const L=[]; for(let r=2;r<ROWS-3;r++) for(let c=0;c<COLS;c++){ if(gAt(c,r)!==1) continue; const nb=[[1,0],[-1,0],[0,1]].filter(([dx,dy])=>gAt(c+dx,r+dy)===0).length; if(nb>=1&&r*T>RH*.15) L.push({c,r}); } if(!L.length) return;
   const q=L[(Math.random()*L.length)|0]; G.sec={c:q.c,r:q.r,hp:6,open:false,push:0}; G.secN=(G.secN||0)+1; }
-function secHit(x,y){ const s=G.sec; if(!s||s.open) return; if(Math.floor(x/T)!==s.c||Math.floor(y/T)!==s.r) return; s.hp--; burst(x,y,['#c9b8a0','#8a7e74','#fff'],6,160,{k:'chunk',size:.6}); tone(210+s.hp*25,.08,'square',.04,140); if(s.hp<=0) secOpen(); }
+function secHit(x,y){ const s=G.sec; if(!s||s.open) return; if(Math.floor(x/T)!==s.c||Math.floor(y/T)!==s.r) return; s.hp--; burst(x,y,['#c9b8a0','#8a7e74','#fff'],6,160,{k:'chunk',size:.6}); tone(210+s.hp*25,.08,'square',.04,140); tone(95,.22,'triangle',.07,70); noise(.12,.05,420,'lowpass'); /* hohl */ if(s.hp<=0) secOpen(); }
 function secOpen(){ const s=G.sec; s.open=true; grid[s.r][s.c]=0; terrDirty=true; calcFlow(); const x=s.c*T+T/2, y=s.r*T+T/2; burst(x,y,['#c9b8a0','#8a7e74','#ffe9a0'],26,320,{k:'chunk'}); shake(.3); sfx('boom',{vol:.5,rate:1.2}); sfx('bell',{vol:.45,rate:1.6}); banner('Ein Geheimgang!',''); }
 function secretStart(){ META.st=META.st||{}; META.st.secret=(META.st.secret||0)+1; G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',''); sfx('bell',{vol:.5,rate:1.3});
   if(puz){ const pos=[[T*2.5,RH*.45],[RW/2,RH*.3],[RW-T*2.5,RH*.45],[RW/2,RH*.62]].sort(()=>Math.random()-.5).slice(0,3); G.pz3={pl:pos.map(([x,y])=>({x,y,on:0})),ord:[0,1,2].sort(()=>Math.random()-.5),step:0,show:-2.2,done:false}; }
@@ -1445,7 +1445,9 @@ function secretLogic(dt){
     else for(let i=0;i<3;i++){ const p=z.pl[i]; if(Math.hypot(P.x-p.x,P.y-p.y)<26&&!p.hit){ p.hit=1; p.on=1; if(z.ord[z.step]===i){ z.step++; tone(520+i*130,.2,'sine',.06,0); if(z.step===3){ z.done=true; G.sch={x:RW/2,y:RH*.42,t:1,open:false}; banner('Rätsel gelöst!','Eine Goldtruhe erscheint'); sfx('bell',{vol:.6,rate:1.2}); } } else { z.done=true; G.sch={x:RW/2,y:RH*.42,t:0,open:false}; tone(140,.4,'sawtooth',.06,90); banner('Falsche Platte','Nur eine Holztruhe …'); } } } }
   const c=G.sch; if(c&&!c.open&&Math.hypot(P.x-c.x,P.y-c.y)<30){ c.open=true; gotChest(c.t,c); burst(c.x,c.y,['#ffd23f','#fff'],20,260); } }
 function drawSecret(){ const s=G.sec; if(s){ const x=s.c*T, y=s.r*T; if(!s.open){ cx.save(); cx.strokeStyle='rgba(20,14,10,.75)'; cx.lineWidth=2.2; cx.lineCap='round'; const d=1-s.hp/6; cx.beginPath(); cx.moveTo(x+T*.5,y+T*.15); cx.lineTo(x+T*.42,y+T*.4); cx.lineTo(x+T*.58,y+T*.55); cx.lineTo(x+T*.46,y+T*.85); cx.moveTo(x+T*.42,y+T*.4); cx.lineTo(x+T*.2,y+T*.5); cx.moveTo(x+T*.58,y+T*.55); cx.lineTo(x+T*.8,y+T*.62);
-    if(d>.3){ cx.moveTo(x+T*.2,y+T*.5); cx.lineTo(x+T*.1,y+T*.78); cx.moveTo(x+T*.8,y+T*.62); cx.lineTo(x+T*.88,y+T*.3); } cx.stroke(); if(Math.sin(G.time*2.3+s.c)>.985) part({x:x+rand(T*.2,T*.8),y:y+rand(T*.2,T*.8),vx:0,vy:-20,r:2,col:'#fff6c0',life:.5,drag:1}); cx.restore(); }
+    if(d>.3){ cx.moveTo(x+T*.2,y+T*.5); cx.lineTo(x+T*.1,y+T*.78); cx.moveTo(x+T*.8,y+T*.62); cx.lineTo(x+T*.88,y+T*.3); } cx.stroke(); // v1.11.2: etwas deutlicher, aber dezent: warmes Licht sickert durch den Riss, öfter Funkeln, ab und zu rieselt Staub
+    const gl=.1+.08*Math.sin(G.time*1.7+s.c); cx.strokeStyle='rgba(255,226,140,'+gl+')'; cx.lineWidth=4.5; cx.stroke();
+    if(Math.sin(G.time*2.3+s.c)>.95) part({x:x+rand(T*.2,T*.8),y:y+rand(T*.2,T*.8),vx:0,vy:-20,r:2,col:'#fff6c0',life:.5,drag:1}); if(Math.random()<.012) part({x:x+rand(T*.3,T*.7),y:y+T*.9,vx:rand(-8,8),vy:30,r:1.6,col:'#b8a890',life:.6,drag:1}); cx.restore(); }
     else if(!s.used||G.phase==='door'){ const g=cx.createRadialGradient(x+T/2,y+T/2,2,x+T/2,y+T/2,T*.7); g.addColorStop(0,'rgba(255,233,160,.85)'); g.addColorStop(1,'rgba(255,233,160,0)'); cx.fillStyle=g; cx.fillRect(x-T*.2,y-T*.2,T*1.4,T*1.4); ell(x+T/2,y+T/2,T*.32,T*.38,G.phase==='fight'?'#2a1f18':'#120c08',2); } }
   const z=G.pz3; if(z) for(const p of z.pl){ ell(p.x,p.y,22,13,'#6a6058',2.5); ell(p.x,p.y-2,18,10,p.on>0?'rgba(255,226,122,'+(.4+.6*p.on)+')':'#8a8078',0); if(p.on>.2){ cx.fillStyle='rgba(255,240,170,'+(p.on*.35)+')'; cx.beginPath(); cx.arc(p.x,p.y-2,34,0,TAU); cx.fill(); } }
   const c=G.sch; if(c){ const im=chImg[c.t]||(chImg[c.t]=chestCanvas(c.t,64)); cx.globalAlpha=c.open?.35:1; cx.drawImage(im,c.x-24,c.y-30,48,48); cx.globalAlpha=1; } }
@@ -3817,7 +3819,7 @@ function openItem(it){
   fb.textContent=nm>=2?'Fusion → '+RAR[it.r+1].n:ok?'Fusion mit Joker → '+RAR[it.r+1].n:'Fusion: '+nm+' / 2 weitere '+(fuseSame(it)?d.n:SLOTS.find(s=>s.id===d.slot).n)+' ('+RAR[it.r].n+')';
   fb.onclick=()=>{ if(!ok) return; sfx('click'); openFuse(it); };
   $('itTip').hidden=pv||it.r>=4||it.l>=mx||it.l<2;
-  const rf=$('bRf'), canRf=!pv&&d.slot==='bow'&&(META.wpns||[]).length>1; rf.hidden=!canRf; rf.onclick=()=>{ sfx('click'); openRf(it); };
+  const rf=$('bRf'), canRf=!pv&&d.slot==='bow'&&it.r<4&&(META.wpns||[]).length>1; // Legendär nicht umschmiedbar (Lukas 10.12.) rf.hidden=!canRf; rf.onclick=()=>{ sfx('click'); openRf(it); };
   const eq=META.eq[d.slot]===it.id;
   $('bEquip').textContent=eq?'Ablegen':'Anlegen';
   $('bEquip').onclick=()=>{ if(eq) delete META.eq[d.slot]; else META.eq[d.slot]=it.id; saveMeta(); sfx(eq?'close':'pick',{vol:.6}); closeItem(); renderGear(); };
@@ -6160,7 +6162,8 @@ function updFlee(dt){ const W=G.fw; if(!W) return; const fight=G.phase==='fight'
   W.t+=dt;
   if(!fight){ if(G.phase!=='dying') W.y=Math.min(RH+T*2.5,W.y+dt*150); return; }
   if(W.t<(W.boss?2.2:3.5)) return;
-  let v=W.boss?36:20+1.1*Math.min(G.room,16); if(!W.boss&&W.y-P.y>540) v*=2.6; else if(!W.boss&&W.y-P.y<T*3) v*=.45;
+  const er=G.room<=5?3:G.room===6?1.5:0; // v1.11.2 (Lukas 10.12.): R1–5 waren keine Gefahr mehr → etwas schneller, bremst weniger
+  let v=W.boss?36:20+1.1*Math.min(G.room,16)+er; if(!W.boss&&W.y-P.y>540) v*=2.6; else if(!W.boss&&W.y-P.y<T*3) v*=G.room<=5?.6:.45;
   let lim=W.lim!=null?W.lim:-1e9; for(const g of G.gts) if(!g.open&&g.y<W.y) lim=Math.max(lim,g.y+T*6.5);
   W.y=Math.max(lim,W.y-v*dt);
   if(!P.dead&&P.y+P.hr>W.y){ const dy=W.y-P.hr-P.y; moveCircle(P,0,Math.max(-8,dy),playerSolid); W.dmgT-=dt; if(W.dmgT<=0){ W.dmgT=.55; HSRC='fw'; hurt(11*cdm()); } } else W.dmgT=Math.min(W.dmgT,.15);
