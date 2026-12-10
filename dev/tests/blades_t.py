@@ -13,6 +13,9 @@ async def main():
         r=await pg.evaluate("""()=>{ const s=window.__spr, G=s.G, P=s.P; const mk=()=>{ G.bl.length=0; for(let i=0;i<5;i++) G.bl.push({x:P.x+30+i*8,y:P.y,vx:0,vy:0,dmg:1,r:7,life:6}); };
           G.wpn='blades'; const o=[G.wpn]; mk(); s.slash(0,1); o.push(G.bl.length); s.S.bl_parry=1; mk(); s.slash(0,1); o.push(G.bl.length); s.S.bl_parry=0; G.bl.length=0; return o; }""")
         print("Waffe, übrig ohne/mit Parade:",r); ok&= r[1:]==[4,3]
+        r=await pg.evaluate("""()=>{ const s=window.__spr, G=s.G, P=s.P; P.pCrit=false; G.bl.length=0; G.bl.push({x:P.x+60,y:P.y,vx:0,vy:0,dmg:1,r:7,life:6}); s.slash(0,1); const far=!!P.pCrit;
+          G.bl.push({x:P.x+16,y:P.y,vx:0,vy:0,dmg:1,r:7,life:6}); s.slash(0,1); return [far, !!P.pCrit]; }""")
+        print("Perfekte Parade weit/knapp:",r); ok&= r==[False,True]
         await pg.wait_for_timeout(8000)
         print("Zustand:",await pg.evaluate("[window.__spr.state, window.__spr.G.room, Math.round(window.__spr.P.hp)]"))
         await b.close()
