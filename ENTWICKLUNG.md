@@ -528,7 +528,7 @@ Prüfung: Hades hat kein klassisches NG+. Nach der ersten Flucht öffnet sich de
 - **Akt 2 = K19 ff.**, neue Region nach dem Finale, eigenes Akt-Finale später. Zyklus 3 erst, wenn Zyklus 2 ausgespielt ist.
 - **Umsetzung in Etappen:** (a) K17 normal (Kapitel-Thread). (b) Großes Update: K18-Finale + Abspann + Zyklus-2-Grundgerüst (Schalter, Stärke, Eindringlinge, Spiegeln, Färbung, Rekorde, Welk-Kern) und Welk-Erwachen/Varianten für K1–K6. (c) Weitere Updates mit Varianten und Bossphasen für K7–K12 und K13–K18. So kommt regelmäßig neuer Inhalt. Technik: `G.zy`, Rekorde über `chBest(i)` mit Zyklus-Schlüssel, Stärke über `glutLift`, optionaler Haken `ED[boss].welk`, Färbung über die Palette.
 - **Aufwand:** Finale hoch (ein besonderes Kapitel plus Abspann). Grundgerüst mittel. Varianten und Bossphasen hoch, aber in Etappen. **Sicherheit** ca. 60 %, die größte Unsicherheit ist, ob Eindringlinge und Varianten frisch genug wirken.
-- **Offen für Lukas:** Finale bei K18? Kurzer Abspann als Ausnahme von „nur Mini-Intro“? (Stärke entschieden: steigend.)
+- **Entschieden (Lukas 11.12.):** Zyklus 2 steigend, kurzer Abspann ist erwünscht (Ausnahme von „nur Mini-Intro“). Offen: Finale bei K18 bestätigen, wenn K17 fertig ist.
 
 ---
 
