@@ -7,7 +7,7 @@ Object.assign(ED,{
  cannon:{hp:460,r:18,spd:0,dmg:19,gems:4,col:'#5a4030',heavy:true},
  eel:{hp:290,r:15,spd:150,dmg:20,gems:4,col:'#4a6a3e'},
  bosun:{hp:3800,r:32,spd:72,dmg:40,gems:42,col:'#24424a',heavy:true},
- boss15:{hp:240000,r:50,spd:0,dmg:58,gems:225,col:'#6a3a5a',heavy:true,boss:true}});
+ boss15:{hp:170000,r:50,spd:0,dmg:58,gems:225,col:'#6a3a5a',heavy:true,boss:true}});
 Object.assign(CH,{K:'crab',P:'pirate',C:'cannon',N:'eel'});
 Object.assign(ENN,{crab:'Krabbe',pirate:'Geisterpirat',cannon:'Kanonenwrack',eel:'Muräne',log:'Treibholz',bosun:'Bootsmann Grauhand'});
 MTH.push({bpm:92, root:55, lead:'triangle', bass:'sine', cut:1900, dens:.5, del:.44, ch:[[0,3,7],[-2,2,5],[-4,0,3],[-5,-2,2]], sc:[0,2,3,5,7,8,10], drum:'soft', bell:true, bch:[[0,3,7],[1,4,8],[-4,0,3],[-2,1,5]]});
