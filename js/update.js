@@ -162,7 +162,7 @@ function updGems(dt){
     const d=Math.hypot(P.x-g.x,P.y-g.y);
     if(!g.mag&&!P.dead&&(vac&&g.t>.35||d<55)) g.mag=true;
     if(g.mag&&!P.dead){ g.ms=Math.min(1100,g.ms+dt*1800); g.vx=(P.x-g.x)/d*g.ms; g.vy=(P.y-g.y)/d*g.ms; g.x+=g.vx*dt; g.y+=g.vy*dt;
-      if(d<16){ G.gm.splice(i,1); if(g.h) collectHeart(); else collectGem(); continue; } }
+      if(d<16){ G.gm.splice(i,1); if(g.h) collectHeart(); else collectGem(g.v||1); continue; } }
     else { const ox=g.x, oy=g.y; g.vx*=Math.exp(-dt*4); g.vy*=Math.exp(-dt*4); g.x+=g.vx*dt; g.y+=g.vy*dt; if(moveSolid(Math.floor(g.x/T),Math.floor(g.y/T))){ g.x=ox; g.y=oy; g.vx*=-.5; g.vy*=-.5; } }
   }
 }
@@ -171,11 +171,17 @@ function heartDrop(e){ if(e.boss||e.mid||e.type==='gbeetle'||G.mode==='rush'||G.
   const miss=1-P.hp/P.maxHp; if(miss<.1||glutOn('heart')) return; const p=(.01+.08*miss)*(G.hard?.6:1);
   if(Math.random()<p){ G.hrtRoom=true; G.gm.push({h:1,x:e.x,y:e.y,vx:rand(-90,90),vy:rand(-90,90),z:4,vz:rand(180,260),ms:0,mag:false,t:0}); } }
 function collectHeart(){ G.hz=(G.hz||0)+1; heal(Math.max(10,P.maxHp*.1)); sfx('gem',{vol:.5,rate:.75,vary:0}); tone(520,.18,'sine',.08,880); burst(P.x,P.y-6,['#ff5a6a','#ffb0b8','#fff'],12,170,{size:.9}); }
-function collectGem(){
-  G.gems++; G.gemCombo=(G.time-G.gemLast<.3)?Math.min(G.gemCombo+1,18):0; G.gemLast=G.time;
-  tone(880*Math.pow(2,G.gemCombo/12),.07,'sine',.1); if(G.gemCombo%4===0) sfx('gem',{vol:.3,rate:1+G.gemCombo*.05,vary:0});
+function collectGem(v){
+  G.gems+=v||1; G.gemCombo=(G.time-G.gemLast<.3)?Math.min(G.gemCombo+1,18):0; G.gemLast=G.time;
+  const tn=performance.now(); if(tn-(G.gTn||0)>35){ G.gTn=tn; tone(880*Math.pow(2,G.gemCombo/12),.07,'sine',.1); } if(G.gemCombo%4===0) sfx('gem',{vol:.3,rate:1+G.gemCombo*.05,vary:0});
   burst(P.x,P.y-6,['#62f0ff','#fff'],3,120,{size:.7});
 }
+/* v1.14.4: Kristalle gebündelt. Ab hohen Kapiteln (Kristall-Faktor bis 14,5) fielen pro Gegner Dutzende Einzel-Kristalle,
+   mit Gedränge/Albtraum über 1.000 pro Raum → Ruckeln beim Zeichnen und Hunderte Töne beim Einsammeln. Jetzt höchstens mx Kristalle
+   pro Drop (Wert verteilt, Summe gleich) und höchstens 240 im Raum (darüber wird der Wert auf liegende Kristalle gelegt). */
+function dropGems(x,y,n,sp,mx){ if(n<=0) return; const k=Math.min(n,mx||8), b=Math.floor(n/k); let r=n-b*k;
+  for(let i=0;i<k;i++){ const v=b+(r>0?1:0); r--; if(G.gm.length>=240){ const g=G.gm[(Math.random()*G.gm.length)|0]; if(!g.h){ g.v=(g.v||1)+v; continue; } }
+    G.gm.push({x,y,vx:rand(-sp,sp),vy:rand(-sp,sp),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6),v}); } }
 function updParts(dt){
   for(let i=G.fx.length-1;i>=0;i--){ const p=G.fx[i]; p.t+=dt; if(p.t>=p.life){ G.fx.splice(i,1); continue; }
     const k=Math.exp(-dt*p.drag); p.vx*=k; p.vy*=k; p.vy+=p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; }

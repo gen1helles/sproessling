@@ -142,7 +142,7 @@ function kill(e){
   if(glutOn('grave')&&!e.boss&&!e.mid&&G.phase==='fight'&&!P.dead){ ringBullets(e.x,e.y,6,92,e.dmg*.45,rand(0,1)); ring(e.x,e.y,8,44,'#b06cff',.3,4); }
   if(e.type==='mite'&&G.phase==='fight'&&!P.dead){ const a0=rand(0,TAU); for(let k=0;k<4;k++) disc(e.x,e.y,a0+k*TAU/4,105,e.dmg*.7,{r:7}); }
   const n=Math.round(ED[e.type].gems*chap().gem*(e.champ?3:1)*(G.gmul||1));
-  for(let i=0;i<n;i++) G.gm.push({x:e.x,y:e.y,vx:rand(-130,130),vy:rand(-130,130),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)});
+  dropGems(e.x,e.y,n,130);
   heartDrop(e); if(e.type==='rival') rivWin(e);
   sfx(Math.random()<.5?'kill1':'kill2',{vol:.8,rate:e.boss?.6:1.1,min:.04}); tone(e.boss?160:520,.12,'triangle',.06,e.boss?60:180);
   shake(e.boss?1:e.type==='elite'?.5:.2,e.boss||e.type==='elite'?1:.5); stop(e.boss?.28:e.type==='elite'?.08:.045,e.boss||e.type==='elite');
@@ -150,7 +150,7 @@ function kill(e){
   if(S.vamp) heal(2*S.vamp*(S.syn_blood&&P.rushT>0?3:1),true);
   if(e.type==='gbeetle'){ G.wheel=true; banner('Kristallkäfer!','Nach dem Raum wartet ein Glücksrad'); sfx('coins',{vol:.7}); vibe([20,30,40]); }
   if(!e.boss){ G.combo=(G.time-(G.lastK||-9)<1.4)?(G.combo||0)+1:1; G.lastK=G.time;
-    if(G.combo>=3){ G.cb={n:G.combo,t:0}; tone(480+Math.min(G.combo,20)*45,.09,'triangle',.045,0); if(G.combo>=5) G.gm.push({x:e.x,y:e.y,vx:rand(-130,130),vy:rand(-130,130),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); } }
+    if(G.combo>=3){ G.cb={n:G.combo,t:0}; tone(480+Math.min(G.combo,20)*45,.09,'triangle',.045,0); if(G.combo>=5) dropGems(e.x,e.y,1,130); } }
   if(S.syn_thermo&&e.burn>0&&!e.boss){ ring(e.x,e.y,10,70,'#ffb13b',.3,6); burst(e.x,e.y,['#ff6a2b','#7fe8ff','#fff'],14,260); for(const o of G.en){ if(o===e||!targetable(o)) continue; if(Math.hypot(o.x-e.x,o.y-e.y)<70+o.r) damage(o,P.atk*.8,{col:'#ffb13b',size:16}); } }
   if(S.syn_plague&&e.psn>0){ ring(e.x,e.y,10,100,'#8be36b',.35,6); for(const o of G.en){ if(o===e||o.dead) continue; if(Math.hypot(o.x-e.x,o.y-e.y)<100+o.r){ o.psn=Math.max(o.psn||0,e.psn); o.psnT=3; o.psnD=Math.max(o.psnD||0,e.psnD); } } }
   const isMid=e.type===chap().mid;

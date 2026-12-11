@@ -53,7 +53,7 @@ function tideSet(ph){ const d=G.td; if(!d) return; d.ph=ph; const sr=G.sr!=null?
   if(ph==='fall'){ d.t=TIDE.fall; noise(.9,.04,700,'lowpass'); } }
 function tideForce(){ const d=G.td; if(d&&(d.ph==='low')){ d.t=.01; } }
 function shellPile(){ if(!LOW||G.phase!=='fight') return; for(let q=0;q<20;q++){ const i=(Math.random()*LOW.length)|0; if(!LOW[i]) continue; const x=(i%COLS)*T+T/2, y=((i/COLS)|0)*T+T/2; if(Math.hypot(x-P.x,y-P.y)<90) continue;
-    const n=3+((Math.random()*3)|0); for(let k=0;k<n;k++) G.gm.push({x,y,vx:rand(-60,60),vy:rand(-60,60),z:4,vz:rand(120,200),ms:0,mag:false,t:rand(0,6)}); burst(x,y,['#fff4e0','#f0c8b0','#cfe8e0'],8,140); return; } }
+    const n=3+((Math.random()*3)|0); dropGems(x,y,n,60); burst(x,y,['#fff4e0','#f0c8b0','#cfe8e0'],8,140); return; } }
 function driftLogs(){ const sr=G.sr!=null?G.sr:G.room; if(sr<2&&!G.mode) return; const d=G.td, rows=[];
   for(let r=1;r<ROWS-2;r++){ let n=0; for(let c=0;c<COLS;c++) n+=LOW[c+r*COLS]; if(n>=8) rows.push(r); }
   rows.sort(()=>Math.random()-.5); const k=Math.min(rows.length,sr>=10||d.boss?2:1);
