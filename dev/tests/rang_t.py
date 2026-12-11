@@ -48,7 +48,7 @@ async def main():
             s.META.glut[8]=['rust','rust','rust','tough','tough','tough','rage','clock','clock']; s.newRun(8); const a1=s.MS.atk;
             const e=s.mkEnemy('blob',100,100), e2=s.mkEnemy(s.CHAPTERS[8].mid||'blob',100,100); return {a0,a1,rust:s.gl.glutLv('rust'),hp:e.hp/(e.maxHp/1)*1, eh:e.hp, mid:!!e2.rage, lim:s.gl.clockLim()}; }""")
         print("Effekte:",r); ok&= r['a1']<r['a0'] and r['rust']==3 and r['lim']>0
-        r=await pg.evaluate("""()=>{ const s=window.__spr; s.META.glut[8]=[]; s.newRun(8); const e=s.mkEnemy('blob',100,100).hp; s.META.glut[8]=['tough','tough','tough']; s.newRun(8); const e3=s.mkEnemy('blob',100,100).hp; return e3/e; }""")
+        r=await pg.evaluate("""()=>{ const s=window.__spr; s.META.glut[8]=[]; s.newRun(8); const e=s.mkEnemy('blob',100,100).hp; s.META.glut[8]=['tough','tough','tough']; s.newRun(8); const e3=s.mkEnemy('blob',100,100).hp; return e3/e/s.gl.lift().hp; }""")
         print("Harte Haut III Faktor:",round(r,2)); ok&= abs(r-2)<.05
         # 5 Flammenrahmen
         r=await pg.evaluate("()=>{ const g=window.__spr.gl; return [g.glutTier(9),g.glutTier(10),g.glutTier(20),g.glutTier(31)]; }"); print("Flammen-Stufen:",r); ok&= r==[0,1,2,3]
