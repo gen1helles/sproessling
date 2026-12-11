@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 11. Dezember 2026 · Version **v1.14.2**
+Stand: 11. Dezember 2026 · Version **v1.14.3**
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.2)
+## 6. Stand (v1.14.3)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Lukas (11.12. abends): K1 mit Glut 31 + Albtraum gewonnen, Gerät lud noch v1.14.0 aus dem Cache (ohne Glut-Angleichung) → sehr leicht. Mit v1.14.2 viel schwerer, nach ca. 3 Räumen tot → „passt“, Langzeitziel ok. Rekord soll zurück auf Glut 9 → Knopf in v1.14.3.
 - Lukas (11.12. nachmittags): Wunsch Freundes-Rangliste ohne Server per Code + mehr Glutstufen. Konzept-Vorschläge 1, 2, 3, 5 gewählt (Geist nicht), Glut A–G mit angepassten Punkten (Elite-Eigenschaft nur 1, Rost härter, Bosse bisher nicht fordernd genug) → v1.14.0.
 - Lukas (11.12. nachts): alle Talente inkl. erwachter Stufen maxed, Items noch nicht. Empfehlung: keine weitere reine Werte-Stufe, neue Kristall-Ziele kommen aus der Ideen-Runde (Sonntag). Wunsch „Alle Truhen öffnen“ mit Effekt bei Episch, Legendär weiter einzeln → 1.13.3.
 - Freund (10.12., 23 Uhr, v1.13.1): sauer, dass er viel Albtraum gespielt hat, durch den Weltenbaum-Neustart dafür aber kein Material hat und es jetzt braucht. Wunsch „Farming-Modus“: Material auf den Sieg eines Kampfes setzen und mit Quote zurückbekommen, oder Zusatzziel „ohne Lebensverlust gewinnen“ = mehr Material. Prüfung (Ideen-Thread): Einsatz-Wette abgeraten (Verlustaversion; simuliertes Glücksspiel kann laut PEGI-Regeln eine 18er-Einstufung auslösen, wichtig für den Play-Store-Plan). Lukas wählte beide Vorschläge → v1.13.2: (1) einmalige, gedeckelte Nachzahlung für bisherige Albtraum-Siege/Glut-Rekorde je Kapitel, (2) Makellos-Bonus ohne Einsatz (Boss ohne Treffer → mehr Material, Vorbild Master Round in Enter the Gungeon). Albtraum und Glut auf geschafften Kapiteln sind schon jetzt der Farm-Weg (Albtraum ×1,25 statt ×0,25, also etwa 5× so viel wie normal). Feedback des Freundes dazu abwarten.
@@ -152,6 +153,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 9. Offen
 
+- **Temporär (Lukas 11.12.):** Knopf „Rekord zurücksetzen“ im Glut-Fenster (`glRecUI` in `js/lobby/ausruestung.js`, `#glRec` in index.html/CSS, Test `glrst_t.py`) beim **übernächsten Update nach v1.14.3 wieder entfernen**, damit ihn niemand versehentlich drückt.
 - **Rangliste/Glut (1.14):** Funktioniert der Code-Austausch per WhatsApp? Sind Glut 20+ und 31 erreichbar, aber ein Langzeitprojekt? Sanduhr-Limit und Todesgruß fair? Wütende Hüter spürbar?
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
@@ -190,6 +192,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.3** Glut-Fenster: Knopf „Rekord zurücksetzen“ (Wert wählbar, Bestätigung; temporär, für Läufe mit veralteter Version).
 - **1.14.2** Technischer Umbau ohne sichtbare Änderung: Spiel-Code aus der 1,2-MB-`index.html` in ~50 Module (`js/`, `css/spiel.css`) aufgeteilt, damit Threads nur die nötigen Dateien lesen (spart Nutzungslimit). Versions-Werkzeug `dev/tools/version.py`, Dateikarte in CLAUDE.md, ENTWICKLUNG.md verschlankt (Details nach `docs/`).
 - **1.14.1** Glut-Angleich: hohe Glut zieht ältere Kapitel an die Werte deines stärksten Kapitels heran (Lukas: Max-Glut überall Langzeitziel).
 - **1.14.0** Rangliste mit Freunden (Code-Abgleich, Kronen, Wochen-Duell, Profil, Überholt-Meldungen) + Glut v1.14 (Ränge, 6 neue Bedingungen, max 31, Flammenrahmen, Kristall-Bonus gedeckelt). Pop-ups `seen.rank`, `seen.glut2`. Details Abschnitt 6.
