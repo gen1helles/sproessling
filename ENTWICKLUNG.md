@@ -409,6 +409,20 @@ Langzeitziel nach Lukas' Wahl (Sonderrunde Langzeitmotivation, Vorbilder Stardew
 
 ## 9. Offen
 
+### Übergabe Spätspiel-Features (WIP, 11.12.)
+Branch `claude/spaetspiel-1797009448` (auf main v1.14.1, NICHT gemergt, keine Version vergeben, geplant v1.15.0). Auftrag Lukas 11.12.: alle 4 Ideen aus Ideen-Runde 3 bauen (Spezifikation unten „Runde 3“), Held und Glut-Prunk vorher mit Bildern zeigen, Merge nur nach OK.
+- **Fertig (Code, noch nicht gezeigt):**
+  - Held „Funkling“ (`CHARS.ember`, 25.000 Kristalle, Leben 80 %, Angriff 110 %, Aufwerten ×4 teurer via `CHARS[id].up`): passiv „Letzter Funke“ = `emberMul()` bis +`emberMax(l)` % Schaden (50 + 2/Stufe), voll bei 25 % Leben; Run-Skills `h_blaze` (voll schon bei 40 %), `h_ash` (Heilung pro Kill, in `kill()`). Zeichnung `drawEmberHero` (Kopfflamme wächst mit fehlendem Leben, im Menü fester Wert .3).
+  - Glut-Prunk: `glutSum()` = Summe der Kapitel-Glut-Rekorde. Stücke mit `gl`-Schwelle: Spur `blaze` Glutschweif 10k/40, Hut `emberc` Glutkrone 20k/100, Aura `flamering` Flammenkreis 30k/160, Hut `phoenix` Phönixkamm 40k/250, Aura `whiteglow` Weißglut 50k/400. Laden zeigt Schloss „Glut-Summe x / N“ (CSS .glc/.lck/.gll).
+  - Bilder: `/mnt/project-files/spaetspiel/` (hero_*, prunk_*). err.py ok.
+- **Offen:**
+  1. Bilder Held + Prunk Lukas zeigen, Feedback einarbeiten.
+  2. Prunk im Freundes-Profil/Rangliste anzeigen (`rkMeData` um Glut-Summe + getragenen Prunk erweitern, Profilzeile).
+  3. Glut je Waffe + Kopfgeld (Rekord je Waffe, einmalig Weltenbaum-Material/Siegel, Waffen-Abzeichen im Profil).
+  4. Gravuren-Werkstatt (Kristalle, steigende Preise ~250k gesamt, 1 je legendärem Item, frei tauschbar, kein Zufall; Glaskanone/Querschläger/Wurzelherz …), danach `wandcheck.py`.
+  5. Tests: `cos_t.py` erwartet 20 Angebote → jetzt 25 anpassen; neuen Test für Held/Prunk/Gravuren. Version überall auf 1.15.0, NOTES, Pop-ups (CAP beachten), §6/§10, PR + Entscheidungskarte.
+- Hinweis: index.html wird gerade in Module aufgeteilt → diesen Branch danach auf die neue Struktur übertragen (Diff gegen main v1.14.1 betrifft nur index.html).
+
 - **Rangliste/Glut (1.14):** Funktioniert der Code-Austausch per WhatsApp? Sind Glut 20+ und 31 erreichbar, aber ein Langzeitprojekt? Sanduhr-Limit und Todesgruß fair? Wütende Hüter spürbar?
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
