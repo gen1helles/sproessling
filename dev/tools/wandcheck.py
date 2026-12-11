@@ -3,8 +3,9 @@
 # Profile: DEVn (so testen die Threads K n) und MAX (alles auf Maximum = Decke des Fortschritts).
 import asyncio, re, pathlib
 from playwright.async_api import async_playwright
-SRC = pathlib.Path(__file__).resolve().parents[2] / 'index.html'
-BOSSHP = {m[0]: int(m[1]) for m in re.findall(r"\b(boss\d*):\{hp:(\d+)", SRC.read_text(encoding='utf-8'))}
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SRC_TXT = '\n'.join(p.read_text(encoding='utf-8') for p in sorted((ROOT / 'js').rglob('*.js')))  # Spiel-Code liegt seit v1.14.2 in js/
+BOSSHP = {m[0]: int(m[1]) for m in re.findall(r"\b(boss\d*):\{hp:(\d+)", SRC_TXT)}
 JS = r"""
 (ch)=>{ const S=window.__spr, M=S.META;
   const setM=o=>{ for(const k of Object.keys(M)) delete M[k]; Object.assign(M,JSON.parse(JSON.stringify(o))); };
