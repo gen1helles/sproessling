@@ -7,7 +7,7 @@ async def main():
         errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto("http://localhost:8765/index.html?ns"); await pg.wait_for_timeout(400)
         await pg.evaluate("()=>{window.prompt=()=>'dev6'; document.getElementById('bCode').click();}"); await pg.wait_for_timeout(1800)
-        await pg.evaluate("()=>{ const m=JSON.parse(localStorage.getItem('spr_meta')); m.seen={cu1:1,fgift:1,gearvis:1,k7:1,mst:1,hard:1,rest:1,glut:1,risk:1,rival:1,garden:1,duel:1,cgift:1,med:1,chalfair:1,cos2:1}; localStorage.setItem('spr_meta',JSON.stringify(m)); }"); await pg.reload(); await pg.wait_for_timeout(1800)
+        await pg.evaluate("()=>{ const m=JSON.parse(localStorage.getItem('spr_meta')); m.seen={rank:1,glut2:1,cu1:1,fgift:1,gearvis:1,k7:1,mst:1,hard:1,rest:1,glut:1,risk:1,rival:1,garden:1,duel:1,cgift:1,med:1,chalfair:1,cos2:1}; localStorage.setItem('spr_meta',JSON.stringify(m)); }"); await pg.reload(); await pg.wait_for_timeout(1800)
         if not await pg.evaluate("document.getElementById('sNotes').hidden"): await pg.evaluate("document.getElementById('bNotes').click()"); await pg.wait_for_timeout(900)
         seen=[]
         for i in range(4):
