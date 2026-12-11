@@ -523,12 +523,12 @@ Prüfung: Hades hat kein klassisches NG+. Nach der ersten Flucht öffnet sich de
   2. *Welk-Varianten:* Je Kapitel bekommen 1–2 eigene Gegner eine verdrehte Spielweise (z. B. der Schleim teilt sich, der Schütze schießt doppelt vorausschauend). Nicht dasselbe wie die Elite-Eigenschaft der Glut.
   3. *Welk-Erwachen der Bosse:* Jeder Boss bekommt eine zusätzliche letzte Phase mit einem neuen Angriff. Das passt zu Lukas' Wunsch nach fordernderen Bossen.
   4. Räume gespiegelt bzw. neu gemischt, Welk-Farbton, Musik tiefer gestimmt.
-  - *Stärke:* entweder flach auf Finale-Niveau (`glutLift`-Prinzip, Empfehlung) oder steigend (+2 % je Kapitel). Glut gilt obendrauf und bleibt das Punkte-Spiel.
+  - *Stärke (Lukas 11.12.: steigend):* Zyklus-2-K1 auf Finale-Niveau (`glutLift`-Prinzip), danach +2 % je Kapitel (Zyklus-2-K18 ≈ +35 % über dem Finale). Glut gilt obendrauf. Pflicht: `wandcheck.py` um Zyklus 2 erweitern, damit die Steigerung mit Items/Gravuren/neuem Held schaffbar bleibt.
   - *Belohnung (seitlich, keine Werte):* Der erste Zyklus-2-Sieg je Kapitel gibt einen **Welk-Kern**, ein neues Material für eine Akt-2-Bauinsel im Weltenbaum („Wurzelhalle“). Die Halle schaltet einen zweiten Aspekt je Waffe frei, ein neues Set und Gravur-Vorlagen (passt zu Runde 3). Dazu eigene Medaillen und Ranglisten-Spalte für Zyklus 2.
 - **Akt 2 = K19 ff.**, neue Region nach dem Finale, eigenes Akt-Finale später. Zyklus 3 erst, wenn Zyklus 2 ausgespielt ist.
 - **Umsetzung in Etappen:** (a) K17 normal (Kapitel-Thread). (b) Großes Update: K18-Finale + Abspann + Zyklus-2-Grundgerüst (Schalter, Stärke, Eindringlinge, Spiegeln, Färbung, Rekorde, Welk-Kern) und Welk-Erwachen/Varianten für K1–K6. (c) Weitere Updates mit Varianten und Bossphasen für K7–K12 und K13–K18. So kommt regelmäßig neuer Inhalt. Technik: `G.zy`, Rekorde über `chBest(i)` mit Zyklus-Schlüssel, Stärke über `glutLift`, optionaler Haken `ED[boss].welk`, Färbung über die Palette.
 - **Aufwand:** Finale hoch (ein besonderes Kapitel plus Abspann). Grundgerüst mittel. Varianten und Bossphasen hoch, aber in Etappen. **Sicherheit** ca. 60 %, die größte Unsicherheit ist, ob Eindringlinge und Varianten frisch genug wirken.
-- **Offen für Lukas:** Finale bei K18? Kurzer Abspann als Ausnahme von „nur Mini-Intro“? Zyklus-2-Stärke flach oder steigend?
+- **Offen für Lukas:** Finale bei K18? Kurzer Abspann als Ausnahme von „nur Mini-Intro“? (Stärke entschieden: steigend.)
 
 ---
 
