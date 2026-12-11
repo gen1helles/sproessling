@@ -356,7 +356,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.14.0</div>
+<div id="ver">v1.14.1</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -557,7 +557,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.14.0';
+const $=id=>document.getElementById(id), VER='v1.14.1';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -1696,6 +1696,7 @@ function mkEnemy(type,x,y,k){
   if(type==='harpy'){ e.st='circle'; e.t=rand(1.2,2.2); }
   if(type==='jelly'){ e.st='drift'; e.t=rand(1.2,2.2); }
   if(G.mode==='rush'&&e.boss){ e.hp*=1+.06*G.room; e.maxHp=e.hp; e.dmg*=1+.04*G.room; }
+  if(G.glut&&G.glut.length&&!G.mode){ const L=glutLift(); if(L.hp>1){ e.hp*=e.boss?Math.pow(L.hp,.85):L.hp; e.maxHp=e.hp; e.dmg*=L.dm; } }
   if(glutOn('tough')){ e.hp*=[1,1.3,1.65,2][glutLv('tough')]; e.maxHp=e.hp; } if(glutOn('sharp')) e.dmg*=[1,1.25,1.5,1.8][glutLv('sharp')];
   if(glutOn('rage')&&(e.boss||e.mid)){ e.rage=true; if(glutLv('rage')>1) e.dmg*=1.2; }
   if(G.risk&&!e.boss){ e.hp*=1.5; e.maxHp=e.hp; e.dmg*=1.2; e.risk=true; }
@@ -4632,6 +4633,10 @@ const glutLvIn=(L,k)=>(L||[]).reduce((a,x)=>a+(x===k),0), glutLv=k=>G&&G.glut?gl
 const glutPts=L=>GLUT.reduce((a,g)=>a+g.p.slice(0,glutLvIn(L,g.id)).reduce((x,y)=>x+y,0),0), GLUT_MAX=GLUT.reduce((a,g)=>a+g.p.reduce((x,y)=>x+y,0),0);
 /* Kristall-Bonus: bis Glut 9 je +15 %, darüber je +5 % (sonst explodiert die Ökonomie bei Glut 30) */
 const glutGem=gp=>.15*Math.min(gp,9)+.05*Math.max(0,gp-9);
+/* Glut-Angleich (v1.14.1, Lukas: Max-Glut soll überall ein Langzeitziel sein): je Glut-Punkt rücken Gegnerleben und -schaden eines älteren Kapitels
+   geometrisch an das Kapitelende deines stärksten geschafften Kapitels heran; bei Glut 31 = dessen Endwerte. Bosse beim Leben etwas schwächer (^0,85, Boss-Leben wächst langsamer als Gegnerleben). */
+function glutLift(){ if(G._gl&&G._gl.ci===CH_I) return G._gl; const t=Math.max(CH_I,hiCh()-1), f=Math.min(1,glutPts(G.glut)/GLUT_MAX), end=c=>{ const q=CHAPTERS[c], n=q.rooms.length; return [(1+q.hpr*n)*q.hp,(1+q.dmr*n)*q.dmg]; };
+  const a=end(CH_I), b=end(t); return G._gl={ci:CH_I,hp:Math.pow(b[0]/a[0],f),dm:Math.pow(b[1]/a[1],f)}; }
 const TRAPSRC=new Set(['trap','saw','cart','rock','fw','log','tornado','lava','spike','thorn','beam']);
 let chalNext=null; var FAIR=false; // true während eines fairen Herausforderungs-Laufs
 /* Fairer Vergleich (Code mit 6 Zeichen, beginnt mit F): alle spielen mit derselben Standard-Ausrüstung */
@@ -8113,7 +8118,7 @@ toMenu();
   } }
 if(document.fonts&&document.fonts.load) document.fonts.load('700 20px Fredoka').then(()=>{ glyphC.clear(); prewarm(); }).catch(()=>{});
 requestAnimationFrame(frame);
-window.__spr={slash:(a,d)=>{ G.vh=new Set(); slash(a,d); },clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},get MS(){return MS},gl:{glutPts:L=>glutPts(L),glutGem:g=>glutGem(g),get MAX(){return GLUT_MAX},glutLv:k=>glutLv(k),glutTier:v=>glutTier(v),clockLim:()=>clockLim()},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
+window.__spr={slash:(a,d)=>{ G.vh=new Set(); slash(a,d); },clearNews:()=>{ newsQ=[]; $('sNews').hidden=true; },ports:()=>PORTS,rivTry,rivMeta,secHit,secretStart,damage,bossGates,endRun,chalStart,duelText,lobbyTab,get _ma(){return [ac,mus]},get mus(){return {th:musTh,I:musInt,on:musOn,ac:ac&&ac.state,step:musStep,g:mus&&+mus.gain.value.toFixed(3)}},itemCanvas,ITEMS,chestCanvas,mkEnemy,CHAPTERS,setCh:i=>{CH_I=i;C=CHAPTERS[i].pal;},get G(){return G},get META(){return META},get MS(){return MS},gl:{lift:()=>glutLift(),glutPts:L=>glutPts(L),glutGem:g=>glutGem(g),get MAX(){return GLUT_MAX},glutLv:k=>glutLv(k),glutTier:v=>glutTier(v),clockLim:()=>clockLim()},P,get S(){return S},get state(){return state},openPick,choose,newRun,loadRoom,spawnRoom,appIcon,kill,toMenu,heroCanvas,reachFix,rollPick,RDOORS,riskOffer,openGlut,openFuse,doFuse,get flow(){return flow},get hsT(){return hsTot},get RS(){return RS}};
 try{ if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 </script>
