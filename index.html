@@ -300,6 +300,7 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 #chRain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}#chRain i{position:absolute;top:-24px;width:12px;height:12px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:rainf linear forwards}@keyframes rainf{to{transform:translateY(115vh) rotate(400deg)}}
 .card2.fly{animation:flyout .8s cubic-bezier(.2,1.25,.35,1) both;box-shadow:0 0 0 4px var(--rc),0 0 46px var(--rc)}@keyframes flyout{0%{transform:translateY(-150px) scale(.12) rotate(-25deg);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
 .stage.open{width:130px;height:130px}
+#bChAll{margin-top:4px;min-height:38px;font-size:15px}#chAll{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;width:100%;max-width:440px}#chAll>button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;background:#fffaf0;border:3px solid var(--rc);border-radius:14px;color:var(--ink);font:700 10px/1.1 Fredoka,ui-rounded,sans-serif;opacity:0;transform:translateY(12px) scale(.6);animation:tileIn .32s cubic-bezier(.3,1.5,.5,1) forwards}#chAll>button canvas{width:52px;height:52px}#chAll>button.hi{box-shadow:0 0 0 3px var(--rc),0 0 18px var(--rc)}#chAll>button.sel{background:#ffe9a8}#chAll>button b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes tileIn{to{opacity:1;transform:none}}
 #chHint{margin:0;font-weight:700;animation:blink 1.2s ease-in-out infinite;paint-order:stroke;-webkit-text-stroke:4px var(--ink)}@keyframes blink{50%{opacity:.45}}
 #chFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#chFlash.go{animation:flash .7s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
 .card2[hidden]{display:none}
@@ -343,7 +344,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.13.2</div>
+<div id="ver">v1.13.3</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -500,6 +501,8 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
     <h3 id="chName" class="t2"></h3>
     <div id="chStage" class="stage"><div class="glow"></div><div id="chImg"></div><div class="leak"></div></div>
     <p id="chHint">Tippen zum Öffnen</p>
+    <button class="btn alt" id="bChAll" hidden></button>
+    <div id="chAll" hidden></div>
     <div id="chStamp"></div>
     <div id="chCard" class="card2" hidden><div class="bigicon" id="chIcon"></div><h3 id="chItName"></h3><span class="rpill" id="chRar"></span><p id="chQ" class="q"></p><div id="chMain" class="mlist"></div><p id="chSpec" class="spec"></p><p id="chSet" class="setl"></p><div id="chCmp" class="cmp" hidden></div></div>
     <div class="row"><button class="btn alt" id="bChEq" hidden>Anlegen</button><button class="btn" id="bChNext" hidden>Weiter</button></div>
@@ -533,7 +536,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 <script>
 {
 'use strict';
-const $=id=>document.getElementById(id), VER='v1.13.2';
+const $=id=>document.getElementById(id), VER='v1.13.3';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
@@ -4012,7 +4015,7 @@ function openPets(n){ const cost=n>=10?900:100; if(META.gems<cost) return; META.
 function nextPet(){ if(!petQ.length){ $('sChest').hidden=true; petMode=false; if(chestBack) chestBack(); return; }
   $('chStage').dataset.k='egg'; $('chStage').style.setProperty('--lk','46%');
   chReset(); $('chName').textContent='Nest-Ei'+(petQ.length>1?' ('+petQ.length+')':''); $('chImg').replaceChildren(eggCanvas(240,'#9fe0a0')); const st=$('chStage'); st.className='stage idle'; st.style.setProperty('--rc','#ffffff55'); $('chFlash').className=''; $('chRays').className='rays';
-  $('chCard').hidden=true; $('chCard').className='card2'; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chConf').innerHTML=''; $('chHint').hidden=false; $('chSet').textContent=''; $('sChest').hidden=false; chestBusy=false; sfx('open',{vol:.5}); }
+  $('chCard').hidden=true; $('chCard').className='card2'; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chConf').innerHTML=''; $('chHint').hidden=false; $('chSet').textContent=''; $('bChAll').hidden=true; $('chAll').hidden=true; $('chStage').hidden=false; $('sChest').hidden=false; chestBusy=false; sfx('open',{vol:.5}); }
 async function petOpen(){ if(chestBusy||!petQ.length||!$('chCard').hidden) return; chestBusy=true; $('chHint').hidden=true; const q=petQ.shift(), p=petD(q.id), rr=PETR[q.r];
   const st=$('chStage'); st.className='stage shake1'; tone(220,.25,'triangle',.06,330); await wait(600);
   for(let s=0;s<=q.r;s++){ st.style.setProperty('--rc',RAR[PETR[s]].c); st.className='stage shake'+Math.min(3,s+1)+' pulse'; $('chImg').replaceChildren(eggCanvas(240,RAR[PETR[s]].c)); tone(330*Math.pow(1.26,s),.18,'triangle',.08); if(s) sfx('gem',{vol:.4,rate:1+s*.15,vary:0}); await wait(s===q.r?560:450); }
@@ -4078,23 +4081,47 @@ $('bFuseGo').onclick=doFuse; $('bFuseX').onclick=()=>{ sfx('click'); $('sFuse').
 
 /* Truhen im Booster-Stil */
 function chReset(){ $('chStamp').textContent=''; $('chStamp').className=''; $('chRain').innerHTML=''; $('chShock').innerHTML=''; $('chPillar').className=''; $('chConf').innerHTML=''; }
+/* Würfelt den Inhalt einer Truhe aus und entfernt sie aus META.chests (gemeinsam für Einzel- und Sammel-Öffnen) */
+function rollChest(t){ const i=META.chests.indexOf(t); if(i>=0) META.chests.splice(i,1);
+  let rar=rollRar(chestOdds(t));
+  if(chestShop){ if(rar>=3) META.pity=0; else if(META.pity>=9){ rar=Math.random()<.85?3:4; META.pity=0; } else META.pity++; }
+  let gemsR=0; if(t===5&&Math.random()<.45){ const base=Math.round(30+12*(META.lastReach||5)*(1+.4*(META.lastCh||0))); gemsR=Math.random()<.1?base*4:base; rar=gemsR>base?3:1; META.gems+=gemsR; }
+  const fea=!gemsR&&(t===1||t===3)&&(META.feather||0)<3&&Math.random()<(t===3?.03:.012); if(fea){ rar=4; META.feather=(META.feather||0)+1; }
+  const it=fea||gemsR?null:newItem(rar,t===4?chestSlot:null); return {t,rar,gemsR,fea,it}; }
+/* Alle Truhen auf einmal: Inhalte als Kacheln, beste zuerst; Antippen zeigt die Karte zum Anlegen */
+async function openAllChests(){ if(chestBusy||chestQ.length<2||petMode) return; chestBusy=true; chReset();
+  const A=chestQ.map(t=>rollChest(t)); saveMeta(); chestQ=A.filter(r=>r.rar>=4); const R=A.filter(r=>r.rar<4).sort((a,b)=>b.rar-a.rar||(b.it?1:0)-(a.it?1:0));
+  if(!R.length){ chestBusy=false; nextChest(); return; }
+  const best=R[0].rar, box=$('chAll'); /* Legendäres bleibt in chestQ und öffnet danach einzeln mit voller Animation */ box.innerHTML='';
+  $('chStage').hidden=true; $('chHint').hidden=true; $('bChAll').hidden=true; $('chCard').hidden=true; $('bChEq').hidden=true; $('chName').textContent=R.length===1?'1 Truhe geöffnet':R.length+' Truhen geöffnet';
+  R.forEach((r,k)=>{ const b=document.createElement('button'), c=r.it?itemCanvas(r.it,104):r.fea?supCanvas('feather',104):(()=>{ const x=document.createElement('canvas'); x.width=x.height=104; const g=x.getContext('2d'); g.drawImage(chImg[5]||(chImg[5]=chestCanvas(5,64)),0,0,104,104); return x; })();
+    b.style.setProperty('--rc',RAR[r.rar].c); b.style.animationDelay=Math.min(1.6,k*.07)+'s'; if(r.rar>=3) b.classList.add('hi');
+    const n=document.createElement('b'); n.textContent=r.it?ITEMS[r.it.k].n:r.fea?'Phönixfeder':'+'+r.gemsR; b.append(c,n);
+    b.onclick=()=>{ for(const o of box.children) o.classList.remove('sel'); b.classList.add('sel'); sfx('click');
+      if(r.it){ showCard(r.it); eqBtn(r.it); } else if(r.fea){ showFeather(); $('bChEq').hidden=true; } else { showGems(r.gemsR,r.rar>=3); $('bChEq').hidden=true; } };
+    box.append(b); setTimeout(()=>tone(523*Math.pow(1.12,Math.min(r.rar,4)),.12,'triangle',.05),Math.min(1600,k*70)); });
+  box.hidden=false; sfx('open',{vol:.5}); await wait(Math.min(1600,R.length*70)+250);
+  if(best>=3){ const sr=box.getBoundingClientRect(), cy=sr.top+Math.min(sr.height,120)/2; sfx('bell',{vol:.8,rate:1.3}); sfx('coins',{vol:.6}); vibe(best>=4?[40,30,40,30,90]:[30,40,60]);
+    const Pl=$('chPillar'); Pl.style.setProperty('--rc',RAR[best].c); Pl.style.setProperty('--ph',cy+'px'); Pl.className=''; void Pl.offsetWidth; Pl.className='go';
+    const St=$('chStamp'); St.textContent=['','','','EPISCH!','LEGENDÄR!'][best]; St.style.setProperty('--rc',RAR[best].c); St.className=''; void St.offsetWidth; St.className='go';
+    const Rn=$('chRain'); Rn.innerHTML=''; for(let q=0;q<(best>=4?42:18);q++){ const i=document.createElement('i'); i.style.left=(Math.random()*100)+'%'; i.style.setProperty('--c',q%3?RAR[best].c:'#fff8d0'); i.style.animationDuration=(1.6+Math.random()*1.6)+'s'; i.style.animationDelay=(Math.random()*.8)+'s'; const sz=8+Math.random()*10; i.style.width=i.style.height=sz+'px'; Rn.append(i); }
+    confetti(RAR[best].c,best>=4?40:24); } else sfx('levelup',{vol:.6});
+  $('lGems').replaceChildren(gemTag(META.gems)); $('bChNext').textContent=chestQ.length?'Da ist noch etwas …':'Weiter'; $('bChNext').hidden=false; chestBusy=false; }
+$('bChAll').onclick=e=>{ e.stopPropagation(); openAllChests(); };
 let chestQ=[], chestBack=null, chestShop=false, chestBusy=false, chSkip=false;
 function openChests(list,back,shop){ chestQ=list.slice(); chestBack=back; chestShop=!!shop; nextChest(); }
 function nextChest(){
+  $('chAll').hidden=true; $('chAll').innerHTML=''; $('chStage').hidden=false;
   if(!chestQ.length){ $('sChest').hidden=true; if(chestBack) chestBack(); return; }
-  const t=chestQ[0]; $('chStage').dataset.k=t; $('chStage').style.setProperty('--lk',t===5?'36%':'48%'); $('chStamp').textContent=''; $('chStamp').className=''; $('chRain').innerHTML=''; $('chShock').innerHTML=''; $('chPillar').className=''; $('sChest').classList.remove('dim'); $('chName').textContent=CHESTS[t].n; $('chImg').replaceChildren(chestCanvas(t,240,false));
+  $('bChAll').hidden=chestQ.length<2||chestQ.some(x=>typeof x==='object'); $('bChAll').textContent='Alle öffnen ('+chestQ.length+')';
+  const q0=chestQ[0], t=typeof q0==='object'?q0.t:q0; $('chStage').dataset.k=t; $('chStage').style.setProperty('--lk',t===5?'36%':'48%'); $('chStamp').textContent=''; $('chStamp').className=''; $('chRain').innerHTML=''; $('chShock').innerHTML=''; $('chPillar').className=''; $('sChest').classList.remove('dim'); $('chName').textContent=CHESTS[t].n; $('chImg').replaceChildren(chestCanvas(t,240,false));
   const st=$('chStage'); st.className='stage idle'; st.style.setProperty('--rc','#ffffff55'); $('chFlash').className=''; $('chRays').className='rays';
   $('chCard').hidden=true; $('chCard').className='card2'; $('bChNext').hidden=true; $('bChEq').hidden=true; $('chConf').innerHTML=''; $('chHint').hidden=false; $('sChest').hidden=false; chestBusy=false; sfx('open',{vol:.5});
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 async function openChestNow(){
   if(chestBusy||!chestQ.length||!$('chCard').hidden) return; chestBusy=true; $('chHint').hidden=true;
-  const t=chestQ.shift(); const i=META.chests.indexOf(t); if(i>=0) META.chests.splice(i,1);
-  let rar=rollRar(chestOdds(t));
-  if(chestShop){ if(rar>=3) META.pity=0; else if(META.pity>=9){ rar=Math.random()<.85?3:4; META.pity=0; } else META.pity++; }
-  let gemsR=0; if(t===5&&Math.random()<.45){ const base=Math.round(30+12*(META.lastReach||5)*(1+.4*(META.lastCh||0))); gemsR=Math.random()<.1?base*4:base; rar=gemsR>base?3:1; META.gems+=gemsR; }
-  const fea=!gemsR&&(t===1||t===3)&&(META.feather||0)<3&&Math.random()<(t===3?.03:.012); if(fea){ rar=4; META.feather=(META.feather||0)+1; }
-  const it=fea||gemsR?null:newItem(rar,t===4?chestSlot:null); saveMeta(); const openC=chestCanvas(t,240,true);
+  const q0=chestQ.shift(), {t,rar,gemsR,fea,it}=typeof q0==='object'?q0:rollChest(q0); saveMeta(); const openC=chestCanvas(t,240,true); $('bChAll').hidden=true;
   const st=$('chStage'); chSkip=false; const W=ms=>wait(chSkip?Math.min(ms,60):ms); st.className='stage shake1'; tone(220,.25,'triangle',.06,330);
   await W(650);
   for(let s=0;s<=rar;s++){ st.style.setProperty('--rc',RAR[s].c); st.className='stage shake'+Math.min(3,s+1)+' pulse lv'+s; tone(330*Math.pow(1.26,s),.18,'triangle',.08); if(s) sfx('gem',{vol:.4,rate:1+s*.15,vary:0}); if(s>=3) $('sChest').classList.add('dim'); vibe(s>=3?18:8);
