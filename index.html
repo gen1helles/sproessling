@@ -239,6 +239,13 @@ i.gem{display:inline-block;width:12px;height:12px;background:#62f0ff;border:2.5p
 .indots{display:flex;gap:8px}.indots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.indots i.on{background:#ffd23f}
 .intro .row .btn{min-width:130px}#bInSkip{opacity:.8}
 #ghint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24%);transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;font:500 16px Fredoka,sans-serif;line-height:1.35;color:#fff;background:rgba(10,14,22,.62);border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 16px;white-space:nowrap;animation:hintp 2.4s ease-in-out infinite}#ghint b{color:#ffd23f}@keyframes hintp{50%{opacity:.7}}
+#rankL{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:4px;cursor:pointer}#rankL:empty{display:none}
+.rk{display:flex;align-items:center;gap:5px;background:rgba(10,12,20,.55);border:2px solid var(--c);border-radius:999px;padding:2px 9px 2px 3px;font:700 12px Fredoka,ui-rounded,sans-serif;color:#fff}.rk.me{background:rgba(255,255,255,.16)}
+.rk i,.rkr i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--ink);font:700 12px Fredoka,ui-rounded,sans-serif;font-style:normal}
+.rkbox{gap:10px}.rktabs{display:flex;gap:6px}.rktabs button{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:4px 12px;font:700 13px Fredoka,ui-rounded,sans-serif;color:var(--ink)}.rktabs button.on{background:var(--ink);color:#fff}
+#rkList{display:flex;flex-direction:column;gap:6px;width:100%}.rkr{display:grid;grid-template-columns:34px 34px 1fr auto;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;background:#fff;text-align:left;opacity:0;transform:translateX(-14px);animation:rkIn .3s ease-out forwards}
+.rkr i{width:30px;height:30px;font-size:16px}.rkr.me{background:#fff3c4}.rkr.p1{border-color:#d9a400;box-shadow:0 0 0 2px #ffd23f}.rkr .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px Fredoka,ui-rounded,sans-serif;border:2px solid var(--ink)}
+.rkr b{display:block;font:700 15px Fredoka,ui-rounded,sans-serif}.rkr small{display:block;font-size:11px;opacity:.7}.rkr .v{font:700 17px Fredoka,ui-rounded,sans-serif;text-align:right}.rkr .v small{text-align:right}@keyframes rkIn{to{opacity:1;transform:none}}
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,12,20,.72);z-index:20;padding:16px}
 .modal[hidden]{display:none}
 #sSave{z-index:25}#svTxt{width:100%;height:92px;box-sizing:border-box;border:3px solid var(--ink);border-radius:12px;font:11px/1.25 ui-monospace,monospace;padding:6px 8px;resize:none;background:#fff;color:var(--ink);word-break:break-all}#sSave .note2{margin:0}#svSum{background:#e9f7ee;border:2px solid #2f9e5b;border-radius:10px;padding:6px 8px;font-weight:600;line-height:1.3;width:100%;box-sizing:border-box}#svSum.bad{background:#fdecec;border-color:#d04848}.svrow{display:flex;gap:8px;width:100%}.svrow .btn{flex:1;min-width:0}.svrow .btn[hidden]{display:none}#sSave .btn:disabled{opacity:.45}
@@ -357,7 +364,7 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
       <div id="island"></div>
       <div class="prog"><div class="pbar"><i id="progF"></i></div><button class="ms" id="msA"></button><button class="ms" id="msB"></button></div>
       <div class="chips" id="chInfo"></div>
-      <p class="ptext" id="progT"></p><p class="ptext dim" id="bestLine"></p>
+      <p class="ptext" id="progT"></p><p class="ptext dim" id="bestLine"></p><div id="rankL"></div>
       <button class="btn alt" id="homeChests" hidden></button>
       <button class="btn alt" id="bCont" hidden></button>
       <button class="btn play" id="bPlay">Spielen</button>
@@ -508,6 +515,10 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
     <div class="row"><button class="btn alt" id="bChEq" hidden>Anlegen</button><button class="btn" id="bChNext" hidden>Weiter</button></div>
   </div>
   <div id="chPillar"></div><div id="chShock"></div><div id="chFlash"></div><div id="chConf"></div><div id="chRain"></div>
+</section>
+<section class="modal" id="sRank" hidden>
+  <div class="mbox rkbox"><h3 id="rkT">Rangliste</h3><div class="rktabs" id="rkTabs"></div><div id="rkList"></div><p class="note2" id="rkNote"></p>
+    <div class="row"><button class="btn alt" id="bRkShare">Meinen Code teilen</button><button class="btn" id="bRkClose">Fertig</button></div></div>
 </section>
 <section class="modal" id="sSet" hidden>
   <div class="mbox mset"><h3>Einstellungen</h3>
@@ -3770,6 +3781,28 @@ function chInfoPop(ci){ const ch=CHAPTERS[ci], q=ch&&ch.info; if(!q||(META.seen|
 const K13I=['k13',PAL_L,'Die Arkane Bibliothek','Bücherregale, so weit das Auge reicht – und sie sind nicht leer. Fliegende Bücher feuern Seiten, die kurz innehalten und dann auf dich zuschießen. Runenschreiber zeichnen Fallen unter deine Füße, Tintlinge tauchen ab und brechen unter dir hervor. Portale verbinden die Gänge: Tritt hinein, und auch deine Pfeile fliegen hindurch.','Aufschlagen!'];
 const K14I=['k14',PAL_SKY,'Das Wolkenreich','Hoch über den Wolken schweben die letzten Inseln. In den Abgrund fällst du nicht, aber Geschosse fliegen darüber hinweg. Windfelder schieben dich und feindliche Kugeln zur Seite. Harpyien stoßen entlang einer roten Bahn herab, Wolkenquallen saugen dich an und Drachlinge speien Feuer auf kurze Distanz.','Abheben!'];
 function chNewInfo(key,pal,title,text,ok){ const ci=CHAPTERS.findIndex(c=>c.pal===pal); if((META.seen||{})[key]||selCh!==ci) return; if(state!=='menu'||tab!=='home'||!$('sNews').hidden||newsQ.length){ setTimeout(()=>chNewInfo(key,pal,title,text,ok),1500); return; } infoOnce(key,{tag:'Neues Kapitel',title,imgs:[[islandCanvas(220,150,ci,true),'']],text:chTeaser(ci)||text,ok}); }
+/* Rangliste mit Freunden (Entwurf v1.14): eigene Werte + importierte Freundes-Codes (META.fr), Platzierung pro Kapitel */
+const RKC=['#ffd23f','#cfd8e2','#d08a4a'], RKAV=['#e0604a','#4f97f0','#5fc46a','#a46cf0','#e09a2a','#2ab0a0'];
+function rkMe(){ return {id:META.pid||'me',n:META.pname||'Du',me:true}; }
+function rkVal(p,ci,cat){ if(p.me){ const b=chBest(ci); return cat==='glut'?(b.glut||0):cat==='hard'?(b.hwins||0):(b.wins?b.time:0); } const c=(p.c||{})[ci]; if(!c) return 0; return cat==='glut'?(c[1]||0):cat==='hard'?(c[3]||0):(c[0]||0); }
+function rkRows(ci,cat){ const L=[rkMe(),...Object.values(META.fr||{})].map(p=>({p,v:rkVal(p,ci,cat),m:p.me?(chBest(ci).med||0):((p.c||{})[ci]||[])[2]||0})).filter(r=>r.v>0);
+  L.sort((a,b)=>cat==='time'?a.v-b.v:b.v-a.v); return L; }
+const rkFmt=(v,cat)=>cat==='time'?fmt(v):cat==='glut'?'🔥 '+v:v+'×';
+function rankStrip(ci){ const box=$('rankL'); box.innerHTML=''; if(!Object.keys(META.fr||{}).length) return; const R=rkRows(ci,'time'); if(!R.length) return;
+  R.slice(0,3).forEach((r,k)=>{ const d=document.createElement('span'); d.className='rk'+(r.p.me?' me':''); d.style.setProperty('--c',RKC[k]); d.innerHTML='<i></i><span></span>'; d.children[0].textContent=k+1; d.children[1].textContent=r.p.n+' · '+fmt(r.v); box.append(d); });
+  box.onclick=()=>{ sfx('click'); openRank(ci,'time'); }; }
+function openRank(ci,cat){ $('rkT').textContent='Kapitel '+(ci+1)+' · Rangliste'; const T=$('rkTabs'); T.innerHTML='';
+  for(const [k,n] of [['time','Bestzeit'],['glut','Glut'],['hard','Albtraum']]){ const b=document.createElement('button'); b.textContent=n; if(k===cat) b.className='on'; b.onclick=()=>{ sfx('click'); openRank(ci,k); }; T.append(b); }
+  const L=$('rkList'); L.innerHTML=''; const R=rkRows(ci,cat), mine=R.findIndex(r=>r.p.me);
+  R.forEach((r,k)=>{ const d=document.createElement('div'); d.className='rkr'+(r.p.me?' me':'')+(k===0?' p1':''); d.style.setProperty('--c',RKC[k]||'#e8e0d0'); d.style.animationDelay=(k*.06)+'s';
+    const i=document.createElement('i'); i.textContent=k===0?'👑':k+1; const av=document.createElement('span'); av.className='av'; av.style.background=RKAV[[...(r.p.id||'x')].reduce((a,c)=>a+c.charCodeAt(0),0)%RKAV.length]; av.textContent=(r.p.n||'?')[0].toUpperCase();
+    const nm=document.createElement('div'); nm.innerHTML='<b></b><small></small>'; nm.children[0].textContent=r.p.n+(r.p.me?' (du)':''); nm.children[1].textContent=r.m?MED[r.m]+'-Medaille':'';
+    const v=document.createElement('div'); v.className='v'; v.textContent=rkFmt(r.v,cat); if(!r.p.me&&mine>=0&&cat==='time'){ const sm=document.createElement('small'); const df=r.v-R[mine].v; sm.textContent=(df<0?'−':'+')+fmt(Math.abs(df)); v.append(sm); }
+    d.append(i,av,nm,v); L.append(d); });
+  if(!R.length) L.textContent='Noch keine Einträge.';
+  const fr=Object.values(META.fr||{}); $('rkNote').textContent=fr.length?'Stand: '+fr.map(p=>p.n+' '+rkAgo(p.t)).join(' · '):'Füge Freunde über ihren Code in den Einstellungen hinzu.'; $('sRank').hidden=false; }
+function rkAgo(t){ const d=Math.floor((Date.now()-t)/864e5); return d<=0?'heute':d===1?'gestern':'vor '+d+' Tagen'; }
+$('bRkClose').onclick=()=>{ sfx('click'); $('sRank').hidden=true; };
 function renderHome(){
   META.chap=Math.max(META.chap||0,best.wins?1:0,(best.c2&&best.c2.wins)?2:0,(best.c3&&best.c3.wins)?3:0,(best.c4&&best.c4.wins)?4:0,(best.c5&&best.c5.wins)?5:0,(best.c6&&best.c6.wins)?6:0,(best.c7&&best.c7.wins)?7:0,(best.c8&&best.c8.wins)?8:0,(best.c9&&best.c9.wins)?9:0,...CHAPTERS.map((_,i)=>best['c'+(i+1)]&&best['c'+(i+1)].wins?i+1:0)); if(selCh<0) selCh=Math.min(META.chap,CHAPTERS.length-1); selCh=Math.min(selCh,META.chap); const ch=CHAPTERS[selCh], bb=chBest(selCh), N=ch.rooms.length, open=selCh<=META.chap;
   $('lChap').textContent='Kapitel '+(selCh+1)+' · '+ch.n; $('chT').textContent='Kapitel '+(selCh+1); $('chN').textContent=ch.n; $('chPrev').disabled=selCh===0; $('chNext').disabled=selCh>=CHAPTERS.length-1;
@@ -3786,7 +3819,7 @@ function renderHome(){
   ch.ms.forEach((m,k)=>{ const b=$(k?'msB':'msA'), key=selCh?'c'+(selCh+1)+'_'+m.room:m.room, got=META.ms[key], can=open&&(m.room>=N?bb.wins>0:bb.room>=m.room)&&!got;
     b.replaceChildren(chestCanvas(m.chest,96,!!got)); b.className='ms'+(can?' can':'')+(got?' got':''); b.style.left=(m.room/N*100)+'%';
     b.onclick=()=>{ if(!can){ toast(got?'Schon abgeholt':'Erreiche Raum '+m.room); return; } META.ms[key]=true; META.chests.push(m.chest); saveMeta(); openChests([m.chest],()=>lobbyTab('home')); }; });
-  const l=[]; if(bb.wins) l.push('Siege: '+bb.wins); if(bb.hwins) l.push('Albtraum-Siege: '+bb.hwins); if(bb.glut) l.push('Höchste Glut: '+bb.glut); if(bb.time) l.push('Bestzeit: '+fmt(bb.time)); $('bestLine').textContent=l.join(' · ');
+  const l=[]; if(bb.wins) l.push('Siege: '+bb.wins); if(bb.hwins) l.push('Albtraum-Siege: '+bb.hwins); if(bb.glut) l.push('Höchste Glut: '+bb.glut); if(bb.time) l.push('Bestzeit: '+fmt(bb.time)); $('bestLine').textContent=l.join(' · '); rankStrip(selCh);
   $('homeChests').hidden=!META.chests.length; $('homeChests').textContent=META.chests.length===1?'1 Truhe wartet':META.chests.length+' Truhen warten';
   $('bPlay').disabled=!open; $('bPlay').textContent=open?'Spielen':'Gesperrt'; $('bPlay').dataset.ok='';
   { const r=store.get('run',null), b=$('bCont'); b.hidden=!r; if(r){ b.textContent='▶ Fortsetzen · Kapitel '+(r.ci+1)+' · Raum '+(r.room+1)+'/'+CHAPTERS[r.ci].rooms.length; } }
