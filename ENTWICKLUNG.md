@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.3)
+## 6. Stand (v1.14.4)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Freund von Lukas (11.12. abends, PC, v1.14.3): Farmen mit Max-Glut + Albtraum „laggt unspielbar“. Ursache: ab K11+ (Kristall-Faktor 8–14,5) fielen pro Gegner Dutzende Einzel-Kristalle, mit Gedränge über 1.000 pro Raum (Zeichnen) und beim Einsammeln ~870 Töne in 2 s. Behoben in 1.14.4 (Kristalle gebündelt). Rückmeldung des Freundes abwarten.
 - Lukas (11.12. abends): K1 mit Glut 31 + Albtraum gewonnen, Gerät lud noch v1.14.0 aus dem Cache (ohne Glut-Angleichung) → sehr leicht. Mit v1.14.2 viel schwerer, nach ca. 3 Räumen tot → „passt“, Langzeitziel ok. Rekord soll zurück auf Glut 9 → Knopf in v1.14.3.
 - Lukas (11.12. nachmittags): Wunsch Freundes-Rangliste ohne Server per Code + mehr Glutstufen. Konzept-Vorschläge 1, 2, 3, 5 gewählt (Geist nicht), Glut A–G mit angepassten Punkten (Elite-Eigenschaft nur 1, Rost härter, Bosse bisher nicht fordernd genug) → v1.14.0.
 - Lukas (11.12. nachts): alle Talente inkl. erwachter Stufen maxed, Items noch nicht. Empfehlung: keine weitere reine Werte-Stufe, neue Kristall-Ziele kommen aus der Ideen-Runde (Sonntag). Wunsch „Alle Truhen öffnen“ mit Effekt bei Episch, Legendär weiter einzeln → 1.13.3.
@@ -192,6 +193,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.4** Ruckel-Fix hohe Kapitel/Glut: Kristalle pro Drop gebündelt (max. 8 Stück, Wert verteilt, Summe gleich; größere Kristalle wirken etwas größer), max. 240 im Raum (`dropGems` in `js/update.js`), Einsammel-Ton gedrosselt. Messung K15 Glut 31 + Albtraum: Frame-Zeit nach 1 Raum ~29 ms → ~9 ms (Headless).
 - **1.14.3** Glut-Fenster: Knopf „Rekord zurücksetzen“ (Wert wählbar, Bestätigung; temporär, für Läufe mit veralteter Version).
 - **1.14.2** Technischer Umbau ohne sichtbare Änderung: Spiel-Code aus der 1,2-MB-`index.html` in ~50 Module (`js/`, `css/spiel.css`) aufgeteilt, damit Threads nur die nötigen Dateien lesen (spart Nutzungslimit). Versions-Werkzeug `dev/tools/version.py`, Dateikarte in CLAUDE.md, ENTWICKLUNG.md verschlankt (Details nach `docs/`).
 - **1.14.1** Glut-Angleich: hohe Glut zieht ältere Kapitel an die Werte deines stärksten Kapitels heran (Lukas: Max-Glut überall Langzeitziel).

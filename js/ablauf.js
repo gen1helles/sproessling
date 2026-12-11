@@ -73,7 +73,7 @@ function secHit(x,y){ const s=G.sec; if(!s||s.open) return; if(Math.floor(x/T)!=
 function secOpen(){ const s=G.sec; s.open=true; grid[s.r][s.c]=0; terrDirty=true; calcFlow(); const x=s.c*T+T/2, y=s.r*T+T/2; burst(x,y,['#c9b8a0','#8a7e74','#ffe9a0'],26,320,{k:'chunk'}); shake(.3); sfx('boom',{vol:.5,rate:1.2}); sfx('bell',{vol:.45,rate:1.6}); banner('Ein Geheimgang!',''); }
 function secretStart(){ META.st=META.st||{}; META.st.secret=(META.st.secret||0)+1; G.phase='door'; G.doorT=0; G.pt=0; G.en=[]; const puz=Math.random()<.5; banner('Geheimraum',''); sfx('bell',{vol:.5,rate:1.3});
   if(puz){ const pos=[[T*2.5,RH*.45],[RW/2,RH*.3],[RW-T*2.5,RH*.45],[RW/2,RH*.62]].sort(()=>Math.random()-.5).slice(0,3); G.pz3={pl:pos.map(([x,y])=>({x,y,on:0})),ord:[0,1,2].sort(()=>Math.random()-.5),step:0,show:-2.2,done:false}; }
-  else { G.sch={x:RW/2,y:RH*.42,t:Math.random()<.4?1:0,open:false}; const n=Math.round(10*chap().gem); for(let k=0;k<n;k++) G.gm.push({x:RW/2,y:RH*.5,vx:rand(-120,120),vy:rand(-120,120),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); } }
+  else { G.sch={x:RW/2,y:RH*.42,t:Math.random()<.4?1:0,open:false}; dropGems(RW/2,RH*.5,Math.round(10*chap().gem),120,24); } }
 function secretLogic(dt){
   const s=G.sec; if(s&&!s.open&&G.phase!=='fight'&&Math.hypot(P.x-(s.c*T+T/2),P.y-(s.r*T+T/2))<T*.95){ s.push+=dt; if(s.push>1) secOpen(); } else if(s) s.push=0;
   if(s&&s.open&&!s.used&&G.phase==='door'&&!G.trans&&Math.hypot(P.x-(s.c*T+T/2),P.y-(s.r*T+T/2))<T*.6){ s.used=true; G.secGo=true; G.trans={t:0,out:true}; sfx('open',{vol:.5}); }
@@ -94,7 +94,7 @@ function drawSecret(){ const s=G.sec; if(s){ const x=s.c*T, y=s.r*T; if(!s.open)
 function spawnRoom(){
   G.hitB=false; G.phase='fight'; G.pt=0; G.waveN=1; G.waves=wavesFor()+(G.mut==='swarm'?1:0)+(G.risk?1:0)+(wavesFor()>0?glutLv('crowd'):0);
   G.spawns.forEach((s,k)=>G.en.push(mkEnemy(s.type,s.x,s.y,k))); secPick();
-  if(G.rt==='treasure'){ const f=freeNear(RW/2,T*3); G.en.push(mkEnemy('gbeetle',f.x,f.y,0)); const n=Math.round(7*chap().gem); for(const [px,py] of [[T*2.5,RH*.42],[RW-T*2.5,RH*.42],[RW/2,RH*.62]]) for(let k=0;k<n;k++) G.gm.push({x:px,y:py,vx:rand(-90,90),vy:rand(-90,90),z:4,vz:rand(140,240),ms:0,mag:false,t:rand(0,6)}); }
+  if(G.rt==='treasure'){ const f=freeNear(RW/2,T*3); G.en.push(mkEnemy('gbeetle',f.x,f.y,0)); const n=Math.round(7*chap().gem); for(const [px,py] of [[T*2.5,RH*.42],[RW-T*2.5,RH*.42],[RW/2,RH*.62]]) dropGems(px,py,n,90,12); }
   if(G.rt==='shop') G.shopN={x:RW/2,y:RH*.4,used:false};
   const boss=G.mode==='rush'||(G.mode!=='arena'&&G.room===NR()-1), mid=G.spawns.some(s=>s.type===chap().mid);
   if(G.mode) modeBanner(boss,mid);

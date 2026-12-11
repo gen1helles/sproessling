@@ -30,9 +30,9 @@ function render(){
   for(const m of G.mk) if(m.sh&&m.t>0){ const p=m.t/m.dur; sh(lerp(m.sh.x,m.x,p),lerp(m.sh.y+14,m.y,p),5); }
   cx.fillStyle='rgba(30,60,30,.24)'; cx.fill();
   // Kristalle (gebündelt)
-  if(G.gm.length){ let hs=null; cx.beginPath(); for(const g of G.gm){ if(g.h){ (hs||(hs=[])).push(g); continue; } const x=g.x, y=g.y-g.z-6+Math.sin(g.t*5)*1.5; g.dy=y; cx.moveTo(x,y-7); cx.lineTo(x+5,y); cx.lineTo(x,y+7); cx.lineTo(x-5,y); cx.closePath(); }
+  if(G.gm.length){ let hs=null; cx.beginPath(); for(const g of G.gm){ if(g.h){ (hs||(hs=[])).push(g); continue; } const x=g.x, y=g.y-g.z-6+Math.sin(g.t*5)*1.5, q=g.v>1?Math.min(1.45,1+Math.log2(g.v)*.1):1; g.dy=y; g.q=q; cx.moveTo(x,y-7*q); cx.lineTo(x+5*q,y); cx.lineTo(x,y+7*q); cx.lineTo(x-5*q,y); cx.closePath(); }
     cx.fillStyle='#62f0ff'; cx.fill(); cx.strokeStyle=OUT; cx.lineWidth=2.2; cx.lineJoin='round'; cx.stroke();
-    cx.beginPath(); for(const g of G.gm){ if(g.h) continue; cx.moveTo(g.x-1,g.dy-4); cx.lineTo(g.x+1.5,g.dy-1); cx.lineTo(g.x-1,g.dy); } cx.fillStyle='#fff'; cx.fill();
+    cx.beginPath(); for(const g of G.gm){ if(g.h) continue; const q=g.q||1; cx.moveTo(g.x-q,g.dy-4*q); cx.lineTo(g.x+1.5*q,g.dy-q); cx.lineTo(g.x-q,g.dy); } cx.fillStyle='#fff'; cx.fill();
     if(hs) for(const g of hs) drawHeart(g.x,g.y-g.z-9+Math.sin(g.t*4)*2,1+Math.sin(g.t*7)*.07); }
   if(G.shopN){ const n=G.shopN, t=G.time, x=n.x, y=n.y;
     cx.fillStyle='rgba(255,210,90,'+(.16+.06*Math.sin(t*3))+')'; cx.beginPath(); cx.ellipse(x,y+22,50,16,0,0,TAU); cx.fill();
