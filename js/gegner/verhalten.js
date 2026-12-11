@@ -290,8 +290,9 @@ function updEnemy(e,dt){ curE=e; if(e.boss&&e.p2&&!e.sp2){ e.sp2=1; bossSay(e,'p
   if(e.sleep){ if(!e.lk&&(dist(e,P)<300||e.hp<e.maxHp)){ e.sleep=false; for(const o of G.en) if(o.sleep&&!o.lk&&dist(o,e)<170) o.sleep=false; } else { e.vx=e.vy=0; return; } }
   BH[e.type](e,dt); if(e.rage&&e.st==='idle'&&e.t>0) e.t-=dt*.55;
   if(e.dead) return;
-  if(e.champ==='fast'||e.ch2==='fast'){ e.vx*=1.4; e.vy*=1.4; } if(glutOn('fast')){ const f=[1,1.2,1.35,1.5][glutLv('fast')]; e.vx*=f; e.vy*=f; } if(curseOn('swift')){ e.vx*=1.3; e.vy*=1.3; }
-  const sm=(e.slow>0?.55:1)*tideE(e);
+  /* v1.14.5: Tempo-Faktoren nur für die Bewegung, nicht mehr in e.vx gespeichert. Vorher wuchs die Geschwindigkeit bei Gegnern, die e.vx über Frames behalten (Wirbler-Drehung, Sprünge), exponentiell (×1,35 pro Frame bei Flinke Feinde III) → Endlosschleife in moveCircle, Spiel hing (v. a. bei 144-Hz-Bildschirmen). */
+  const fm=((e.champ==='fast'||e.ch2==='fast')?1.4:1)*(glutOn('fast')?[1,1.2,1.35,1.5][glutLv('fast')]:1)*(curseOn('swift')?1.3:1);
+  const sm=(e.slow>0?.55:1)*tideE(e)*fm;
   if(e.air){ e.hitWall=false; }
   else if(e.fly){ e.x=clamp(e.x+(e.vx*sm+e.kvx)*dt,16,RW-16); e.y=clamp(e.y+(e.vy*sm+e.kvy)*dt,16,RH-16); e.hitWall=false; }
   else e.hitWall=moveCircle(e,(e.vx*sm+e.kvx)*dt,(e.vy*sm+e.kvy)*dt,moveSolid);

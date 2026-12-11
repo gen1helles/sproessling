@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.4)
+## 6. Stand (v1.14.5)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Freund von Lukas (11.12. 21 Uhr, PC, v1.14.4): Ruckeln besser, aber Spiel hängt sich in fast jedem Run auf (Video: K2 Raum 17, Bild steht, ein CPU-Kern voll). Ursache: Endlosschleife durch Wirbler + Flinke Feinde, behoben in 1.14.5. Feedback-Export (33 Runs, Stufe 48, 14 Inseln): K12 9× in R4–R8 gestorben (6× Würgeranke, 2× Fallen, 2× Dornhirsch), dann Sieg 100 % Leben (10:20). K13 Sieg im 3. Anlauf (100 %), K14 erster Versuch Sieg (100 %, 8:44). Hüterprobe 2× an Nimbor (14/14). Wellenprobe R45/R65. K15 (v1.13) 5 Tode in R2–R10 (Geisterpirat, Krabbe, Bootsmann Grauhand, Stürmer), noch kein Sieg. Albtraum + Glut 9 K1–K4 alle gewonnen; Glut 18: K1 Sieg 53 %, K2 3× gestorben (2× Fallen, Wirbler). → K14 wieder first try (zu leicht), K12 Spitze bei Würgeranke R7.
 - Freund von Lukas (11.12. abends, PC, v1.14.3): Farmen mit Max-Glut + Albtraum „laggt unspielbar“. Ursache: ab K11+ (Kristall-Faktor 8–14,5) fielen pro Gegner Dutzende Einzel-Kristalle, mit Gedränge über 1.000 pro Raum (Zeichnen) und beim Einsammeln ~870 Töne in 2 s. Behoben in 1.14.4 (Kristalle gebündelt). Rückmeldung des Freundes abwarten.
 - Lukas (11.12. abends): K1 mit Glut 31 + Albtraum gewonnen, Gerät lud noch v1.14.0 aus dem Cache (ohne Glut-Angleichung) → sehr leicht. Mit v1.14.2 viel schwerer, nach ca. 3 Räumen tot → „passt“, Langzeitziel ok. Rekord soll zurück auf Glut 9 → Knopf in v1.14.3.
 - Lukas (11.12. nachmittags): Wunsch Freundes-Rangliste ohne Server per Code + mehr Glutstufen. Konzept-Vorschläge 1, 2, 3, 5 gewählt (Geist nicht), Glut A–G mit angepassten Punkten (Elite-Eigenschaft nur 1, Rost härter, Bosse bisher nicht fordernd genug) → v1.14.0.
@@ -193,6 +194,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.5** Hänger-Fix: Tempo-Faktoren (Flinke Feinde, schneller Elite, Fluch Eile) werden nicht mehr in `e.vx` gespeichert, sondern nur bei der Bewegung angewendet (`updEnemy`). Vorher wuchs die Geschwindigkeit z. B. beim Wirbler (dreht sich mit abklingendem vx) exponentiell → `moveCircle` lief endlos. Zusätzlich Schutz in `moveCircle`. Test: `dev/tests/hang_t.py`.
 - **1.14.4** Ruckel-Fix hohe Kapitel/Glut: Kristalle pro Drop gebündelt (max. 8 Stück, Wert verteilt, Summe gleich; größere Kristalle wirken etwas größer), max. 240 im Raum (`dropGems` in `js/update.js`), Einsammel-Ton gedrosselt. Messung K15 Glut 31 + Albtraum: Frame-Zeit nach 1 Raum ~29 ms → ~9 ms (Headless).
 - **1.14.3** Glut-Fenster: Knopf „Rekord zurücksetzen“ (Wert wählbar, Bestätigung; temporär, für Läufe mit veralteter Version).
 - **1.14.2** Technischer Umbau ohne sichtbare Änderung: Spiel-Code aus der 1,2-MB-`index.html` in ~50 Module (`js/`, `css/spiel.css`) aufgeteilt, damit Threads nur die nötigen Dateien lesen (spart Nutzungslimit). Versions-Werkzeug `dev/tools/version.py`, Dateikarte in CLAUDE.md, ENTWICKLUNG.md verschlankt (Details nach `docs/`).

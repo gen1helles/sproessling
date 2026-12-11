@@ -47,6 +47,7 @@ function collide(e,solid){
   return hit;
 }
 function moveCircle(e,dx,dy,solid){
+  if(!(Math.abs(dx)<4000&&Math.abs(dy)<4000)){ dx=dy=0; } /* Schutz gegen Endlosschleife bei kaputter Geschwindigkeit */
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/6)); let hit=false;
   for(let i=0;i<n;i++){ e.x+=dx/n; e.y+=dy/n; if(collide(e,solid)) hit=true; }
   return hit;
