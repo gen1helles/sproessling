@@ -85,7 +85,15 @@ function openGlut(){ const ci=selCh; META.glut=META.glut||{}; const cur=META.glu
     b.children[0].textContent=g.n; if(mx>1){ const pi=document.createElement('i'); pi.textContent='●'.repeat(lv)+'○'.repeat(mx-lv); b.children[0].append(pi); }
     b.children[1].textContent=g.d(Math.max(1,lv)); b.children[2].textContent='🔥'.repeat(lv?g.p.slice(0,lv).reduce((a,x)=>a+x,0):g.p[0]);
     b.onclick=()=>{ const nl=(lv+1)%(mx+1); for(let q=cur.length-1;q>=0;q--) if(cur[q]===g.id) cur.splice(q,1); for(let q=0;q<nl;q++) cur.push(g.id); saveMeta(); sfx(nl?'bell':'close',{vol:.4,rate:nl?1.2+nl*.2:1}); openGlut(); }; L.append(b); }
-  L.scrollTop=st; const p=glutPts(cur), bb=chBest(ci); $('glSum').textContent='Glut '+p+(p>=GLUT_MAX?' (Maximum)':'')+' · +'+Math.round(100*glutGem(p))+' % Kristalle'+(bb.glut?' · Rekord: Glut '+bb.glut:''); $('sGlut').hidden=false; }
+  L.scrollTop=st; const p=glutPts(cur), bb=chBest(ci); $('glSum').textContent='Glut '+p+(p>=GLUT_MAX?' (Maximum)':'')+' · +'+Math.round(100*glutGem(p))+' % Kristalle'+(bb.glut?' · Rekord: Glut '+bb.glut:''); glRecUI(ci,bb); $('sGlut').hidden=false; }
+// Glut-Rekord zurücksetzen (z. B. nach einem Lauf mit veralteter Version): wählbarer Wert < Rekord, Bestätigung nötig.
+let glRst=null;
+function glRecUI(ci,bb){ const R=$('glRec'); R.innerHTML=''; const rec=bb.glut||0; if(!rec){ glRst=null; return; }
+  if(glRst===null||glRst.ci!==ci){ glRst=null; const b=document.createElement('button'); b.className='glRst'; b.textContent='Rekord zurücksetzen'; b.onclick=()=>{ sfx('click'); glRst={ci,v:Math.min(rec-1,9)}; glRecUI(ci,bb); }; R.append(b); return; }
+  const v=glRst.v=clamp(glRst.v,0,rec-1), mk=(t,f,c)=>{ const b=document.createElement('button'); b.className=c||'glRst'; b.textContent=t; b.onclick=f; return b; }, lab=document.createElement('span');
+  lab.className='glRstL'; lab.textContent='Rekord Glut '+rec+' → Glut '+v;
+  R.append(mk('−',()=>{ glRst.v--; glRecUI(ci,bb); }), lab, mk('+',()=>{ glRst.v++; glRecUI(ci,bb); }), document.createElement('br'),
+    mk('Zurücksetzen',()=>{ bb.glut=v; store.set('best',best); glRst=null; sfx('close'); openGlut(); try{ renderHome(); }catch(e){} },'glRst go'), mk('Abbrechen',()=>{ glRst=null; sfx('close'); glRecUI(ci,bb); })); }
 function openRf(it){ rfIt=it; rfK=null; closeItem(); renderRf(); $('sRf').hidden=false; }
 function renderRf(){ const it=rfIt, L=$('rfList'); L.innerHTML='';
   for(const k of Object.keys(ITEMS)){ const d=ITEMS[k]; if(d.slot!=='bow'||WT(k)===WT(it.k)||!(META.wpns||['bow']).includes(WT(k))) continue;
