@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.14)
+## 6. Stand (v1.14.15)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Lukas-Export (12.12., v1.14.12, 21 Runs, Stufe 44, 14 Inseln): K15 bisher 4 Anläufe ohne Sieg (R3 Kanonenwrack, R5 Geisterpirat, R20 Morgrath One-Shot, R10 Grauhand) → im Soll. K14 im 3. Anlauf geschafft (100 %). Von ~14 langen Bogen-Runs hatten ~7 mind. 5 der 7 Kernfähigkeiten (Mehrfach/Front/Diagonal/Splitter/Wand/Echo/Pfeilhagel), deckt sich mit der Simulation. Hüterprobe 14/14 (56 % Leben) und Wochenprobe 12/12 je boss=„Zu leicht“; K3 Glut 9 build=„Übermächtig“; Glut-Siege K2–K10 meist „Genau richtig“ → Hüterprobe härter (v1.14.15), Wochenprobe beobachten.
 - Lukas (12.12. 7 Uhr, v1.14.12): K15 R20 † an Morgrath (8:37, 23 Fähigkeiten, also kein Sieg). Morgrath in Phase 1 schnell unten, hat ihn dann aber mit einem Treffer getötet (920 Leben, Items auf Schaden) → „Two-Shot wäre netter“. Ursache: Bosse erben den steileren Kapitelschaden (dmr) → v1.14.13.
 - Lukas (12.12. 6:41, Video K15 R17, v1.14.11): mit OP-Bogen-Build (Mehrfach 2, Front, Diagonal 2, Wandabpraller, Splitter, Echo, Pfeilhagel) Räume in Sekunden leer, Raum voller Pfeile. Simulation: ≥5 von 7 Kernfähigkeiten in ~35 % der Runs bis R10, ~58 % bis R15. Lukas wählte „Ketten-Pfeile bremsen“ (nicht seltener machen, nicht Gegner zäher), danach auf andere Waffen übertragen → v1.14.12.
 - Lukas (12.12. 6:31, v1.14.7, K15 R14): mit „clear everything“-Build (Mehrfach/Diagonal/Splitter/Echo/Pfeilhagel) rasiert er Raum für Raum, alles nach Sekunden tot, kein Schaden. Build kommt oft schnell → Gegner wachsen pro Raum zu flach (hpr .025) → v1.14.10.
@@ -200,6 +201,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.15** Hüterprobe härter: Boss-Leben +9 % statt +6 % und Schaden +6 % statt +4 % je Hüter, zwischen den Hütern +25 % statt +35 % Leben und 2 statt 3 Fähigkeiten.
 - **1.14.14** Weltenbaum: Schild „🔒 Krone“ war zu schmal (Schloss nicht mitgemessen), Text ragte rechts heraus.
 - **1.14.13** Boss-Grundschaden an die steilere Kurve angepasst (Bosse erbten sonst das höhere dmr): Ozryn 54→42, Nimbor 56→44 (= Stand vor 1.14.11), Morgrath 58→25, Mykora 62→26 (größter Treffer ≈ 1.000, typische Angriffe ≈ 500 → Two-Shot bei ~900 Leben), Grauhand 40→31, Morchelwächter 42→29.
 - **1.14.12** Ketten-Pfeile gebremst (alle Waffen, `mkArrow`/`applyHit`/`kill`): Splitter- und Echo-Pfeile prallen nicht mehr ab und lösen keine neuen Splitter aus (`KSPL`); Pfeilhagel 8 statt 10 Pfeile, 60 % statt 70 % Schaden. Messung OP-Build K15 R17 im Stand (3 Läufe): ~−20 % Schaden in 10 s, ~−25 % Pfeile gleichzeitig.
