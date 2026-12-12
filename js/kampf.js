@@ -14,6 +14,7 @@ function nearestEnemy(x,y,max,exclude){
   for(const e of G.en){ if(!targetable(e)||exclude.has(e.id)) continue; const d=Math.hypot(e.x-x,e.y-y); if(d<bd){bd=d;b=e;} }
   return b;
 }
+let KSPL=false; // v1.14.12: Treffer von Splitter-/Echo-Pfeilen lösen keine neuen Splitter aus
 function arrowDmg(){ return P.atk*Math.pow(.77,S.multi)*Math.pow(.67,S.front)*WP().dm*(S.h_germ&&G.char==='sprout'&&P.stillT>1?1.2:1)*(S.h_shade&&P.shT>0?1.4:1); }
 function fire(){
   const vol=1+S.multi;
@@ -30,7 +31,7 @@ function spawnVolley(){
   if(S.diag>=2){ shoot(P.x,P.y,a-.28,dmg,1); shoot(P.x,P.y,a+.28,dmg,1); }
   if(S.side>=1){ shoot(P.x,P.y,a-Math.PI/2,dmg,1); shoot(P.x,P.y,a+Math.PI/2,dmg,1); }
   if(S.side>=2) shoot(P.x,P.y,a+Math.PI,dmg,1);
-  if(S.syn_hail&&P.vc%4===0){ for(let k=0;k<10;k++) shoot(P.x,P.y,a+k*TAU/10,dmg*.7,1); }
+  if(S.syn_hail&&P.vc%4===0){ for(let k=0;k<8;k++) shoot(P.x,P.y,a+k*TAU/8,dmg*.6,1); }
   if(S.meteor){ P.mc=(P.mc||0)+1; if(P.mc%(S.meteor>=2?4:5)===0){ const tg=findTarget(); if(tg){ const sd=P.atk*(S.meteor>=2?2:1.5); G.st.push({x:tg.x,y:tg.y,t:0,dur:.42,dmg:sd,r:62});
         if(S.syn_comet) for(let k=0;k<2;k++){ const f=freeNear(tg.x+rand(-80,80),tg.y+rand(-80,80)); G.st.push({x:f.x,y:f.y,t:-.12-k*.1,dur:.42,dmg:sd*.5,r:44}); } } } }
   if(W==='bow') sfx('shot'+((Math.random()*4)|0),{vol:.85,vary:.04,min:.025}); else if(W==='sickle') sfx('dash',{vol:.4,rate:1.4,min:.04}); else if(W==='staff') tone(620,.12,'sine',.05,1100); else noise(.07,.06,2600,'highpass');
@@ -60,7 +61,7 @@ function mkArrow(x,y,a,dmg,o={}){
   if(G.ar.length>220) return;
   const tc=S.fire?'#ff8a3d':S.ice?'#7fe8ff':S.bolt?'#ffe94a':'#ffffff';
   const spd=ARROW_SPD*(MS.pierce?1.2:1);
-  G.ar.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,spd,dmg,pierce:S.pierce+MS.pierce,bw:S.wall+(mirOn()?1:0),rico:S.rico,hit:new Set(o.skip?[o.skip]:[]),life:1.5,tc:o.tc||(o.echo?'#d8b0ff':tc),split:!!o.split,echo:!!o.echo,pf:!!o.pf,pi:!!o.pi,fc:!o.split&&!o.echo&&P.fc});
+  G.ar.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,spd,dmg,pierce:S.pierce+MS.pierce,bw:o.split||o.echo?0:S.wall+(mirOn()?1:0),rico:o.split||o.echo?0:S.rico,hit:new Set(o.skip?[o.skip]:[]),life:1.5,tc:o.tc||(o.echo?'#d8b0ff':tc),split:!!o.split,echo:!!o.echo,pf:!!o.pf,pi:!!o.pi,fc:!o.split&&!o.echo&&P.fc});
   if(o.w&&G.wpn&&G.wpn!=='bow'){ const A=G.ar[G.ar.length-1];
     if(G.wpn==='sickle'){ A.boom=true; A.spd*=.6; A.vx*=.6; A.vy*=.6; { const t=P.target||findTarget(); A.range=clamp((t?dist(t,P):260)+45,150,420)*(S.sk_far?1.3:1)*(G.asp==='smoon'?.8:1); } A.hr=S.sk_far?16:10; A.out=true; A.dd=0; A.pierce=99; A.rico=0; A.bw=0; A.life=3; A.rot=0; }
     else if(G.wpn==='staff'){ A.orb=true; A.spd*=.42; A.vx*=.42; A.vy*=.42; A.life=2.4; A.pierce=0; A.rico=0; A.bw=0; A.ar=42*(S.st_big?1.45:1); A.hm=o.xs?.35:1; if(G.asp==='ssun'){ A.hm=.0001; A.spd*=1.7; A.vx*=1.7; A.vy*=1.7; A.ar*=1.45; A.sun=1; A.tc='#ffb040'; } } }
@@ -73,7 +74,7 @@ function applyHit(e,s){
   if(S.syn_thermo&&(e.burn>0||e.slow>0||e.frozen>0)) dmg*=1.4;
   if(MS.bossDmg&&(e.boss||e.type==='elite')) dmg*=1+MS.bossDmg;
   const dl=Math.hypot(s.dx,s.dy)||1, nx=s.dx/dl, ny=s.dy/dl;
-  damage(e,dmg,{crit,dx:nx,dy:ny,kb:(crit?170:95)*(s.kbm||1)});
+  KSPL=!!(s.split||s.echo); damage(e,dmg,{crit,dx:nx,dy:ny,kb:(crit?170:95)*(s.kbm||1)}); KSPL=false;
   const hx=e.x-nx*e.r*.6, hy=e.y-ny*e.r*.6;
   const ang=Math.atan2(-ny,-nx);
   if(crit){
@@ -161,7 +162,7 @@ function kill(e){
   if(isMid){ const r=Math.random(), t=G.mode?(r<.35?1:r<.7?0:-1):(r<.5?1:0); if(t>=0) gotChest(t,e); }
   if(e.boss){ const fk='bossC'+CH_I; if(CH_I===0&&!META.boss1){ META.boss1=true; G.chests.push(1); } else if(CH_I>0&&!META[fk]){ META[fk]=true; G.chests.push(3); } else G.chests.push(CH_I>0&&Math.random()<.5?1:0); }
   if(S.rush&&!e.boss){ if(P.rushT<=0) ring(P.x,P.y,8,40,'#ff8a3d',.3,4); P.rushT=S.rush>=2?3:2; }
-  if(S.split&&!e.boss){ const k=2+2*S.split, a0=rand(0,TAU); for(let i=0;i<k;i++) mkArrow(e.x,e.y,a0+i*TAU/k,arrowDmg()*.55,{split:true}); }
+  if(S.split&&!e.boss&&!KSPL){ const k=2+2*S.split, a0=rand(0,TAU); for(let i=0;i<k;i++) mkArrow(e.x,e.y,a0+i*TAU/k,arrowDmg()*.55,{split:true}); }
   if(!e.boss&&G.phase==='fight'&&!(G.waves>0)&&G.en.every(o=>o===e||o.dead)){ timeScale=.3; G.slowT=.38; }
   if(e.boss&&!G.hitB) G.nohitB=true;
   if(e.boss&&G.mode==='rush'&&G.room<G.mlen-1){ G.bl=[]; G.mk=[];G.bm=[]; for(const o of G.en) if(!o.dead&&o!==e) kill(o); sfx('bell',{vol:.8,rate:1.2}); G.boss=null; }
