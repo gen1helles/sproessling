@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.11)
+## 6. Stand (v1.14.12)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Lukas (12.12. 6:41, Video K15 R17, v1.14.11): mit OP-Bogen-Build (Mehrfach 2, Front, Diagonal 2, Wandabpraller, Splitter, Echo, Pfeilhagel) Räume in Sekunden leer, Raum voller Pfeile. Simulation: ≥5 von 7 Kernfähigkeiten in ~35 % der Runs bis R10, ~58 % bis R15. Lukas wählte „Ketten-Pfeile bremsen“ (nicht seltener machen, nicht Gegner zäher), danach auf andere Waffen übertragen → v1.14.12.
 - Lukas (12.12. 6:31, v1.14.7, K15 R14): mit „clear everything“-Build (Mehrfach/Diagonal/Splitter/Echo/Pfeilhagel) rasiert er Raum für Raum, alles nach Sekunden tot, kein Schaden. Build kommt oft schnell → Gegner wachsen pro Raum zu flach (hpr .025) → v1.14.10.
 - Lukas (12.12. morgens): Grauhand-Anpassung gut. Bosse in späten Kapiteln dürfen etwas schneller zwischen Attacken wechseln (man selbst greift sehr schnell an) → v1.14.9.
 - Lukas (12.12. morgens, v1.14.6, K15): Grauhand mit starkem Build in 5 s ohne Treffer → zu leicht; mit Build-Glück insgesamt wieder viel einfacher. Quellen machen Runs leichter (Wunsch = garantierte Fähigkeit) → nur kleine Boni. Bug: nach dem Zwischenboss blockierte ein durchgehender Wasser-Streifen die Tür → v1.14.7.
@@ -198,6 +199,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.12** Ketten-Pfeile gebremst (alle Waffen, `mkArrow`/`applyHit`/`kill`): Splitter- und Echo-Pfeile prallen nicht mehr ab und lösen keine neuen Splitter aus (`KSPL`); Pfeilhagel 8 statt 10 Pfeile, 60 % statt 70 % Schaden. Messung OP-Build K15 R17 im Stand (3 Läufe): ~−20 % Schaden in 10 s, ~−25 % Pfeile gleichzeitig.
 - **1.14.11** K13/K14 steilere Kurve wie K15/K16 (Lukas): K13 hp 19→17, hpr .075→.09, dmr .026→.045; K14 hp 23→20, hpr .065→.08, dmr .024→.04. Kapitelende Leben gleich, Schaden +28 %, Start leichter. Wandcheck gelb.
 - **1.14.10** K15/K16 steilere Kurve: Start leichter (Leben 30), Wachstum pro Raum Leben .07, Schaden .045/.04 (vorher .025/.015 bzw. .04/.018). Kapitelende K15 Leben +33 %, Schaden +40 % ggü. 1.14.9; R4 unverändert. Grundsatz: Anstieg vor allem über Schaden, Leben moderat. Wandcheck rot (Treffer-Last MAX ~2,4), gewollt.
 - **1.14.9** Ab K13 laufen die Angriffs-Timer von Bossen und Zwischenbossen 14 % schneller (`updEnemy`, nicht in Proben).
