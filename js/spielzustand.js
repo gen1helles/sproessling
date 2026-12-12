@@ -50,12 +50,12 @@ const ED={
  inkling:{hp:180,r:15,spd:100,dmg:16,gems:3,col:'#2a2f5a'},
  scribe:{hp:160,r:15,spd:60,dmg:17,gems:3,col:'#5a4aa0'},
  foliant:{hp:4000,r:34,spd:55,dmg:34,gems:34,col:'#7a3436',heavy:true},
- boss13:{hp:285000,r:46,spd:66,dmg:54,gems:195,col:'#6a4ac0',heavy:true,boss:true},
+ boss13:{hp:285000,r:46,spd:66,dmg:42,gems:195,col:'#6a4ac0',heavy:true,boss:true},
  harpy:{hp:150,r:14,spd:125,dmg:17,gems:3,col:'#b88a5a'},
  jelly:{hp:240,r:17,spd:40,dmg:15,gems:4,col:'#eef4ff'},
  drake:{hp:170,r:15,spd:85,dmg:16,gems:3,col:'#3f9aa6'},
  griffin:{hp:3900,r:34,spd:95,dmg:36,gems:36,col:'#d2a456',heavy:true},
- boss14:{hp:300000,r:50,spd:72,dmg:56,gems:205,col:'#8ab8e8',heavy:true,boss:true}
+ boss14:{hp:300000,r:50,spd:72,dmg:44,gems:205,col:'#8ab8e8',heavy:true,boss:true}
 };
 const CH={c:'blob',s:'shooter',h:'charger',j:'jumper',m:'mortar',E:'elite',w:'whirl',g:'wraith',k:'golem',n:'snail',b:'bat',q:'guard',z:'spark',t:'pylon',l:'slinger',d:'geode',x:'mite',y:'idol',p:'priest',r:'serpent',f:'wolf',i:'wisp',a:'xbow',e:'garg',T:'tome',I:'inkling',M:'scribe',H:'harpy',Q:'jelly',D:'drake',G:'scarab',B:'boss'};
 let state='menu', G=null, eid=0;
