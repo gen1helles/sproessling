@@ -72,9 +72,9 @@ function openPick(first){
     opts.forEach((o,i)=>{ const b=document.createElement('button'); b.className='card r'+o.r+(o.b?' pact curse':''); b.style.animationDelay=(i*.08)+'s'; b.append(o.b?iconCanvas(o.b.ic,o.b.cat,128):iconCanvas('hp','d',128)); const t=document.createElement('div'); t.innerHTML='<b></b><span></span>'; t.children[0].textContent=o.n; t.children[1].textContent=o.d; b.append(t); b.onclick=()=>choose(o,b); el.append(b); });
     $('bReroll').hidden=true; show('sPick'); tone(160,.5,'sawtooth',.05,90); pickLock=performance.now()+600; return; }
   if(first==='spring'){ pickFirst=false; G.banner=null; const q=G.qs||{k:'heal'}, QN={heal:'Heilquelle',wish:'Wunschbrunnen',ghost:'Quellgeist'}; $('pickT').textContent=QN[q.k]; $('pickSub').textContent=q.k==='ghost'?'Der Geist der Quelle verlangt ein Opfer':q.k==='wish'?'Wirf etwas hinein und wünsch dir was':'Klares Wasser, das Kraft schenkt'; const el=$('cards'); el.innerHTML='';
-    const cost=Math.max(10,Math.round(G.gems*.4)), opts=[];
+    const cost=Math.max(10,Math.round(G.gems*.25)), opts=[];
     if(q.k==='heal') opts.push({id:'q_heal',ic:'heal',n:'Trinken',d:'Heilt 35 % Leben.'},{id:'q_bless',ic:'heal',n:'Quellsegen',d:'+8 % Schaden für den Rest des Laufs.'});
-    if(q.k==='wish'){ if(G.gems>=cost) opts.push({id:'q_wish',ic:'wish',cost,n:'Wunsch',d:'Wirf '+cost+' Kristalle hinein: eine zusätzliche Fähigkeit.'}); opts.push({id:'q_coin',ic:'wish',n:'Glücksmünze',d:'Halbe Chance: deine Kristalle aus diesem Lauf verdoppeln sich. Sonst ist die Hälfte weg.'}); }
+    if(q.k==='wish'){ if(G.gems>=cost) opts.push({id:'q_wish',ic:'wish',cost,n:'Wunsch',d:'Wirf '+cost+' Kristalle hinein: ein kleiner Bonus nach Wahl.'}); opts.push({id:'q_coin',ic:'wish',n:'Glücksmünze',d:'Halbe Chance: deine Kristalle aus diesem Lauf verdoppeln sich. Sonst ist die Hälfte weg.'}); }
     if(q.k==='ghost'){ opts.push({id:'q_gold',ic:'ghost',n:'Opfer',d:'Gib 25 % deines Lebens: eine Goldtruhe.'}); if(G.room+2<NR()-1) opts.push({id:'q_risk',ic:'ghost',n:'Mutprobe',d:'Der nächste Raum wird gefährlich. Lohn: eine sichere Goldtruhe.'}); }
     if(wbLv('spring')>=5&&!G.qrevU) opts.push({id:'q_rev',ic:'rev',n:'Lebenstropfen',d:'Einmal in diesem Lauf: rettet dich vor dem Tod mit 30 % Leben.'});
     opts.push({id:'q_no',ic:null,n:'Weitergehen',d:'Die Quelle versiegt.'});
@@ -93,8 +93,8 @@ function openPick(first){
     CAMP.forEach((s,i)=>{ const b=document.createElement('button'); b.className='card r'+s.r; b.style.animationDelay=(i*.08)+'s'; b.append(iconCanvas(s.ic,s.cat,128));
       const t=document.createElement('div'); t.innerHTML='<b></b><span></span>'; t.children[0].textContent=s.n; t.children[1].textContent=s.d; b.append(t); b.onclick=()=>choose(s,b); el.append(b); });
     $('bReroll').hidden=true; show('sPick'); sfx('levelup',{vol:.6}); pickLock=performance.now()+450; return; }
-  if(!first&&!G.camp&&!G.altPick&&CH_I>=1&&(G.forceMinor||(G.room%2===1&&!G.forceSk))&&!G.spawns.some(s=>s.type==='elite'||s.type===chap().mid)){
-    $('pickT').textContent='Raum '+(G.room+1)+' geschafft!'; $('pickSub').textContent='Kleiner Bonus – nächster Raum: neue Fähigkeit'; const el=$('cards'); el.innerHTML='';
+  if(!first&&(G.qWish||(!G.camp&&!G.altPick&&CH_I>=1&&(G.forceMinor||(G.room%2===1&&!G.forceSk))&&!G.spawns.some(s=>s.type==='elite'||s.type===chap().mid)))){
+    $('pickT').textContent=G.qWish?'Ein kleiner Wunsch':'Raum '+(G.room+1)+' geschafft!'; $('pickSub').textContent=G.qWish?'Wähle einen kleinen Bonus':'Kleiner Bonus – nächster Raum: neue Fähigkeit'; const el=$('cards'); el.innerHTML='';
     const pool=MINOR.filter(m=>m.id!=='m_heal'||P.hp<P.maxHp*.9).slice(), opts=[]; while(opts.length<3&&pool.length) opts.push(pool.splice((Math.random()*pool.length)|0,1)[0]);
     opts.forEach((m,i)=>{ const b=document.createElement('button'); b.className='card rB minor'; b.style.animationDelay=(i*.06)+'s'; b.append(iconCanvas(m.ic,m.cat,128));
       const t=document.createElement('div'); t.innerHTML='<b></b><span></span>'; t.children[0].textContent=m.n; t.children[1].textContent=m.id==='m_gem'?'Sofort +'+gemBonus()+' Kristalle.':m.d; b.append(t); b.onclick=()=>choose(m,b); el.append(b); });
@@ -129,6 +129,7 @@ function choose(s,btn){
     if(s.id.startsWith('m_')){ const k=s.id.slice(2);
       if(k==='heal') heal(P.maxHp*.25); else if(k==='gem') G.gems+=gemBonus(); else { G.mn[k]=(G.mn[k]||0)+1; recalc(); if(k==='hp') heal(15); }
       num(P.x,P.y-30,0,{s:s.n,col:CATC[s.cat],size:17}); ring(P.x,P.y,8,50,CATC[s.cat],.35,4);
+      if(G.qWish){ G.qWish=false; show(null); state='play'; return; }
       show(null); state='play'; G.phase='door'; G.doorT=0; G.pt=0; sfx('door',{vol:.6}); return; }
     if(s.id.startsWith('q_')){ const k=s.id.slice(2), q=G.qs||{x:P.x,y:P.y}; let msg='', col='#7fe8c8';
       if(k==='heal'){ heal(P.maxHp*.35); msg='Erfrischt'; }
@@ -140,7 +141,7 @@ function choose(s,btn){
       else if(k==='wish'){ G.gems=Math.max(0,G.gems-(s.cost||0)); msg='Ein Wunsch!'; col='#ffd23f'; }
       if(G.qs){ burst(G.qs.x,G.qs.y,k==='no'?['#9fd8ff','#fff']:['#7fe8c8','#bff8ff','#fff',col],k==='no'?8:20,240); ring(G.qs.x,G.qs.y,8,60,'#9fe8ff',.4,5); G.qs=null; }
       if(msg){ num(P.x,P.y-30,0,{s:msg,col,size:18}); ring(P.x,P.y,8,60,col,.4,5); }
-      if(k==='wish'){ G.forceSk=true; openPick(false); return; }
+      if(k==='wish'){ G.qWish=true; openPick(false); return; }
       show(null); state='play'; return; }
     if(s.id.startsWith('curse_')){ if(s.id==='curse_yes'){ G.curse={k:s.c.k,bl:s.b.k,left:CURSE_N,n:s.c.n}; recalc(); P.hp=Math.min(P.hp,P.maxHp); num(P.x,P.y-30,0,{s:'Fluch: '+s.c.n,col:'#c9a0ff',size:19}); ring(P.x,P.y,8,80,'#8a4ad8',.5,6); burst(P.x,P.y,['#8a4ad8','#2a1840','#e2c8ff'],22,260); shake(.25); sfx('bell',{vol:.5,rate:.5}); }
       if(G.cg){ burst(G.cg.x,G.cg.y,['#8a4ad8','#e2c8ff','#fff'],16,220); G.cg=null; } show(null); state='play'; return; }

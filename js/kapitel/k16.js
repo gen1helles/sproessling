@@ -7,7 +7,7 @@ Object.assign(ED,{
  spling:{hp:125,r:12,spd:128,dmg:16,gems:3,col:'#b0508a'},
  pcap:{hp:340,r:17,spd:26,dmg:19,gems:4,col:'#c8c08a'},
  weaver:{hp:270,r:15,spd:84,dmg:19,gems:4,col:'#d8d0e0'},
- morel:{hp:4600,r:34,spd:66,dmg:42,gems:46,col:'#8a6a4a',heavy:true},
+ morel:{hp:10000,r:34,spd:66,dmg:42,gems:46,col:'#8a6a4a',heavy:true},
  boss16:{hp:240000,r:52,spd:0,dmg:62,gems:240,col:'#9a4a9a',heavy:true,boss:true}});
 Object.assign(CH,{S:'spling',U:'pcap',Y:'weaver'});
 Object.assign(ENN,{spling:'Sporling',pcap:'Puffkappe',weaver:'Myzelweber',spore:'Sporenwolke',thread:'Myzelfaden',morel:'Morchelwächter'});
