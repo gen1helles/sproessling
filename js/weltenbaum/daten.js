@@ -18,7 +18,7 @@ const WBP={
   {c:[[11,30],[12,25],[8,35]],s:{t:'med',ci:8,m:3},r:{t:'pet',id:'fawn'},rn:'Sternkitz Nova',rd:'Ein legendärer Begleiter schlüpft!'}]},
  spring:{n:'Quelle',sub:'Quellen im Run',pos:[278,424],L:[
   {c:[[2,10],[5,6]],r:{t:'qev',k:'heal'},rn:'Heilquelle',rd:'In Kapiteln taucht ab und zu nach einem Raum eine Heilquelle auf: heilen oder einen Segen für den Rest des Runs mitnehmen. Dazu: Material tauschen (3 : 1).'},
-  {c:[[2,12],[5,10],[1,8]],s:{t:'med',ci:2,m:2},r:{t:'qev',k:'wish'},rn:'Wunschbrunnen',rd:'Neue Quelle in Runs: Kristalle gegen eine neue Fähigkeit eintauschen oder eine Münze werfen – doppelt oder halb.'},
+  {c:[[2,12],[5,10],[1,8]],s:{t:'med',ci:2,m:2},r:{t:'qev',k:'wish'},rn:'Wunschbrunnen',rd:'Neue Quelle in Runs: Kristalle gegen einen kleinen Bonus eintauschen oder eine Münze werfen – doppelt oder halb.'},
   {c:[[6,15],[2,15],[5,15]],s:{t:'glut',ci:2,n:3},r:{t:'bonus'},rn:'Sprudel',rd:'Quellen erscheinen öfter, und jeder Kapitel-Run bringt 1 Material mehr.'},
   {c:[[6,20],[10,20],[5,25]],s:{t:'hard',ci:6},r:{t:'qev',k:'ghost'},rn:'Quellgeist',rd:'Neue Quelle in Runs: Leben gegen eine Goldtruhe tauschen oder den nächsten Raum zur Gefahr machen.'},
   {c:[[10,30],[12,25],[6,35]],s:{t:'med',ci:9,m:3},r:{t:'qev',k:'rev'},rn:'Lebenstropfen',rd:'An jeder Quelle kannst du stattdessen einen Lebenstropfen nehmen. Er rettet dich einmal vor dem Tod.'}]},

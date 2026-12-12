@@ -6,7 +6,7 @@ Object.assign(ED,{
  pirate:{hp:185,r:14,spd:72,dmg:21,gems:3,col:'#2f5a64'},
  cannon:{hp:460,r:18,spd:0,dmg:19,gems:4,col:'#5a4030',heavy:true},
  eel:{hp:290,r:15,spd:150,dmg:20,gems:4,col:'#4a6a3e'},
- bosun:{hp:3800,r:32,spd:72,dmg:40,gems:42,col:'#24424a',heavy:true},
+ bosun:{hp:11000,r:32,spd:72,dmg:40,gems:42,col:'#24424a',heavy:true},
  boss15:{hp:170000,r:50,spd:0,dmg:58,gems:225,col:'#6a3a5a',heavy:true,boss:true}});
 Object.assign(CH,{K:'crab',P:'pirate',C:'cannon',N:'eel'});
 Object.assign(ENN,{crab:'Krabbe',pirate:'Geisterpirat',cannon:'Kanonenwrack',eel:'Muräne',log:'Treibholz',bosun:'Bootsmann Grauhand'});

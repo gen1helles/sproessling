@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.6)
+## 6. Stand (v1.14.7)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Lukas (12.12. morgens, v1.14.6, K15): Grauhand mit starkem Build in 5 s ohne Treffer → zu leicht; mit Build-Glück insgesamt wieder viel einfacher. Quellen machen Runs leichter (Wunsch = garantierte Fähigkeit) → nur kleine Boni. Bug: nach dem Zwischenboss blockierte ein durchgehender Wasser-Streifen die Tür → v1.14.7.
 - Lukas (11.12. 23 Uhr, in K15): Gegner ab Raum 4 extrem zäh, Sorge, dass die Lücke mit fast maximalem Profil (4 legendäre Items, Talente/Helden max) nicht schließbar ist. Messung: K15 R4 ~3× so lang wie K14 R4 bei gleichem Angriff; Rest-Fortschritt (Items St. 40, 5. Legendär) bringt höchstens ~×1,5. Lukas: lange Räume mit ungefährlichen Gegnern sind langweilig, lieber weniger Leben und mehr Schaden, perfekter ausweichen müssen → v1.14.6.
 - Freund von Lukas (11.12. 21 Uhr, PC, v1.14.4): Ruckeln besser, aber Spiel hängt sich in fast jedem Run auf (Video: K2 Raum 17, Bild steht, ein CPU-Kern voll). Ursache: Endlosschleife durch Wirbler + Flinke Feinde, behoben in 1.14.5. Feedback-Export (33 Runs, Stufe 48, 14 Inseln): K12 9× in R4–R8 gestorben (6× Würgeranke, 2× Fallen, 2× Dornhirsch), dann Sieg 100 % Leben (10:20). K13 Sieg im 3. Anlauf (100 %), K14 erster Versuch Sieg (100 %, 8:44). Hüterprobe 2× an Nimbor (14/14). Wellenprobe R45/R65. K15 (v1.13) 5 Tode in R2–R10 (Geisterpirat, Krabbe, Bootsmann Grauhand, Stürmer), noch kein Sieg. Albtraum + Glut 9 K1–K4 alle gewonnen; Glut 18: K1 Sieg 53 %, K2 3× gestorben (2× Fallen, Wirbler). → K14 wieder first try (zu leicht), K12 Spitze bei Würgeranke R7.
 - Freund von Lukas (11.12. abends, PC, v1.14.3): Farmen mit Max-Glut + Albtraum „laggt unspielbar“. Ursache: ab K11+ (Kristall-Faktor 8–14,5) fielen pro Gegner Dutzende Einzel-Kristalle, mit Gedränge über 1.000 pro Raum (Zeichnen) und beim Einsammeln ~870 Töne in 2 s. Behoben in 1.14.4 (Kristalle gebündelt). Rückmeldung des Freundes abwarten.
@@ -195,6 +196,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.7** K15 Raum 10: Wasser-Reihe vor der Tür hat jetzt eine 3 Felder breite Watt-Furt (vorher unpassierbar). Zwischenbosse Grauhand 3800→11000, Morchelwächter 4600→10000 (Leben-Basis). Wunschbrunnen gibt statt einer Fähigkeit nur noch einen kleinen Bonus (MINOR-Auswahl, `G.qWish`), kostet 25 % statt 40 % der Run-Kristalle.
 - **1.14.6** Balancing K15/K16: Gegnerleben −35 % (K15 hp 55→36, K16 52→34), Gegnerschaden +21 % (K15 19→23, K16 18→21,5), Bosse Morgrath 240k→170k, Mykora 340k→240k (treffen über dmg ebenfalls härter). Wandcheck: K15/K16 rot bei Treffer-Last (MAX 1,84/1,91) – von Lukas so gewollt (Gefahr statt Zähigkeit).
 - **1.14.5** Hänger-Fix: Tempo-Faktoren (Flinke Feinde, schneller Elite, Fluch Eile) werden nicht mehr in `e.vx` gespeichert, sondern nur bei der Bewegung angewendet (`updEnemy`). Vorher wuchs die Geschwindigkeit z. B. beim Wirbler (dreht sich mit abklingendem vx) exponentiell → `moveCircle` lief endlos. Zusätzlich Schutz in `moveCircle`. Test: `dev/tests/hang_t.py`.
 - **1.14.4** Ruckel-Fix hohe Kapitel/Glut: Kristalle pro Drop gebündelt (max. 8 Stück, Wert verteilt, Summe gleich; größere Kristalle wirken etwas größer), max. 240 im Raum (`dropGems` in `js/update.js`), Einsammel-Ton gedrosselt. Messung K15 Glut 31 + Albtraum: Frame-Zeit nach 1 Raum ~29 ms → ~9 ms (Headless).

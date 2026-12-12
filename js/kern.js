@@ -1,6 +1,6 @@
 'use strict';
 // Grundlagen: Hilfsfunktionen, Konstanten, VER, Speicher (localStorage)
-const $=id=>document.getElementById(id), VER='v1.14.6';
+const $=id=>document.getElementById(id), VER='v1.14.7';
 const cv=$('c'); let cx=cv.getContext('2d');
 const T=40, B=16, FACE=10, VW=11*T, VH=17*T; let COLS=11, ROWS=17, RW=COLS*T, RH=ROWS*T;
 const OUT='#2b2135', ARROW_SPD=780, TAU=Math.PI*2;
