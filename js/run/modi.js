@@ -91,7 +91,7 @@ function modeBanner(boss,mid){
 }
 function modeClear(){
   if(G.mode==='week') return;
-  if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.35); G.xtraPick=2; banner('Hüter besiegt!','+'+b+' Kristalle · +35 % Leben · 3 Fähigkeiten'); return; }
+  if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.25); G.xtraPick=1; banner('Hüter besiegt!','+'+b+' Kristalle · +25 % Leben · 2 Fähigkeiten'); return; }
   const n=G.room+1, b=Math.round(10*chap().gem*(1+.05*G.room)); G.gems+=b;
   if(n%10===0){ gotChest(n>=20?1:0,P); banner('Runde '+n+' geschafft!','+'+b+' Kristalle'); sfx('bell',{vol:.6,rate:1.3}); }
   else banner('Runde '+n+' geschafft!','+'+b+' Kristalle');

@@ -146,7 +146,7 @@ function mkEnemy(type,x,y,k){
   if(type==='tome'||type==='drake'||type==='scribe'){ e.st='move'; e.t=rand(.8,1.6); }
   if(type==='harpy'){ e.st='circle'; e.t=rand(1.2,2.2); }
   if(type==='jelly'){ e.st='drift'; e.t=rand(1.2,2.2); }
-  if(G.mode==='rush'&&e.boss){ e.hp*=1+.06*G.room; e.maxHp=e.hp; e.dmg*=1+.04*G.room; }
+  if(G.mode==='rush'&&e.boss){ e.hp*=1+.09*G.room; e.maxHp=e.hp; e.dmg*=1+.06*G.room; }
   if(G.glut&&G.glut.length&&!G.mode){ const L=glutLift(); if(L.hp>1){ e.hp*=e.boss?Math.pow(L.hp,.85):L.hp; e.maxHp=e.hp; e.dmg*=L.dm; } }
   if(glutOn('tough')){ e.hp*=[1,1.3,1.65,2][glutLv('tough')]; e.maxHp=e.hp; } if(glutOn('sharp')) e.dmg*=[1,1.25,1.5,1.8][glutLv('sharp')];
   if(glutOn('rage')&&(e.boss||e.mid)){ e.rage=true; if(glutLv('rage')>1) e.dmg*=1.2; }
