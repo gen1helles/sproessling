@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.8)
+## 6. Stand (v1.14.9)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -136,6 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
+- Lukas (12.12. morgens): Grauhand-Anpassung gut. Bosse in späten Kapiteln dürfen etwas schneller zwischen Attacken wechseln (man selbst greift sehr schnell an) → v1.14.9.
 - Lukas (12.12. morgens, v1.14.6, K15): Grauhand mit starkem Build in 5 s ohne Treffer → zu leicht; mit Build-Glück insgesamt wieder viel einfacher. Quellen machen Runs leichter (Wunsch = garantierte Fähigkeit) → nur kleine Boni. Bug: nach dem Zwischenboss blockierte ein durchgehender Wasser-Streifen die Tür → v1.14.7.
 - Lukas (11.12. 23 Uhr, in K15): Gegner ab Raum 4 extrem zäh, Sorge, dass die Lücke mit fast maximalem Profil (4 legendäre Items, Talente/Helden max) nicht schließbar ist. Messung: K15 R4 ~3× so lang wie K14 R4 bei gleichem Angriff; Rest-Fortschritt (Items St. 40, 5. Legendär) bringt höchstens ~×1,5. Lukas: lange Räume mit ungefährlichen Gegnern sind langweilig, lieber weniger Leben und mehr Schaden, perfekter ausweichen müssen → v1.14.6.
 - Freund von Lukas (11.12. 21 Uhr, PC, v1.14.4): Ruckeln besser, aber Spiel hängt sich in fast jedem Run auf (Video: K2 Raum 17, Bild steht, ein CPU-Kern voll). Ursache: Endlosschleife durch Wirbler + Flinke Feinde, behoben in 1.14.5. Feedback-Export (33 Runs, Stufe 48, 14 Inseln): K12 9× in R4–R8 gestorben (6× Würgeranke, 2× Fallen, 2× Dornhirsch), dann Sieg 100 % Leben (10:20). K13 Sieg im 3. Anlauf (100 %), K14 erster Versuch Sieg (100 %, 8:44). Hüterprobe 2× an Nimbor (14/14). Wellenprobe R45/R65. K15 (v1.13) 5 Tode in R2–R10 (Geisterpirat, Krabbe, Bootsmann Grauhand, Stürmer), noch kein Sieg. Albtraum + Glut 9 K1–K4 alle gewonnen; Glut 18: K1 Sieg 53 %, K2 3× gestorben (2× Fallen, Wirbler). → K14 wieder first try (zu leicht), K12 Spitze bei Würgeranke R7.
@@ -196,6 +197,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.9** Ab K13 laufen die Angriffs-Timer von Bossen und Zwischenbossen 14 % schneller (`updEnemy`, nicht in Proben).
 - **1.14.8** Lobby-Kopf springt nicht mehr: Held/Stufe und Kapitelzeile bleiben einzeilig (lange Namen mit „…“), „Teilen“ nur noch als Symbol unter 480 px Breite.
 - **1.14.7** K15 Raum 10: Wasser-Reihe vor der Tür hat jetzt eine 3 Felder breite Watt-Furt (vorher unpassierbar). Zwischenbosse Grauhand 3800→11000, Morchelwächter 4600→10000 (Leben-Basis). Wunschbrunnen gibt statt einer Fähigkeit nur noch einen kleinen Bonus (MINOR-Auswahl, `G.qWish`), kostet 25 % statt 40 % der Run-Kristalle.
 - **1.14.6** Balancing K15/K16: Gegnerleben −35 % (K15 hp 55→36, K16 52→34), Gegnerschaden +21 % (K15 19→23, K16 18→21,5), Bosse Morgrath 240k→170k, Mykora 340k→240k (treffen über dmg ebenfalls härter). Wandcheck: K15/K16 rot bei Treffer-Last (MAX 1,84/1,91) – von Lukas so gewollt (Gefahr statt Zähigkeit).

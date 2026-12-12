@@ -289,6 +289,7 @@ function updEnemy(e,dt){ curE=e; if(e.boss&&e.p2&&!e.sp2){ e.sp2=1; bossSay(e,'p
   if(e.frozen>0){ e.frozen-=dt; if(e.frozen<=0){ burst(e.x,e.y,['#bff6ff','#fff'],8,160); sfx('shatter',{vol:.4}); } e.hitWall=moveCircle(e,e.kvx*dt,e.kvy*dt,moveSolid); return; }
   if(e.sleep){ if(!e.lk&&(dist(e,P)<300||e.hp<e.maxHp)){ e.sleep=false; for(const o of G.en) if(o.sleep&&!o.lk&&dist(o,e)<170) o.sleep=false; } else { e.vx=e.vy=0; return; } }
   BH[e.type](e,dt); if(e.rage&&e.st==='idle'&&e.t>0) e.t-=dt*.55;
+  if((e.boss||e.mid)&&CH_I>=12&&!G.mode&&e.t>0) e.t-=dt*.14; // ab K13: Bosse/Zwischenbosse takten 14 % schneller (Lukas 12.12.)
   if(e.dead) return;
   /* v1.14.5: Tempo-Faktoren nur für die Bewegung, nicht mehr in e.vx gespeichert. Vorher wuchs die Geschwindigkeit bei Gegnern, die e.vx über Frames behalten (Wirbler-Drehung, Sprünge), exponentiell (×1,35 pro Frame bei Flinke Feinde III) → Endlosschleife in moveCircle, Spiel hing (v. a. bei 144-Hz-Bildschirmen). */
   const fm=((e.champ==='fast'||e.ch2==='fast')?1.4:1)*(glutOn('fast')?[1,1.2,1.35,1.5][glutLv('fast')]:1)*(curseOn('swift')?1.3:1);
