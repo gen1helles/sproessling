@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.15)
+## 6. Stand (v1.14.16)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -202,6 +202,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.16** K13/K14 an die K15-Referenz angenähert (Lukas OK): Gegnerschaden K13 10,5→13,6 (+30 %), K14 12,1→16,9 (+40 %); Boss-Grundschaden gegengerechnet (Ozryn 42→32, Nimbor 44→31), damit Bosstreffer gleich bleiben. Wandcheck Treffer-Last K13 4,88, K14 6,17, K15 6,52, K16 6,44.
 - **1.14.15** Hüterprobe härter: Boss-Leben +9 % statt +6 % und Schaden +6 % statt +4 % je Hüter, zwischen den Hütern +25 % statt +35 % Leben und 2 statt 3 Fähigkeiten.
 - **1.14.14** Weltenbaum: Schild „🔒 Krone“ war zu schmal (Schloss nicht mitgemessen), Text ragte rechts heraus.
 - **1.14.13** Boss-Grundschaden an die steilere Kurve angepasst (Bosse erbten sonst das höhere dmr): Ozryn 54→42, Nimbor 56→44 (= Stand vor 1.14.11), Morgrath 58→25, Mykora 62→26 (größter Treffer ≈ 1.000, typische Angriffe ≈ 500 → Two-Shot bei ~900 Leben), Grauhand 40→31, Morchelwächter 42→29.
