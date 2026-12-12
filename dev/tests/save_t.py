@@ -1,6 +1,6 @@
 # Spielstand übertragen (Sichern/Laden) und Test-Codes (DEVn/NORMAL).
 # Zwei getrennte Browser-Kontexte stehen für zwei Browser (z. B. Edge und Chrome).
-import asyncio, base64, json, urllib.parse
+import asyncio, base64, json, urllib.parse, zlib
 from playwright.async_api import async_playwright
 U="http://localhost:8765/index.html?ns"
 fails=[]
@@ -13,6 +13,7 @@ async def code(pg,c):
     await pg.evaluate("(c)=>{window.prompt=()=>c; document.getElementById('bCode').click();}",c); await pg.wait_for_timeout(1600)
 async def export(pg):
     await pg.evaluate("()=>{document.getElementById('bSet').click(); document.getElementById('bSaveOut').click();}")
+    await pg.wait_for_function("document.getElementById('svTxt').value.startsWith('SPR')")
     c=await pg.input_value('#svTxt'); await pg.click('#svClose'); await pg.evaluate("()=>document.getElementById('bSetClose').click()"); return c
 async def load(pg,c,shot=None):
     await pg.evaluate("()=>{document.getElementById('bSet').click(); document.getElementById('bSaveIn').click();}")
@@ -36,7 +37,10 @@ async def main():
         await code(edge,'dev4'); ok((await st(edge))['gems']==8500,'DEV4 erneut: wieder 8500, nichts addiert')
         await code(edge,'dev2'); ok((await st(edge))['gems']==5500,'DEV2: 5500')
         # Sichern im Test-Profil liefert den echten Stand
-        c=await export(edge); o=json.loads(urllib.parse.unquote(base64.b64decode(c[5:]).decode('latin1')))
+        c=await export(edge); ok(c.startswith('SPR2:'),'Export nutzt kurzes SPR2-Format')
+        z=c[5:]; o=json.loads(zlib.decompress(base64.urlsafe_b64decode(z+'='*(-len(z)%4)),-15).decode())
+        oldlen=await edge.evaluate("()=>('SPR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(realSave()))))).length")
+        ok(o==json.loads(await edge.evaluate("()=>JSON.stringify(realSave())")),'SPR2 entpackt = exakt realSave()'); print('LAENGE alt',oldlen,'neu',len(c))
         ok(json.loads(o['spr_meta']).get('gems')==777 and not any(k.startswith('spr_bak_') for k in o),'Sichern im Test-Profil exportiert echten Stand (777)')
         # Laden in anderem Browser (der selbst im Test-Profil ist)
         await code(chrome,'dev4'); await load(chrome,'  '+c[:40]+'\n'+c[40:]+'  ','save_load.png')

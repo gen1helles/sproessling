@@ -45,25 +45,44 @@ const BAKK=['meta','best','run'];
 function realSave(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('spr_')&&!k.startsWith('spr_bak_')) o[k]=localStorage.getItem(k); }
   const bm=localStorage.getItem('spr_bak_meta'); if(META.dev&&bm) for(const k of BAKK){ const v=localStorage.getItem('spr_bak_'+k); if(v&&v!=='null') o['spr_'+k]=v; else delete o['spr_'+k]; }
   return o; }
-function saveParse(c){ c=(c||'').replace(/\s+/g,''); const i=c.indexOf('SPR1:'); if(i<0) return null; c=c.slice(i+5);
-  try{ const o=JSON.parse(decodeURIComponent(escape(atob(c)))); if(!o||typeof o.spr_meta!=='string') return null; let M=JSON.parse(o.spr_meta);
+/* Code-Formate: SPR1 = Base64 (alt, bleibt lesbar), SPR2 = deflate-raw + Base64url (kürzer). */
+function saveObj(o){ try{ if(!o||typeof o.spr_meta!=='string') return null; let M=JSON.parse(o.spr_meta);
     if(M&&M.dev&&o.spr_bak_meta){ for(const k of BAKK){ const v=o['spr_bak_'+k]; if(v&&v!=='null') o['spr_'+k]=v; else delete o['spr_'+k]; } M=JSON.parse(o.spr_meta); }
     for(const k of Object.keys(o)) if(!k.startsWith('spr_')||k.startsWith('spr_bak_')) delete o[k];
     if(!M||typeof M!=='object'||!Array.isArray(M.items)) return null; let B={}; try{ B=JSON.parse(o.spr_best||'{}')||{}; }catch(_){}
     return {o,M,B}; }catch(_){ return null; } }
+function saveParse(c){ c=(c||'').replace(/\s+/g,''); const i=c.indexOf('SPR1:'); if(i<0) return null;
+  try{ return saveObj(JSON.parse(decodeURIComponent(escape(atob(c.slice(i+5)))))); }catch(_){ return null; } }
+const b64u=u8=>{ let s=''; for(let i=0;i<u8.length;i+=8192) s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64u=t=>{ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const s=atob(t), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
+const zPipe=async(u8,S)=>new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer());
+const zOk=()=>typeof CompressionStream==='function'&&typeof DecompressionStream==='function'&&typeof Response==='function'&&typeof Blob==='function';
+async function saveEncode(obj){ const js=JSON.stringify(obj), old='SPR1:'+btoa(unescape(encodeURIComponent(js)));
+  if(!zOk()) return old;
+  try{ const code='SPR2:'+b64u(await zPipe(new TextEncoder().encode(js),new CompressionStream('deflate-raw')));
+    const P=await saveParseA(code); if(P&&JSON.stringify(P.o)===JSON.stringify(saveObj(JSON.parse(js)).o)&&code.length<old.length) return code; }catch(_){}
+  return old; }
+async function saveParseA(c){ c=(c||'').replace(/\s+/g,''); const i=c.indexOf('SPR2:'); if(i<0||(c.indexOf('SPR1:')>=0&&c.indexOf('SPR1:')<i)) return saveParse(c);
+  if(!zOk()) return null;
+  try{ const u=await zPipe(unb64u(c.slice(i+5)),new DecompressionStream('deflate-raw')); return saveObj(JSON.parse(new TextDecoder().decode(u))); }catch(_){ return null; } }
 function saveSum(M,B){ let w=B.wins?1:0; for(let i=2;i<=CHAPTERS.length;i++) if(B['c'+i]&&B['c'+i].wins) w++;
   return w+' von '+CHAPTERS.length+' Kapiteln geschafft · '+(M.gems|0)+' Kristalle · Stufe '+(M.wl||1)+' · '+(M.items||[]).length+' Gegenstände'+(M.dev?' · Test-Profil':''); }
 let svMode='out', svData=null;
 function svOpen(mode){ svMode=mode; svData=null; const out=mode==='out', T=$('svTxt'); $('svT').textContent=out?'Spielstand sichern':'Spielstand laden';
-  T.readOnly=out; $('svSum').hidden=true; $('svSum').className='note2'; $('svPaste').hidden=out||!(navigator.clipboard&&navigator.clipboard.readText); $('svGo').textContent=out?'Kopieren':'Übernehmen'; $('svGo').disabled=!out; $('svGo').dataset.ok='';
-  if(out){ const code='SPR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(realSave())))); T.value=code;
+  T.readOnly=out; $('svSum').hidden=true; $('svSum').className='note2'; $('svPaste').hidden=out||!(navigator.clipboard&&navigator.clipboard.readText); $('svGo').textContent=out?'Kopieren':'Übernehmen'; $('svGo').disabled=true; $('svGo').dataset.ok='';
+  $('svFile').textContent=out?'Als Datei sichern':'Aus Datei laden'; $('svFile').disabled=out;
+  if(out){ T.value='Code wird erstellt …';
     $('svInfo').textContent=(META.dev&&localStorage.getItem('spr_bak_meta')?'Du nutzt gerade ein Test-Profil. Gesichert wird trotzdem dein echter Spielstand. ':'')+'Code kopieren und im anderen Browser unter „Laden“ einfügen.';
-    const P=saveParse(code); if(P){ $('svSum').textContent=saveSum(P.M,P.B); $('svSum').hidden=false; } }
-  else { T.value=''; T.placeholder='Code hier einfügen (beginnt mit SPR1:)'; $('svInfo').textContent='Der Code ersetzt den Spielstand in diesem Browser.'; }
-  $('sSave').hidden=false; if(out){ T.focus(); T.select(); } }
-function svCheck(){ const v=$('svTxt').value.trim(); svData=v?saveParse(v):null; const sm=$('svSum'); $('svGo').disabled=!svData; $('svGo').dataset.ok=''; $('svGo').textContent='Übernehmen';
-  if(!v){ sm.hidden=true; return; } sm.hidden=false; sm.className='note2'+(svData?'':' bad');
-  sm.textContent=svData?'Gefunden: '+saveSum(svData.M,svData.B):'Code ungültig oder unvollständig – bitte komplett kopieren.'; }
+    saveEncode(realSave()).then(async code=>{ if(svMode!=='out') return; T.value=code; $('svFile').disabled=false; $('svGo').disabled=false; const P=await saveParseA(code); if(P){ $('svSum').textContent=saveSum(P.M,P.B); $('svSum').hidden=false; } T.focus(); T.select(); }); }
+  else { T.value=''; T.placeholder='Code hier einfügen (beginnt mit SPR)'; $('svInfo').textContent='Der Code ersetzt den Spielstand in diesem Browser.'; }
+  $('sSave').hidden=false; }
+let svTok=0;
+async function svCheck(){ const v=$('svTxt').value.trim(), tk=++svTok; svData=null; const sm=$('svSum'); $('svGo').disabled=true; $('svGo').dataset.ok=''; $('svGo').textContent='Übernehmen';
+  if(!v){ sm.hidden=true; return; } const d=await saveParseA(v); if(tk!==svTok) return; svData=d; $('svGo').disabled=!d; sm.hidden=false; sm.className='note2'+(d?'':' bad');
+  sm.textContent=d?'Gefunden: '+saveSum(d.M,d.B):'Code ungültig oder unvollständig – bitte komplett kopieren.'; }
+$('svFile').onclick=()=>{ if(svMode==='out'){ const T=$('svTxt'); if(!T.value.startsWith('SPR')) return; const a=document.createElement('a'), u=URL.createObjectURL(new Blob([T.value],{type:'text/plain'})); a.href=u; a.download='sproessling-spielstand.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); sfx('pick',{vol:.5}); $('svInfo').textContent='Datei gespeichert. Zum Laden im anderen Browser „Aus Datei laden“ wählen.'; }
+  else $('svPick').click(); };
+$('svPick').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return; if(f.size>8e6){ toast('Datei zu groß.'); return; } const r=new FileReader(); r.onload=()=>{ $('svTxt').value=String(r.result||''); svCheck(); }; r.onerror=()=>toast('Datei konnte nicht gelesen werden.'); r.readAsText(f); };
 $('svTxt').addEventListener('input',()=>{ if(svMode==='in') svCheck(); });
 $('svPaste').onclick=()=>{ navigator.clipboard.readText().then(t=>{ $('svTxt').value=t||''; svCheck(); },()=>toast('Bitte lang drücken und „Einfügen“ wählen.')); };
 $('svClose').onclick=()=>{ sfx('close',{vol:.4}); $('sSave').hidden=true; };

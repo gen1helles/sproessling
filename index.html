@@ -15,7 +15,7 @@
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
 </style>
-<link rel="stylesheet" href="css/spiel.css?v=1.14.16">
+<link rel="stylesheet" href="css/spiel.css?v=1.14.17">
 </head>
 <body>
 <section id="sSplash"><div class="spl"><canvas id="spC" width="360" height="300"></canvas><h1 class="t1">Sprössling</h1><p class="sptag" id="spTag">Beta</p></div><div class="ldbar"><i id="spBar"></i></div><p class="sphint" id="spHint">Lädt …</p></section>
@@ -26,7 +26,7 @@
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.14.16</div>
+<div id="ver">v1.14.17</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -215,7 +215,7 @@
 </section>
 <section id="sWB" hidden><canvas id="wbC"></canvas><div class="wbTop"><button class="ibtn" id="bWBX" aria-label="Zurück">✕</button><h2>Weltenbaum</h2><button class="ibtn" id="bWBBag" aria-label="Beutel">Beutel</button></div><p id="wbHint"></p><div id="wbPan" hidden></div><div id="wbBag" hidden></div></section>
 <section class="modal" id="sIntro" hidden><div class="intro"><canvas id="inC" width="640" height="420"></canvas><p id="inT"></p><div class="indots" id="inD"></div><div class="row"><button class="btn alt" id="bInSkip">Überspringen</button><button class="btn" id="bInNext">Weiter</button></div></div></section>
-<section class="modal" id="sSave" hidden><div class="mbox"><h3 id="svT">Spielstand</h3><p class="note2" id="svInfo"></p><textarea id="svTxt" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><p class="note2" id="svSum" hidden></p><div class="svrow"><button class="btn alt" id="svPaste">Einfügen</button><button class="btn" id="svGo">Übernehmen</button></div><button class="btn alt" id="svClose">Schließen</button></div></section>
+<section class="modal" id="sSave" hidden><div class="mbox"><h3 id="svT">Spielstand</h3><p class="note2" id="svInfo"></p><textarea id="svTxt" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><p class="note2" id="svSum" hidden></p><div class="svrow"><button class="btn alt" id="svPaste">Einfügen</button><button class="btn" id="svGo">Übernehmen</button></div><button class="btn alt" id="svFile">Als Datei sichern</button><input type="file" id="svPick" accept=".txt,.json,text/plain,application/json" hidden><button class="btn alt" id="svClose">Schließen</button></div></section>
 <section class="modal" id="sNews" hidden><div class="mbox news"><div class="nwTag" id="nwTag">Freigeschaltet!</div><h3 id="nwT"></h3><div id="nwImg"></div><p id="nwD"></p><div class="row"><button class="btn alt" id="bNwGo" hidden>Zur Ausrüstung</button><button class="btn" id="bNwOk">Super!</button></div></div></section>
 <section class="modal" id="sNotes" hidden><div class="mbox notes"><div class="nsV" id="nsT">Neu</div><div id="nsC"></div><ul id="nsL"></ul><button class="btn" id="bNotes">Los geht’s</button></div></section>
 <div id="ghint" hidden><span class="pcno"><b>Ziehen</b> = laufen &amp; ausweichen<br><b>Loslassen</b> = automatisch schießen</span><span class="pconly"><b>WASD / Pfeiltasten</b> = laufen &amp; ausweichen<br><b>Stehen bleiben</b> = automatisch schießen · <b>Esc</b> = Pause</span></div>
@@ -225,55 +225,55 @@
 <div id="toast" hidden></div>
 
 <!-- Spiel-Code: Module in js/ (Reihenfolge wichtig, Karte in CLAUDE.md). Version mit dev/tools/version.py ändern. -->
-<script src="js/kern.js?v=1.14.16"></script>
-<script src="js/audio.js?v=1.14.16"></script>
-<script src="js/daten/raeume.js?v=1.14.16"></script>
-<script src="js/daten/raeume-k11-16.js?v=1.14.16"></script>
-<script src="js/welt.js?v=1.14.16"></script>
-<script src="js/skills.js?v=1.14.16"></script>
-<script src="js/spielzustand.js?v=1.14.16"></script>
-<script src="js/ablauf.js?v=1.14.16"></script>
-<script src="js/rivale.js?v=1.14.16"></script>
-<script src="js/eingabe.js?v=1.14.16"></script>
-<script src="js/effekte.js?v=1.14.16"></script>
-<script src="js/kampf.js?v=1.14.16"></script>
-<script src="js/gegner/verhalten.js?v=1.14.16"></script>
-<script src="js/update.js?v=1.14.16"></script>
-<script src="js/meta/fortschritt.js?v=1.14.16"></script>
-<script src="js/meta/item-bilder.js?v=1.14.16"></script>
-<script src="js/meta/inseln.js?v=1.14.16"></script>
-<script src="js/lobby/lobby.js?v=1.14.16"></script>
-<script src="js/lobby/rangliste.js?v=1.14.16"></script>
-<script src="js/lobby/laden.js?v=1.14.16"></script>
-<script src="js/lobby/ausruestung.js?v=1.14.16"></script>
-<script src="js/lobby/truhen.js?v=1.14.16"></script>
-<script src="js/lobby/talente.js?v=1.14.16"></script>
-<script src="js/run/auswahl.js?v=1.14.16"></script>
-<script src="js/run/modi.js?v=1.14.16"></script>
-<script src="js/run/ende.js?v=1.14.16"></script>
-<script src="js/zeichnen/gelaende.js?v=1.14.16"></script>
-<script src="js/zeichnen/held.js?v=1.14.16"></script>
-<script src="js/zeichnen/gegner.js?v=1.14.16"></script>
-<script src="js/zeichnen/effekte.js?v=1.14.16"></script>
-<script src="js/zeichnen/render.js?v=1.14.16"></script>
-<script src="js/kapitel/k07.js?v=1.14.16"></script>
-<script src="js/kapitel/k08.js?v=1.14.16"></script>
-<script src="js/kapitel/k09.js?v=1.14.16"></script>
-<script src="js/kapitel/k10.js?v=1.14.16"></script>
-<script src="js/kapitel/k11-12.js?v=1.14.16"></script>
-<script src="js/kapitel/k11-12-zeichnen.js?v=1.14.16"></script>
-<script src="js/kapitel/k13.js?v=1.14.16"></script>
-<script src="js/kapitel/k14.js?v=1.14.16"></script>
-<script src="js/kapitel/k15.js?v=1.14.16"></script>
-<script src="js/kapitel/k15-zeichnen.js?v=1.14.16"></script>
-<script src="js/kapitel/k16.js?v=1.14.16"></script>
-<script src="js/zeichnen/hud.js?v=1.14.16"></script>
-<script src="js/weltenbaum/daten.js?v=1.14.16"></script>
-<script src="js/schleife.js?v=1.14.16"></script>
-<script src="js/lobby/teilen.js?v=1.14.16"></script>
-<script src="js/lobby/neuigkeiten.js?v=1.14.16"></script>
-<script src="js/weltenbaum/szene-bild.js?v=1.14.16"></script>
-<script src="js/weltenbaum/szene.js?v=1.14.16"></script>
-<script src="js/start.js?v=1.14.16"></script>
+<script src="js/kern.js?v=1.14.17"></script>
+<script src="js/audio.js?v=1.14.17"></script>
+<script src="js/daten/raeume.js?v=1.14.17"></script>
+<script src="js/daten/raeume-k11-16.js?v=1.14.17"></script>
+<script src="js/welt.js?v=1.14.17"></script>
+<script src="js/skills.js?v=1.14.17"></script>
+<script src="js/spielzustand.js?v=1.14.17"></script>
+<script src="js/ablauf.js?v=1.14.17"></script>
+<script src="js/rivale.js?v=1.14.17"></script>
+<script src="js/eingabe.js?v=1.14.17"></script>
+<script src="js/effekte.js?v=1.14.17"></script>
+<script src="js/kampf.js?v=1.14.17"></script>
+<script src="js/gegner/verhalten.js?v=1.14.17"></script>
+<script src="js/update.js?v=1.14.17"></script>
+<script src="js/meta/fortschritt.js?v=1.14.17"></script>
+<script src="js/meta/item-bilder.js?v=1.14.17"></script>
+<script src="js/meta/inseln.js?v=1.14.17"></script>
+<script src="js/lobby/lobby.js?v=1.14.17"></script>
+<script src="js/lobby/rangliste.js?v=1.14.17"></script>
+<script src="js/lobby/laden.js?v=1.14.17"></script>
+<script src="js/lobby/ausruestung.js?v=1.14.17"></script>
+<script src="js/lobby/truhen.js?v=1.14.17"></script>
+<script src="js/lobby/talente.js?v=1.14.17"></script>
+<script src="js/run/auswahl.js?v=1.14.17"></script>
+<script src="js/run/modi.js?v=1.14.17"></script>
+<script src="js/run/ende.js?v=1.14.17"></script>
+<script src="js/zeichnen/gelaende.js?v=1.14.17"></script>
+<script src="js/zeichnen/held.js?v=1.14.17"></script>
+<script src="js/zeichnen/gegner.js?v=1.14.17"></script>
+<script src="js/zeichnen/effekte.js?v=1.14.17"></script>
+<script src="js/zeichnen/render.js?v=1.14.17"></script>
+<script src="js/kapitel/k07.js?v=1.14.17"></script>
+<script src="js/kapitel/k08.js?v=1.14.17"></script>
+<script src="js/kapitel/k09.js?v=1.14.17"></script>
+<script src="js/kapitel/k10.js?v=1.14.17"></script>
+<script src="js/kapitel/k11-12.js?v=1.14.17"></script>
+<script src="js/kapitel/k11-12-zeichnen.js?v=1.14.17"></script>
+<script src="js/kapitel/k13.js?v=1.14.17"></script>
+<script src="js/kapitel/k14.js?v=1.14.17"></script>
+<script src="js/kapitel/k15.js?v=1.14.17"></script>
+<script src="js/kapitel/k15-zeichnen.js?v=1.14.17"></script>
+<script src="js/kapitel/k16.js?v=1.14.17"></script>
+<script src="js/zeichnen/hud.js?v=1.14.17"></script>
+<script src="js/weltenbaum/daten.js?v=1.14.17"></script>
+<script src="js/schleife.js?v=1.14.17"></script>
+<script src="js/lobby/teilen.js?v=1.14.17"></script>
+<script src="js/lobby/neuigkeiten.js?v=1.14.17"></script>
+<script src="js/weltenbaum/szene-bild.js?v=1.14.17"></script>
+<script src="js/weltenbaum/szene.js?v=1.14.17"></script>
+<script src="js/start.js?v=1.14.17"></script>
 </body>
 </html>
