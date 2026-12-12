@@ -96,7 +96,7 @@ const ROOMS15=[
 ];
 const PAL_WR={floor1:'#b7a688',floor2:'#ae9d7f',tuft:'#8e9a6a',wtop:'#5a4636',wface:'#3e2e22',wface2:'#2a1e16',wlight:'#7a614a',water:'#2e5f6a',water2:'#1f4450',rock:'#8a8a80',rock2:'#5e5e56',bg:'#1c2a2e',bush:'#4a5a3e',ripple:'rgba(220,245,240,.6)',desert:false,wreck:true};
 CHAPTERS.push(
- {n:'Schiffsfriedhof',rooms:ROOMS15,hp:36,hpr:.025,dmg:23,dmr:.015,gem:13.5,boss:'boss15',bossN:'Morgrath',bossSub:'Der Gezeitenkraken',pal:PAL_WR,lead:.85,bs:1.12,tide:true,
+ {n:'Schiffsfriedhof',rooms:ROOMS15,hp:30,hpr:.07,dmg:22,dmr:.045,gem:13.5,boss:'boss15',bossN:'Morgrath',bossSub:'Der Gezeitenkraken',pal:PAL_WR,lead:.85,bs:1.12,tide:true,
   skin:{blob:{col:'#6a8a7a',skin:'gem'},shooter:{col:'#5a7a8a',skin:'eye'},charger:{col:'#4a5a5a',skin:'boar'},mortar:{col:'#6a6050',skin:'urn'},jumper:{col:'#5a7a6a'},elite:{col:'#2a3a3e'},golem:{col:'#7a8a86'},bat:{col:'#3a4a4e'},guard:{col:'#2e3a3a'},wraith:{col:'#c8fff0'}},camps:[6,13],
   ms:[{room:10,chest:1},{room:20,chest:3}],mid:'bosun',midN:'Bootsmann Grauhand',midSub:'Wächter der Wracks',
   bg:'radial-gradient(ellipse at 50% 32%,#5a8a8a,#1e3236 58%,#0a1214)',ante:'#7fe0d0',info:{k:'k15',title:'Der Schiffsfriedhof',ok:'Leinen los!',text:'Hier strandeten die Schiffe, die den Sturm nicht überstanden. Ihre Mannschaft ist nie gegangen – und das Meer kommt immer wieder.'}});
@@ -132,7 +132,7 @@ const ROOMS16=[
 ];
 const PAL_SP={floor1:'#3e3848',floor2:'#3a3444',tuft:'#5a7a5e',wtop:'#5a4a5a',wface:'#3a2e3e',wface2:'#261e2a',wlight:'#7a6a7e',water:'#6a8a2a',water2:'#4a6a1e',rock:'#9a7a9a',rock2:'#6a4a6e',bg:'#141018',bush:'#4a6a5a',ripple:'rgba(210,255,140,.5)',desert:false,spore:true};
 CHAPTERS.push(
- {n:'Sporengrund',rooms:ROOMS16,hp:34,hpr:.04,dmg:21.5,dmr:.018,gem:14.5,boss:'boss16',bossN:'Mykora',bossSub:'Die Sporenkönigin',pal:PAL_SP,lead:.9,bs:1.15,
+ {n:'Sporengrund',rooms:ROOMS16,hp:30,hpr:.07,dmg:20.5,dmr:.04,gem:14.5,boss:'boss16',bossN:'Mykora',bossSub:'Die Sporenkönigin',pal:PAL_SP,lead:.9,bs:1.15,
   skin:{blob:{col:'#8a6a9a',skin:'gem'},shooter:{col:'#6a9a8a',skin:'eye'},charger:{col:'#5a4a5e',skin:'boar'},mortar:{col:'#6a5a70',skin:'urn'},jumper:{col:'#9a8a5a'},elite:{col:'#3a2a40'},golem:{col:'#7a6a86'},bat:{col:'#4a3a50'},guard:{col:'#3a2e40'},wraith:{col:'#d8ffc8'}},camps:[8,17],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'morel',midN:'Morchelwächter',midSub:'Hüter des Myzels',
   bg:'radial-gradient(ellipse at 50% 32%,#5a4a6e,#201a2a 58%,#0c0a10)',ante:'#c8f06a',info:{k:'k16',title:'Der Sporengrund',ok:'Luft anhalten!',text:'Unter der Erde wächst etwas, das niemals schläft. Jeder Atemzug schmeckt nach Moder – und die Pilze haben gelernt, sich zu wehren.'}});
