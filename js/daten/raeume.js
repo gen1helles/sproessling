@@ -324,10 +324,10 @@ const CHAPTERS=[
  {n:'Rabenfeste',rooms:ROOMS10,hp:8.5,hpr:.065,dmg:5.7,dmr:.024,gem:7.6,boss:'boss10',bossN:'Morvan',bossSub:'Geisterkönig der Rabenfeste',pal:PAL_R,
   skin:{blob:{col:'#7a7f96',skin:'gem'},shooter:{col:'#9a5a6a',skin:'eye'},charger:{col:'#4a4a5a',skin:'boar'},mortar:{col:'#6a6070',skin:'urn'},jumper:{col:'#5a5a72'},elite:{col:'#2a2a38'},golem:{col:'#8a8c9a'},bat:{col:'#2a2a3a'},guard:{col:'#262634'},wraith:{col:'#d6e8f0'}},camps:[9,20],
   ms:[{room:15,chest:1},{room:30,chest:3}],mid:'bknight',midN:'Schwarzer Ritter',midSub:'Wächter des Burgtors'},
- {n:'Arkane Bibliothek',rooms:ROOMS13,hp:19,hpr:.075,dmg:10.5,dmr:.026,gem:10.5,boss:'boss13',bossN:'Ozryn',bossSub:'Archivar der tausend Bücher',pal:PAL_L,
+ {n:'Arkane Bibliothek',rooms:ROOMS13,hp:17,hpr:.09,dmg:10.5,dmr:.045,gem:10.5,boss:'boss13',bossN:'Ozryn',bossSub:'Archivar der tausend Bücher',pal:PAL_L,
   skin:{blob:{col:'#6a5aa8',skin:'gem'},shooter:{col:'#8a4a7a',skin:'eye'},charger:{col:'#5a3a2a',skin:'boar'},mortar:{col:'#7a5a8a',skin:'urn'},jumper:{col:'#6a4a8a'},elite:{col:'#3a2a5a'},golem:{col:'#9a7a5a'},bat:{col:'#3a2a4a'},guard:{col:'#4a3a5a'},wraith:{col:'#d8c8ff'}},camps:[8,18],
   ms:[{room:13,chest:1},{room:25,chest:3}],mid:'foliant',midN:'Der Große Foliant',midSub:'Hüter der verbotenen Seiten'},
- {n:'Wolkenreich',rooms:ROOMS14,hp:23,hpr:.065,dmg:12.1,dmr:.024,gem:11.8,boss:'boss14',bossN:'Nimbor',bossSub:'Wolkendrache über den Inseln',pal:PAL_SKY,
+ {n:'Wolkenreich',rooms:ROOMS14,hp:20,hpr:.08,dmg:12.1,dmr:.04,gem:11.8,boss:'boss14',bossN:'Nimbor',bossSub:'Wolkendrache über den Inseln',pal:PAL_SKY,
   skin:{blob:{col:'#e8eef8',skin:'gem'},shooter:{col:'#e0a040',skin:'eye'},charger:{col:'#8a7a6a',skin:'boar'},mortar:{col:'#c8b090',skin:'urn'},jumper:{col:'#a8c8e8'},elite:{col:'#4a6a9a'},golem:{col:'#d8d8e6'},bat:{col:'#6a7aa8'},guard:{col:'#5a6a8a'},wraith:{col:'#ffffff'}},camps:[9,20],
   ms:[{room:15,chest:1},{room:30,chest:3}],mid:'griffin',midN:'Sturmgreif',midSub:'Wächter der Winde'}
 ];

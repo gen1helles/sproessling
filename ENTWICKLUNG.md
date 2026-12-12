@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.10)
+## 6. Stand (v1.14.11)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -198,6 +198,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.11** K13/K14 steilere Kurve wie K15/K16 (Lukas): K13 hp 19→17, hpr .075→.09, dmr .026→.045; K14 hp 23→20, hpr .065→.08, dmr .024→.04. Kapitelende Leben gleich, Schaden +28 %, Start leichter. Wandcheck gelb.
 - **1.14.10** K15/K16 steilere Kurve: Start leichter (Leben 30), Wachstum pro Raum Leben .07, Schaden .045/.04 (vorher .025/.015 bzw. .04/.018). Kapitelende K15 Leben +33 %, Schaden +40 % ggü. 1.14.9; R4 unverändert. Grundsatz: Anstieg vor allem über Schaden, Leben moderat. Wandcheck rot (Treffer-Last MAX ~2,4), gewollt.
 - **1.14.9** Ab K13 laufen die Angriffs-Timer von Bossen und Zwischenbossen 14 % schneller (`updEnemy`, nicht in Proben).
 - **1.14.8** Lobby-Kopf springt nicht mehr: Held/Stufe und Kapitelzeile bleiben einzeilig (lange Namen mit „…“), „Teilen“ nur noch als Symbol unter 480 px Breite.
