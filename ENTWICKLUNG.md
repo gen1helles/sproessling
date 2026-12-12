@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.13)
+## 6. Stand (v1.14.14)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -200,6 +200,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.14** Weltenbaum: Schild „🔒 Krone“ war zu schmal (Schloss nicht mitgemessen), Text ragte rechts heraus.
 - **1.14.13** Boss-Grundschaden an die steilere Kurve angepasst (Bosse erbten sonst das höhere dmr): Ozryn 54→42, Nimbor 56→44 (= Stand vor 1.14.11), Morgrath 58→25, Mykora 62→26 (größter Treffer ≈ 1.000, typische Angriffe ≈ 500 → Two-Shot bei ~900 Leben), Grauhand 40→31, Morchelwächter 42→29.
 - **1.14.12** Ketten-Pfeile gebremst (alle Waffen, `mkArrow`/`applyHit`/`kill`): Splitter- und Echo-Pfeile prallen nicht mehr ab und lösen keine neuen Splitter aus (`KSPL`); Pfeilhagel 8 statt 10 Pfeile, 60 % statt 70 % Schaden. Messung OP-Build K15 R17 im Stand (3 Läufe): ~−20 % Schaden in 10 s, ~−25 % Pfeile gleichzeitig.
 - **1.14.11** K13/K14 steilere Kurve wie K15/K16 (Lukas): K13 hp 19→17, hpr .075→.09, dmr .026→.045; K14 hp 23→20, hpr .065→.08, dmr .024→.04. Kapitelende Leben gleich, Schaden +28 %, Start leichter. Wandcheck gelb.
