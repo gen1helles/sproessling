@@ -136,7 +136,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 8. Feedback-Verlauf (neueste oben; älteres in docs/archiv/feedback.md)
 
-- Lukas (12.12. 7 Uhr, v1.14.12): K15-Sieg (8:37, 23 Fähigkeiten). Morgrath in Phase 1 schnell unten, hat ihn dann aber mit einem Treffer getötet (920 Leben, Items auf Schaden) → „Two-Shot wäre netter“. Ursache: Bosse erben den steileren Kapitelschaden (dmr) → v1.14.13.
+- Lukas (12.12. 7 Uhr, v1.14.12): K15 R20 † an Morgrath (8:37, 23 Fähigkeiten, also kein Sieg). Morgrath in Phase 1 schnell unten, hat ihn dann aber mit einem Treffer getötet (920 Leben, Items auf Schaden) → „Two-Shot wäre netter“. Ursache: Bosse erben den steileren Kapitelschaden (dmr) → v1.14.13.
 - Lukas (12.12. 6:41, Video K15 R17, v1.14.11): mit OP-Bogen-Build (Mehrfach 2, Front, Diagonal 2, Wandabpraller, Splitter, Echo, Pfeilhagel) Räume in Sekunden leer, Raum voller Pfeile. Simulation: ≥5 von 7 Kernfähigkeiten in ~35 % der Runs bis R10, ~58 % bis R15. Lukas wählte „Ketten-Pfeile bremsen“ (nicht seltener machen, nicht Gegner zäher), danach auf andere Waffen übertragen → v1.14.12.
 - Lukas (12.12. 6:31, v1.14.7, K15 R14): mit „clear everything“-Build (Mehrfach/Diagonal/Splitter/Echo/Pfeilhagel) rasiert er Raum für Raum, alles nach Sekunden tot, kein Schaden. Build kommt oft schnell → Gegner wachsen pro Raum zu flach (hpr .025) → v1.14.10.
 - Lukas (12.12. morgens): Grauhand-Anpassung gut. Bosse in späten Kapiteln dürfen etwas schneller zwischen Attacken wechseln (man selbst greift sehr schnell an) → v1.14.9.
