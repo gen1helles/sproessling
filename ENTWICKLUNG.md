@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.14.7)
+## 6. Stand (v1.14.8)
 
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
 
@@ -196,6 +196,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
 
+- **1.14.8** Lobby-Kopf springt nicht mehr: Held/Stufe und Kapitelzeile bleiben einzeilig (lange Namen mit „…“), „Teilen“ nur noch als Symbol unter 480 px Breite.
 - **1.14.7** K15 Raum 10: Wasser-Reihe vor der Tür hat jetzt eine 3 Felder breite Watt-Furt (vorher unpassierbar). Zwischenbosse Grauhand 3800→11000, Morchelwächter 4600→10000 (Leben-Basis). Wunschbrunnen gibt statt einer Fähigkeit nur noch einen kleinen Bonus (MINOR-Auswahl, `G.qWish`), kostet 25 % statt 40 % der Run-Kristalle.
 - **1.14.6** Balancing K15/K16: Gegnerleben −35 % (K15 hp 55→36, K16 52→34), Gegnerschaden +21 % (K15 19→23, K16 18→21,5), Bosse Morgrath 240k→170k, Mykora 340k→240k (treffen über dmg ebenfalls härter). Wandcheck: K15/K16 rot bei Treffer-Last (MAX 1,84/1,91) – von Lukas so gewollt (Gefahr statt Zähigkeit).
 - **1.14.5** Hänger-Fix: Tempo-Faktoren (Flinke Feinde, schneller Elite, Fluch Eile) werden nicht mehr in `e.vx` gespeichert, sondern nur bei der Bewegung angewendet (`updEnemy`). Vorher wuchs die Geschwindigkeit z. B. beim Wirbler (dreht sich mit abklingendem vx) exponentiell → `moveCircle` lief endlos. Zusätzlich Schutz in `moveCircle`. Test: `dev/tests/hang_t.py`.
