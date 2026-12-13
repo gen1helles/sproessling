@@ -117,7 +117,7 @@ const PETS=[{id:'owl',n:'Eule Uhu',r:0,d:'Schießt alle 1,2 s einen Pfeil auf de
 const PETR=[0,2,3,4], PETRN=['Gewöhnlich','Selten','Episch','Legendär'], PETODDS=[62,28,8.5,1.5];
 const petD=id=>PETS.find(p=>p.id===id);
 const PEFF={owl:m=>'Schießt alle 1,1 s einen Pfeil auf den nächsten Gegner ('+Math.round(55*m)+' % deines Schadens).',beetle:m=>'+'+Math.round(20*m)+' % Kristalle pro Run.',wisp:m=>'Wirft alle 1,5 s einen Feuerball ('+Math.round(90*m)+' % Schaden), der in Brand setzt.',
- frost:m=>'Eisgeschoss alle 1,6 s ('+Math.round(75*m)+' % Schaden), verlangsamt und friert manchmal ein.',golem:m=>'Fängt alle '+Math.max(1.5,4/m).toFixed(1).replace('.',',')+' s ein Geschoss ab, das dich treffen würde.',dragon:m=>'Speit alle 2,5 s einen Feuerkegel ('+Math.round(150*m)+' % Schaden), setzt in Brand.',
+ frost:m=>'Eisgeschoss alle 1,6 s ('+Math.round(75*m)+' % Schaden), verlangsamt und friert manchmal ein.',golem:m=>'Fängt alle '+Math.max(2.5,5/m).toFixed(1).replace('.',',')+' s ein Geschoss ab, das dich treffen würde.',dragon:m=>'Speit alle 2,5 s einen Feuerkegel ('+Math.round(150*m)+' % Schaden), setzt in Brand.',
  shroom:m=>'Lässt alle 2,2 s beim nächsten Gegner eine Sporenwolke platzen ('+Math.round(70*m)+' % Schaden im Umkreis), vergiftet.',fairy:m=>'Heilt dich nach jedem Raum um '+Math.round(5*m)+' % und alle 10 s um '+(1.5*m).toFixed(1).replace('.',',').replace(',0','')+' % deines Lebens.',fawn:m=>'Ruft alle 3,5 s drei Sternschnuppen auf Gegner herab (je '+Math.round(80*m)+' % Schaden).'};
 // Begleiter-Bund (13.12.): Bund-Punkte durch gemeinsames Spielen; Stufe 3/6/9 = je 1 von 2 Eigenschaften (seitlich, nicht stärker)
 const BPT=[0,15,40,90,150,220,300,400,540,700];

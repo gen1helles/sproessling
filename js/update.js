@@ -87,7 +87,7 @@ function updBullets(dt){
   }
 }
 // Begleiter-Bund (13.12.): Eigenschaften aus petT(), Bund-Punkte durch gemeinsames Spielen
-function petInit(q){ const T=q.T=petT(q.id); q.ch=1; q.max=1+(T.bc||0); q.cdF=Math.max(1.5,4/q.mul)*T.bk; q.jub=0; q.c2=1; q.mk=2; q.sos=0; return q; }
+function petInit(q){ const T=q.T=petT(q.id); q.ch=1; q.max=1+(T.bc||0); q.cdF=Math.max(2.5,5/q.mul)*T.bk; q.jub=0; q.c2=1; q.mk=2; q.sos=0; return q; }
 function petBond(n){ const q=G.pet; if(!q||G.fair) return; const b=bondD(q.id), l0=bondLv(b.p); b.p+=n; const l1=bondLv(b.p); if(l1>l0){ if(l1%3===0&&b.t.length<l1/3){ META.bdNew=1; num(P.x,P.y-44,0,{s:bondName(q.id)+': Bund-Stufe '+l1+'!',col:'#ffe27a',size:16}); sfx('levelup',{vol:.5}); } else num(P.x,P.y-44,0,{s:bondName(q.id)+': Bund-Stufe '+l1,col:'#ffe27a',size:14}); } }
 function petJubel(){ const q=G.pet; if(!q||P.dead) return; q.jub=2.4; petBond(8); setTimeout(()=>{ if(G.pet===q&&!P.dead){ num(q.x,q.y-34,0,{s:bondName(q.id)+' jubelt!',col:'#ffe27a',size:15}); sfx('bell',{vol:.3,rate:1.6}); } },700); }
 function petRoom(){ const q=G.pet; if(!q||P.dead) return; const T=q.T; petBond(1);
