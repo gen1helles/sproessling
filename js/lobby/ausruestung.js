@@ -59,7 +59,6 @@ function openItem(it){
   if(it.sub.length){ const p=document.createElement('div'); p.className='sx'; p.textContent=it.sub.map(([k,v])=>'✦ '+fmtS(k,v)).join('   '); ms.append(p); }
   if(pv&&NSUB[it.r]){ const p=document.createElement('div'); p.className='sx'; p.textContent='✦ dazu '+NSUB[it.r]+' zufällige'+(NSUB[it.r]>1?' Zusatzwerte':'r Zusatzwert'); ms.append(p); }
   const sv=itemSpec(it); $('itSpec').textContent=sv?d.sd(sv):'Ab „Selten“: '+d.sd(d.sv[0]); $('itSpec').className=sv?'spec':'spec locked';
-  if(d.slot==='bow'){ const wd=WPN[WT(it.k)]; const p=document.createElement('div'); p.className='sx'; p.textContent='Waffenart '+wd.n+': '+wd.d; ms.append(p); }
   setLine(it,$('itSet')); cmpBox(it,$('itCmp'));
   const fb=$('bFuse'), nm=fuseMats(it).length, jk=jokUse(it), ok=nm+jk>=2; fb.hidden=it.r>=4||pv; fb.disabled=!ok;
   fb.textContent=nm>=2?'Fusion → '+RAR[it.r+1].n:ok?'Fusion mit Joker → '+RAR[it.r+1].n:'Fusion: '+nm+' / 2 weitere '+(fuseSame(it)?d.n:SLOTS.find(s=>s.id===d.slot).n)+' ('+RAR[it.r].n+')';
