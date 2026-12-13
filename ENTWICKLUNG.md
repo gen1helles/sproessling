@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 13. Dezember 2026 · Version **v1.15.0**
+Stand: 13. Dezember 2026 · Version **v1.15.1**
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -122,7 +122,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.15.0)
+## 6. Stand (v1.15.1)
 
 - **v1.14.17:** Spielstand-Code kürzer: Sichern erzeugt `SPR2:` (deflate-raw + Base64url, ca. 10× kürzer bei großem Profil), Fallback auf `SPR1:` ohne CompressionStream; Import liest SPR1 und SPR2. Neue Knöpfe „Als Datei sichern“/„Aus Datei laden“ (.txt). Ranglisten-Codes (SPRR1) unberührt. Tests: `save_t.py`, `save2_t.py`.
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
@@ -204,6 +204,8 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+
+- **1.15.1** Steinwächter etwas schwächer (Lukas 13.12.): Block-Pause 5 s statt 4 s (★5: 2,5 s statt 2,0 s, Minimum 2,5 s statt 1,5 s).
 
 - **1.15.0** Begleiter-Bund + Ausgleich (Lukas 13.12.): `META.bd[id]={p,t,nm}`, Bund-Punkte +1 je Raum, +8 je Boss, +15 je Kapitelsieg (`petBond`, `BPT`); Stufe 3/6/9 = 1 von 2 Eigenschaften je Begleiter (`BUND`, `petT` in `js/meta/fortschritt.js`, Wirkung in `updPet`/`golemBlock`/`petRoom` in `js/update.js`), eigener Name, Jubel nach Bossen, Pop-up `seen.bund`, Fenster-Abschnitt `renderBond`. Ausgleich: Eule 55 %/1,1 s, Glutgeist 90 %/1,5 s, Frostkauz 75 %/1,6 s, Drachenküken 150 %/2,5 s, Pilzling 70 %/2,2 s, Sternkitz 80 %/3,5 s; Lichtfee heilt 5 % nach jedem Raum + 1,5 %/10 s; Käfer +20 % Kristalle; Steinwächter unverändert.
 
