@@ -92,14 +92,14 @@ function petBond(n){ const q=G.pet; if(!q||G.fair) return; const b=bondD(q.id), 
 function petJubel(){ const q=G.pet; if(!q||P.dead) return; q.jub=2.4; petBond(8); setTimeout(()=>{ if(G.pet===q&&!P.dead){ num(q.x,q.y-34,0,{s:bondName(q.id)+' jubelt!',col:'#ffe27a',size:15}); sfx('bell',{vol:.3,rate:1.6}); } },700); }
 function petRoom(){ const q=G.pet; if(!q||P.dead) return; const T=q.T; petBond(1);
   let h=(q.id==='fairy'?.05*q.mul*T.hm:0)+T.rh; if(h>0) heal(P.maxHp*h,true);
-  if(T.shield&&P.shield<1) P.shield=1; if(T.rdy){ q.ch=q.max; q.blk=0; } q.sos=0; }
+  if(T.shield&&P.shield<1) P.shield=1; if(T.rdy||q.id==='golem'){ q.ch=q.max; q.blk=0; } /* v1.16.1: Steinwächter fängt nur noch Schüsse pro Raum ab (Aufladung nur beim Raumwechsel) */ q.sos=0; }
 function golemBlock(q){ const T=q.T;
   if(T.push) for(const o of G.en){ if(!targetable(o)||Math.hypot(o.x-P.x,o.y-P.y)>130+o.r) continue; damage(o,P.atk*.15,{dx:o.x-P.x,dy:o.y-P.y,kb:260}); if(!o.dead&&!o.boss&&!o.mid) o.frozen=Math.max(o.frozen||0,.5); }
   if(T.ret){ const n=nearestEnemy(P.x,P.y,420); if(n) damage(n,P.atk*1.5,{col:'#c9d2e0',size:16}); }
   if(T.inv) P.inv=Math.max(P.inv,1); }
 function petShots(q,a,dm,o){ const n=1+q.T.n, mm=n>1?1.4/n:1; for(let i=0;i<n;i++){ const b4=G.ar.length; mkArrow(q.x,q.y,a+(i-(n-1)/2)*.28,P.atk*dm*mm,o); if(q.T.pc&&G.ar.length>b4) G.ar[G.ar.length-1].pierce+=q.T.pc; } }
 function updPet(dt){ const q=G.pet; if(!q||P.dead) return; const T=q.T||petInit(q); let ty=P.y-24+Math.sin(G.time*3)*3; const tx=P.x+(P.look&&Math.cos(P.look)<0?22:-22); if(q.jub>0){ q.jub-=dt; ty-=Math.abs(Math.sin(q.jub*9))*16; } q.x+=(tx-q.x)*Math.min(1,dt*6); q.y+=(ty-q.y)*Math.min(1,dt*6);
-  if(q.fa>0) q.fa-=dt; if(q.blk>0){ q.blk-=dt; if(q.blk<=0&&q.ch<q.max){ q.ch++; if(q.ch<q.max) q.blk=q.cdF; } }
+  if(q.fa>0) q.fa-=dt; if(q.blk>0&&q.id!=='golem'){ q.blk-=dt; if(q.blk<=0&&q.ch<q.max){ q.ch++; if(q.ch<q.max) q.blk=q.cdF; } }
   for(const o of G.en) if(o.mark>0) o.mark-=dt;
   if(G.phase!=='fight') return;
   if(T.atk){ q.c2-=dt; if(q.c2<=0){ const t2=findTarget(); if(!t2) q.c2=.3; else { q.c2=1.5; mkArrow(q.x,q.y,Math.atan2(t2.y-q.y,t2.x-q.x),P.atk*.3*q.mul,{split:true,tc:q.id==='fairy'?'#fff6b0':'#c9a36b'}); } } }
