@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 13. Dezember 2026 · Version **v1.15.2** (Komfort: Material-Tipp im Weltenbaum springt zum Kapitel, Wischen zwischen Kapiteln; Glut und Albtraum waren schon je Kapitel gespeichert: META.glut, META.hard)
+Stand: 13. Dezember 2026 · Version **v1.15.3** (Item-Fenster ohne Waffenart-Beschreibung; davor v1.15.2 (Komfort: Material-Tipp im Weltenbaum springt zum Kapitel, Wischen zwischen Kapiteln; Glut und Albtraum waren schon je Kapitel gespeichert: META.glut, META.hard))
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
