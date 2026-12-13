@@ -5,8 +5,8 @@ Object.assign(ED,{
  lasher:{hp:300,r:16,spd:0,dmg:19,gems:4,col:'#8a5a3a',heavy:true},
  rotter:{hp:300,r:17,spd:44,dmg:19,gems:4,col:'#6a5a4a'},
  ram:{hp:380,r:19,spd:50,dmg:22,gems:4,col:'#5a4a40',heavy:true},
- knorr:{hp:12000,r:36,spd:62,dmg:30,gems:50,col:'#6a4a34',heavy:true},
- boss17:{hp:280000,r:54,spd:0,dmg:28,gems:260,col:'#2a1a1e',heavy:true,boss:true}});
+ knorr:{hp:10200,r:36,spd:62,dmg:30,gems:50,col:'#6a4a34',heavy:true},
+ boss17:{hp:950000,r:54,spd:0,dmg:28,gems:260,col:'#2a1a1e',heavy:true,boss:true}});
 Object.assign(CH,{W:'lasher',F:'rotter',K:'ram'});
 Object.assign(ENN,{lasher:'Wurzelpeitscher',rotter:'Fäulnisbeule',ram:'Wurzelbock',knorr:'Grimmknorr',lane:'Wurzelschlag',rot:'Welk-Fäule'});
 BSAY.boss17={i:'Der Welk erwartet dich schon, kleiner Spross.',p:'Die Wurzeln gehorchen mir!',w:'Er … ist … so viel … größer …',n:'Der Welk wächst weiter.'};
