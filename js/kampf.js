@@ -135,6 +135,7 @@ function chain(from,dmg,n){
 function kill(e){
   if(e.dead) return; e.dead=true; G.kills++; if(e.boss&&G.pet) petJubel();
   if(e.type==='spling'&&C.spore&&G.phase==='fight') sporeCloud(e.x,e.y,46,2.6,'spling');
+  if(e.type==='rotter'&&C.root&&G.phase==='fight') rotPool(e.x,e.y,50,.8,5,'rot');
   if(!e.boss){ part({x:e.x,y:e.y-(e.z||0),r:e.r*.5,R:e.r*1.8,col:'#fff',life:.15,k:'pop'}); stop(.02); }
   burst(e.x,e.y-e.z,[e.col,'#fff'],e.boss?40:12,e.boss?520:300,{k:'chunk',size:e.boss?1.8:1.1});
   burst(e.x,e.y,['#ffffff'],6,220,{k:'spark'});
@@ -227,6 +228,7 @@ function ringBullets(x,y,n,spd,dmg,off){ for(let i=0;i<n;i++) bullet(x,y,(off||0
 function explode(m){
   if(m.safe) return;
   if(m.spore&&C.spore) sporeCloud(m.x,m.y,m.spore,3.4,m.src);
+  if(m.rot&&C.root) rotPool(m.x,m.y,m.rot,.25,3.5,'rot');
   if(m.ring){ const ce=curE; curE=m.src?{type:m.src}:null; ringBullets(m.x,m.y,m.ring,105,m.dmg*.7,rand(0,1)); curE=ce; }
   if(Math.hypot(P.x-m.x,P.y-m.y)<m.r+P.hr*.4){ HSRC=m.src; hurt(m.dmg,true); }
   if(m.sun){ burst(m.x,m.y,['#ffd86a','#fff6c0','#fff'],10,260,{size:1.2}); ring(m.x,m.y,m.r*.3,m.r*1.15,'#fff1b0',.35,6); part({x:m.x,y:m.y-4,vx:0,vy:-40,r:16,R:1.8,col:'rgba(255,240,190,.8)',life:.45,k:'smoke',drag:2}); sfx('boom',{vol:.35,rate:1.4,min:.08}); shake(.1,.3); return; }
