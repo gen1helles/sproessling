@@ -36,7 +36,7 @@ function renderGear(){ $('t_gear').classList.toggle('dot',META.items.some(canFus
   if(gearMode==='pet'){ const own=META.pets||{}; const n=Object.keys(own).length;
     const h=document.createElement('p'); h.className='hint'; h.textContent=n?n+' von '+PETS.length+' Begleitern gefunden. Duplikate geben Seelensplitter für mehr Sterne.':(wbOpen()?'Noch kein Begleiter – brüte im Nest des Weltenbaums Eier aus.':'Begleiter schlüpfen im Nest des Weltenbaums. Er erwacht, sobald du Kapitel 10 erreichst.'); inv.append(h);
     for(const p of PETS.slice().sort((a,b)=>(own[b.id]?1:0)-(own[a.id]?1:0)||b.r-a.r)){ const st=own[p.id], b=document.createElement('button'); b.className='tile'+(st?'':' plock'); b.style.borderColor=st?RAR[PETR[p.r]].c:''; b.append(petCanvas(p.id,128));
-      if(st){ const l=document.createElement('em'); l.textContent='★'+st; b.append(l); if(META.pet===p.id){ const q=document.createElement('i'); q.className='eqd'; q.textContent='E'; b.append(q); } if(st<5&&((META.psh||{})[p.id]||0)>=shNeed(st)){ const q=document.createElement('i'); q.className='fz'; q.textContent='⇪'; b.append(q); } }
+      if(st){ const l=document.createElement('em'); l.textContent='★'+st; b.append(l); if(bondPend(p.id)){ const q=document.createElement('i'); q.className='fz'; q.style.left='4px'; q.style.right='auto'; q.textContent='!'; b.append(q); } if(META.pet===p.id){ const q=document.createElement('i'); q.className='eqd'; q.textContent='E'; b.append(q); } if(st<5&&((META.psh||{})[p.id]||0)>=shNeed(st)){ const q=document.createElement('i'); q.className='fz'; q.textContent='⇪'; b.append(q); } }
       b.onclick=()=>{ if(!st){ toast(p.nest?'Schlüpft beim Ausbau des Nests im Weltenbaum':'Noch nicht gefunden – schlüpft im Nest des Weltenbaums'); return; } openPet(p.id); }; inv.append(b); }
     return; }
   const ord={bow:0,cloak:1,mask:2,charm:3,ring:4};
@@ -106,7 +106,16 @@ $('bRfGo').onclick=()=>{ const it=rfIt, k=rfK; if(!it||!k) return; const c=rfCos
   $('sRf').hidden=true; $('lGems').replaceChildren(gemTag(META.gems)); renderGear(); openItem(it); toast(ITEMS[k].n+' geschmiedet'); };
 $('bGlX').onclick=()=>{ sfx('click'); $('sGlut').hidden=true; renderHome(); };
 $('bRfX').onclick=()=>{ sfx('click'); $('sRf').hidden=true; if(rfIt) openItem(rfIt); };
+const bondPend=id=>{ const b=(META.bd||{})[id]; return !!b&&b.t.length<3&&bondLv(b.p)>=3*(b.t.length+1); };
 let petSel=null;
+function renderBond(id,st){ const box=$('ptBond'); box.replaceChildren(); if(!st) return; const b=bondD(id), lv=bondLv(b.p), nx=lv<9?BPT[lv+1]:BPT[9], lo=BPT[lv]; const tiers=BUND[id]||[];
+  const h=document.createElement('h4'); const nm=document.createElement('span'); nm.textContent='Bund · Stufe '+lv+(lv>=9?' (MAX)':''); const rn=document.createElement('u'); rn.textContent='Name ändern'; rn.onclick=()=>{ const v=prompt('Name für deinen Begleiter (max. 12 Zeichen):',b.nm||bondName(id)); if(v===null) return; b.nm=v.trim().slice(0,12); saveMeta(); renderPet(); }; h.append(nm,rn); box.append(h);
+  const bar=document.createElement('div'); bar.className='shbar'; bar.innerHTML='<div class="pbar"><i style="width:'+(lv>=9?100:Math.round((b.p-lo)/(nx-lo)*100))+'%"></i></div><span>'+(lv>=9?'MAX':b.p+' / '+nx)+'</span>'; box.append(bar);
+  const hint=document.createElement('p'); hint.className='q'; hint.style.margin='6px 0 0'; hint.textContent='Der Bund wächst, wenn ihr zusammen Räume und Bosse schafft. Auf Stufe 3, 6 und 9 wählst du eine Eigenschaft, die ihn anders spielen lässt.'; box.append(hint);
+  tiers.forEach((tier,i)=>{ const need=3*(i+1), pick=b.t[i];
+    if(pick!=null){ const o=tier[pick], d=document.createElement('p'); d.className='tr'; d.innerHTML='<b></b> '; d.firstChild.textContent=o.n+':'; d.append(o.d); box.append(d); }
+    else if(lv>=need){ const row=document.createElement('div'); row.className='ch'; tier.forEach((o,j)=>{ const bt=document.createElement('button'); bt.innerHTML='<b></b><span></span>'; bt.firstChild.textContent=o.n; bt.lastChild.textContent=o.d; bt.onclick=()=>{ b.t[i]=j; META.bdNew=0; saveMeta(); sfx('levelup',{vol:.6}); vibe([20,30,40]); renderPet(); renderGear(); }; row.append(bt); }); const t=document.createElement('p'); t.className='tr'; t.innerHTML='<b>Stufe '+need+': Wähle eine Eigenschaft</b>'; box.append(t,row); }
+    else { const d=document.createElement('p'); d.className='tr lock'; d.textContent='Stufe '+need+': noch gesperrt'; box.append(d); } }); }
 function openPetList(){ gearMode='pet'; lobbyTab('gear'); }
 function openPet(id){ petSel=id; renderPet(); $('sPet').hidden=false; sfx('open',{vol:.4}); }
 function renderPet(){ const id=petSel, p=petD(id), st=(META.pets||{})[id]||0, sh=(META.psh||{})[id]||0, rc=RAR[PETR[p.r]].c, m=starMul(st);
@@ -114,6 +123,7 @@ function renderPet(){ const id=petSel, p=petD(id), st=(META.pets||{})[id]||0, sh
   $('ptStars').innerHTML='<b>'+'★'.repeat(st)+'</b><i>'+'★'.repeat(5-st)+'</i>';
   $('ptEff').textContent=PEFF[id](m); $('ptNext').textContent=st<5?'Nächster Stern (★'+(st+1)+'): '+PEFF[id](starMul(st+1)):'Maximale Sterne erreicht – weitere Duplikate geben Kristalle.';
   const need=shNeed(st), c=upCost(id,st); $('ptShF').style.width=st<5?Math.min(100,sh/need*100)+'%':'100%'; $('ptShT').textContent=st<5?'Seelensplitter '+sh+' / '+need:'MAX';
+  renderBond(id,st);
   const eq=META.pet===id; $('bPetEq').textContent=eq?'Ablegen':'Anlegen';
   $('bPetEq').onclick=()=>{ META.pet=eq?null:id; saveMeta(); MS=metaStats(); sfx(eq?'close':'pick',{vol:.6}); renderPet(); renderGear(); };
   const up=$('bPetUp'); up.hidden=st>=5; const can=sh>=need&&META.gems>=c; up.disabled=!can; up.replaceChildren(document.createTextNode('★'+(st+1)+' '),gemTag(c));
