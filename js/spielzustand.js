@@ -73,7 +73,7 @@ function newRun(ci,mode){
   G.ghost=(G.mode==='week'&&G.chal&&ghostNext)?ghostNext:null; ghostNext=null; G.spl=[];
   G.riv=null; G.rivR=-1; if(!G.mode&&beatenCh().length){ const rm=META.rivMiss||0; if(rm>=3||Math.random()<.3){ G.rivR=3+((Math.random()*Math.max(1,NR()-6))|0); META.rivMiss=0; } else META.rivMiss=rm+1; }
   G.pactN=0; if(!G.mode){ const pm=META.pactMiss||0; G.pactOk=pm>=2||Math.random()<.35; META.pactMiss=pm+1; saveMeta(); } else G.pactOk=true;
-  resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=!G.fair&&META.pet&&(META.pets||{})[META.pet]?{id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}:null;
+  resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=!G.fair&&META.pet&&(META.pets||{})[META.pet]?petInit({id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}):null;
   showHud(true); openPick(true);
 }
 function resetPlayer(){

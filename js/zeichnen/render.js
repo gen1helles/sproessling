@@ -65,7 +65,7 @@ function render(){
   const act=G.en.slice(); act.push(P); act.sort((a,b)=>a.y-b.y);
   for(const a of act){ if(a===P){ if(!(P.y<-4&&(G.phase==='door'||G.trans))) drawPlayer(); } else drawEnemy(a); }
   if(!P.dead&&G.phase==='fight'&&P.charge>=P.interval*1.3){ const a=P.look||0, bx=P.x+Math.cos(a)*13, by=P.y-2+Math.sin(a)*7, rr=5+Math.sin(G.time*14)*1.2; cx.fillStyle='rgba(255,226,110,.35)'; cx.beginPath(); cx.arc(bx,by,rr*2,0,TAU); cx.fill(); cx.fillStyle='#fff6c0'; cx.beginPath(); cx.arc(bx,by,rr*.6,0,TAU); cx.fill(); }
-  if(G.pet&&!P.dead){ const q=G.pet; cx.fillStyle='rgba(30,40,30,.18)'; cx.beginPath(); cx.ellipse(q.x,q.y+22,8,3,0,0,TAU); cx.fill(); cx.save(); cx.translate(q.x,q.y); if(q.id==='golem'&&q.blk>0) cx.globalAlpha=.55; drawPetShape(cx,q.id,G.time); cx.restore(); }
+  if(G.pet&&!P.dead){ const q=G.pet; cx.fillStyle='rgba(30,40,30,.18)'; cx.beginPath(); cx.ellipse(q.x,q.y+22,8,3,0,0,TAU); cx.fill(); cx.save(); cx.translate(q.x,q.y); if(q.id==='golem'&&q.ch<1) cx.globalAlpha=.55; drawPetShape(cx,q.id,G.time); cx.restore(); }
   // Schutzkugeln
   const n=orbN(); if(n&&!P.dead){ cx.strokeStyle='rgba(255,255,255,.18)'; cx.lineWidth=2; cx.beginPath(); cx.arc(P.x,P.y,56,0,TAU); cx.stroke();
     const oc=S.fire?'#ff9a4d':S.ice?'#8fefff':S.bolt?'#ffe94a':'#a5f3ff';

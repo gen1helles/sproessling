@@ -9,7 +9,7 @@ function featherRevive(){ const sn=G&&G.rvSnap; if(!sn||state!=='end') return; G
 function endRun(win){
   G.rvSnap=!win&&P.dead&&(META.feather||0)>0&&!G.revived?{m:JSON.stringify(META),b:JSON.stringify(best),rr:G.riv?G.riv.res:null}:null;
   if(!win&&G.riv&&!G.riv.res) rivLose();
-  store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
+  if(win&&!G.mode&&G.pet&&!G.fair){ petBond(15); saveMeta(); } else if(G.pet&&!G.fair) saveMeta(); store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);
   if(!G.mode&&win&&CH_I+1<CHAPTERS.length) META.chap=Math.max(META.chap||0,CH_I+1);
   const gp=glutPts(G.glut), earned=Math.round(G.gems*(1+MS.greed)*(G.hard?1.75:1)*(1+glutGem(gp))); G.rkG0=bb.glut||0; if(win&&!G.mode&&gp>(bb.glut||0)){ bb.glut=gp; } if(G.hard&&win){ G.chests.push(CH_I>=2?3:1); bb.hwins=(bb.hwins||0)+1; } META.rvT=Date.now(); const rvB=Math.min(earned,Math.floor(META.rv||0)); META.rv=Math.max(0,(META.rv||0)-rvB); if(earned>0&&!G.chal) META.rvAvg=META.rvAvg?META.rvAvg*.7+earned*.3:earned; G.rvB=rvB; best.total=(best.total||0)+earned+rvB; META.gems+=earned+rvB; if(reached>=3&&!G.mode){ G.chests.push(5); META.lastReach=reached; META.lastCh=CH_I; } META.chests.push(...G.chests);
   const xp0=META.xp, lv0=META.wl, xpG=Math.round(G.kills+reached*4*(1+CH_I*.5)+(win?60*(CH_I+1):0)), ups=grantXp(xpG); saveMeta();

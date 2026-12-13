@@ -107,7 +107,7 @@ function metaStats(){
     const sv=itemSpec(it), sp=ITEMS[it.k].sp; if(!sv) continue;
     if(sp==='startFire') M.start.push('fire'); else if(sp==='startIce') M.start.push('ice'); else if(sp==='startBolt') M.start.push('bolt'); else M[sp]+=sv; }
   M.sets=[]; for(const id in SETS){ const n=setCount(id); if(n>=2){ const S2=SETS[id]; M[S2.b2[0]]=(M[S2.b2[0]]||0)+S2.b2[1]; M.sets.push([S2.n+' (2)',S2.b2[2]]); if(n>=4){ M[S2.b4[0]]=(M[S2.b4[0]]||0)+S2.b4[1]; M.sets.push([S2.n+' (4)',S2.b4[2]]); } } }
-  if(META.pet&&(META.pets||{})[META.pet]&&META.pet==='beetle') M.greed+=.15*petMul();
+  if(META.pet&&(META.pets||{})[META.pet]&&META.pet==='beetle') M.greed+=.2*petMul()*petT('beetle').crys;
   M.hp=Math.round(M.hp); return M;
 }
 const PETS=[{id:'owl',n:'Eule Uhu',r:0,d:'Schießt alle 1,2 s einen Pfeil auf den nächsten Gegner (40 % deines Schadens).'},{id:'beetle',n:'Kristallkäfer Klix',r:0,d:'+15 % Kristalle pro Run.'},
@@ -116,9 +116,27 @@ const PETS=[{id:'owl',n:'Eule Uhu',r:0,d:'Schießt alle 1,2 s einen Pfeil auf de
  {id:'shroom',n:'Pilzling Pip',r:1,nest:1,d:''},{id:'fairy',n:'Lichtfee Lumi',r:2,nest:1,d:''},{id:'fawn',n:'Sternkitz Nova',r:3,nest:1,d:''}];
 const PETR=[0,2,3,4], PETRN=['Gewöhnlich','Selten','Episch','Legendär'], PETODDS=[62,28,8.5,1.5];
 const petD=id=>PETS.find(p=>p.id===id);
-const PEFF={owl:m=>'Schießt alle 1,2 s einen Pfeil auf den nächsten Gegner ('+Math.round(40*m)+' % deines Schadens).',beetle:m=>'+'+Math.round(15*m)+' % Kristalle pro Run.',wisp:m=>'Wirft alle 1,6 s einen Feuerball ('+Math.round(55*m)+' % Schaden), der in Brand setzt.',
- frost:m=>'Eisgeschoss alle 1,8 s ('+Math.round(50*m)+' % Schaden), verlangsamt und friert manchmal ein.',golem:m=>'Fängt alle '+Math.max(1.5,4/m).toFixed(1).replace('.',',')+' s ein Geschoss ab, das dich treffen würde.',dragon:m=>'Speit alle 3 s einen Feuerkegel ('+Math.round(120*m)+' % Schaden), setzt in Brand.',
- shroom:m=>'Lässt alle 2,5 s beim nächsten Gegner eine Sporenwolke platzen ('+Math.round(45*m)+' % Schaden im Umkreis), vergiftet.',fairy:m=>'Heilt dich alle 10 s um '+(2*m).toFixed(1).replace('.',',').replace(',0','')+' % deines Lebens.',fawn:m=>'Ruft alle 4 s drei Sternschnuppen auf Gegner herab (je '+Math.round(70*m)+' % Schaden).'};
+const PEFF={owl:m=>'Schießt alle 1,1 s einen Pfeil auf den nächsten Gegner ('+Math.round(55*m)+' % deines Schadens).',beetle:m=>'+'+Math.round(20*m)+' % Kristalle pro Run.',wisp:m=>'Wirft alle 1,5 s einen Feuerball ('+Math.round(90*m)+' % Schaden), der in Brand setzt.',
+ frost:m=>'Eisgeschoss alle 1,6 s ('+Math.round(75*m)+' % Schaden), verlangsamt und friert manchmal ein.',golem:m=>'Fängt alle '+Math.max(1.5,4/m).toFixed(1).replace('.',',')+' s ein Geschoss ab, das dich treffen würde.',dragon:m=>'Speit alle 2,5 s einen Feuerkegel ('+Math.round(150*m)+' % Schaden), setzt in Brand.',
+ shroom:m=>'Lässt alle 2,2 s beim nächsten Gegner eine Sporenwolke platzen ('+Math.round(70*m)+' % Schaden im Umkreis), vergiftet.',fairy:m=>'Heilt dich nach jedem Raum um '+Math.round(5*m)+' % und alle 10 s um '+(1.5*m).toFixed(1).replace('.',',').replace(',0','')+' % deines Lebens.',fawn:m=>'Ruft alle 3,5 s drei Sternschnuppen auf Gegner herab (je '+Math.round(80*m)+' % Schaden).'};
+// Begleiter-Bund (13.12.): Bund-Punkte durch gemeinsames Spielen; Stufe 3/6/9 = je 1 von 2 Eigenschaften (seitlich, nicht stärker)
+const BPT=[0,15,40,90,150,220,300,400,540,700];
+const bondLv=p=>{ let l=0; for(let i=1;i<BPT.length;i++) if(p>=BPT[i]) l=i; return l; };
+const bondD=id=>{ META.bd=META.bd||{}; return META.bd[id]||(META.bd[id]={p:0,t:[],nm:''}); };
+const BT1=[{n:'Flink',d:'Handelt viel öfter, dafür schwächer.',m:{cm:.65,dm:.7}},{n:'Wuchtig',d:'Handelt seltener, dafür deutlich härter.',m:{cm:1.4,dm:1.5}}];
+const BT3=[{n:'Bossjäger',d:'+60 % Schaden gegen Bosse und Elite.',m:{vsB:.6}},{n:'Wirbel',d:'Handelt 25 % öfter.',m:{cm:.75}}];
+const BUND={owl:[BT1,[{n:'Jagdmal',d:'Markiert den stärksten Gegner: er nimmt 20 % mehr Schaden von allem.',m:{mark:.2}},{n:'Doppelschuss',d:'Schießt zwei Pfeile fächerförmig.',m:{n:1}}],BT3],
+ wisp:[BT1,[{n:'Flächenbrand',d:'Brennt doppelt so stark.',m:{brn:2}},{n:'Funkenregen',d:'Wirft zwei Feuerbälle fächerförmig.',m:{n:1}}],BT3],
+ frost:[BT1,[{n:'Tiefkühler',d:'Friert Gegner viel öfter ein.',m:{frzc:.5}},{n:'Zwillingskauz',d:'Schießt zwei Eisgeschosse fächerförmig.',m:{n:1}}],BT3],
+ dragon:[BT1,[{n:'Weiter Atem',d:'Der Feuerkegel reicht weiter und ist breiter.',m:{rad:1.4}},{n:'Glutkern',d:'Brandschaden doppelt so stark.',m:{brn:2}}],BT3],
+ shroom:[BT1,[{n:'Große Wolke',d:'Die Sporenwolke ist viel größer.',m:{rad:1.5}},{n:'Starkes Gift',d:'Das Gift wirkt doppelt so stark.',m:{brn:2}}],BT3],
+ fawn:[BT1,[{n:'Schauer',d:'Fünf statt drei Sternschnuppen, jede etwas schwächer.',m:{n:2,dm:.8}},{n:'Komet',d:'Seltener, dafür schlägt der Komet 60 % härter ein.',m:{dm:1.6,cm:1.3}}],BT3],
+ golem:[[{n:'Wachsam',d:'Blockt 25 % öfter.',m:{bk:.75}},{n:'Rückstoß',d:'Ein Block stößt Gegner in der Nähe weg.',m:{push:1}}],[{n:'Zwei Schilde',d:'Speichert zwei Blocks, lädt dafür langsamer.',m:{bc:1,bk:1.3}},{n:'Zurückgeworfen',d:'Ein geblocktes Geschoss schlägt beim nächsten Gegner ein.',m:{ret:1}}],[{n:'Bereit',d:'Zu Beginn jedes Raums sofort einsatzbereit.',m:{rdy:1}},{n:'Schutzschein',d:'Ein Block macht dich 1 Sekunde unverwundbar.',m:{inv:1}}]],
+ fairy:[[{n:'Quelle',d:'Heilt nach jedem Raum doppelt.',m:{hm:2,cm:1}},{n:'Atem',d:'Heilt doppelt so oft zwischendurch.',m:{cm:.5}}],[{n:'Schutzlicht',d:'Nach jedem Raum ein Schild gegen einen Treffer.',m:{shield:1}},{n:'Lichtpfeile',d:'Schießt zusätzlich Lichtpfeile auf Gegner.',m:{atk:1}}],[{n:'Notlicht',d:'Heilt einmal pro Raum 12 %, wenn dein Leben unter 30 % fällt.',m:{sos:1}},{n:'Glanz',d:'Alle Heilungen wirken 50 % stärker.',m:{hm:1.5}}]],
+ beetle:[[{n:'Sammler',d:'+40 % Kristalle zusätzlich.',m:{crys:1.4}},{n:'Steinwerfer',d:'Wirft Steine auf Gegner.',m:{atk:1}}],[{n:'Schatzspürer',d:'Noch einmal +40 % Kristalle.',m:{crys:1.4}},{n:'Panzerrast',d:'Heilt dich nach jedem Raum um 3 %.',m:{rh:.03}}],[{n:'Goldrausch',d:'Noch einmal +40 % Kristalle.',m:{crys:1.4}},{n:'Schutzpanzer',d:'Nach jedem Raum ein Schild gegen einen Treffer.',m:{shield:1}}]]};
+const BADD=['n','pc','mark','vsB','rh','frzc'], BMUL=['cm','dm','bk','rad','brn','crys','hm'];
+function petT(id){ const T={cm:1,dm:1,bk:1,rad:1,brn:1,crys:1,hm:1,n:0,pc:0,mark:0,vsB:0,rh:0,frzc:0}; const b=((META.bd||{})[id]||{}).t||[]; (BUND[id]||[]).forEach((tier,i)=>{ const o=tier[b[i]]; if(!o) return; for(const k in o.m){ if(BMUL.includes(k)) T[k]*=o.m[k]; else if(BADD.includes(k)) T[k]+=o.m[k]; else T[k]=o.m[k]; } }); return T; }
+const bondName=id=>((META.bd||{})[id]||{}).nm||petD(id).n.split(' ')[0];
 const starMul=st=>1+.25*(st-1);
 const shNeed=st=>st, upCost=(id,st)=>80*st*(petD(id).r+1);
 const petMul=()=>1+.25*(((META.pets||{})[META.pet]||1)-1);
