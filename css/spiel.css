@@ -337,3 +337,4 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 .bond .q{color:#5a4520}
 .bond .tr{font-size:13px;margin:6px 0 0;line-height:1.35}.bond .tr b{color:#8a5a00}.bond .tr.lock{opacity:.55}
 .bond .ch{display:flex;gap:6px;margin-top:6px}.bond .ch button{flex:1;padding:8px 6px;border-radius:10px;border:2px solid #e0a030;background:#fff;color:#3a2a10;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;box-shadow:0 0 0 2px rgba(255,200,60,.5)}.bond .ch button b{display:block;color:#8a5a00;font-size:14px}
+.wbCost.go{cursor:pointer;border-style:dashed}.wbCost.go:active{transform:scale(.96)}
