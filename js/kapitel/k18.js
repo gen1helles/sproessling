@@ -105,7 +105,7 @@ Object.assign(BH,{
     if(e.t>0) return;
     if(!e.seq.length) e.seq=(v2?['stare','tears','beat','stare','call','tears'].concat(half?['lanes','stare','beat','lanes']:[]):['beams','quake','shards','beams','mites','quake'].concat(half?['cage','beams','shards']:[])).sort(()=>Math.random()-.5);
     const q=e.seq.shift(), pa=Math.atan2(P.y-e.y,P.x-e.x); e.gl=1;
-    if(q==='beams'){ const n=half?3:2, sw=(Math.random()<.5?1:-1)*.75; for(let k=0;k<n;k++) beam(e,pa+sw*.32-k*TAU/n,{warn:1,dur:2.2,rot:sw,w:18,dmg:dm*.6,oy:10}); e.st='cast'; e.t=3.2; tone(420,.8,'triangle',.05,700); }
+    if(q==='beams'){ const n=half?4:3, sw=(Math.random()<.5?1:-1)*.85; for(let k=0;k<n;k++) beam(e,pa-sw*.55-k*TAU/n,{warn:1,dur:2.4,rot:sw,w:20,dmg:dm*.6,oy:10}); e.st='cast'; e.t=3.4; tone(420,.8,'triangle',.05,700); }
     if(q==='quake'){ tiQuake(1.05,6,95,dm*.7); e.st='cast'; e.t=2.4; }
     if(q==='shards'){ e.st='shards'; e.k=3; e.emit=0; e.sa=rand(0,1); tone(700,.4,'triangle',.04,1100); }
     if(q==='mites'){ if(k18Cap(6)) k18Call('smite',[[RW*.2,RH*.45],[RW*.8,RH*.45],[RW*.5,RH*.3]]); e.st='cast'; e.t=1; tone(300,.4,'square',.03,500); }
@@ -123,7 +123,7 @@ Object.assign(BH,{
         if(!e.seq.length) e.seq=(ph>=4?['finale','sweep','heart','finale','rain','comb']:ph>=3?['comb','cross','tilt','heart','rain','spiral','grid']:ph>=2?['comb','sweep','heart','grid','rain','spiral','ticks']:ph>=1?['comb','sweep','pools','rain','spiral','ticks']:['comb','sweep','rain','spiral']).sort(()=>Math.random()-.5);
         const q=e.seq.shift(), pa=Math.atan2(P.y-e.y,P.x-e.x); e.gl=1;
         if(q==='comb'){ const g=(Math.random()*4)|0, off=rand(-14,14), xs=[]; for(let k=0;k<5;k++) if(k!==g) xs.push(40+off+k*90); vLanes(xs,1.1,dm*.65,'lane',e.id); e.st='cast'; e.t=1.6; tone(110,.6,'sawtooth',.05,70); }
-        if(q==='sweep'){ const sw=(Math.random()<.5?1:-1)*.8; beam(e,pa+sw*.3,{warn:.95,dur:2.4,rot:sw,w:22,dmg:dm*.6,oy:6}); beam(e,pa+sw*.3+Math.PI,{warn:.95,dur:2.4,rot:sw,w:22,dmg:dm*.6,oy:6}); if(ph>=2) beam(e,pa+sw*.3-Math.PI/2,{warn:.95,dur:2.4,rot:sw,w:18,dmg:dm*.55,oy:6}); e.st='cast'; e.t=3; tone(420,.8,'triangle',.05,700); }
+        if(q==='sweep'){ const sw=(Math.random()<.5?1:-1)*.8; beam(e,pa-sw*.5,{warn:.95,dur:2.4,rot:sw,w:22,dmg:dm*.6,oy:6}); beam(e,pa-sw*.5+Math.PI,{warn:.95,dur:2.4,rot:sw,w:22,dmg:dm*.6,oy:6}); if(ph>=2) beam(e,pa-sw*.5-Math.PI/2,{warn:.95,dur:2.4,rot:sw,w:18,dmg:dm*.55,oy:6}); e.st='cast'; e.t=3; tone(420,.8,'triangle',.05,700); }
         if(q==='rain'){ const n=ph>=2?9:7; for(let k=0;k<n;k++){ const g=rand(0,TAU), rr=k===0?0:rand(60,170); mk17(e,(k===0?P.x+P.vx*.9:P.x)+Math.cos(g)*rr,(k===0?P.y+P.vy*.9:P.y)+Math.sin(g)*rr,44,1.05,dm*.8,k*.1,50,'boss18'); } e.st='cast'; e.t=1.2+n*.1; tone(200,.6,'sine',.05,120); }
         if(q==='spiral'){ e.st='spiral'; e.t=ph>=2?3.4:2.8; e.emit=0; e.sa=rand(0,TAU); e.dir=-e.dir||1; tone(140,.8,'sawtooth',.04,90); }
         if(q==='pools'){ for(let k=0;k<5;k++){ const g=rand(0,TAU), rr=k?rand(70,160):0, f=freeNear(clamp(P.x+P.vx*.9*(k?0:1)+Math.cos(g)*rr,30,RW-30),clamp(P.y+P.vy*.9*(k?0:1)+Math.sin(g)*rr,T*4.5,RH-30)); rotPool(f.x,f.y,48,1+k*.1,6,'rot'); } e.st='cast'; e.t=1.3; tone(260,.5,'sine',.04,150); }
