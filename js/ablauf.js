@@ -58,7 +58,7 @@ function resumeRun(){ const r=store.get('run',null); if(!r) return; newRun(r.ci)
 function wavesFor(){ if(G.exp||G.flee||G.mode==='rush') return 0; const sp=G.spawns, boss=G.room===NR()-1, mid=sp.some(s=>s.type===chap().mid); if(G.camp||boss||mid||sp.some(s=>s.type==='elite')||!sp.length) return 0;
   if(G.mode==='arena') return G.room>=8?2:1; if(G.mode==='week') return G.room>=6?2:1;
   const r=G.room; if(chap().path) return r>=9?3:r>=3?2:1; if(CH_I===0) return r>=6?1:0; if(CH_I===1) return r>=12?2:r>=3?1:0; if(CH_I>=3) return r>=12?3:r>=5?2:r>=1?1:0; return r>=13?3:r>=6?2:r>=2?1:0; }
-function spawnWave(){ G.waves--; G.waveN=(G.waveN||1)+1; const types=G.spawns.map(s=>s.type), n=Math.max(2,Math.round(types.length*(CH_I>=3?.9:.7)));
+function spawnWave(){ G.waves--; G.waveN=(G.waveN||1)+1; const types=G.spawns.map(s=>s.type).filter(t=>t!=='rsent'), n=Math.max(2,Math.round(types.length*(CH_I>=3?.9:.7)));
   for(let k=0;k<n;k++){ let f=null; const low=k%2===0; for(let q=0;q<24;q++){ const c=freeNear(rand(30,RW-30),low?rand(RH*.55,RH-40):rand(30,RH*.5)); if(Math.hypot(c.x-P.x,c.y-P.y)>150){ f=c; break; } } if(!f) continue;
     let ty=types[(Math.random()*types.length)|0]; if(ty==='garg'&&G.en.filter(o=>!o.dead&&o.type==='garg').length>=3){ const o2=types.filter(t=>t!=='garg'); ty=o2.length?o2[(Math.random()*o2.length)|0]:'charger'; } const e=mkEnemy(ty,f.x,f.y,k); e.spawnT=1.15+k*.06; e.waveE=true; G.en.push(e); }
   tone(180,.4,'sawtooth',.04,90); }
