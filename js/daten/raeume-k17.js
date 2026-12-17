@@ -36,7 +36,7 @@ const ROOMS17=[
 ];
 const PAL_RT={floor1:'#3a2c2c',floor2:'#352828',tuft:'#6a4a32',wtop:'#6a4630',wface:'#3e2a22',wface2:'#271a16',wlight:'#9a6a3e',water:'#2a1a1e',water2:'#1a1014',rock:'#8a7a6a',rock2:'#5a4a44',bg:'#120c0c',bush:'#5a4430',ripple:'rgba(255,170,60,.45)',desert:false,root:true};
 CHAPTERS.push(
- {n:'Welkwurzeln',rooms:ROOMS17,hp:31,hpr:.07,dmg:21,dmr:.042,gem:15.5,boss:'boss17',bossN:'Nokthar',bossSub:'Erster Diener des Welk',pal:PAL_RT,lead:.9,bs:1.15,
+ {n:'Welkwurzeln',rooms:ROOMS17,cm:{W:'lasher',F:'rotter',K:'ram'},hp:31,hpr:.07,dmg:21,dmr:.042,gem:15.5,boss:'boss17',bossN:'Nokthar',bossSub:'Erster Diener des Welk',pal:PAL_RT,lead:.9,bs:1.15,
   skin:{blob:{col:'#7a5a4a',skin:'gem'},shooter:{col:'#8a6a3a',skin:'eye'},charger:{col:'#4a3a36',skin:'boar'},mortar:{col:'#6a5448',skin:'urn'},jumper:{col:'#8a6a3a'},elite:{col:'#2a1a1a'},golem:{col:'#7a6a60'},bat:{col:'#3a2a2a'},guard:{col:'#2e2220'},wraith:{col:'#ffe0b0'}},camps:[9,21],
   ms:[{room:15,chest:1},{room:30,chest:3}],mid:'knorr',midN:'Grimmknorr',midSub:'Wurzelwächter des Welk',
   bg:'radial-gradient(ellipse at 50% 32%,#6a4a3a,#241614 58%,#0c0808)',ante:'#ffb040',info:{k:'k17',title:'Die Welkwurzeln',ok:'Weiter!',text:'Der Boden stirbt dort, wo der Welk vorbeikam. Seine Wurzeln kriechen über das Land, und am Horizont ragt etwas auf, das größer ist als jeder Baum.'}});

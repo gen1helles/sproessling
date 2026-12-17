@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 13. Dezember 2026 · Version **v1.16.1** (Steinwächter fängt nur 1 Schuss pro Raum; davor v1.16.0 Kapitel 17 Welkwurzeln, live)
+Stand: 17. Dezember 2026 · Version **v1.16.2** (Bugfix Gegnercodes K11/K12/K15; K18 Titan-Finale in Arbeit)
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -207,6 +207,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+- **1.16.2** Bugfix: Seit 1.16.0 haben die K17-Gegnercodes (W/F/K) die gleichnamigen Codes in K11 (Stollenwühler), K12 (Dornhetzer) und K15 (Krabbe) überschrieben, dort erschienen Wurzelpeitscher/Fäulnisbeulen/Wurzelböcke. Kapitel können jetzt eigene Codes haben (`cm` im `CHAPTERS`-Eintrag, `parseRoom` nutzt `cm` vor `CH`). **Regel für neue Kapitel: Gegnercodes nur über `cm`, nie `Object.assign(CH,…)`.**
 - **1.16.1** Balancing (Lukas): Steinwächter-Begleiter lädt seinen Block nicht mehr während des Raums nach, sondern nur beim Raumwechsel (Bond-Zusatzladungen bleiben, max. Ladungen pro Raum).
 - **1.16.0** Kapitel 17 Welkwurzeln (30 Räume, Lukas' Thema-OK: vorletztes Kapitel von Zyklus 1, Wurzeln des Welk kriechen über das Land, K18 = Titan + Abstieg). Neue Gegner: Wurzelpeitscher (stehende Bahnen-Schläge: Einzel/Kreuz/Fächer), Fäulnisbeule (wirft Fäulnis-Pfützen, hinterlässt beim Tod eine), Wurzelbock (Anlauf mit Warnlinie, an der Wand Ring + betäubt). Zwischenboss Grimmknorr (Bahnen, Pfützen, Schlag mit Kreuz, ab 50 % Fächer). Endboss Nokthar, Erster Diener des Welk (Kamm, Gitter, Pfützen, Regen, Spirale, Fächer, Ruf, Finale). Material Wurzelharz. Code: `js/daten/raeume-k17.js`, `js/kapitel/k17.js` (Hooks: ablauf K17INIT/initK17, update updK17, render drawK17G/O, kampf Pfütze bei Tod/Marker `rot`). Werte: hp 31/.07, dmg 21/.042, Nokthar 800k (≈1,3× Grimmknorr; Profil Lukas Angriff 452/Leben 1152 mit vielen Skills) (Boss-Leben wird nicht mit Kapitel-hp skaliert, Zwischenboss schon: Grimmknorr 10,2k ≙ ca. 630k im Spiel; Lehre aus K16: Mykora 240k < Morchelwächter 552k, daher „Endboss schneller tot als Zwischenboss“) (Gegnerleben/-schaden am Kapitelende +17 %/+16 % ggü. K16). `wandcheck.py` kennt kein DEV-Profil für K17: die Treffer-/Kill-Last-Spalten sind für K17 nicht aussagekräftig (Profil zu schwach). Test `dev/tests/k17_t.py`. Noch offen: Weltenbaum-Bauinsel für Wurzelharz, Feedback (Anläufe, Bossdauer Nokthar).
 
