@@ -7,7 +7,7 @@ Object.assign(ED,{
  ram:{hp:380,r:19,spd:50,dmg:22,gems:4,col:'#5a4a40',heavy:true},
  knorr:{hp:10200,r:36,spd:62,dmg:30,gems:50,col:'#6a4a34',heavy:true},
  boss17:{hp:800000,r:54,spd:0,dmg:28,gems:260,col:'#2a1a1e',heavy:true,boss:true}});
-Object.assign(CH,{W:'lasher',F:'rotter',K:'ram'});
+/* Gegnercodes W/F/K nur in K17 (cm im Kapitel-Eintrag), sonst überschreiben sie K11/K12/K15 */
 Object.assign(ENN,{lasher:'Wurzelpeitscher',rotter:'Fäulnisbeule',ram:'Wurzelbock',knorr:'Grimmknorr',lane:'Wurzelschlag',rot:'Welk-Fäule'});
 BSAY.boss17={i:'Der Welk erwartet dich schon, kleiner Spross.',p:'Die Wurzeln gehorchen mir!',w:'Er … ist … so viel … größer …',n:'Der Welk wächst weiter.'};
 MTH.push({bpm:78, root:50, lead:'triangle', bass:'sawtooth', cut:1100, dens:.5, del:.45, ch:[[0,3,7],[-2,2,5],[-4,0,3],[-5,-1,2]], sc:[0,2,3,5,7,8,10], drum:'soft', bell:true, bch:[[0,3,7],[-2,1,5],[-4,-1,3],[-5,-2,2]]});

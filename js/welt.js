@@ -7,13 +7,13 @@ let ICE=[];
 let VENTS=[];
 const iceAt=(x,y)=>{ const r=ICE[Math.floor(y/T)]; return !!(r&&r[Math.floor(x/T)]); };
 function parseRoom(i,d0){
-  const def=d0||(G&&G.mdef)||chap().rooms[i], rows=Array.isArray(def)?def:def.rows, g=[], sp=[], ice=[], vents=[], alt=[], rails=[], trk=[], pa=[], pz=[], wind=[], low=[], puff=[]; COLS=def.cols||11; ROWS=def.rn||17; RW=COLS*T; RH=ROWS*T;
+  const def=d0||(G&&G.mdef)||chap().rooms[i], rows=Array.isArray(def)?def:def.rows, g=[], sp=[], ice=[], vents=[], alt=[], rails=[], trk=[], pa=[], pz=[], wind=[], low=[], puff=[]; const CM=chap().cm||{}; COLS=def.cols||11; ROWS=def.rn||17; RW=COLS*T; RH=ROWS*T;
   for(let r=0;r<ROWS;r++){
     const line=(rows[r]||'').padEnd(COLS,'.'); g[r]=[]; ice[r]=[];
     for(let c=0;c<COLS;c++){
       const ch=line[c]; let v=(ch==='N'||(ch==='B'&&C.wreck))?2:0; if(ch===',') low.push([c,r]); if(ch==='O') puff.push([c,r]);
       if(ch==='X') v=5; else if(ch==='^') v=4; else if(ch==='#') v=1; else if(ch==='~') v=2; else if(ch==='o') v=3; else if(ch==='*') ice[r][c]=1; else if(ch==='A') alt.push({x:c*T+T/2,y:r*T+T/2,st:0,t:0}); else if(ch==='v') vents.push({x:c*T+T/2,y:r*T+T/2,t:Math.random()*3.4}); else if(ch==='(') pa.push({x:c*T+T/2,y:r*T+T/2}); else if(ch===')') pz.push({x:c*T+T/2,y:r*T+T/2}); else if(ch==='>'||ch==='<') wind.push({c,r,d:ch==='>'?1:-1});
-      else if(CH[ch]) sp.push({type:ch==='B'?chap().boss:ch==='G'?(chap().mid||'scarab'):CH[ch],x:c*T+T/2,y:r*T+T/2});
+      else if(CM[ch]||CH[ch]) sp.push({type:ch==='B'?chap().boss:ch==='G'?(chap().mid||'scarab'):CM[ch]||CH[ch],x:c*T+T/2,y:r*T+T/2});
       g[r][c]=v;
     }
     for(let c=0;c<COLS;c++) if(line[c]==='='){ let c1=c; while(line[c1+1]==='=') c1++; if(c1>c) rails.push({y:r*T+T/2,x0:c*T+T/2,x1:c1*T+T/2}); c=c1; }
