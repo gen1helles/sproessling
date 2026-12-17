@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 17. Dezember 2026 · Version **v1.16.2** (Bugfix Gegnercodes K11/K12/K15; K18 Titan-Finale in Arbeit)
+Stand: 17. Dezember 2026 · Version **v1.17.0** (Kapitel 18 Der Titan = Finale Zyklus 1, PR offen, wartet auf Lukas' OK; live ist v1.16.2)
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -122,7 +122,9 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.15.1)
+## 6. Stand (v1.17.0)
+
+- **v1.17.0 (PR offen):** Kapitel 18 Der Titan, Finale von Zyklus 1: Abstieg Schulter → Brust → Herz, Story-Tafeln davor/danach. Details `docs/systeme.md` („Kapitel 18“). Zyklus 2 kommt später als eigenes Paket.
 
 - **v1.14.17:** Spielstand-Code kürzer: Sichern erzeugt `SPR2:` (deflate-raw + Base64url, ca. 10× kürzer bei großem Profil), Fallback auf `SPR1:` ohne CompressionStream; Import liest SPR1 und SPR2. Neue Knöpfe „Als Datei sichern“/„Aus Datei laden“ (.txt). Ranglisten-Codes (SPRR1) unberührt. Tests: `save_t.py`, `save2_t.py`.
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
@@ -173,6 +175,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 - **Rangliste/Glut (1.14):** Funktioniert der Code-Austausch per WhatsApp? Sind Glut 20+ und 31 erreichbar, aber ein Langzeitprojekt? Sanduhr-Limit und Todesgruß fair? Wütende Hüter spürbar?
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
+- **K18 Der Titan (1.17):** Absichtlich zu schwer angesetzt. Wo hängt ihr (Raum, Gegner, Mechanik)? Anläufe bis zum Sieg? Titanenschritt, Adern-Takt und Strahlen gut lesbar? Welk-Kampfdauer (Ziel lang, aber nicht zäh)? Story-Tafeln? Runterregeln dann über Schaden/Takt, nicht über Leben.
 - **K15 Schiffsfriedhof / K16 Sporengrund (1.13):** Anzahl Anläufe (Ziel 5–20, auch für den Freund)? Gezeiten lesbar (Pegel), Strömung fair? Sporenwolken und Fäden gut erkennbar, Ketten-Platzen fair? Vorausschauend zielende Schützen zu fies? Bossdauer Morgrath/Mykora, Bootsmann, Morchelwächter. Exporte mit `anlaeufe.py` auswerten.
 - **Weltenbaum-Material (1.13.2):** Ist der Freund mit Nachzahlung und Makellos-Bonus zufrieden? Wird Makellos zu oft/selten erreicht?
 - **Weltenbaum (1.12):** Gefällt die Szene auf dem Handy, läuft sie flüssig? Tempo: fühlt sich der Ausbau nach 4–8 Wochen an (zu schnell/zäh)? Siegel zu hart oder zu leicht? Waffen-Aspekte: fühlen sie sich anders an, wird einer klar bevorzugt oder ist einer zu stark? Quellen im Run: zu selten/oft, sind die Entscheidungen spannend? Neue Begleiter (Pilzling, Lichtfee, Sternkitz) zu stark/schwach? Brüten (15 Material) passend? Freunde unter Kapitel 10: vermissen sie Begleiter?
@@ -207,6 +210,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+- **1.17.0** Kapitel 18 Der Titan (24 Räume, Finale Zyklus 1, Lukas' Vorgaben 17.12.: Abstieg am Titan, Schwachstellen als Zwischenbosse, Welk als Endboss, optisch anders, bewusst zu schwer). Schulter mit Abgrund und Titanenschritten (Boden kippt, Steinschlag), Brust mit Rippen und Herzschlag-Adern im Takt, Herz mit Adern + Welk-Pfützen. Neue Gegner Runenwächter, Steinmilbe, Welkzecke, Pulsling. Zwischenbosse Schulternarbe und Rippenauge, Endboss der Welk (2,0 Mio., 4 Tore). Story-Tafeln vor dem ersten Lauf und nach dem ersten Sieg („Zyklus 1 geschafft“), Tiefenanzeige, Insel mit Titan, Material Herzsplitter. Werte hp 44/.06, dmg 36/.035 (Wandcheck rot, gewollt). Code: `js/daten/raeume-k18.js`, `js/kapitel/k18.js`, `k18-zeichnen.js`, `k18-story.js` (Hooks: ablauf initK18/K18INIT, update updK18, render drawK18G/O/A, kampf K18DIE, gelaende C.titan, K17-Bahnen/Pfützen laufen auch mit C.titan). Test `dev/tests/k18_t.py`. Offen: Weltenbaum-Bauinsel (wie K15–K17), Feedback.
 - **1.16.2** Bugfix: Seit 1.16.0 haben die K17-Gegnercodes (W/F/K) die gleichnamigen Codes in K11 (Stollenwühler), K12 (Dornhetzer) und K15 (Krabbe) überschrieben, dort erschienen Wurzelpeitscher/Fäulnisbeulen/Wurzelböcke. Kapitel können jetzt eigene Codes haben (`cm` im `CHAPTERS`-Eintrag, `parseRoom` nutzt `cm` vor `CH`). **Regel für neue Kapitel: Gegnercodes nur über `cm`, nie `Object.assign(CH,…)`.**
 - **1.16.1** Balancing (Lukas): Steinwächter-Begleiter lädt seinen Block nicht mehr während des Raums nach, sondern nur beim Raumwechsel (Bond-Zusatzladungen bleiben, max. Ladungen pro Raum).
 - **1.16.0** Kapitel 17 Welkwurzeln (30 Räume, Lukas' Thema-OK: vorletztes Kapitel von Zyklus 1, Wurzeln des Welk kriechen über das Land, K18 = Titan + Abstieg). Neue Gegner: Wurzelpeitscher (stehende Bahnen-Schläge: Einzel/Kreuz/Fächer), Fäulnisbeule (wirft Fäulnis-Pfützen, hinterlässt beim Tod eine), Wurzelbock (Anlauf mit Warnlinie, an der Wand Ring + betäubt). Zwischenboss Grimmknorr (Bahnen, Pfützen, Schlag mit Kreuz, ab 50 % Fächer). Endboss Nokthar, Erster Diener des Welk (Kamm, Gitter, Pfützen, Regen, Spirale, Fächer, Ruf, Finale). Material Wurzelharz. Code: `js/daten/raeume-k17.js`, `js/kapitel/k17.js` (Hooks: ablauf K17INIT/initK17, update updK17, render drawK17G/O, kampf Pfütze bei Tod/Marker `rot`). Werte: hp 31/.07, dmg 21/.042, Nokthar 800k (≈1,3× Grimmknorr; Profil Lukas Angriff 452/Leben 1152 mit vielen Skills) (Boss-Leben wird nicht mit Kapitel-hp skaliert, Zwischenboss schon: Grimmknorr 10,2k ≙ ca. 630k im Spiel; Lehre aus K16: Mykora 240k < Morchelwächter 552k, daher „Endboss schneller tot als Zwischenboss“) (Gegnerleben/-schaden am Kapitelende +17 %/+16 % ggü. K16). `wandcheck.py` kennt kein DEV-Profil für K17: die Treffer-/Kill-Last-Spalten sind für K17 nicht aussagekräftig (Profil zu schwach). Test `dev/tests/k17_t.py`. Noch offen: Weltenbaum-Bauinsel für Wurzelharz, Feedback (Anläufe, Bossdauer Nokthar).

@@ -15,7 +15,7 @@ function render(){
   if(G.exp||G.flee){ cx.beginPath(); cx.rect((ox-B*scale)*DPR,(oy-(B+FACE)*scale)*DPR,(VW+2*B)*scale*DPR,(VH+2*B+FACE)*scale*DPR); cx.clip(); }
   cx.drawImage(terr,Math.round(X0*DPR-m*s),Math.round(Y0*DPR-m*s));
   if(fz!==1) fzT(s,0,0,s,X0*DPR,Y0*DPR); else cx.setTransform(s,0,0,s,X0*DPR,Y0*DPR);
-  drawDoor(); drawTelegraphs(); drawSaws(); drawK11G(); drawK15G(); drawK16G(); drawK17G(); drawK15A(); drawEnv(); drawSecret(); if(G.exp) drawAltars();
+  drawDoor(); drawTelegraphs(); drawSaws(); drawK11G(); drawK15G(); drawK16G(); drawK17G(); drawK18G(); drawK15A(); drawEnv(); drawSecret(); if(G.exp) drawAltars();
   if(G.camp){ const fx=RW/2, fy=RH*.45; cx.fillStyle='rgba(255,170,60,.18)'; cx.beginPath(); cx.arc(fx,fy,70+Math.sin(G.time*8)*4,0,TAU); cx.fill();
     for(const a of [-.5,.5]){ cx.save(); cx.translate(fx,fy+8); cx.rotate(a); rrect(cx,-18,-4,36,8,4); cx.fillStyle='#8a5a3a'; cx.fill(); cx.lineWidth=2.5; cx.strokeStyle=OUT; cx.stroke(); cx.restore(); }
     for(const [c,s] of [['#ff6a2b',1],['#ffb13b',.7],['#ffe066',.4]]){ const fl=1+Math.sin(G.time*14+s*5)*.12; cx.beginPath(); cx.moveTo(fx-12*s,fy+4); cx.quadraticCurveTo(fx-10*s,fy-14*s*fl,fx,fy-28*s*fl); cx.quadraticCurveTo(fx+10*s,fy-14*s*fl,fx+12*s,fy+4); cx.closePath(); cx.fillStyle=c; cx.fill(); }
@@ -73,7 +73,7 @@ function render(){
   { const el=P.dead?[]:eorbList(); if(el.length){ cx.strokeStyle='rgba(255,255,255,.12)'; cx.lineWidth=2; cx.setLineDash([6,8]); cx.beginPath(); cx.arc(P.x,P.y,82,0,TAU); cx.stroke(); cx.setLineDash([]);
       for(let i=0;i<el.length;i++){ const a=G.eoA+i*TAU/el.length, x=P.x+Math.cos(a)*82, y=P.y+Math.sin(a)*82, k=el[i], c=k==='fire'?'#ff8a3d':k==='ice'?'#9fe4ff':'#ffe94a';
         cx.fillStyle=c+'55'; cx.beginPath(); cx.arc(x,y,17+Math.sin(G.time*10+i)*2,0,TAU); cx.fill(); circ(x,y,11,c,3); circ(x,y,5,k==='fire'?'#ffe066':'#ffffff',0); } } }
-  drawArrows(); drawK11O(); drawK15O(); drawK16O(); drawK17O();
+  drawArrows(); drawK11O(); drawK15O(); drawK16O(); drawK17O(); drawK18O(); drawK18A();
   for(const m of G.st){ if(m.t<0) continue; const p=clamp(m.t/m.dur,0,1), x=lerp(m.x+70,m.x,p), y=lerp(m.y-260,m.y,p);
     cx.lineCap='round'; cx.strokeStyle='rgba(255,120,20,.45)'; cx.lineWidth=15; cx.beginPath(); cx.moveTo(x+34,y-110); cx.lineTo(x,y); cx.stroke();
     cx.strokeStyle='rgba(255,245,200,.95)'; cx.lineWidth=5; cx.beginPath(); cx.moveTo(x+30,y-98); cx.lineTo(x,y); cx.stroke();
