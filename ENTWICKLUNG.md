@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 17. Dezember 2026 · Version **v1.17.0** (Kapitel 18 Der Titan = Finale Zyklus 1, PR offen, wartet auf Lukas' OK; live ist v1.16.2)
+Stand: 17. Dezember 2026 · Version **v1.17.1** (Kapitel 18 Der Titan = Finale Zyklus 1, live seit 17.12.)
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -124,7 +124,7 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ## 6. Stand (v1.17.0)
 
-- **v1.17.0 (PR offen):** Kapitel 18 Der Titan, Finale von Zyklus 1: Abstieg Schulter → Brust → Herz, Story-Tafeln davor/danach. Details `docs/systeme.md` („Kapitel 18“). Zyklus 2 kommt später als eigenes Paket.
+- **v1.17.0 (live 17.12.):** Kapitel 18 Der Titan, Finale von Zyklus 1: Abstieg Schulter → Brust → Herz, Story-Tafeln davor/danach. Details `docs/systeme.md` („Kapitel 18“). Zyklus 2 kommt später als eigenes Paket.
 
 - **v1.14.17:** Spielstand-Code kürzer: Sichern erzeugt `SPR2:` (deflate-raw + Base64url, ca. 10× kürzer bei großem Profil), Fallback auf `SPR1:` ohne CompressionStream; Import liest SPR1 und SPR2. Neue Knöpfe „Als Datei sichern“/„Aus Datei laden“ (.txt). Ranglisten-Codes (SPRR1) unberührt. Tests: `save_t.py`, `save2_t.py`.
 16 Kapitel (K6 Expedition, K9 Weggabelung, K12 Flucht, K15 Gezeiten als besondere Kapitel), Proben (Woche, Welle, Hüter, Herausforderung/Fair, Geister-Lauf), Glut bis ~30, Rangliste mit Freunden, Weltenbaum (ab K10), Laden mit Kosmetik, Fusion, Talente inkl. erwachter Stufen, 3 Helden, 4 Waffen. **Details zu jedem System: `docs/systeme.md`** (per grep). Neue Systeme dort kurz eintragen, hier nur eine Zeile.
@@ -210,6 +210,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+- **1.17.1** K18 Runenwächter fairer (Lukas 17.12.: Wischrichtung nicht erkennbar, kein Ausweg, halbes Leben pro Treffer, in Raum 2 4 Extra-Wächter): Warnung zeigt jetzt den ganzen Wischbereich als Fächer mit großem Bogenpfeil (gilt für alle schwenkenden Strahlen), Warnung 1,15 s statt 0,9, Wischen 0,65 statt 0,8 in 1,35 s, Schaden ×0,5 statt ×0,8, Runenwächter kommen nicht mehr in Nachschub-Wellen.
 - **1.17.0** Kapitel 18 Der Titan (24 Räume, Finale Zyklus 1, Lukas' Vorgaben 17.12.: Abstieg am Titan, Schwachstellen als Zwischenbosse, Welk als Endboss, optisch anders, bewusst zu schwer). Schulter mit Abgrund und Titanenschritten (Boden kippt, Steinschlag), Brust mit Rippen und Herzschlag-Adern im Takt, Herz mit Adern + Welk-Pfützen. Neue Gegner Runenwächter, Steinmilbe, Welkzecke, Pulsling. Zwischenbosse Schulternarbe und Rippenauge, Endboss der Welk (2,0 Mio., 4 Tore). Story-Tafeln vor dem ersten Lauf und nach dem ersten Sieg („Zyklus 1 geschafft“), Tiefenanzeige, Insel mit Titan, Material Herzsplitter. Werte hp 44/.06, dmg 36/.035 (Wandcheck rot, gewollt). Code: `js/daten/raeume-k18.js`, `js/kapitel/k18.js`, `k18-zeichnen.js`, `k18-story.js` (Hooks: ablauf initK18/K18INIT, update updK18, render drawK18G/O/A, kampf K18DIE, gelaende C.titan, K17-Bahnen/Pfützen laufen auch mit C.titan). Test `dev/tests/k18_t.py`. Offen: Weltenbaum-Bauinsel (wie K15–K17), Feedback.
 - **1.16.2** Bugfix: Seit 1.16.0 haben die K17-Gegnercodes (W/F/K) die gleichnamigen Codes in K11 (Stollenwühler), K12 (Dornhetzer) und K15 (Krabbe) überschrieben, dort erschienen Wurzelpeitscher/Fäulnisbeulen/Wurzelböcke. Kapitel können jetzt eigene Codes haben (`cm` im `CHAPTERS`-Eintrag, `parseRoom` nutzt `cm` vor `CH`). **Regel für neue Kapitel: Gegnercodes nur über `cm`, nie `Object.assign(CH,…)`.**
 - **1.16.1** Balancing (Lukas): Steinwächter-Begleiter lädt seinen Block nicht mehr während des Raums nach, sondern nur beim Raumwechsel (Bond-Zusatzladungen bleiben, max. Ladungen pro Raum).

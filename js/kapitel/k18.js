@@ -82,9 +82,9 @@ const dum18=(x,y,ty)=>({x,y,type:ty||'boss18',dead:false});
 Object.assign(BH,{
   rsent(e,dt){ e.vx=e.vy=0; e.t-=dt; e.face=P.x<e.x?-1:1; const sr=sr18();
     if(e.st==='cast'){ if(e.t<=0){ e.st='idle'; e.t=(sr>=12?2.5:3)+rand(0,.6); } return; }
-    if(e.t<=0){ if(dist(e,P)>640){ e.t=.5; return; } const sw=(e.cyc++%2?1:-1)*.8, dur=1.1, a=Math.atan2(P.y-e.y,P.x-e.x)-sw*.55;
-      beam(e,a,{warn:.9,dur,rot:sw,w:16,dmg:e.dmg*.8,oy:16}); if(sr>=17) beam(e,a+Math.PI,{warn:.9,dur,rot:sw,w:16,dmg:e.dmg*.8,oy:16});
-      e.st='cast'; e.t=.9+dur+.2; e.sq=1; tone(520,.5,'triangle',.04,880); } },
+    if(e.t<=0){ if(dist(e,P)>640){ e.t=.5; return; } const sw=(e.cyc++%2?1:-1)*.65, dur=1.35, a=Math.atan2(P.y-e.y,P.x-e.x)-sw*.55;
+      beam(e,a,{warn:1.15,dur,rot:sw,w:16,dmg:e.dmg*.5,oy:16}); if(sr>=17) beam(e,a+Math.PI,{warn:1.15,dur,rot:sw,w:16,dmg:e.dmg*.5,oy:16});
+      e.st='cast'; e.t=1.15+dur+.2; e.sq=1; tone(520,.5,'triangle',.04,880); } },
   smite(e,dt){ e.t-=dt; const d=dist(e,P)||1, sr=sr18();
     if(e.st==='aim'){ e.vx=e.vy=0; if(e.t<=0){ e.st='leap'; e.t=.36; const sp=sr>=12?480:440; e.vx=Math.cos(e.da)*sp; e.vy=Math.sin(e.da)*sp; sfx('dash',{vol:.14,rate:1.7,min:.05}); } return; }
     if(e.st==='leap'){ if(e.t<=0||e.hitWall){ e.st='move'; e.t=rand(1,1.6); e.vx*=.2; e.vy*=.2; } return; }
