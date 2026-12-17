@@ -62,6 +62,7 @@ function endRun(win){
   $('rec').hidden=!(rec||G.mrec);
   { const shw=(win&&!G.mode&&!(bb.wins>1))||(G.mode&&G.mrec)||(G.mode==='week'&&win)||!!G.chal; $('endShare').hidden=!shw; if(shw){ META.shareNew=1; saveMeta(); } updShareDot(); }
   { const gh=G.ghost&&G.mode==='week'?G.ghost:null, nA=achCheck({ghost:!!gh&&(((G.spl||[]).length>gh.length)||(!!G.mwin&&gh.length>=(G.mlen||12)&&G.run<gh[gh.length-1])),flaw:win&&!G.mode&&CH_I>=7&&P.hp>=P.maxHp-.5,nohit:G.nohitB,syn:SK.filter(q=>q.r==='X'&&S[q.id]).length,pacts:(G.pk||[]).filter(x=>x!=='abgelehnt').length}); if(nA.length) setTimeout(()=>{ info({tag:'Erfolg erreicht!',title:nA.map(a=>a.n).join(' · '),text:nA.map(a=>a.d).join(' ')+' Deine Belohnung ('+nA.reduce((x,a)=>x+(a.g||0),0)+' Kristalle) holst du im Reiter „Proben“ bei den Erfolgen ab.',ok:'Super!'}); },1500); } show('sEnd'); { const rb=$('bRevive'); rb.hidden=!G.rvSnap; if(G.rvSnap) rb.textContent='🪶 Wiederbeleben · '+META.feather+(META.feather===1?' Feder':' Federn'); }; showHud(false); if(win) sfx('coins',{vol:.7});
+  if(win&&!G.mode) storyPost();
 }
 function winFanfare(){ if(!ac||muted) return; const T0=ac.currentTime+.25;
   const nt=(t,f,d,type,v,cut)=>{ const o=ac.createOscillator(), g=ac.createGain(), fl=ac.createBiquadFilter(); o.type=type; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=cut||3000; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.setValueAtTime(v,t+d*.6); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(fl); fl.connect(g); g.connect(master); o.start(t); o.stop(t+d+.05); };
@@ -76,7 +77,7 @@ function winFanfare(){ if(!ac||muted) return; const T0=ac.currentTime+.25;
   setTimeout(()=>{ sfx('bell',{vol:.8,rate:1.2}); sfx('coins',{vol:.6}); },1250); }
 function menuBest(){}
 const BOOT_T=performance.now();
-$('bPlay').onclick=()=>{ if(performance.now()-BOOT_T<700||$('sSplash')) return; audioInit(); sfx('click'); const r=store.get('run',null); if(r&&$('bPlay').dataset.ok!=='1'){ $('bPlay').dataset.ok='1'; $('bPlay').textContent='Run verwerfen?'; return; } $('bPlay').dataset.ok=''; store.set('run',null); newRun(selCh); };
+$('bPlay').onclick=()=>{ if(performance.now()-BOOT_T<700||$('sSplash')) return; audioInit(); sfx('click'); const r=store.get('run',null); if(r&&$('bPlay').dataset.ok!=='1'){ $('bPlay').dataset.ok='1'; $('bPlay').textContent='Run verwerfen?'; return; } $('bPlay').dataset.ok=''; store.set('run',null); if(storyPre(selCh)) return; newRun(selCh); };
 $('bCont').onclick=()=>{ audioInit(); sfx('click'); resumeRun(); };
 $('bAgain').onclick=()=>{ sfx('click'); if(G.mode) newRun(0,G.mode); else newRun(CH_I); };
 $('bEndDet').onclick=()=>{ sfx('click'); const se=$('sEnd'); se.classList.toggle('det'); $('bEndDet').textContent=se.classList.contains('det')?'Werte ausblenden ▴':'Alle Werte ▾'; };

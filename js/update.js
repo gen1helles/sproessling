@@ -219,7 +219,7 @@ function update(dt){
       const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), m=a.r+b.r;
       if(d<m&&d>0){ const o=(m-d)/2, ux=dx/d, uy=dy/d, wa=a.boss?0:b.boss?1:.5, wb=1-wa;
         a.x-=ux*o*2*wa; a.y-=uy*o*2*wa; b.x+=ux*o*2*wb; b.y+=uy*o*2*wb; } } }
-  expLogic(dt); updArrows(dt); updBullets(dt); updBeams(dt); updMarkers(dt); updOrbs(dt); updGems(dt); updPet(dt); updVents(dt); updSaws(dt); updK11(dt); updK15(dt); updK15B(dt); updK16(dt); updK17(dt); updEnv(dt); updStorm(dt); secretLogic(dt);
+  expLogic(dt); updArrows(dt); updBullets(dt); updBeams(dt); updMarkers(dt); updOrbs(dt); updGems(dt); updPet(dt); updVents(dt); updSaws(dt); updK11(dt); updK15(dt); updK15B(dt); updK16(dt); updK17(dt); updK18(dt); updEnv(dt); updStorm(dt); secretLogic(dt);
   G.en=G.en.filter(e=>!e.dead);
 }
 function phaseLogic(rdt){

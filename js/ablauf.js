@@ -43,7 +43,7 @@ function openShop(){ state='pick'; pickFirst=false; G.banner=null; fillOwn(); co
 const anteNext=()=>!G.mode&&!G.ante&&G.room===NR()-2;
 function loadRoom(i,defer,ante){
   G.room=i; G.rdo=false; G.risk=!ante&&(!!G.riskNx||!!G.qRisk); G.riskNx=false; if(!ante) G.qRisk=false; if(G.risk) G.riskN=(G.riskN||0)+1; G.ante=ante?{t:0,op:0}:null; G.intro=null; if(G.mode) modeRoom(i); if(i>0&&!ante) setTimeout(saveRun,0); const sec=!!G.secIn; G.secIn=false; G.sec=null; G.pz3=null; G.sch=null; const pth=!ante&&isPath(), R=parseRoom(i,ante?ANTE:sec?SECRET:pth?pathDef(i):null); grid=R.g; ICE=R.ice; VENTS=R.vents; envInit(R); G.pz=[]; G.spawns=R.sp; G.exp=R.exp; G.altars=R.alt; G.evt=null; G.altPick=false; G.fog=R.exp?new Uint8Array(COLS*ROWS):null; G.camp=!ante&&!G.mode&&(chap().camps.includes(i)||(pth&&G.pth.cur.ty==='rest')); G.rt=pth?G.pth.cur.ty:null; G.mut=pth?G.pth.cur.mut||null:null; G.forceSk=false; G.forceMinor=false; G.dark=0; G.shopN=null; if(G.mut==='ice') iceMut(); if(pth) pathDoors(); G.campT=0; G.campDone=false;
-  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.cg=null;G.qs=null;G.rdmg=0;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R); initK15(R); initK16(R); initK17(R);
+  G.en=[];G.ar=[];G.bl=[];G.mk=[];G.bm=[];G.zz=[];G.stT=2.5;G.ln=[];G.st=[];G.bo=[];G.npc=null;G.cg=null;G.qs=null;G.rdmg=0;G.sched=[];G.gm=[];G.boss=null;G.hrtRoom=false;G.eliteC=false;G.cs=[];G.bm=[];G.sw=(R.rails||[]).map((l,k)=>({rail:l,x:lerp(l.x0,l.x1,Math.random()),y:l.y,d:k%2?-1:1,rot:0})); initK11(R); initK15(R); initK16(R); initK17(R); initK18(R);
   P.x=RW/2; P.y=RH-T*1.4; P.vx=P.vy=0; P.charge=P.interval; P.shield=MS.shield+(S.rune||0);
   terrDirty=true; calcFlow(); G.cam=camTarget(); 
   if(i>0&&!META.hint1){ META.hint1=1; saveMeta(); } updHint();
@@ -131,6 +131,7 @@ function mkEnemy(type,x,y,k){
   if(K15INIT[type]) K15INIT[type](e);
   if(K16INIT[type]) K16INIT[type](e);
   if(K17INIT[type]) K17INIT[type](e);
+  if(K18INIT[type]) K18INIT[type](e);
   if(type==='rival') rivInit(e);
   reachFix(e);
   if(type==='gbeetle'){ e.hp=e.maxHp=d.hp*Math.sqrt(hm)*1.4; e.life=7.5; e.t=0; e.st='run'; }

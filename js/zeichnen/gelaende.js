@@ -39,6 +39,7 @@ function drawTerrain(g,m){
   if(C.mine||C.thorn) terrK11(g,rnd,'floor');
   if(C.wreck) terrK15(g,rnd,'floor');
   if(C.spore) terrK16(g,rnd,'floor');
+  if(C.titan) terrK18(g,rnd,'floor');
   if(C.temple){ g.strokeStyle='rgba(95,78,40,.2)'; g.lineWidth=1.5; g.beginPath(); for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) if(grid[r][c]!==2) g.rect(c*T+1.5,r*T+1.5,T-3,T-3); g.stroke();
     for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){ if(grid[r][c]!==0) continue; const q=rnd(), x=c*T, y=r*T;
       if(q<.05){ g.fillStyle='rgba(217,164,65,.55)'; g.beginPath(); g.arc(x+T/2,y+T/2,6,0,TAU); g.fill(); g.strokeStyle='rgba(217,164,65,.55)'; g.lineWidth=1.8; g.beginPath(); for(let k=0;k<8;k++){ const a=k*Math.PI/4; g.moveTo(x+T/2+Math.cos(a)*8,y+T/2+Math.sin(a)*8); g.lineTo(x+T/2+Math.cos(a)*12,y+T/2+Math.sin(a)*12); } g.stroke(); }
@@ -79,6 +80,7 @@ function drawTerrain(g,m){
     if(C.mine||C.thorn){ dekoK11(g,x,y,k,rnd); continue; }
     if(C.wreck){ dekoK15(g,x,y,k,rnd); continue; }
     if(C.spore){ dekoK16(g,x,y,k,rnd); continue; }
+    if(C.titan){ dekoK18(g,x,y,k,rnd); continue; }
     if(C.volcano){ if(k<.4){ g.strokeStyle='rgba(255,120,50,.55)'; g.lineWidth=1.8; g.beginPath(); g.moveTo(x,y); g.lineTo(x+6,y+2); g.lineTo(x+9,y-2); g.moveTo(x+6,y+2); g.lineTo(x+7,y+7); g.stroke(); }
       else if(k<.75){ g.fillStyle='#5a4a46'; g.strokeStyle='rgba(43,33,53,.5)'; g.lineWidth=1.4; g.beginPath(); g.ellipse(x,y,3.6,2.6,0,0,TAU); g.fill(); g.stroke(); }
       else { g.fillStyle='#2a1e1e'; g.beginPath(); g.ellipse(x,y,5,2.4,0,0,TAU); g.fill(); } continue; }
@@ -130,6 +132,7 @@ function drawTerrain(g,m){
     if(C.mine||C.thorn){ waterK11(g,x,y,c,r,rnd); continue; }
     if(C.wreck){ waterK15(g,x,y,c,r,rnd); continue; }
     if(C.spore){ waterK16(g,x,y,c,r,rnd); continue; }
+    if(C.titan){ waterK18(g,x,y,c,r,rnd); continue; }
     if(gAt(c,r-1)!==2){ g.fillStyle=C.water2; g.fillRect(x,y,T,9); }
     g.strokeStyle=C.ripple; g.lineWidth=2; g.lineCap='round';
     if(C.library){ g.fillStyle='rgba(150,130,255,.16)'; g.fillRect(x,y+T-5,T,2); g.fillStyle='rgba(200,190,255,.7)'; for(let k=0;k<2;k++){ g.beginPath(); g.arc(x+5+rnd()*30,y+12+rnd()*24,rnd()<.3?1.4:.8,0,TAU); g.fill(); } if(rnd()<.3){ g.strokeStyle='rgba(150,130,255,.35)'; g.lineWidth=1.5; g.beginPath(); g.ellipse(x+20,y+24,8,3,0,0,TAU); g.stroke(); } continue; }
@@ -164,6 +167,7 @@ function drawTerrain(g,m){
         if(C.mine||C.thorn) wallK11(g,x,y,c,r,rnd);
         if(C.wreck) wallK15(g,x,y,c,r,rnd);
         if(C.spore) wallK16(g,x,y,c,r,rnd);
+        if(C.titan) wallK18(g,x,y,c,r,rnd);
         if(C.twilight){ for(let k=0;k<5;k++){ const lx=x+4+rnd()*32, ly=y-FACE+5+rnd()*20, q=rnd(); g.fillStyle=q<.18?'#c86a3a':q<.3?'#9a4a3a':q<.65?'#3a5a52':'#2f4a48'; g.beginPath(); g.arc(lx,ly,4.5+rnd()*4.5,0,TAU); g.fill(); if(q>=.3&&rnd()<.5){ g.fillStyle='rgba(255,255,255,.12)'; g.beginPath(); g.arc(lx-1.5,ly-1.5,2,0,TAU); g.fill(); } } if(gAt(c,r+1)!==1&&rnd()<.35){ g.strokeStyle='rgba(15,20,30,.5)'; g.lineWidth=2; const bx=x+8+rnd()*24; g.beginPath(); g.moveTo(bx,y+T-FACE+1); g.lineTo(bx+rnd()*4-2,y+T-2); g.stroke(); } }
         if(C.crystal&&rnd()<.3){ const cx0=x+8+rnd()*24, cy0=y-FACE+10+rnd()*12; g.fillStyle=rnd()<.5?'#d9a8ff':'#8ff4ff'; g.strokeStyle=OUT; g.lineWidth=1.6; g.beginPath(); g.moveTo(cx0-4,cy0); g.lineTo(cx0,cy0-11); g.lineTo(cx0+4,cy0); g.closePath(); g.fill(); g.stroke(); }
       }
@@ -211,6 +215,7 @@ function bush(g,x,y,r){
   if(C.mine||C.thorn){ bushK11(g,x,y,r); return; }
   if(C.wreck){ bushK15(g,x,y,r); return; }
   if(C.spore){ bushK16(g,x,y,r); return; }
+  if(C.titan){ bushK18(g,x,y,r); return; }
   if(C.temple){ g.strokeStyle=OUT; g.lineWidth=2.2; for(const [a,l,c] of [[-2.5,1.5,'#3f7a3a'],[-.65,1.5,'#3f7a3a'],[-2.05,1.7,'#4f9a45'],[-1.1,1.7,'#4f9a45'],[-1.57,1.9,'#5fae4f']]){ g.save(); g.translate(x,y+r*.3); g.rotate(a); g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(r*l*.5,-r*.42,r*l,0); g.quadraticCurveTo(r*l*.5,r*.42,0,0); g.closePath(); g.fillStyle=c; g.fill(); g.stroke(); g.restore(); } return; }
   if(C.crystal){ g.strokeStyle=OUT; g.lineWidth=2.2; for(const [dx,hh,a] of [[-r*.5,r*1.1,-.35],[r*.5,r*1.2,.3],[0,r*1.7,0]]){ g.save(); g.translate(x+dx,y+r*.4); g.rotate(a); g.beginPath(); g.moveTo(-r*.32,0); g.lineTo(-r*.3,-hh+r*.35); g.lineTo(0,-hh); g.lineTo(r*.3,-hh+r*.35); g.lineTo(r*.32,0); g.closePath(); g.fillStyle=dx?'#6a54a8':'#8a6fd0'; g.fill(); g.stroke(); g.restore(); } return; }
   g.fillStyle=C.bush; g.strokeStyle=OUT; g.lineWidth=2.5;
@@ -232,6 +237,7 @@ function drawRock(g,x,y,rnd){
   if(C.mine||C.thorn){ rockK11(g,x,y,rnd); return; }
   if(C.wreck){ rockK15(g,x,y,rnd); return; }
   if(C.spore){ rockK16(g,x,y,rnd); return; }
+  if(C.titan){ rockK18(g,x,y,rnd); return; }
   if(C.castle){ const hh=34; g.fillStyle='rgba(5,5,15,.3)'; g.beginPath(); g.ellipse(x+3,y+13,T*.44,T*.18,0,0,TAU); g.fill(); g.strokeStyle=OUT; g.lineWidth=3;
     g.fillStyle=C.rock2; rrect(g,x-T*.42,y+4,T*.84,T*.26,3); g.fill(); g.stroke(); g.fillStyle=C.rock; g.fillRect(x-T*.28,y+6-hh,T*.56,hh); g.strokeRect(x-T*.28,y+6-hh,T*.56,hh);
     g.strokeStyle='rgba(20,20,30,.35)'; g.lineWidth=1.5; g.beginPath(); for(const dx of [-.12,.04,.18]){ g.moveTo(x+T*dx,y+8-hh); g.lineTo(x+T*dx,y+4); } g.stroke();

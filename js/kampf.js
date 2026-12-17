@@ -135,7 +135,8 @@ function chain(from,dmg,n){
 function kill(e){
   if(e.dead) return; e.dead=true; G.kills++; if(e.boss&&G.pet) petJubel();
   if(e.type==='spling'&&C.spore&&G.phase==='fight') sporeCloud(e.x,e.y,46,2.6,'spling');
-  if(e.type==='rotter'&&C.root&&G.phase==='fight') rotPool(e.x,e.y,50,.8,5,'rot');
+  if(K18DIE[e.type]) K18DIE[e.type](e);
+  if(e.type==='rotter'&&(C.root||C.titan)&&G.phase==='fight') rotPool(e.x,e.y,50,.8,5,'rot');
   if(!e.boss){ part({x:e.x,y:e.y-(e.z||0),r:e.r*.5,R:e.r*1.8,col:'#fff',life:.15,k:'pop'}); stop(.02); }
   burst(e.x,e.y-e.z,[e.col,'#fff'],e.boss?40:12,e.boss?520:300,{k:'chunk',size:e.boss?1.8:1.1});
   burst(e.x,e.y,['#ffffff'],6,220,{k:'spark'});

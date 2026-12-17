@@ -17,7 +17,7 @@ function initK17(R){ G.rl=[]; G.rp=[]; G.rpT=0; }
 function rootLane(x,y,a,len,w,warn,dmg,src,o){ if(!G.rl) G.rl=[]; if(G.rl.length>40) G.rl.shift(); G.rl.push({x,y,a,len,w,warn,dmg,src:src||'lane',o,t:0,hit:false}); }
 function rotPool(x,y,r,warn,life,src){ if(!G.rp) G.rp=[]; if(G.rp.length>14) G.rp.shift(); G.rp.push({x,y,r,warn,life,t:0,src:src||'rot',sd:Math.random()*9}); }
 function lanePt(x,y,a,len,px,py){ return segD(px,py,x,y,x+Math.cos(a)*len,y+Math.sin(a)*len); }
-function updK17(dt){ if(!C.root||!G.rl) return; const fight=G.phase==='fight';
+function updK17(dt){ if(!(C.root||C.titan)||!G.rl) return; const fight=G.phase==='fight';
   for(let i=G.rl.length-1;i>=0;i--){ const l=G.rl[i]; l.t+=dt;
     if(!fight){ G.rl.splice(i,1); continue; }
     if(l.o){ const own=G.en.find(e=>e.id===l.o); if((!own||own.dead)&&l.t<l.warn){ G.rl.splice(i,1); continue; } }
@@ -88,7 +88,7 @@ Object.assign(BH,{
     } }
 });
 /* ---------- Zeichnen ---------- */
-function drawK17G(){ if(!C.root||!G.rl) return; const t=G.time;
+function drawK17G(){ if(!(C.root||C.titan)||!G.rl) return; const t=G.time;
   for(const z of G.rp){ const w=z.t<z.warn, p=w?z.t/z.warn:1, fade=z.t>z.warn+z.life-.8?Math.max(0,(z.warn+z.life-z.t)/.8):1;
     cx.save(); cx.translate(z.x,z.y); cx.scale(1,.62);
     if(w){ cx.strokeStyle='rgba(255,170,60,'+(.35+.4*p)+')'; cx.lineWidth=3; cx.setLineDash([8,6]); cx.lineDashOffset=-t*30; cx.beginPath(); cx.arc(0,0,z.r*(.5+.5*p),0,TAU); cx.stroke(); cx.setLineDash([]); cx.fillStyle='rgba(40,20,20,'+(.18*p)+')'; cx.beginPath(); cx.arc(0,0,z.r*p,0,TAU); cx.fill(); }
