@@ -1,11 +1,16 @@
 'use strict';
 // Geschosse, Spuren, Pfeile, Ante-Tore, Türen, Warnungen (drawTelegraphs), Partikel, Texte
-function drawSpecialShots(){
+// Lesbarkeit (v1.17.4): bei vielen Sicheln im Raum werden sie kleiner/transparent, ohne Schweif und UNTER den Gegnern gezeichnet (Pass 'under'); sonst wie bisher darüber.
+function sickleBusy(){ let n=0; for(const a of G.ar) if(a.boom) n++; return n; }
+function drawSpecialShots(pass){
   const sc=(P.gear&&P.gear.bow&&ITEMS[P.gear.bow.k]&&WT(P.gear.bow.k)==='sickle')?ITEMS[P.gear.bow.k].col:null;
-  for(const a of G.ar){ if(a.boom){ cx.save(); cx.translate(a.x,a.y); for(let k=2;k>=0;k--){ cx.save(); cx.rotate(a.rot-k*.55); cx.globalAlpha=k?.18/k:1; if(k){ cx.strokeStyle='#fff'; cx.lineWidth=6; cx.beginPath(); cx.arc(0,0,20,-2.4,-.2); cx.stroke(); } else { cx.translate(-10,6); sickleFull(cx,.9,sc); } cx.restore(); } cx.restore(); }
+  const nb=sickleBusy(), crowd=nb>5, cf=crowd?clamp((nb-5)/10,0,1):0, sS=.9-.28*cf, sA=1-.5*cf;
+  for(const a of G.ar){ if(a.boom){ if(pass==='under'?!crowd:crowd) continue;
+      cx.save(); cx.translate(a.x,a.y); for(let k=crowd?0:2;k>=0;k--){ cx.save(); cx.rotate(a.rot-k*.55); cx.globalAlpha=(k?.18/k:1)*(k?1:sA); if(k){ cx.strokeStyle='#fff'; cx.lineWidth=6; cx.beginPath(); cx.arc(0,0,20,-2.4,-.2); cx.stroke(); } else { cx.translate(-10*sS/.9,6*sS/.9); sickleFull(cx,sS,sc); } cx.restore(); } cx.restore(); }
+    else if(pass==='under') continue;
     else if(a.wave){ const an=Math.atan2(a.vy,a.vx); cx.save(); cx.translate(a.x,a.y); cx.rotate(an); cx.globalAlpha=Math.min(1,a.life*3); cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.arc(-14,0,17,1,-1,true); cx.closePath(); cx.fill(); cx.strokeStyle='rgba(255,210,90,.9)'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(-8,0,22,-1,1); cx.stroke(); cx.restore(); }
     else if(a.orb){ cx.fillStyle='rgba(180,140,255,.35)'; cx.beginPath(); cx.arc(a.x,a.y,13,0,TAU); cx.fill(); circ(a.x,a.y,7.5,'#b48cff',2.5); circ(a.x-2,a.y-2,2.6,'#fff',0); } }
-  if(G.sl) for(const q of G.sl){ const p=q.t/.16, hh=q.h||1.05, a0=q.a-hh, a1=q.a+hh; cx.save(); cx.globalAlpha=(1-p)*.85; cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.arc(P.x,P.y,q.R*(.45+p*.3),a1,a0,true); cx.closePath(); cx.fill(); cx.strokeStyle=q.fin?'rgba(255,170,40,1)':'rgba(255,210,90,.9)'; cx.lineWidth=q.fin?6:3; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.stroke(); cx.restore(); } }
+  if(pass!=='under'&&G.sl) for(const q of G.sl){ const p=q.t/.16, hh=q.h||1.05, a0=q.a-hh, a1=q.a+hh; cx.save(); cx.globalAlpha=(1-p)*.85; cx.fillStyle='#fff8e6'; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.arc(P.x,P.y,q.R*(.45+p*.3),a1,a0,true); cx.closePath(); cx.fill(); cx.strokeStyle=q.fin?'rgba(255,170,40,1)':'rgba(255,210,90,.9)'; cx.lineWidth=q.fin?6:3; cx.beginPath(); cx.arc(P.x,P.y,q.R*(.75+p*.25),a0,a1); cx.stroke(); cx.restore(); } }
 function cosIcon(key,id){ const c=document.createElement('canvas'); c.width=c.height=112; const t=1.2;
   withCtx(c,()=>{ if(key==='trail') cx.setTransform(1.45,0,0,1.45,74,56); else cx.setTransform(2.6,0,0,2.6,56,key==='hat'?62:40); cx.lineJoin='round'; cx.lineCap='round';
     if(key==='hat'){ cx.globalAlpha=.25; circ(0,9,9,'#ffd65c',0); cx.globalAlpha=1; drawHat(id,0,t); }
@@ -22,7 +27,7 @@ function drawTrails(){ const id=P.gear&&P.gear.trail; if(!id||!G.ar.length) retu
     else if(id==='petal'){ cx.fillStyle='#ff9cc2'; for(let k=1;k<=4;k++){ const d=10+k*13, w=Math.sin(t*8+k*1.7)*5; cx.globalAlpha=.85-k*.15; cx.beginPath(); cx.ellipse(a.x-ux*d-uy*w,a.y-uy*d+ux*w,3.2,1.8,t*5+k,0,TAU); cx.fill(); } } }
   cx.restore(); }
 function drawArrows(){
-  drawTrails(); drawSpecialShots(); const A=G.ar.filter(a=>!a.boom&&!a.orb&&!a.wave); if(!A.length) return; const tc=A[0].tc;
+  drawTrails(); drawSpecialShots('over'); const A=G.ar.filter(a=>!a.boom&&!a.orb&&!a.wave); if(!A.length) return; const tc=A[0].tc;
   cx.lineCap='round'; cx.lineJoin='round';
   for(const a of A){ const l=Math.hypot(a.vx,a.vy)||1; a.ux=a.vx/l; a.uy=a.vy/l; }
   cx.globalAlpha=.35; cx.strokeStyle=tc; cx.lineWidth=4; cx.beginPath();

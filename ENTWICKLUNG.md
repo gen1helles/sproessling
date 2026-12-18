@@ -212,6 +212,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+- **1.17.4** (PR offen, wartet auf Lukas' OK) Sichel-Lesbarkeit: ab >5 Sicheln im Raum kleiner (bis ×0,62), halbtransparent (bis 50 %), ohne Schweifbogen und UNTER den Gegnern gezeichnet; Gegnergeschosse dann mit weißem Ring. Schaden/Verhalten unverändert. Screenshots: /mnt/project-files/sichel/. Stellschrauben: `sickleBusy()`/`drawSpecialShots` in js/zeichnen/effekte.js.
 - **1.17.3** K18 Schwenkstrahlen trafen nie (Lukas 17.12.: Schulternarbe-Strahl harmlos): Schulternarbe und Welk starteten den Strahl neben dem Spieler und wischten von ihm WEG. Jetzt wischen sie über den Spieler hinweg (Fächer zeigt den Bereich). Schulternarbe 3 Strahlen (ab halbem Leben 4), etwas schneller und breiter.
 - **1.17.2** K18 Runenwächter umgebaut (Lukas 17.12.: Schwenkstrahl auch nach 1.17.1 „relativ unmöglich“): gerader Zielstrahl statt Wischen (1 s Warnlinie, 0,45 s Strahl, Seitschritt reicht), ab Raum 18 ein zweiter, neu gezielter Strahl 0,7 s später. Schaden ×0,5.
 - **1.17.1** K18 Runenwächter fairer (Lukas 17.12.: Wischrichtung nicht erkennbar, kein Ausweg, halbes Leben pro Treffer, in Raum 2 4 Extra-Wächter): Warnung zeigt jetzt den ganzen Wischbereich als Fächer mit großem Bogenpfeil (gilt für alle schwenkenden Strahlen), Warnung 1,15 s statt 0,9, Wischen 0,65 statt 0,8 in 1,35 s, Schaden ×0,5 statt ×0,8, Runenwächter kommen nicht mehr in Nachschub-Wellen.
