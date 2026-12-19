@@ -35,8 +35,8 @@ const ROOMS18=[
  ["","","",".....B","","","","..o.....o","","","","..o.....o","","","","",""]
 ];
 const PAL_TI0={floor1:'#6c7482',floor2:'#666e7c',tuft:'#6f9a52',wtop:'#8a8f9a',wface:'#555a66',wface2:'#3c404c',wlight:'#b0b6c0',water:'#7fa6d6',water2:'#5c80b4',rock:'#9aa0aa',rock2:'#6a707c',bg:'#1c2232',bush:'#5f7a4a',ripple:'rgba(255,255,255,.4)',desert:false,titan:true,ts:0};
-const PAL_TI1={floor1:'#2e2832',floor2:'#2a242e',tuft:'#6a5a4a',wtop:'#4a3e44',wface:'#30282e',wface2:'#201a20',wlight:'#6a5a5e',water:'#3a1a10',water2:'#200c08',rock:'#c8a870',rock2:'#7a6040',bg:'#0e0a10',bush:'#4a3a2e',ripple:'rgba(255,190,80,.45)',desert:false,titan:true,ts:1};
-const PAL_TI2={floor1:'#3c1e26',floor2:'#371b22',tuft:'#7a3a3a',wtop:'#2a1830',wface:'#1c1020',wface2:'#120a16',wlight:'#5a3a6a',water:'#5a1408',water2:'#2a0804',rock:'#d84a3a',rock2:'#7a1a1a',bg:'#0c0608',bush:'#3a1a2a',ripple:'rgba(255,150,60,.5)',desert:false,titan:true,ts:2};
+const PAL_TI1={floor1:'#3c3442',floor2:'#37303d',tuft:'#6a5a4a',wtop:'#5a4c54',wface:'#3c3239',wface2:'#2a2229',wlight:'#7a6a6e',water:'#3a1a10',water2:'#200c08',rock:'#c8a870',rock2:'#7a6040',bg:'#0e0a10',bush:'#4a3a2e',ripple:'rgba(255,190,80,.45)',desert:false,titan:true,ts:1};
+const PAL_TI2={floor1:'#4c2830',floor2:'#46242b',tuft:'#7a3a3a',wtop:'#3a2440',wface:'#28182e',wface2:'#1c1022',wlight:'#6a4a7a',water:'#5a1408',water2:'#2a0804',rock:'#d84a3a',rock2:'#7a1a1a',bg:'#0c0608',bush:'#3a1a2a',ripple:'rgba(255,150,60,.5)',desert:false,titan:true,ts:2};
 const TI_PAL=[PAL_TI0,PAL_TI1,PAL_TI2];
 const TI_SEC=['Die Schulter','Die Brust','Das Herz'];
 const tiSec=i=>i<=8?0:i<=16?1:2;
