@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 17. Dezember 2026 · Version **v1.17.3** (Kapitel 18 Der Titan = Finale Zyklus 1, live seit 17.12.)
+Stand: 17. Dezember 2026 · Version **v1.17.5** (Kapitel 18 Der Titan = Finale Zyklus 1, live seit 17.12.)
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
@@ -212,6 +212,7 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
+- **1.17.5** Option „Kampf-Anzeigen: an/aus“ (Einstellungen + Pausenmenü, `META.clean`): blendet Schadens-/Heilzahlen, Statustexte und Kombo-Anzeige aus. Banner und Boss-Sprechblasen bleiben. Dazu K18 Brust und Herz etwas heller (Lukas 19.12.: sehr dunkel; Boden/Wände heller, Rand-Abdunklung .55→.38).
 - **1.17.4** (PR offen, wartet auf Lukas' OK) Sichel-Lesbarkeit: ab >5 Sicheln im Raum kleiner (bis ×0,62), halbtransparent (bis 50 %), ohne Schweifbogen und UNTER den Gegnern gezeichnet; Gegnergeschosse dann mit weißem Ring. Schaden/Verhalten unverändert. Screenshots: /mnt/project-files/sichel/. Stellschrauben: `sickleBusy()`/`drawSpecialShots` in js/zeichnen/effekte.js.
 - **1.17.3** K18 Schwenkstrahlen trafen nie (Lukas 17.12.: Schulternarbe-Strahl harmlos): Schulternarbe und Welk starteten den Strahl neben dem Spieler und wischten von ihm WEG. Jetzt wischen sie über den Spieler hinweg (Fächer zeigt den Bereich). Schulternarbe 3 Strahlen (ab halbem Leben 4), etwas schneller und breiter.
 - **1.17.2** K18 Runenwächter umgebaut (Lukas 17.12.: Schwenkstrahl auch nach 1.17.1 „relativ unmöglich“): gerader Zielstrahl statt Wischen (1 s Warnlinie, 0,45 s Strahl, Seitschritt reicht), ab Raum 18 ein zweiter, neu gezielter Strahl 0,7 s später. Schaden ×0,5.

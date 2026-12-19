@@ -140,7 +140,7 @@ function render(){
     cx.restore(); cx.globalAlpha=1; }
   if(G.intro){ const t=G.intro.t, k=t<.4?t/.4:t>2.4?Math.max(0,1-(t-2.4)/.5):1, e=k*k*(3-2*k), h=VH*scale*.055*e; cx.fillStyle='#0b0710'; cx.fillRect(0,oy-2,W,h+2); cx.fillRect(0,oy+VH*scale-h,W,h+2); }
   drawChestFly();
-  if(G.cb&&state==='play'){ const c=G.cb, q=c.t/1.3, sc=q<.1?lerp(1.6,1,q/.1):1, al=q>.7?1-(q-.7)/.3:1, n=c.n, lab=n>=10?'Wahnsinn!':n>=5?'Super-Combo':'Combo';
+  if(G.cb&&state==='play'&&!META.clean){ const c=G.cb, q=c.t/1.3, sc=q<.1?lerp(1.6,1,q/.1):1, al=q>.7?1-(q-.7)/.3:1, n=c.n, lab=n>=10?'Wahnsinn!':n>=5?'Super-Combo':'Combo';
     cx.globalAlpha=al; cx.save(); cx.translate(W/2,oy+VH*scale*.12); cx.scale(sc,sc); cx.rotate(-.04); cx.textAlign='center'; cx.textBaseline='middle'; cx.lineJoin='round';
     cx.font='700 '+Math.min(36,22+n*1.4)+'px Fredoka, ui-rounded, sans-serif'; cx.lineWidth=8; cx.strokeStyle=OUT; const tx=lab+' ×'+n; cx.strokeText(tx,0,0); cx.fillStyle=n>=10?'#ff7ad9':n>=5?'#ffd23f':'#fff'; cx.fillText(tx,0,0); cx.restore(); cx.globalAlpha=1; }
   if(G.hurtFx>0){ const gr=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75); gr.addColorStop(0,'rgba(255,30,30,0)'); gr.addColorStop(1,'rgba(255,30,30,'+(.45*G.hurtFx)+')'); cx.fillStyle=gr; cx.fillRect(0,0,W,H); }
