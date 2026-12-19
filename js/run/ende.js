@@ -96,6 +96,9 @@ $('bJoy1').onclick=$('bJoy2').onclick=()=>{ sfx('click'); setJoy(joyMode==='anch
 $('bSnd1').onclick=$('bSnd2').onclick=()=>{ audioInit(); setMuted(!muted); sfx('click'); };
 { const bw=document.querySelector('#sChest .bwrap'), bn=$('bChNext'); let bwT=0; new MutationObserver(()=>{ clearTimeout(bwT); if(bn.hidden){ bw.classList.remove('scr'); bw.scrollTop=0; } else bwT=setTimeout(()=>bw.classList.toggle('scr',bw.scrollHeight>bw.clientHeight+2),450); }).observe(bn,{attributes:true,attributeFilter:['hidden']}); }
 $('bFull').onclick=()=>{ sfx('click'); if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); };
+function setClean(v){ META.clean=!!v; saveMeta(); $('bClr1').textContent=$('bClr2').textContent='Kampf-Anzeigen: '+(v?'aus':'an'); }
+$('bClr1').onclick=$('bClr2').onclick=()=>{ sfx('click'); setClean(!META.clean); };
+setClean(META.clean);
 $('bMus1').onclick=$('bMus2').onclick=()=>{ audioInit(); setMusic(musOn===1?2:musOn===2?0:1); sfx('click'); };
 setMusic(musOn);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); });
