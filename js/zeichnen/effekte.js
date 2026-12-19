@@ -215,6 +215,7 @@ function glyph(ch,col,size,stroke){
 }
 function prewarm(){ for(const [c,sz] of [['#fff',20],['#ffd23f',31],['#ffa043',15],['#fff27a',16],['#ff5a5a',24],['#8ef07a',15],['#8ef07a',22],['#e6dcc8',16]]) for(const ch of '0123456789!-+'){ glyph(ch,c,sz,true); glyph(ch,c,sz,false); } }
 function drawTexts(){
+  if(META.clean) return;
   const S0=scale*DPR, bx=(ox+shx-(G.cam?G.cam.x:0)*scale)*DPR, by=(oy+shy-(G.cam?G.cam.y:0)*scale)*DPR;
   for(const t of G.tx){ const q=t.t/t.life; let sc=1;
     if(t.crit) sc=q<.12?lerp(2,1,q/.12):1; else sc=q<.1?lerp(1.45,1,q/.1):1;
