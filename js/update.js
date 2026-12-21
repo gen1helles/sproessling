@@ -19,7 +19,7 @@ function updatePlayer(dt){
   if(G.char==='sprout'&&!P.moving&&G.phase==='fight'&&!P.dead&&G.en.some(e=>!e.dead&&!e.sleep&&e.type!=='gbeetle')){ P.stillT=(P.stillT||0)+dt; if(P.stillT>(S.h_roots?.4:1)&&P.hp<P.maxHp){ heal(P.maxHp*(.5+.03*(chLv('sprout')-1))/100*dt*(S.h_roots?2:1),true); if(Math.random()<dt*3) part({x:P.x+rand(-10,10),y:P.y+8,vx:rand(-8,8),vy:-30,r:rand(2,3.5),col:'#8ef07a',life:.6,drag:2}); } } else P.stillT=0;
   if(P.moving){ P.look=Math.atan2(iv.y,iv.x); P.walkT+=dt*iv.m;
     if(Math.random()<dt*9) part({x:P.x+rand(-5,5),y:P.y+P.r*.8,vx:-P.vx*.1,vy:-12,r:rand(3,5),R:1.5,col:'#eef6dc',life:.35,k:'smoke',drag:3}); }
-  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(P.moving?(G.wpn==='blades'&&P.bReach?.8:1.35):1)); }
+  { const cap=P.moving?P.interval*1.7:Math.max(P.interval,P.charge); P.charge=Math.min(cap,P.charge+dt*rb*(G.wild?wildAs():1)*(P.moving?(G.wpn==='blades'&&P.bReach?.8:1.35):1)); }
   if(G.asp==='bcomet'){ if(P.moving) P.cmT=0; else if(G.phase==='fight'){ const was=(P.cmT||0)>=1.5; P.cmT=(P.cmT||0)+dt; if(P.cmT>=1.5){ if(!was) tone(980,.1,'sine',.04,1500); if(Math.random()<dt*14) part({x:P.x+rand(-16,16),y:P.y+rand(-20,6),vx:0,vy:-30,r:rand(1.5,3),col:pick(['#7fe8ff','#fff']),life:.5,drag:1}); } } }
   P.target=null;
   if(G.wpn==='blades'){ if(G.phase==='fight'){ const t=findTarget(); if(t){ P.target=t; const want=Math.atan2(t.y-P.y,t.x-P.x); if(!P.moving) P.look=want;
@@ -29,6 +29,7 @@ function updatePlayer(dt){
     if(t){ P.target=t; const want=Math.atan2(t.y-P.y,t.x-P.x); P.aim=want; P.look=want;
       if(P.charge>=P.interval){ const snap=P.charge>=P.interval*1.3; fire(); P.charge-=P.interval; if(snap){ ring(P.x,P.y,6,26,'#ffe066',.18,3); tone(1200,.04,'triangle',.03,1700); } } }
   }
+  if(G.wild) wildRunShoot(dt);
   if(G.qs&&G.phase==='door'&&!G.qs.used&&Math.hypot(P.x-G.qs.x,P.y-G.qs.y)<40&&state==='play'){ G.qs.used=true; sfx('bell',{vol:.5,rate:1.3}); openPick('spring'); }
   if(G.cg&&G.phase==='door'&&!G.cg.used&&Math.hypot(P.x-G.cg.x,P.y-G.cg.y)<40&&state==='play'){ G.cg.used=true; sfx('bell',{vol:.5,rate:.9}); openPick('curse'); }
   if(G.npc&&G.phase==='door'&&!G.npc.used&&Math.hypot(P.x-G.npc.x,P.y-G.npc.y)<44&&state==='play'){ G.npc.used=true; sfx('bell',{vol:.5,rate:.6}); openPick('pact'); }
@@ -219,7 +220,7 @@ function update(dt){
       const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), m=a.r+b.r;
       if(d<m&&d>0){ const o=(m-d)/2, ux=dx/d, uy=dy/d, wa=a.boss?0:b.boss?1:.5, wb=1-wa;
         a.x-=ux*o*2*wa; a.y-=uy*o*2*wa; b.x+=ux*o*2*wb; b.y+=uy*o*2*wb; } } }
-  expLogic(dt); updArrows(dt); updBullets(dt); updBeams(dt); updMarkers(dt); updOrbs(dt); updGems(dt); updPet(dt); updVents(dt); updSaws(dt); updK11(dt); updK15(dt); updK15B(dt); updK16(dt); updK17(dt); updK18(dt); updEnv(dt); updStorm(dt); secretLogic(dt);
+  expLogic(dt); wildLogic(dt); updArrows(dt); updBullets(dt); updBeams(dt); updMarkers(dt); updOrbs(dt); updGems(dt); updPet(dt); updVents(dt); updSaws(dt); updK11(dt); updK15(dt); updK15B(dt); updK16(dt); updK17(dt); updK18(dt); updEnv(dt); updStorm(dt); secretLogic(dt);
   G.en=G.en.filter(e=>!e.dead);
 }
 function phaseLogic(rdt){
@@ -227,7 +228,7 @@ function phaseLogic(rdt){
   if(G.slowT>0){ G.slowT-=rdt; if(G.slowT<=0&&G.phase!=='victory'&&G.phase!=='dying') timeScale=1; }
   if(G.cb){ G.cb.t+=rdt; if(G.cb.t>1.3) G.cb=null; }
   if(G.phase==='fight'&&G.waves>0&&G.pt>1.2&&G.en.filter(e=>!e.dead&&e.type!=='gbeetle'&&e.type!=='pylon').length<=(CH_I>=3?2:1)) spawnWave();
-  if(G.phase==='fight'&&G.en.length===0&&!(G.waves>0)&&!(G.exp&&G.altars.some(a=>a.st<2))){
+  if(G.phase==='fight'&&G.en.length===0&&!(G.waves>0)&&!(G.exp&&G.altars.some(a=>a.st<2))&&!(G.wild&&G.room===0)){
     if(G.pact&&!G.camp&&G.room<NR()-1){ G.pact=false; if(G.mode!=='arena'){ G.pactN=1; if(!G.mode){ META.pactMiss=0; saveMeta(); } } const f=freeNear(RW/2+(Math.random()<.5?-1:1)*52,T*3.5); G.npc={x:f.x,y:f.y,t:0}; sfx('bell',{vol:.35,rate:.55}); }
     (G.rlog=G.rlog||[]).push(G.rdmg||0);
     if(G.mode==='week'){ const i=G.spl.length; G.spl.push(G.run); if(G.ghost){ if(G.ghost[i]!=null){ const d=G.run-G.ghost[i]; G.gd={d,t:0}; num(P.x,P.y-40,0,{s:'Geist '+sgn(d),col:d<=0?'#7fe06a':'#ff7a6a',size:19}); } else if(i===G.ghost.length&&i<(G.mlen||12)-1){ G.gd={d:null,t:0}; banner('Weiter als dein Freund!','Hier ist sein Geist gefallen'); } } }

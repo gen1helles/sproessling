@@ -68,13 +68,13 @@ function newRun(ci,mode){
   CH_I=ci||0; delete hudC.chT; C=chap().pal; const fair=!!(mode==='week'&&chalNext&&chalFair(chalNext)); FAIR=fair; if(fair){ const real=META; META=Object.assign({},real,FAIRM); try{ MS=metaStats(); } finally{ META=real; } } else { const gl=(!mode&&chBest(ci||0).wins&&(META.glut||{})[ci||0])||[]; TLF=[1,.75,.5,.25][glutLvIn(gl,'rust')]; try{ MS=metaStats(); } finally{ TLF=1; } } resetSkills(); for(const k of MS.start) S[k]=Math.max(S[k],1); eid=0;
   G={room:0,time:0,run:0,kills:0,gems:0,phase:'pre',pt:0,en:[],ar:[],bl:[],mk:[],ln:[],st:[],gm:[],fx:[],tx:[],bo:[],sched:[],spawns:[],orbA:0,doorT:0,banner:null,trans:null,hurtFx:0,gemCombo:0,gemLast:0,boss:null,chests:[],cfly:[],rerolls:fair?FAIRM.tal.reroll:tl('reroll'),fair,tot:0,pact:false,tw:twBonus(ci||0),mn:{},pb:{},pk:[],char:fair?'sprout':META.char||'sprout',hard:!!((META.hard||{})[ci||0]&&chBest(ci||0).wins),wpn:fair?'bow':eqWpn()};
   G.glut=(!mode&&chBest(CH_I).wins&&(META.glut||{})[CH_I])?(META.glut[CH_I]||[]).slice():[];
-  if(mode){ G.mode=mode; G.hard=false; G.glut=[]; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.chal=chalNext; chalNext=null; G.wid=G.chal?100000+chalNum(G.chal):weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } }
+  if(mode){ G.mode=mode; G.hard=false; G.glut=[]; G.tw=0; G.beat=beatenCh(); G.mlen=mode==='rush'?G.beat.length:mode==='week'?12:999; if(mode==='rush'){ G.xp0=4; G.rerolls+=1; } if(mode==='week'){ G.chal=chalNext; chalNext=null; G.wid=G.chal?100000+chalNum(G.chal):weekId(); G.wk=weekPlan(G.wid); G.wr=G.wk.rule.k; if(G.wr==='head') G.xp0=2; } if(mode==='wild') wildInit(); }
   // Dämon (v1.9): höchstens einmal pro Run. In Kapiteln nur in etwa jedem 2.–3. Run – spätestens nach 2 Runs ohne ihn kommt er sicher
   G.ghost=(G.mode==='week'&&G.chal&&ghostNext)?ghostNext:null; ghostNext=null; G.spl=[];
   G.riv=null; G.rivR=-1; if(!G.mode&&beatenCh().length){ const rm=META.rivMiss||0; if(rm>=3||Math.random()<.3){ G.rivR=3+((Math.random()*Math.max(1,NR()-6))|0); META.rivMiss=0; } else META.rivMiss=rm+1; }
-  G.pactN=0; if(!G.mode){ const pm=META.pactMiss||0; G.pactOk=pm>=2||Math.random()<.35; META.pactMiss=pm+1; saveMeta(); } else G.pactOk=true;
+  G.pactN=0; if(!G.mode){ const pm=META.pactMiss||0; G.pactOk=pm>=2||Math.random()<.35; META.pactMiss=pm+1; saveMeta(); } else G.pactOk=G.mode!=='wild';
   resetPlayer(); loadRoom(0,true); timeScale=1; trauma=0; G.pet=!G.fair&&META.pet&&(META.pets||{})[META.pet]?petInit({id:META.pet,x:P.x-24,y:P.y-20,cd:1.5,blk:0,mul:petMul(),fa:0}):null;
-  showHud(true); openPick(true);
+  showHud(true); if(G.mode==='wild'){ show(null); state='play'; spawnRoom(); } else openPick(true);
 }
 function resetPlayer(){
   Object.assign(P,{rushT:0,campHp:0,x:RW/2,y:RH-T*1.6,vx:0,vy:0,r:13,hr:9,inv:0,aim:-Math.PI/2,look:-Math.PI/2,charge:1,recoil:0,sq:0,dead:false,moving:false,walkT:0,maxHp:100});
@@ -95,7 +95,7 @@ function recalc(){ const mn=(G&&G.mn)||{};
   const pb=(G&&G.pb)||{}, cm=charMul(), tw=(G&&G.tw)||0; P.atk=(1+tw)*cm.atk*45*(1+.1*S.atk+MS.atk)*(1+.05*(mn.atk||0))*(1+.3*(pb.atk||0)); P.interval=.6/(1+.1*S.speed+MS.as+.04*(mn.as||0))/WP().sp/(1+.25*(pb.as||0)); P.critC=.08+.08*S.crit+MS.crit+.02*(mn.crit||0)+.15*(pb.crit||0); P.critM=1.8+.3*S.crit+MS.critDmg+.5*(pb.crit||0); P.maxHp=100+25*S.hp+MS.hp+(P.campHp||0)+15*(mn.hp||0)+((G&&G.wpn)==='blades'?20:0)+cm.hp; P.maxHp=Math.round(P.maxHp*(1+tw)*(1+(MS.hpP||0))*(G&&G.wr==='glass'&&G.mode==='week'?.6:1)); if(G&&G.wr==='glass'&&G.mode==='week') P.atk*=1.5; P.speed=168*(1+.12*S.move+MS.move+.05*(mn.move||0))*(curChar()==='wanderer'?1.05:curChar()==='golem'?.94:1); P.cdodge=(curChar()==='wanderer'?(6+.3*(chLv('wanderer')-1))/100:0)+(S.h_veil?.08:0);
   { const cb=(G&&G.cbl)||{}; if(cb.atk) P.atk*=1+.3*cb.atk; if(cb.hp) P.maxHp=Math.round(P.maxHp*(1+.35*cb.hp)); if(cb.as) P.interval/=1+.25*cb.as; if(cb.crit){ P.critC+=.12*cb.crit; P.critM+=.4*cb.crit; } if(cb.feet){ P.speed*=1+.15*cb.feet; P.cdodge+=.08*cb.feet; }
     if(curseOn('weak')) P.atk*=.7; if(curseOn('slow')) P.speed*=.75; }
-  if(G&&G.asp) aspApply(G.asp); if(G&&G.qsb) P.atk*=1+.08*G.qsb;
+  if(G&&G.asp) aspApply(G.asp); if(G&&G.qsb) P.atk*=1+.08*G.qsb; if(G&&G.wild) wildRecalc();
 }
 // Vorraum vor dem Endboss: ruhiger Gang, Halle, Tor (nur Kapitel)
 const ANTE=["###.....###","##.......##","##.......##","##.......##","##.......##","##.......##","###.....###","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####","####...####"];

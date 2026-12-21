@@ -49,7 +49,7 @@ function loadRoom(i,defer,ante){
   if(i>0&&!META.hint1){ META.hint1=1; saveMeta(); } updHint();
   if(ante){ G.phase='door'; G.doorT=0; G.pt=0; banner('Stille …',chap().bossN+' wartet hinter dem Tor'); tone(65,1.6,'sine',.09,48); return; }
   if(sec){ secretStart(); return; }
-  if(!defer) spawnRoom();
+  if(!defer){ if(G.wild&&G.wild.pre){ G.wild.pre=false; G.phase='pre'; G.xp0=1; setTimeout(()=>{ if(G&&G.wild&&state==='play') openPick(true); },500); } else spawnRoom(); }
 }
 function saveRun(){ if(G.mode) return; try{ store.set('run',{risk:!!G.risk,riskN:G.riskN||0,tw:G.tw||0,hard:!!G.hard,char:G.char,pb:G.pb||{},pk:G.pk||[],wpn:G.wpn,ci:CH_I,room:G.room,S:Object.assign({},S),hp:P.hp,campHp:P.campHp||0,mn:G.mn||{},gems:G.gems,kills:G.kills,run:G.run,tot:G.tot,chests:G.chests,rerolls:G.rerolls,beetles:G.beetles||0,pth:G.pth||null,disc:!!G.disc,discNew:G.discNew||[],revived:!!G.revived,discP:G.discP||0,t:Date.now()}); }catch(_){} }
 function resumeRun(){ const r=store.get('run',null); if(!r) return; newRun(r.ci); show(null); resetSkills(); Object.assign(S,r.S);
@@ -107,17 +107,17 @@ function spawnRoom(){
   else if(G.rt==='shop') banner('Händler','');
   else if(G.exp) banner('Gebiet '+(G.room+1),'Finde und reinige die '+G.altars.length+' Altäre');
   else banner(boss?chap().bossN:mid?chap().midN:'Raum '+(G.room+1), boss?chap().bossSub:mid?chap().midSub:(CH_I===0&&G.room===4?'Achtung: Panzerkäfer':''));
-  $('bossName').textContent=boss?chap().bossN:chap().midN||'';
+  $('bossName').textContent=G.wild?'Moderfürst':boss?chap().bossN:chap().midN||'';
   if(boss||mid){ sfx('bell',{vol:.7}); tone(110,.7,'sawtooth',.08,50); }
   if(boss&&!G.mode&&G.boss){ G.boss.spawnT=2.1; G.intro={t:0}; if(G.banner) G.banner.life=2.9; bossSay(G.boss,'i',2.9); }
-  else if(boss&&G.boss) bossSay(G.boss,'i',.8);
+  else if(boss&&G.boss&&!G.wild) bossSay(G.boss,'i',.8);
   else if(!G.camp&&!G.flee&&G.rt!=='treasure'&&G.rt!=='shop'&&G.room>=2&&(G.beetles||0)<2&&!G.spawns.some(s=>s.type==='elite')&&Math.random()<.16){ G.beetles=(G.beetles||0)+1;
     let f=null; for(let k=0;k<20;k++){ const q=freeNear(rand(40,RW-40),rand(40,RH*.55)); if(Math.hypot(q.x-P.x,q.y-P.y)>200){ f=q; break; } }
     if(f){ G.en.push(mkEnemy('gbeetle',f.x,f.y,G.spawns.length)); banner('Raum '+(G.room+1),CH_I<=1?'Ein Kristallkäfer! Fang ihn, bevor er flieht!':''); setTimeout(()=>sfx('gem',{vol:.6,rate:1.5,vary:0}),500); } }
   rivTry();
 }
 function mkEnemy(type,x,y,k){
-  const ch=chap(), d=ED[type], sk=ch.skin[type]||{}, sr=G.sr!=null?G.sr:G.room, mx=G.mx||1, hm=(d.boss?1:(1+ch.hpr*sr)*ch.hp*mx*(G.mh||1))*(G.hard?1.6:1), dm=(1+ch.dmr*sr)*ch.dmg*(G.hard?1.35:1)*(1+(mx-1)*.6);
+  const ch=chap(), d=ED[type], sk=ch.skin[type]||{}, sr=G.sr!=null?G.sr:G.room, mx=G.mx||1, WM=G.wild?wildMul(d):null, hm=WM?WM.h:(d.boss?1:(1+ch.hpr*sr)*ch.hp*mx*(G.mh||1))*(G.hard?1.6:1), dm=WM?WM.d:(1+ch.dmr*sr)*ch.dmg*(G.hard?1.35:1)*(1+(mx-1)*.6);
   const e={id:++eid,type,x,y,r:d.r,hp:d.hp*hm,maxHp:d.hp*hm,dmg:d.dmg*dm,col:sk.col||d.col,skin:sk.skin,heavy:!!d.heavy,boss:!!d.boss,
     vx:0,vy:0,kvx:0,kvy:0,st:'idle',t:rand(.4,1.2),spawnT:.55+k*.07+(d.boss?.7:0),flash:0,sq:0,hitT:0,
     burn:0,burnT:0,burnDps:0,slow:0,frozen:0,z:0,air:false,face:1,wa:rand(0,TAU),orbCd:0,inv:0,hop:0,seq:[],p2:false,sa:0,emit:0};
@@ -133,6 +133,7 @@ function mkEnemy(type,x,y,k){
   if(K17INIT[type]) K17INIT[type](e);
   if(K18INIT[type]) K18INIT[type](e);
   if(type==='rival') rivInit(e);
+  if(G.wild) wildMk(e);
   reachFix(e);
   if(type==='gbeetle'){ e.hp=e.maxHp=d.hp*Math.sqrt(hm)*1.4; e.life=7.5; e.t=0; e.st='run'; }
   if(type==='whirl') e.t=rand(1,1.8);
