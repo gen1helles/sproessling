@@ -7,6 +7,7 @@ function featherRevive(){ const sn=G&&G.rvSnap; if(!sn||state!=='end') return; G
   META.feather=Math.max(0,(META.feather||0)-1); saveMeta(); store.set('best',best); G.revived=true; P.dead=false; P.hp=Math.round(P.maxHp*.5); P.inv=2.5; G.bl=[]; G.mk=[]; G.bm=[]; G.ln=[]; G.phase='fight'; G.pt=0; timeScale=1;
   $('bRevive').hidden=true; state='play'; show(null); showHud(true); saveRun(); ring(P.x,P.y,10,140,'#ffd23f',.6,8); burst(P.x,P.y,['#ffd23f','#ff8a3d','#fff'],36,380); shake(.5); sfx('bell',{vol:.8,rate:1.2}); banner('Phönixfeder!','Du stehst wieder auf'); vibe([30,40,60]); }
 function endRun(win){
+  if(G.wild){ wildEnd(win); return; }
   G.rvSnap=!win&&P.dead&&(META.feather||0)>0&&!G.revived?{m:JSON.stringify(META),b:JSON.stringify(best),rr:G.riv?G.riv.res:null}:null;
   if(!win&&G.riv&&!G.riv.res) rivLose();
   if(win&&!G.mode&&G.pet&&!G.fair){ petBond(15); saveMeta(); } else if(G.pet&&!G.fair) saveMeta(); store.set('run',null); state='end'; const N=NR(), reached=win?N:G.room+1; let rec=false; const bb=G.mode?{room:0,wins:0}:chBest(CH_I); if(G.mode) modeEnd(win);

@@ -15,7 +15,7 @@ function render(){
   if(G.exp||G.flee){ cx.beginPath(); cx.rect((ox-B*scale)*DPR,(oy-(B+FACE)*scale)*DPR,(VW+2*B)*scale*DPR,(VH+2*B+FACE)*scale*DPR); cx.clip(); }
   cx.drawImage(terr,Math.round(X0*DPR-m*s),Math.round(Y0*DPR-m*s));
   if(fz!==1) fzT(s,0,0,s,X0*DPR,Y0*DPR); else cx.setTransform(s,0,0,s,X0*DPR,Y0*DPR);
-  drawDoor(); drawTelegraphs(); drawSaws(); drawK11G(); drawK15G(); drawK16G(); drawK17G(); drawK18G(); drawK15A(); drawEnv(); drawSecret(); if(G.exp) drawAltars();
+  drawDoor(); drawTelegraphs(); drawSaws(); drawK11G(); drawK15G(); drawK16G(); drawK17G(); drawK18G(); drawK15A(); drawEnv(); drawSecret(); if(G.exp) drawAltars(); if(G.wild) drawWild();
   if(G.camp){ const fx=RW/2, fy=RH*.45; cx.fillStyle='rgba(255,170,60,.18)'; cx.beginPath(); cx.arc(fx,fy,70+Math.sin(G.time*8)*4,0,TAU); cx.fill();
     for(const a of [-.5,.5]){ cx.save(); cx.translate(fx,fy+8); cx.rotate(a); rrect(cx,-18,-4,36,8,4); cx.fillStyle='#8a5a3a'; cx.fill(); cx.lineWidth=2.5; cx.strokeStyle=OUT; cx.stroke(); cx.restore(); }
     for(const [c,s] of [['#ff6a2b',1],['#ffb13b',.7],['#ffe066',.4]]){ const fl=1+Math.sin(G.time*14+s*5)*.12; cx.beginPath(); cx.moveTo(fx-12*s,fy+4); cx.quadraticCurveTo(fx-10*s,fy-14*s*fl,fx,fy-28*s*fl); cx.quadraticCurveTo(fx+10*s,fy-14*s*fl,fx+12*s,fy+4); cx.closePath(); cx.fillStyle=c; cx.fill(); }
@@ -169,6 +169,7 @@ function drawMinimap(){ const k=3, w=COLS*k, h=ROWS*k, x0=ox+VW*scale-w-6, y0=oy
   for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){ if(!G.fog[c+r*COLS]) continue; const v=grid[r][c]; cx.fillStyle=v===0?'#8fa88a':v===2?'#3d5a4a':'#3a4436'; cx.fillRect(x0+c*k,y0+r*k,k,k); }
   for(const a of G.altars){ if(!G.fog[Math.floor(a.x/T)+Math.floor(a.y/T)*COLS]) continue; cx.fillStyle=a.st===2?'#7fe06a':a.st===1?'#ff6a5a':'#d8b0ff'; cx.fillRect(x0+a.x/T*k-3,y0+a.y/T*k-3,6,6); }
   cx.fillStyle='#ffd23f'; cx.fillRect(x0+P.x/T*k-2,y0+P.y/T*k-2,4,4); cx.globalAlpha=1;
+  if(G.wild){ wildMini(x0,y0,k,w,h); return; }
   const left=G.altars.filter(a=>a.st<2).length; cx.font='700 12px Fredoka,sans-serif'; cx.textAlign='right'; cx.lineWidth=3; cx.strokeStyle=OUT; const tx=left?'Altäre: '+(G.altars.length-left)+'/'+G.altars.length:'Tor offen!'; cx.strokeText(tx,x0+w,y0+h+16); cx.fillStyle='#fff'; cx.fillText(tx,x0+w,y0+h+16); }
 function expLogic(dt){ if(!G.exp||G.phase!=='fight') return;
   const pc=Math.floor(P.x/T), pr=Math.floor(P.y/T); for(let r=pr-6;r<=pr+6;r++) for(let c=pc-6;c<=pc+6;c++){ if(c<0||r<0||c>=COLS||r>=ROWS) continue; const d=Math.hypot(c-pc,r-pr); const i=c+r*COLS; if(d<4.6) G.fog[i]=2; else if(d<6&&!G.fog[i]) G.fog[i]=1; }

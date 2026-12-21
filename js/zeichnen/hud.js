@@ -7,7 +7,7 @@ function setW(id,v){ v=Math.round(v*1000)/10; if(hudC[id]!==v){ hudC[id]=v; $(id
 function updHud(){
   if(!G||$('hud').hidden) return;
   setTxt('hpt',String(Math.ceil(P.hp))); setW('hpf',P.hp/P.maxHp);
-  setTxt('room',G.mode==='arena'?'Runde '+(G.room+1):G.mode==='rush'?'Hüter '+(G.room+1)+'/'+G.mlen:G.room===NR()-1?'Boss':(G.exp?'Gebiet ':'Raum ')+(G.room+1)+'/'+NR()); setTxt('gemt',String(G.gems));
+  setTxt('room',G.mode==='wild'?wildRoomTxt():G.mode==='arena'?'Runde '+(G.room+1):G.mode==='rush'?'Hüter '+(G.room+1)+'/'+G.mlen:G.room===NR()-1?'Boss':(G.exp?'Gebiet ':'Raum ')+(G.room+1)+'/'+NR()); setTxt('gemt',String(G.gems));
   const nc=G.chests.length, na=nc-(G.cfly?G.cfly.length:0); if($('chs').hidden!==(nc===0)) $('chs').hidden=nc===0; $('chs').classList.toggle('e',na<=0); setTxt('chn',na>1?String(na):'');
   if(na>0&&hudC.chT===undefined){ const t=G.chests[G.chests.length-1]; chestIcon(t); }
   const b=G.boss&&!G.boss.dead&&G.boss.spawnT<=0; if($('boss').hidden===!!b) $('boss').hidden=!b; if(b){ setW('bossf',Math.max(0,G.boss.hp/G.boss.maxHp)); const bx=$('boss'), sh=G.boss.gate>0, gk=G.boss.boss?bossGates(G.boss).join(','):''; if(bx.dataset.g!==gk){ bx.dataset.g=gk; const br=bx.querySelector('.bar'); br.querySelectorAll('.gt').forEach(n=>n.remove()); if(gk) for(const g of gk.split(',')){ const t=document.createElement('b'); t.className='gt'; t.style.left=(g*100)+'%'; br.appendChild(t); } } if(bx.classList.contains('shield')!==sh) bx.classList.toggle('shield',sh); }
