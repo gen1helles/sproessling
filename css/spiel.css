@@ -338,18 +338,3 @@ body.pc #cards{counter-reset:k}body.pc #cards>.card{position:relative;counter-in
 .bond .tr{font-size:13px;margin:6px 0 0;line-height:1.35}.bond .tr b{color:#8a5a00}.bond .tr.lock{opacity:.55}
 .bond .ch{display:flex;gap:6px;margin-top:6px}.bond .ch button{flex:1;padding:8px 6px;border-radius:10px;border:2px solid #e0a030;background:#fff;color:#3a2a10;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;box-shadow:0 0 0 2px rgba(255,200,60,.5)}.bond .ch button b{display:block;color:#8a5a00;font-size:14px}
 .wbCost.go{cursor:pointer;border-style:dashed}.wbCost.go:active{transform:scale(.96)}
-/* Wildnis (Prototyp) */
-#sWild{justify-content:flex-start;overflow-y:auto;touch-action:pan-y;gap:12px;background:rgba(30,26,18,.82)}
-#sWild .panel{text-align:left}#sWild>*{flex-shrink:0}#sWild .panel p,#sWild .panel b,#sWild .panel li{-webkit-text-stroke:0;paint-order:normal;color:var(--ink)}#sWild .panel .wdh b{-webkit-text-stroke:4px var(--ink);paint-order:stroke}
-.wproto{font:700 13px Fredoka,sans-serif;background:#ffb020;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:1px 7px;vertical-align:middle;-webkit-text-stroke:0;font-style:normal}
-.wslots{display:flex;justify-content:space-around;margin-top:8px}.wslot{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700}
-.wt{padding:0;border:3px solid var(--ink);border-radius:12px;background:#151b21;width:58px;height:58px;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:#8a8;font:700 22px Fredoka,sans-serif}
-.wt canvas{width:100%;height:100%;display:block}.wt.sel{outline:3px solid var(--y);outline-offset:2px}.wt.empty{border-style:dashed;border-color:rgba(43,33,53,.35);background:#efe8d8}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;margin-top:8px}.wgrid .wt{width:100%;height:auto;aspect-ratio:1}
-.wsum{margin:8px 0 0;font-size:13.5px;font-weight:600;color:#5a4a3a;text-align:center}
-.wdh{display:flex;gap:10px;align-items:center}.wdh canvas{width:64px;height:64px;border-radius:12px;border:3px solid var(--ink)}.wdh b{display:block;font-size:20px;paint-order:stroke;-webkit-text-stroke:4px var(--ink)}.wdh span{font-size:13px;font-weight:600}
-.wdet ul{margin:8px 0 4px;padding-left:18px;font-size:14.5px;line-height:1.35}.wdet li{margin:3px 0}.wbase{font-weight:700}.wnone{opacity:.7}.wdet em{font-style:normal;font-weight:700}.wdet em.up{color:#2a9a3a}.wdet em.dn{color:#c8383a}
-.wcmp{font-size:12.5px;margin:4px 0;opacity:.8}.wdet .row{margin-top:8px;justify-content:center}.wdet .btn.alt{min-width:120px}
-.wres{text-align:center!important}.wres>b{font-size:21px;display:block}.wres p{margin:4px 0;font-size:15px;font-weight:600}.wh{font-size:13px;font-weight:600;opacity:.8;margin:6px 0 0}
-.wtier{align-items:center;gap:10px;font-weight:700;font-size:17px;paint-order:stroke;-webkit-text-stroke:4px var(--ink)}.wtier .btn.alt{min-width:54px;min-height:44px;padding:4px 10px}.wtier .btn:disabled{opacity:.4}
-.offer.wildc{background:linear-gradient(100deg,#ffe8c4,#fffaf0 65%)}

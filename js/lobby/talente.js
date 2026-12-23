@@ -106,7 +106,7 @@ function devProfile(ch){ const w=ch-1, b={room:10,wins:w>=1?1:0,time:220,gems:0,
   for(const sl of ['cloak','mask','charm','ring']){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot===sl); add(pick(ks),true); }
   for(const wt of M.wpns){ const ks=Object.keys(ITEMS).filter(k=>ITEMS[k].slot==='bow'&&WT(k)===wt); add(pick(ks),wt==='bow'); }
   return {M,b}; }
-$('bCode').onclick=()=>{ const c=(prompt('Code eingeben:')||'').trim().toUpperCase(); if(!c) return; if(c==='WILDNIS'){ wildUnlock(); return; } const m=c.match(/^DEV([1-9]|1[0-9])$/);
+$('bCode').onclick=()=>{ const c=(prompt('Code eingeben:')||'').trim().toUpperCase(); if(!c) return; const m=c.match(/^DEV([1-9]|1[0-9])$/);
   if(m){ const ch=Math.min(CHAPTERS.length,+m[1]); if(!META.dev){ saveMeta(); for(const k of BAKK){ const v=localStorage.getItem('spr_'+k); localStorage.setItem('spr_bak_'+k,v!=null?v:'null'); } } saveLock=true;
     const {M,b}=devProfile(ch); localStorage.setItem('spr_meta',JSON.stringify(M)); localStorage.setItem('spr_best',JSON.stringify(b)); localStorage.removeItem('spr_run'); $('sSet')&&($('sSet').hidden=true); toast('Test-Profil K'+ch+' – lädt neu …'); setTimeout(()=>location.reload(),500); return; }
   if(c==='NORMAL'){ const bm=localStorage.getItem('spr_bak_meta'); if(!META.dev){ toast('Du spielst bereits mit deinem echten Spielstand.'); return; } if(!bm){ toast('Kein echter Spielstand in diesem Browser gesichert.'); return; } saveLock=true;

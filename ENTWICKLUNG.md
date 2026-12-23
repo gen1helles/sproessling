@@ -122,9 +122,9 @@ Pflicht vor jedem PR mit neuem Kapitel oder Gegner-Werten: `python3 dev/tools/wa
 
 ---
 
-## 6. Stand (v1.17.6)
+## 6. Stand (v1.17.7)
 
-- **v1.17.6 (PR, wartet auf Lukas' OK):** Prototyp **Wildnis** (Lukas 21.12.: neue Richtung à la Diablo/Torchlight, Kampfstil gleich). Versteckt hinter Code WILDNIS. Offenes Gebiet Wildwald → Wurzelgruft (3 wechselnde Räume) → Moderfürst. Beute mit 13 zufälligen Eigenschaften, eigener Spielstand `spr_wild`. Details `docs/wildnis.md`.
+- **v1.17.7:** Wildnis-Prototyp wieder entfernt (Lukas 23.12.: „macht keinen Spaß“). Nicht erneut vorschlagen. Übrig bleibt höchstens ein ungenutzter Spielstand-Eintrag `spr_wild` im Browser.
 
 - **v1.17.0 (live 17.12.):** Kapitel 18 Der Titan, Finale von Zyklus 1: Abstieg Schulter → Brust → Herz, Story-Tafeln davor/danach. Details `docs/systeme.md` („Kapitel 18“). Zyklus 2 kommt später als eigenes Paket.
 
@@ -179,7 +179,6 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 - **Rangliste/Glut (1.14):** Funktioniert der Code-Austausch per WhatsApp? Sind Glut 20+ und 31 erreichbar, aber ein Langzeitprojekt? Sanduhr-Limit und Todesgruß fair? Wütende Hüter spürbar?
 
 ### Noch ausstehendes Feedback (Lukas daran erinnern)
-- **Wildnis-Prototyp (1.17.6):** Kernfrage: Macht Laufen/Stehen-Schießen im offenen Gebiet mit Beute Spaß (du und dein Freund)? Gebiet zu groß/leer/voll? Gruft-Räume und Boss zu lang/kurz? Welche Eigenschaften fühlen sich gut an, welche egal? Weiterbauen oder stoppen?
 - **K18 Der Titan (1.17):** Absichtlich zu schwer angesetzt. Wo hängt ihr (Raum, Gegner, Mechanik)? Anläufe bis zum Sieg? Titanenschritt, Adern-Takt und Strahlen gut lesbar? Welk-Kampfdauer (Ziel lang, aber nicht zäh)? Story-Tafeln? Runterregeln dann über Schaden/Takt, nicht über Leben.
 - **K15 Schiffsfriedhof / K16 Sporengrund (1.13):** Anzahl Anläufe (Ziel 5–20, auch für den Freund)? Gezeiten lesbar (Pegel), Strömung fair? Sporenwolken und Fäden gut erkennbar, Ketten-Platzen fair? Vorausschauend zielende Schützen zu fies? Bossdauer Morgrath/Mykora, Bootsmann, Morchelwächter. Exporte mit `anlaeufe.py` auswerten.
 - **Weltenbaum-Material (1.13.2):** Ist der Freund mit Nachzahlung und Makellos-Bonus zufrieden? Wird Makellos zu oft/selten erreicht?
@@ -215,9 +214,9 @@ Grundsätze: Abschnitt 2 und CLAUDE.md. Alle Einzelentscheidungen mit Begründun
 ---
 
 ## 10. Versionen (Kurzfassung, neueste oben; älteres in docs/archiv/versionen.md)
-- **1.17.6** Prototyp Wildnis (versteckt, Code WILDNIS): Gebiet Wildwald mit Lagern, Elite, Geheimversteck, Quelle; Wurzelgruft mit 8 Raumvorlagen und 3 Regeln; Moderfürst mit Leben nach gemessenem Schaden (~50 s); Beute Waffe/Amulett/Ring mit 13 Eigenschaften, getrennter Spielstand. Siehe `docs/wildnis.md`, Test `wild_t.py`.
 - **1.17.5** Option „Kampf-Anzeigen: an/aus“ (Einstellungen + Pausenmenü, `META.clean`): blendet Schadens-/Heilzahlen, Statustexte und Kombo-Anzeige aus. Banner und Boss-Sprechblasen bleiben. Dazu K18 Brust und Herz etwas heller (Lukas 19.12.: sehr dunkel; Boden/Wände heller, Rand-Abdunklung .55→.38).
 - **1.17.4** (PR offen, wartet auf Lukas' OK) Sichel-Lesbarkeit: ab >5 Sicheln im Raum kleiner (bis ×0,62), halbtransparent (bis 50 %), ohne Schweifbogen und UNTER den Gegnern gezeichnet; Gegnergeschosse dann mit weißem Ring. Schaden/Verhalten unverändert. Screenshots: /mnt/project-files/sichel/. Stellschrauben: `sickleBusy()`/`drawSpecialShots` in js/zeichnen/effekte.js.
+- **1.17.7** Wildnis-Prototyp (1.17.6) komplett entfernt (Code WILDNIS, `js/wildnis/`, Test, Doku), Vorbereitung für Glut je Waffe.
 - **1.17.3** K18 Schwenkstrahlen trafen nie (Lukas 17.12.: Schulternarbe-Strahl harmlos): Schulternarbe und Welk starteten den Strahl neben dem Spieler und wischten von ihm WEG. Jetzt wischen sie über den Spieler hinweg (Fächer zeigt den Bereich). Schulternarbe 3 Strahlen (ab halbem Leben 4), etwas schneller und breiter.
 - **1.17.2** K18 Runenwächter umgebaut (Lukas 17.12.: Schwenkstrahl auch nach 1.17.1 „relativ unmöglich“): gerader Zielstrahl statt Wischen (1 s Warnlinie, 0,45 s Strahl, Seitschritt reicht), ab Raum 18 ein zweiter, neu gezielter Strahl 0,7 s später. Schaden ×0,5.
 - **1.17.1** K18 Runenwächter fairer (Lukas 17.12.: Wischrichtung nicht erkennbar, kein Ausweg, halbes Leben pro Treffer, in Raum 2 4 Extra-Wächter): Warnung zeigt jetzt den ganzen Wischbereich als Fächer mit großem Bogenpfeil (gilt für alle schwenkenden Strahlen), Warnung 1,15 s statt 0,9, Wischen 0,65 statt 0,8 in 1,35 s, Schaden ×0,5 statt ×0,8, Runenwächter kommen nicht mehr in Nachschub-Wellen.

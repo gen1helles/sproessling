@@ -71,7 +71,7 @@ const MODES={week:{n:'Wochenprobe'},arena:{n:'Wellenprobe',d:'Endlose Runden aus
 const AMODS=[{k:'gold',n:'Kristallregen',d:'Doppelte Kristalle'},{k:'tough',n:'Zähe Brut',d:'Gegner +60 % Leben, +60 % Kristalle'},{k:'swarm',n:'Schwarm',d:'Eine Welle mehr'},{k:'heal',n:'Quelle',d:'+20 % Leben'}];
 function beatenCh(){ const L=[]; for(let i=0;i<CHAPTERS.length;i++) if(chBest(i).wins) L.push(i); return L; }
 const hasG=d=>(Array.isArray(d)?d:d.rows).join('').includes('G'), hasE=d=>(Array.isArray(d)?d:d.rows).join('').includes('E');
-function modeRoom(i){ G.gmul=1; G.mmod=null; G.mh=1; if(G.mode==='wild'){ wildRoom(i); return; }
+function modeRoom(i){ G.gmul=1; G.mmod=null; G.mh=1;
   if(G.mode==='week'){ const q=G.wk.rooms[i]; CH_I=q.ci; G.mdef=chap().rooms[q.k]; G.sr=q.k; G.mx=1; G.gmul=.6; C=chap().pal; return; }
   if(G.mode==='rush'){ CH_I=G.beat[i]; const R=CHAPTERS[CH_I].rooms; G.mdef=R[R.length-1]; G.sr=R.length-1; G.mx=1; C=chap().pal; return; }
   const B=G.beat, top=Math.min(B.length-1,Math.floor(i/4)), midR=i>0&&i%5===4;
@@ -84,14 +84,13 @@ function modeRoom(i){ G.gmul=1; G.mmod=null; G.mh=1; if(G.mode==='wild'){ wildRo
   if(i>=2&&!midR&&Math.random()<.4) G.mmod=AMODS[(Math.random()*AMODS.length)|0];
 }
 function modeBanner(boss,mid){
-  if(G.mode==='wild'){ wildBanner(boss); return; }
   if(G.mode==='week'){ banner(boss?chap().bossN:mid?chap().midN:'Raum '+(G.room+1)+' / 12',boss?chap().bossSub:G.room===0?(G.chal?'Code '+G.chal+' · ':'')+G.wk.rule.n+': '+G.wk.rule.d:chap().n); if(G.wr==='swarm'&&!boss&&!mid&&G.waves>0) G.waves++; else if(G.wr==='swarm'&&!boss&&!mid) G.waves=1; return; }
   if(G.mode==='rush'){ banner(chap().bossN,'Hüter '+(G.room+1)+' von '+G.mlen); return; }
   const m=G.mmod; banner('Runde '+(G.room+1),m?m.n+': '+m.d:mid?chap().midN:chap().n);
   if(m){ if(m.k==='gold') G.gmul=2; if(m.k==='tough'){ G.gmul=1.6; for(const e of G.en){ e.hp*=1.6; e.maxHp*=1.6; } } if(m.k==='swarm') G.waves=(G.waves||0)+1; if(m.k==='heal') heal(P.maxHp*.2); }
 }
 function modeClear(){
-  if(G.mode==='week') return; if(G.mode==='wild'){ wildClear(); return; }
+  if(G.mode==='week') return;
   if(G.mode==='rush'){ const b=Math.round(60*chap().gem); G.gems+=b; heal(P.maxHp*.25); G.xtraPick=1; banner('Hüter besiegt!','+'+b+' Kristalle · +25 % Leben · 2 Fähigkeiten'); return; }
   const n=G.room+1, b=Math.round(10*chap().gem*(1+.05*G.room)); G.gems+=b;
   if(n%10===0){ gotChest(n>=20?1:0,P); banner('Runde '+n+' geschafft!','+'+b+' Kristalle'); sfx('bell',{vol:.6,rate:1.3}); }
@@ -168,7 +167,7 @@ function renderAch(){ achCheck(); const L=$('achList'); L.innerHTML=''; const A=
     const b=document.createElement('button'); b.className='btn buy'; if(st===1){ b.append('Abholen ',gemTag(a.g)); b.onclick=()=>{ META.ach[a.id]=2; META.gems+=a.g; saveMeta(); sfx('coins',{vol:.7}); vibe(20); toast(a.n+': +'+a.g+' Kristalle'); $('lGems').replaceChildren(gemTag(META.gems)); renderAch(); $('t_modes').classList.toggle('dot',achOpen()>0); }; }
     else if(st===2){ b.textContent='Erhalten'; b.disabled=true; } else { b.append(gemTag(a.g)); b.disabled=true; b.classList.add('ghost'); }
     d.append(b); L.append(d); } }
-function renderModes(){ const L=$('modeList'); L.innerHTML=''; if(typeof wildCard==='function') wildCard(L); const B=beatenCh(), mb=META.mb||{};
+function renderModes(){ const L=$('modeList'); L.innerHTML=''; const B=beatenCh(), mb=META.mb||{};
   { const wid=weekId(), wp=weekPlan(wid), w=(META.wkp&&META.wkp.id===wid)?META.wkp:{best:0}, days=Math.ceil(7-((Date.now()/864e5+3)%7)), d=document.createElement('div'); d.className='offer mode week'+(B.length?'':' lock'); d.append(modeIcon('week'));
     const tx=document.createElement('div'); tx.innerHTML='<b></b><span class="sd"></span><span class="mrec"></span>'; tx.children[0].textContent='Wochenprobe';
     tx.children[1].textContent='12 Räume, für alle gleich. Regel: '+wp.rule.n+' – '+wp.rule.d+'. Erster Sieg: Goldtruhe.';
