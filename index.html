@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Sprössling</title>
 <link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Sprössling – Action-Roguelite mit 18 Kapiteln. Ausweichen, Stehenbleiben, Treffen. Kostenlos im Browser, kein Pay-to-Win.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sprössling">
+<meta property="og:title" content="Sprössling – Action-Roguelite im Browser">
+<meta property="og:description" content="18 Kapitel, harte Bosse, kein Pay-to-Win. Wie weit kommst du?">
+<meta property="og:url" content="https://gen1helles.github.io/sproessling/">
+<meta property="og:image" content="https://gen1helles.github.io/sproessling/og-bild.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#251d4a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +27,7 @@
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
 </style>
-<link rel="stylesheet" href="css/spiel.css?v=1.17.7">
+<link rel="stylesheet" href="css/spiel.css?v=1.17.8">
 </head>
 <body>
 <section id="sSplash"><div class="spl"><canvas id="spC" width="360" height="300"></canvas><h1 class="t1">Sprössling</h1><p class="sptag" id="spTag">Beta</p></div><div class="ldbar"><i id="spBar"></i></div><p class="sphint" id="spHint">Lädt …</p></section>
@@ -26,7 +38,7 @@
   <div id="room" class="num">Raum 1/10</div>
   <div class="rt"><span id="chs" hidden><canvas id="chsI" width="52" height="52"></canvas><span class="num" id="chn"></span></span><span class="gem"></span><span class="num" id="gemt">0</span><button id="pauseBtn" aria-label="Pause"></button></div>
 </div>
-<div id="ver">v1.17.7</div>
+<div id="ver">v1.17.8</div>
 <div id="boss" hidden><span class="num" id="bossName">Knorzbart</span><div class="bar"><i id="bossf"></i></div></div>
 
 <section id="lobby">
@@ -227,61 +239,61 @@
 <div id="toast" hidden></div>
 
 <!-- Spiel-Code: Module in js/ (Reihenfolge wichtig, Karte in CLAUDE.md). Version mit dev/tools/version.py ändern. -->
-<script src="js/kern.js?v=1.17.7"></script>
-<script src="js/audio.js?v=1.17.7"></script>
-<script src="js/daten/raeume.js?v=1.17.7"></script>
-<script src="js/daten/raeume-k11-16.js?v=1.17.7"></script>
-<script src="js/daten/raeume-k17.js?v=1.17.7"></script>
-<script src="js/daten/raeume-k18.js?v=1.17.7"></script>
-<script src="js/welt.js?v=1.17.7"></script>
-<script src="js/skills.js?v=1.17.7"></script>
-<script src="js/spielzustand.js?v=1.17.7"></script>
-<script src="js/ablauf.js?v=1.17.7"></script>
-<script src="js/rivale.js?v=1.17.7"></script>
-<script src="js/eingabe.js?v=1.17.7"></script>
-<script src="js/effekte.js?v=1.17.7"></script>
-<script src="js/kampf.js?v=1.17.7"></script>
-<script src="js/gegner/verhalten.js?v=1.17.7"></script>
-<script src="js/update.js?v=1.17.7"></script>
-<script src="js/meta/fortschritt.js?v=1.17.7"></script>
-<script src="js/meta/item-bilder.js?v=1.17.7"></script>
-<script src="js/meta/inseln.js?v=1.17.7"></script>
-<script src="js/lobby/lobby.js?v=1.17.7"></script>
-<script src="js/lobby/rangliste.js?v=1.17.7"></script>
-<script src="js/lobby/laden.js?v=1.17.7"></script>
-<script src="js/lobby/ausruestung.js?v=1.17.7"></script>
-<script src="js/lobby/truhen.js?v=1.17.7"></script>
-<script src="js/lobby/talente.js?v=1.17.7"></script>
-<script src="js/run/auswahl.js?v=1.17.7"></script>
-<script src="js/run/modi.js?v=1.17.7"></script>
-<script src="js/run/ende.js?v=1.17.7"></script>
-<script src="js/zeichnen/gelaende.js?v=1.17.7"></script>
-<script src="js/zeichnen/held.js?v=1.17.7"></script>
-<script src="js/zeichnen/gegner.js?v=1.17.7"></script>
-<script src="js/zeichnen/effekte.js?v=1.17.7"></script>
-<script src="js/zeichnen/render.js?v=1.17.7"></script>
-<script src="js/kapitel/k07.js?v=1.17.7"></script>
-<script src="js/kapitel/k08.js?v=1.17.7"></script>
-<script src="js/kapitel/k09.js?v=1.17.7"></script>
-<script src="js/kapitel/k10.js?v=1.17.7"></script>
-<script src="js/kapitel/k11-12.js?v=1.17.7"></script>
-<script src="js/kapitel/k11-12-zeichnen.js?v=1.17.7"></script>
-<script src="js/kapitel/k13.js?v=1.17.7"></script>
-<script src="js/kapitel/k14.js?v=1.17.7"></script>
-<script src="js/kapitel/k15.js?v=1.17.7"></script>
-<script src="js/kapitel/k15-zeichnen.js?v=1.17.7"></script>
-<script src="js/kapitel/k16.js?v=1.17.7"></script>
-<script src="js/kapitel/k17.js?v=1.17.7"></script>
-<script src="js/kapitel/k18.js?v=1.17.7"></script>
-<script src="js/kapitel/k18-zeichnen.js?v=1.17.7"></script>
-<script src="js/kapitel/k18-story.js?v=1.17.7"></script>
-<script src="js/zeichnen/hud.js?v=1.17.7"></script>
-<script src="js/weltenbaum/daten.js?v=1.17.7"></script>
-<script src="js/schleife.js?v=1.17.7"></script>
-<script src="js/lobby/teilen.js?v=1.17.7"></script>
-<script src="js/lobby/neuigkeiten.js?v=1.17.7"></script>
-<script src="js/weltenbaum/szene-bild.js?v=1.17.7"></script>
-<script src="js/weltenbaum/szene.js?v=1.17.7"></script>
-<script src="js/start.js?v=1.17.7"></script>
+<script src="js/kern.js?v=1.17.8"></script>
+<script src="js/audio.js?v=1.17.8"></script>
+<script src="js/daten/raeume.js?v=1.17.8"></script>
+<script src="js/daten/raeume-k11-16.js?v=1.17.8"></script>
+<script src="js/daten/raeume-k17.js?v=1.17.8"></script>
+<script src="js/daten/raeume-k18.js?v=1.17.8"></script>
+<script src="js/welt.js?v=1.17.8"></script>
+<script src="js/skills.js?v=1.17.8"></script>
+<script src="js/spielzustand.js?v=1.17.8"></script>
+<script src="js/ablauf.js?v=1.17.8"></script>
+<script src="js/rivale.js?v=1.17.8"></script>
+<script src="js/eingabe.js?v=1.17.8"></script>
+<script src="js/effekte.js?v=1.17.8"></script>
+<script src="js/kampf.js?v=1.17.8"></script>
+<script src="js/gegner/verhalten.js?v=1.17.8"></script>
+<script src="js/update.js?v=1.17.8"></script>
+<script src="js/meta/fortschritt.js?v=1.17.8"></script>
+<script src="js/meta/item-bilder.js?v=1.17.8"></script>
+<script src="js/meta/inseln.js?v=1.17.8"></script>
+<script src="js/lobby/lobby.js?v=1.17.8"></script>
+<script src="js/lobby/rangliste.js?v=1.17.8"></script>
+<script src="js/lobby/laden.js?v=1.17.8"></script>
+<script src="js/lobby/ausruestung.js?v=1.17.8"></script>
+<script src="js/lobby/truhen.js?v=1.17.8"></script>
+<script src="js/lobby/talente.js?v=1.17.8"></script>
+<script src="js/run/auswahl.js?v=1.17.8"></script>
+<script src="js/run/modi.js?v=1.17.8"></script>
+<script src="js/run/ende.js?v=1.17.8"></script>
+<script src="js/zeichnen/gelaende.js?v=1.17.8"></script>
+<script src="js/zeichnen/held.js?v=1.17.8"></script>
+<script src="js/zeichnen/gegner.js?v=1.17.8"></script>
+<script src="js/zeichnen/effekte.js?v=1.17.8"></script>
+<script src="js/zeichnen/render.js?v=1.17.8"></script>
+<script src="js/kapitel/k07.js?v=1.17.8"></script>
+<script src="js/kapitel/k08.js?v=1.17.8"></script>
+<script src="js/kapitel/k09.js?v=1.17.8"></script>
+<script src="js/kapitel/k10.js?v=1.17.8"></script>
+<script src="js/kapitel/k11-12.js?v=1.17.8"></script>
+<script src="js/kapitel/k11-12-zeichnen.js?v=1.17.8"></script>
+<script src="js/kapitel/k13.js?v=1.17.8"></script>
+<script src="js/kapitel/k14.js?v=1.17.8"></script>
+<script src="js/kapitel/k15.js?v=1.17.8"></script>
+<script src="js/kapitel/k15-zeichnen.js?v=1.17.8"></script>
+<script src="js/kapitel/k16.js?v=1.17.8"></script>
+<script src="js/kapitel/k17.js?v=1.17.8"></script>
+<script src="js/kapitel/k18.js?v=1.17.8"></script>
+<script src="js/kapitel/k18-zeichnen.js?v=1.17.8"></script>
+<script src="js/kapitel/k18-story.js?v=1.17.8"></script>
+<script src="js/zeichnen/hud.js?v=1.17.8"></script>
+<script src="js/weltenbaum/daten.js?v=1.17.8"></script>
+<script src="js/schleife.js?v=1.17.8"></script>
+<script src="js/lobby/teilen.js?v=1.17.8"></script>
+<script src="js/lobby/neuigkeiten.js?v=1.17.8"></script>
+<script src="js/weltenbaum/szene-bild.js?v=1.17.8"></script>
+<script src="js/weltenbaum/szene.js?v=1.17.8"></script>
+<script src="js/start.js?v=1.17.8"></script>
 </body>
 </html>

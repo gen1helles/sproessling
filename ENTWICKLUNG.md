@@ -1,6 +1,6 @@
 # Sprössling – Entwicklungsnotizen
 
-Stand: 17. Dezember 2026 · Version **v1.17.5** (Kapitel 18 Der Titan = Finale Zyklus 1, live seit 17.12.)
+Stand: 24. Dezember 2026 · Version **v1.17.8** (WhatsApp-/Link-Vorschau: Open-Graph-Tags + `og-bild.jpg` 1200x630, neues `thumb.png`; K18 live seit 17.12.)
 
 Diese Datei ist der Einstieg für jeden neuen Thread: kurz halten! Ausführliches steht in `docs/` (nur per grep lesen): `docs/systeme.md` (alle Systeme im Detail), `docs/balancing.md` (Balancing-Entscheidungen), `docs/ideen.md` (Ideen, Analysen), `docs/archiv/` (alter Feedback- und Versionsverlauf). Welche Code-Datei was enthält: **Dateikarte in CLAUDE.md**.
 
